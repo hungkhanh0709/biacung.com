@@ -2,7 +2,7 @@
 
 ## Quy ước
 
-- **Mã bản** đối chiếu theo Caption, số lượng in hoặc dải số của đúng ấn bản. Dùng `Ấn Bản Giới Hạn` khi đã xác nhận loại bản, `-` khi chưa rõ mã hoặc loại bản.
+- **Mã bản** đối chiếu theo Caption; nếu số lượng in khác mã, ghi trong ngoặc, như `S100 (101 bản)`, `S895 (896 bản)`. Dùng `Ấn Bản Giới Hạn` khi đã xác nhận loại bản, `-` khi chưa rõ mã hoặc loại bản.
 - **Phát hành** lấy `pub_date` theo `DD/MM/YYYY`. Nếu chỉ biết năm, ghi `YYYY` cho các bản chữ A đã xác nhận và hai bản S100 Văn mới đời đầu. Ghi `Sắp phát hành` nếu `is_upcoming: true`, còn thiếu ngày thì ghi `-`.
 - **Giá** chép nguyên `cover_price` của đúng ấn bản. Ghi riêng theo hình thức nếu một dòng có nhiều bản. Chưa có giá thì ghi `-`.
 - **Hình** để trống khi có `gellery_imgs`, ghi `-` khi chưa có gallery của đúng ấn bản.
@@ -135,11 +135,11 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 13 | [Tội ác và hình phạt](../../../data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json) | S500 | 01/12/2021 | 2tr500k |  |  |
 | 14 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | S1200 | 19/01/2022 | 1tr500k |  |  |
 | 15 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | S895 | 02/04/2022 | 2tr500k |  |  |
-| 16 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | S896 | 29/04/2022 | 1tr500k |  |  |
+| 16 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | S895 (896 bản) | 29/04/2022 | 1tr500k |  |  |
 | 17 | [Mahabharata / Sử thi Ấn Độ](../../../data/book/dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do.json) | S365 | 08/06/2022 | 3tr500k |  |  |
 | 18 | [Thần khúc](../../../data/book/dante-alighieri-la-divina-commedia.json) | S1200 | 21/06/2022; 02/02/2023 | 2tr600k |  |  |
 | 19 | [Chàng ngốc](../../../data/book/fyodor-dostoevsky-chang-ngoc.json) | S1200 | 30/07/2022 | 1tr |  |  |
-| 20 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | S896 | 25/08/2022 | 1tr500k |  |  |
+| 20 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | S895 (896 bản) | 25/08/2022 | 1tr500k |  |  |
 | 21 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | S500 | 30/08/2022 | 1tr200k |  |  |
 | 22 | [Việt Nam văn hóa sử cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | S500 | 20/09/2022 | 1tr500k |  |  |
 | 23 | [Ông già và biển cả](../../../data/book/ernest-hemingway-the-old-man-and-the-sea.json) | S500 | 29/09/2022 | 1tr200k |  |  |
@@ -159,28 +159,28 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 37 | [Thái Bình Thiên Quốc](../../../data/book/hoang-tieu-phoi-hong-xiu-quan-yan-yi.json) | S365 | 22/09/2023 | 1tr500k |  |  |
 | 38 | [Thống khổ & phiêu linh](../../../data/book/irving-stone-the-agony-and-the-ecstasy-a-biographical-novel-of-michelangelo.json) | S365 | 29/10/2023 | 1tr500k |  |  |
 | 39 | [Luật im lặng](../../../data/book/mario-puzo-omerta.json) | S500 | 09/01/2024 | 700k |  |  |
-| 40 | [Bố già (bản tri ân)](../../../data/book/mario-puzo-the-godfather.json) | S500 | 11/01/2024 | - | - |  |
+| 40 | [Bố già (bản tri ân)](../../../data/book/mario-puzo-the-godfather.json) | S500 | 11/01/2024 | - |  |  |
 | 41 | [Đất máu Sicily](../../../data/book/mario-puzo-the-sicilian.json) | S500 | 23/01/2024 | 800k |  |  |
 | 42 | [Ông trùm cuối cùng](../../../data/book/mario-puzo-the-last-don.json) | S500 | 23/01/2024 | 800k |  |  |
 | 43 | [Cha con Giáo hoàng](../../../data/book/mario-puzo-the-family.json) | S500 | 25/01/2024 | 800k |  |  |
 | 44 | [Những trận chiến thay đổi lịch sử](../../../data/book/dk-nhung-tran-chien-thay-doi-lich-su.json) | S365 | 02/05/2024 | 1tr800k |  |  |
 | 45 | [Nhà văn: Cuộc đời và tác phẩm](../../../data/book/dk-writers-their-lives-and-works.json) | S365 | 01/07/2024 | 1tr800k |  |  |
-| 46 | [Bố già 55 – Bìa da dê](../../../data/book/mario-puzo-the-godfather.json) | GF55 (306 bản) | 27/12/2024 | 3tr500k |  |  |
-| 47 | [Bố già 55 – Bìa buckram](../../../data/book/mario-puzo-the-godfather.json) | S276 / BG55 | 27/12/2024 | 1tr500k |  |  |
-| 48 | [Kho tàng truyện cổ tích Việt Nam](../../../data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json) | S365 | 02/06/2025 | 3tr |  |  |
-| 49 | [Bách khoa toàn thư biểu tượng và hoa văn Mật Tạng](../../../data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json) | S500 | 05/08/2025 | Vải xanh: 1tr200k; Buckram: 3tr900k |  |  |
-| 50 | [Hồ Chí Minh – Tiểu sử bằng hình](../../../data/book/dong-a-ho-chi-minh-tieu-su-bang-hinh.json) | S500 | 15/10/2025 | 2tr |  |  |
-| 51 | [60 bí quyết vẽ sơn dầu](../../../data/book/nguyen-dinh-dang-60-bi-quyet-ve-son-dau.json) | S500 | 16/03/2026 | 1tr200k |  |  |
-| 52 | [Trần Tiến – Người hát thơ mình](../../../data/book/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen.json) | S365 | 20/04/2026 | 2500k |  |  |
-| 53 | [Những tầng ký ức](../../../data/book/tran-dai-thang-layers-of-memory.json) | S365 | 16/05/2026 | 2tr6 |  |  |
-| 54 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | S895 | 22/07/2026 | Bìa da thật: 6tr; Bìa buckram: 5tr |  |  |
-| 55 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | S500 | 26/07/2026 | 2tr400k |  |  |
-| 56 | [Lục Vân Tiên](../../../data/book/nguyen-dinh-chieu-luc-van-tien.json) | S500 | 26/07/2026 | 2tr200k |  |  |
-| 57 | [Thép đã tôi thế đấy](../../../data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json) | S500 | 26/07/2026 | 2tr300k |  |  |
-| 58 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | S500 | 26/07/2026 | 2tr200k |  |  |
-| 59 | [Anh hùng ca Odyssée](../../../data/book/homere-odyssee.json) | S365 | 15/08/2026 | 2tr500k |  |  |
-| 60 | [Khâm định Việt sử thông giám cương mục](../../../data/book/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc.json) | S365 | 18/11/2026 | 3tr900k |  |  |
-| 61 | [Bố già (kỷ niệm 20 năm thành lập Đông A)](../../../data/book/mario-puzo-the-godfather.json) | - | - | - | - | Bìa buckram, hai màu vàng và đỏ. Chờ bổ sung thông tin. |
+| 46 | [Bố già (kỷ niệm 20 năm thành lập Đông A)](../../../data/book/mario-puzo-the-godfather.json) | - | 07/11/2024 | - |  | Quà tặng đối tác và nhân viên, bìa buckram vàng hoặc đỏ. |
+| 47 | [Bố già 55 – Bìa da dê](../../../data/book/mario-puzo-the-godfather.json) | Ấn Bản Đặt Trước (306 bản) | 27/12/2024 | 3tr500k |  |  |
+| 48 | [Bố già 55 – Bìa buckram](../../../data/book/mario-puzo-the-godfather.json) | Ấn Bản Đặt Trước (276 bản) | 27/12/2024 | 1tr500k |  |  |
+| 49 | [Kho tàng truyện cổ tích Việt Nam](../../../data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json) | S365 | 02/06/2025 | 3tr |  |  |
+| 50 | [Bách khoa toàn thư biểu tượng và hoa văn Mật Tạng](../../../data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json) | S500 | 05/08/2025 | Vải xanh: 1tr200k; Buckram: 3tr900k |  |  |
+| 51 | [Hồ Chí Minh – Tiểu sử bằng hình](../../../data/book/dong-a-ho-chi-minh-tieu-su-bang-hinh.json) | S500 | 15/10/2025 | 2tr |  |  |
+| 52 | [60 bí quyết vẽ sơn dầu](../../../data/book/nguyen-dinh-dang-60-bi-quyet-ve-son-dau.json) | S500 | 16/03/2026 | 1tr200k |  |  |
+| 53 | [Trần Tiến – Người hát thơ mình](../../../data/book/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen.json) | S365 | 20/04/2026 | 2500k |  |  |
+| 54 | [Những tầng ký ức](../../../data/book/tran-dai-thang-layers-of-memory.json) | S365 | 16/05/2026 | 2tr6 |  |  |
+| 55 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | S895 | 22/07/2026 | Bìa da thật: 6tr; Bìa buckram: 5tr |  |  |
+| 56 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | S500 | 26/07/2026 | 2tr400k |  |  |
+| 57 | [Lục Vân Tiên](../../../data/book/nguyen-dinh-chieu-luc-van-tien.json) | S500 | 26/07/2026 | 2tr200k |  |  |
+| 58 | [Thép đã tôi thế đấy](../../../data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json) | S500 | 26/07/2026 | 2tr300k |  |  |
+| 59 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | S500 | 26/07/2026 | 2tr200k |  |  |
+| 60 | [Anh hùng ca Odyssée](../../../data/book/homere-odyssee.json) | S365 | 15/08/2026 | 2tr500k |  |  |
+| 61 | [Khâm định Việt sử thông giám cương mục](../../../data/book/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc.json) | S365 | 18/11/2026 | 3tr900k |  |  |
 
 ### Sách Tết
 

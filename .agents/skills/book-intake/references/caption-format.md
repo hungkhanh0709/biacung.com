@@ -22,8 +22,7 @@ Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 54
 | S200 | 0 | Thường dùng cho Đông A |
 | S365 | 14 | Thường dùng cho Đông A |
 | S500 | 31 | Thường dùng cho Đông A |
-| S895 | 4 | Thường dùng cho Đông A |
-| S896 | 1 | Bỉ vỏ Đông A: 6 bản tặng và 890 bản phát hành. |
+| S895 | 6 | Dùng chung cho các bản từng ghi S896; giữ số lượng in thực tế trong `print_run` và `detail`. Thương nhớ mười hai, Bỉ vỏ: 896 bản, gồm 6 bản tặng và 890 bản phát hành. |
 | S1200 | 5 | Thường dùng cho Đông A |
 | S111 | 2 | — |
 | S300 | 1 | — |
@@ -37,6 +36,7 @@ Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 54
 | H999 | 1 | Thường dùng cho Đông Tây |
 | Z555 | 0 | `Z` nghĩa là Zalo Group. |
 | Ấn Bản Giới Hạn | 110 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
+| Ấn Bản Đặt Trước | 2 | Số lượng ấn bản được chốt theo đăng ký đặt trước của bạn đọc. Giữ số lượng thực tế trong `print_run` và `detail`. |
 | Bìa Vẽ Tay Bởi Châu Châu Book | 14 | Chỉ dùng cho Chauchaubook |
 
 ## Format

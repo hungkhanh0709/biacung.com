@@ -45,8 +45,10 @@
       "copy_numbering": null,
       "size_cm": "18,5 x 26,5",
       "weight_g": 1500,
-      "thumbnail": "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-cung-ao-om-cover.webp",
-      "gellery_imgs": [],
+      "thumbnail": "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg",
+      "gellery_imgs": [
+        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-trong-ep-nhu.jpeg"
+      ],
       "detail": "- Ấn bản đầy đủ gồm 168 truyện, với hơn 500 minh họa.\n- In 2 màu, có bìa áo.\n- Tặng kèm 1 postcard kích thước 14,8 x 20,5 cm, in trên giấy Ivory 350 gsm.\n- Minh họa còn có sự tham gia của một số họa sĩ khác."
     }
   ]
