@@ -193,7 +193,7 @@
       "title": "Bố Già – Kỷ Niệm 55 Năm",
       "series_ids": [],
       "isbn": null,
-      "caption": "Ấn Bản Giới Hạn",
+      "caption": "Ấn Bản Đặt Trước",
       "pub_year": 2024,
       "pub_date": "2024-12-27",
       "publisher": "NXB Hội Nhà Văn",
@@ -237,7 +237,7 @@
       "title": "Bố Già – Kỷ Niệm 55 Năm",
       "series_ids": [],
       "isbn": null,
-      "caption": "Ấn Bản Giới Hạn",
+      "caption": "Ấn Bản Đặt Trước",
       "pub_year": 2024,
       "pub_date": "2024-12-27",
       "publisher": "NXB Hội Nhà Văn",
@@ -276,6 +276,41 @@
       "detail": "- Ấn bản giới hạn kỷ niệm 55 năm xuất bản lần đầu The Godfather (1969–2024).\n- Bản dịch mới: Nguyễn Minh; minh họa: Art Werger.\n- Khổ sách 16 x 24 cm; in trên giấy Ford kem Nhật định lượng 104,7 gsm.\n- Đóng dấu chìm logo tia sáng Đông A.\n- Bìa Heritage Library Buckram màu đỏ Tangerine nhập từ hãng Ratchford, Anh Quốc.\n- Hộp vỏ sò bọc vải màu đen, lót nhung đen.\n- 276 cuốn theo số lượng bạn đọc đăng ký, đánh số từ BG55-001 đến BG55-276."
     },
     {
+      "id": "mario-puzo-the-godfather-2024-dong-a-bia-buckram",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2024,
+      "pub_date": "2024-11-07",
+      "publisher": "",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [
+        "Art Werger"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa buckram"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/dong-a-20-nam-bia-do-va-hop.jpeg",
+      "gellery_imgs": [
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-20-nam-hop-but-va-thiep.jpeg",
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-20-nam-to-gac-va-nhan-qua-tang.jpeg",
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-20-nam-toan-bo-hop-qua.jpg"
+      ],
+      "detail": "- Ấn bản kỷ niệm 20 năm thành lập Đông A (2004–2024), dùng làm quà tặng đối tác và nhân viên. Không phát hành thương mại.\n- Nguyễn Minh dịch và giới thiệu, Art Werger minh họa.\n- Bìa bọc vải buckram, có hai màu vàng và đỏ. Bìa trước có hai biểu trưng kỷ niệm 20 năm thành lập Đông A và 55 năm xuất bản lần đầu tác phẩm.\n- Tờ gác có nhãn quà tặng kỷ niệm và chỗ ghi tên người sở hữu. Bộ quà có hộp, túi vải in biểu trưng kỷ niệm, bút Đông A và thiệp tri ân."
+    },
+    {
       "id": "mario-puzo-the-godfather-2024-dong-a-bia-da-nhan-tao",
       "isbn": null,
       "series_ids": [],
@@ -300,8 +335,10 @@
       "copy_numbering": null,
       "size_cm": "16 x 24",
       "weight_g": null,
-      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/dong-a-2024-tri-an-book-and-slipcase.jpg",
-      "gellery_imgs": [],
+      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/dong-a-2024-tri-an-cover-and-slipcase.webp",
+      "gellery_imgs": [
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-2024-tri-an-combo.webp"
+      ],
       "detail": "- Bản tri ân: quà tặng kèm khi mua combo bốn ấn bản giới hạn Luật im lặng, Ông trùm cuối cùng, Đất máu Sicily và Cha con Giáo hoàng; không bán lẻ.\n- Chỉ thực hiện theo số lượng đăng ký trước ngày 25/01/2024.\n- Bìa bọc da nhân tạo bonded leather màu xanh rêu đậm, nhập từ Mỹ; ép vân nổi và ép nhũ vàng họa tiết đồng nhất ở hai mặt.\n- Ruột in trên giấy GI76-BB định lượng 70 gsm.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ Đông A và có Ex libris.\n- Có hộp carton in hình và thông tin bìa trước, bìa sau của sách."
     },
     {
