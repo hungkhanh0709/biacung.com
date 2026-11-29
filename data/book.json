@@ -77,18 +77,18 @@
     "is_upcoming": true
   },
   {
+    "detail": "data/book/rabindranath-tagore-muoi-tap-tho.json",
+    "search_text": "rabindranath tagore muoi tap tho nxb dong tay nxb van hoc bui xuan an ban gioi han bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-11-29 12:35",
+    "last_pub_date": "2026-11-29"
+  },
+  {
     "detail": "data/book/jane-austen-pride-and-prejudice.json",
     "search_text": "jane austen pride and prejudice kieu hanh va dinh kien nxb van hoc dong a thanh loan sach decor dong a s100 bia mem bia giay phu van da bia cung ao om bia da pu",
     "last_pub_year": 2026,
     "updated_at": "2026-11-28 05:03",
     "last_pub_date": "2026-11-27"
-  },
-  {
-    "detail": "data/book/rabindranath-tagore-muoi-tap-tho.json",
-    "search_text": "rabindranath tagore muoi tap tho nxb dong tay nxb van hoc bui xuan an ban gioi han bia cung",
-    "last_pub_year": 2026,
-    "updated_at": "2026-11-19 14:51",
-    "last_pub_date": "2026-11-20"
   },
   {
     "detail": "data/book/johanna-spyri-heidi.json",
@@ -879,14 +879,14 @@
     "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 5 nam dau the ky nxb hoi nha van dong a vu huyen nguyen ngoc thuan le phuong van moi dong a s100 bia da de anh bia giay thuy an bia cung",
     "last_pub_year": 2025,
     "last_pub_date": "2025-01-19",
-    "updated_at": "2026-11-20 12:55"
+    "updated_at": "2026-11-28 14:44"
   },
   {
     "detail": "data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json",
-    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 5 nam 20112015 dong a van moi dong a bia da de anh bia giay thuy an",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 5 nam 20112015 nxb hoi nha van dong a van moi dong a s100 bia da de anh bia giay thuy an bia cung ao om",
     "last_pub_year": 2025,
     "last_pub_date": "2025-01-19",
-    "updated_at": "2026-11-20 12:56"
+    "updated_at": "2026-11-28 14:56"
   },
   {
     "detail": "data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json",
@@ -2066,9 +2066,21 @@
   },
   {
     "detail": "data/book/ho-anh-thai-sap-dat-va-dien.json",
-    "search_text": "ho anh thai sap dat va dien nxb hoi nha van dong a s100 bia mem",
+    "search_text": "ho anh thai sap dat va dien nxb hoi nha van dong a s100 bia cung ao om",
     "last_pub_year": 2005,
-    "updated_at": "2026-11-27 16:29"
+    "updated_at": "2026-11-28 14:48"
+  },
+  {
+    "detail": "data/book/bui-ngoc-tan-viet-ve-be-ban.json",
+    "search_text": "bui ngoc tan viet ve be ban nxb hoi nha van dong a van moi dong a s100 bia cung",
+    "last_pub_year": 2005,
+    "updated_at": "2026-11-28 14:54"
+  },
+  {
+    "detail": "data/book/hoa-vang-hat-bui-nguoi-bay-nguoc.json",
+    "search_text": "hoa vang hat bui nguoi bay nguoc nxb hoi nha van dong a van moi dong a s100 bia cung",
+    "last_pub_year": 2005,
+    "updated_at": "2026-11-28 14:55"
   },
   {
     "detail": "data/book/neil-shubin-your-inner-fish-a-journey-into-the-35-billion-year-history-of-the-human-body.json",
@@ -2147,18 +2159,6 @@
     "search_text": "y hoc khai luoc nhung tu tuong lon dk nxb dan tri dong a kim oanh huong ly bia cung",
     "updated_at": "2026-07-04",
     "last_pub_year": ""
-  },
-  {
-    "detail": "data/book/bui-ngoc-tan-viet-ve-be-ban.json",
-    "search_text": "bui ngoc tan viet ve be ban nxb hoi nha van dong a van moi dong a s100 bia cung",
-    "last_pub_year": "",
-    "updated_at": "2026-11-19 16:15"
-  },
-  {
-    "detail": "data/book/hoa-vang-hat-bui-nguoi-bay-nguoc.json",
-    "search_text": "hoa vang hat bui nguoi bay nguoc nxb hoi nha van dong a van moi dong a s100 bia cung",
-    "last_pub_year": "",
-    "updated_at": "2026-11-20 12:04"
   },
   {
     "detail": "data/book/fukuzawa-yukichi-gakumon-no-susume.json",

@@ -11,14 +11,13 @@
   ],
   "editions": [
     {
-      "id": "hoa-vang-hat-bui-nguoi-bay-nguoc-dong-a-bia-cung",
+      "id": "hoa-vang-hat-bui-nguoi-bay-nguoc-2005-dong-a-bia-cung",
       "isbn": null,
       "series_ids": [
         "van-moi-dong-a"
       ],
       "caption": "S100",
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2005,
       "publisher": "NXB Hội Nhà Văn",
       "issuers": [
         "Đông A"
@@ -42,7 +41,7 @@
         "/assets/img/books/hoa-vang-hat-bui-nguoi-bay-nguoc/dong-a-s100-chi-tiet-so.jpg",
         "/assets/img/books/hoa-vang-hat-bui-nguoi-bay-nguoc/dong-a-s100-sach-va-day-danh-dau.jpg"
       ],
-      "detail": "- Sách bìa cứng, bìa in hình tác giả và biểu trưng bản đặc biệt 100."
+      "detail": "- Sách bìa cứng, bìa in hình tác giả và biểu trưng bản đặc biệt 100.\n- Phát hành năm 2005, thuộc bộ Văn Mới Đông A.\n- Tập truyện gồm 21 truyện của Hòa Vang.\n- Khổ sách 13,5 x 20,5 cm; bìa cứng làm thủ công, có áo ôm.\n- Số bản được đóng mộc đỏ ở ruột sách; mỗi bản là duy nhất.\n- Có chữ ký tác giả."
     }
   ]
 }

@@ -11,14 +11,13 @@
   ],
   "editions": [
     {
-      "id": "bui-ngoc-tan-viet-ve-be-ban-dong-a-bia-cung",
+      "id": "bui-ngoc-tan-viet-ve-be-ban-2005-dong-a-bia-cung",
       "isbn": null,
       "series_ids": [
         "van-moi-dong-a"
       ],
       "caption": "S100",
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2005,
       "publisher": "NXB Hội Nhà Văn",
       "issuers": [
         "Đông A"
@@ -37,7 +36,7 @@
       "weight_g": null,
       "thumbnail": "/assets/img/books/bui-ngoc-tan-viet-ve-be-ban/dong-a-s100-bia-truoc.jpg",
       "gellery_imgs": [],
-      "detail": "- Sách bìa cứng, bìa in chân dung tác giả.\n- Gồm hai phần Rừng xưa xanh lá và Một thời để mất."
+      "detail": "- Sách bìa cứng, bìa in chân dung tác giả.\n- Gồm hai phần Rừng xưa xanh lá và Một thời để mất.\n- Phát hành năm 2005.\n- Tập hồi ký viết về bạn bè của Bùi Ngọc Tấn: các nhà văn, nhà báo, họa sĩ và nhiếp ảnh gia.\n- 100 bản, ruột in trên giấy Conqueror; có chữ ký tác giả.\n- Chân dung nhà văn do Đỗ Phấn, Nguyễn Thanh Bình, Lê Chức, Đinh Quân và Đặng Xuân Hòa minh họa."
     }
   ]
 }
