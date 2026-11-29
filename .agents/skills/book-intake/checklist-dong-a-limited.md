@@ -3,7 +3,7 @@
 ## Quy ước
 
 - **Mã bản** đối chiếu theo Caption; nếu số lượng in khác mã, ghi trong ngoặc, như `S100 (101 bản)`, `S895 (896 bản)`. Dùng `Ấn Bản Giới Hạn` khi đã xác nhận loại bản, `-` khi chưa rõ mã hoặc loại bản.
-- **Phát hành** lấy `pub_date` theo `DD/MM/YYYY`. Nếu chỉ biết năm, ghi `YYYY` cho các bản chữ A đã xác nhận và hai bản S100 Văn mới đời đầu. Ghi `Sắp phát hành` nếu `is_upcoming: true`, còn thiếu ngày thì ghi `-`.
+- **Phát hành** lấy `pub_date` theo `DD/MM/YYYY`; nguồn chỉ rõ tháng thì ghi `MM/YYYY`, chỉ rõ năm thì ghi `YYYY`. Ghi `Sắp phát hành` nếu `is_upcoming: true`, chưa rõ mốc phát hành thì ghi `-`.
 - **Giá** chép nguyên `cover_price` của đúng ấn bản. Ghi riêng theo hình thức nếu một dòng có nhiều bản. Chưa có giá thì ghi `-`.
 - **Hình** để trống khi có `gellery_imgs`, ghi `-` khi chưa có gallery của đúng ấn bản.
 - **Memo** chỉ ghi điểm cần đối chiếu, như ấn bản chưa có trong hồ sơ, ngày/giá cũ hoặc nguồn mâu thuẫn. Để trống nếu chỉ thiếu dữ liệu thông thường như giá, ISBN, kích thước, khối lượng, số lượng in hay dải số S100.
@@ -18,12 +18,12 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | STT | Sách | Mã bản | Phát hành | Giá | Hình | Memo |
 | --- | --- | --- | --- | ---: | :---: | --- |
 | 1 | [Văn mới 5 năm đầu thế kỷ](../../../data/book/nhieu-tac-gia-van-moi-5-nam-dau-the-ky.json) | S100 | 2005 | - |  |  |
-| 2 | [Văn mới 5 năm 2011-2015](../../../data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json) | S100 | 2015 | - | - | Chưa có ấn bản S100 trong hồ sơ. |
-| 3 | [Văn mới 5 năm 2011-2015](../../../data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json) | Bản số 13 | 19/01/2025 | - | - |  |
-| 4 | [Văn mới 5 năm đầu thế kỷ](../../../data/book/nhieu-tac-gia-van-moi-5-nam-dau-the-ky.json) | Bản số 41 | 19/01/2025 | - | - |  |
-| 5 | [Hạt bụi người bay ngược](../../../data/book/hoa-vang-hat-bui-nguoi-bay-nguoc.json) | S100 | - | - |  |  |
-| 6 | [Sắp đặt và diễn](../../../data/book/ho-anh-thai-sap-dat-va-dien.json) | S100 | - | - | - |  |
-| 7 | [Viết về bè bạn](../../../data/book/bui-ngoc-tan-viet-ve-be-ban.json) | S100 | - | - | - | |
+| 2 | [Hạt bụi người bay ngược](../../../data/book/hoa-vang-hat-bui-nguoi-bay-nguoc.json) | S100 | 2005 | - |  |  |
+| 3 | [Sắp đặt và diễn](../../../data/book/ho-anh-thai-sap-dat-va-dien.json) | S100 | 2005 | - | - |  |
+| 4 | [Viết về bè bạn](../../../data/book/bui-ngoc-tan-viet-ve-be-ban.json) | S100 | 2005 | - | - |  |
+| 5 | [Văn mới 5 năm 2011-2015](../../../data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json) | S100 | 08/2015 | - |  |  |
+| 6 | [Văn mới 5 năm 2011-2015](../../../data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json) | Bản số 13 | 19/01/2025 | - | - |  |
+| 7 | [Văn mới 5 năm đầu thế kỷ](../../../data/book/nhieu-tac-gia-van-moi-5-nam-dau-the-ky.json) | Bản số 41 | 19/01/2025 | - | - |  |
 
 ### S100 New Collection
 
@@ -165,7 +165,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 43 | [Cha con Giáo hoàng](../../../data/book/mario-puzo-the-family.json) | S500 | 25/01/2024 | 800k |  |  |
 | 44 | [Những trận chiến thay đổi lịch sử](../../../data/book/dk-nhung-tran-chien-thay-doi-lich-su.json) | S365 | 02/05/2024 | 1tr800k |  |  |
 | 45 | [Nhà văn: Cuộc đời và tác phẩm](../../../data/book/dk-writers-their-lives-and-works.json) | S365 | 01/07/2024 | 1tr800k |  |  |
-| 46 | [Bố già (kỷ niệm 20 năm thành lập Đông A)](../../../data/book/mario-puzo-the-godfather.json) | - | 07/11/2024 | - |  | Quà tặng đối tác và nhân viên, bìa buckram vàng hoặc đỏ. |
+| 46 | [Bố già (kỷ niệm 20 năm thành lập Đông A)](../../../data/book/mario-puzo-the-godfather.json) | - | 07/11/2024 | - |  | Quà tặng đối tác và nhân viên. |
 | 47 | [Bố già 55 – Bìa da dê](../../../data/book/mario-puzo-the-godfather.json) | Ấn Bản Đặt Trước (306 bản) | 27/12/2024 | 3tr500k |  |  |
 | 48 | [Bố già 55 – Bìa buckram](../../../data/book/mario-puzo-the-godfather.json) | Ấn Bản Đặt Trước (276 bản) | 27/12/2024 | 1tr500k |  |  |
 | 49 | [Kho tàng truyện cổ tích Việt Nam](../../../data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json) | S365 | 02/06/2025 | 3tr |  |  |
