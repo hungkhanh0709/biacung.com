@@ -3,7 +3,6 @@
   "permissions": {
     "allow": [
       "Bash(npm test)",
-      "Bash(npm run test:*)",
       "Bash(npm run sort-book:*)",
       "Bash(npm run generate-award-pages:*)",
       "Bash(npm run generate-sitemap:*)",
@@ -16,7 +15,10 @@
       "Bash(git show:*)",
       "Bash(git branch:*)",
       "Bash(ffprobe:*)",
-      "Bash(jq:*)"
+      "Bash(jq:*)",
+      "Bash(npm run book-input-server)",
+      "Bash(npm run static-server)",
+      "Bash(python3 script/book-images.py:*)"
     ],
     "deny": [
       "Read(./.env)",
