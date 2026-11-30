@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const publication = require('../assets/js/publication-date');
+const { resolveRequestPath } = require('./static-server');
 
 const rootDir = path.resolve(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
@@ -352,14 +353,10 @@ function getContentType(filePath) {
 
 function serveStaticFile(requestUrl) {
     const pathname = new URL(requestUrl, 'http://127.0.0.1').pathname;
-    const relativePath = pathname === '/' ? '/index.html' : pathname;
-    const filePath = path.join(rootDir, relativePath.replace(/^\//, ''));
+    // Same URL rules as static-server, so /detail resolves to detail.html like on GitHub Pages.
+    const filePath = resolveRequestPath(rootDir, pathname);
 
-    if (!filePath.startsWith(rootDir)) {
-        return null;
-    }
-
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    if (filePath) {
         return {
             statusCode: 200,
             contentType: getContentType(filePath),
@@ -371,6 +368,7 @@ function serveStaticFile(requestUrl) {
 }
 
 function handleSave(req, res) {
+    req.setEncoding('utf8');
     let body = '';
     req.on('data', (chunk) => {
         body += chunk;
@@ -413,6 +411,7 @@ function handleSave(req, res) {
 }
 
 function handleSaveBookIndexReview(req, res) {
+    req.setEncoding('utf8');
     let body = '';
     req.on('data', (chunk) => {
         body += chunk;
@@ -435,6 +434,7 @@ function handleSaveBookIndexReview(req, res) {
 }
 
 function handleSaveBookDetailReview(req, res) {
+    req.setEncoding('utf8');
     let body = '';
     req.on('data', (chunk) => {
         body += chunk;
@@ -457,6 +457,7 @@ function handleSaveBookDetailReview(req, res) {
 }
 
 function handleSaveAuthorReview(req, res) {
+    req.setEncoding('utf8');
     let body = '';
     req.on('data', (chunk) => {
         body += chunk;
@@ -479,6 +480,7 @@ function handleSaveAuthorReview(req, res) {
 }
 
 function handleSaveSeriesReview(req, res) {
+    req.setEncoding('utf8');
     let body = '';
     req.on('data', (chunk) => {
         body += chunk;

@@ -1,3 +1,9 @@
 # Local intake sources, drafts and previews; only website data/assets are retained.
 data/_raw/*
 !data/_raw/.gitkeep
+
+# Claude Code: cấu hình cá nhân, không commit
+.claude/settings.local.json
+
+# Python
+__pycache__/

@@ -36,7 +36,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 5 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | S100 | 01/12/2019 | 1tr500k |  |  |
 | 6 | [Robinson Crusoe](../../../data/book/daniel-defoe-robinson-crusoe.json) | S100 | 01/01/2020 | 1tr200k |  |  |
 | 7 | [Khát vọng sống](../../../data/book/irving-stone-lust-for-life.json) | S100 | 06/03/2020 | 1tr200k |  |  |
-| 8 | [Những cuốn sách thay đổi lịch sử](../../../data/book/michael-collins-remarkable-books.json) | S100 | 01/05/2020 | 2tr |  |  |
+| 8 | [Những cuốn sách thay đổi lịch sử](../../../data/book/michael-collins-remarkable-books.json) | S100 (105 bản) | 01/05/2020 | 2tr |  |  |
 | 9 | [Thiên hoàng Minh Trị](../../../data/book/donald-keene-emperor-of-japan-meiji-and-his-world-1852-1912.json) | S100 | 20/07/2020 | 1tr500k |  |  |
 
 ### Bản "Chữ"
@@ -45,38 +45,39 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | --- | --- | --- | --- | ---: | :---: | --- |
 | 1 | [Đông Dương xinh đẹp và kỳ vĩ](../../../data/book/pierre-dieulefils-indo-chine-pittoresque-monumentale.json) | Bản Chữ A | 24/01/2021 | - |  |  |
 | 2 | [Bố già (bản Chữ A da MyQ đỏ)](../../../data/book/mario-puzo-the-godfather.json) | Bản Chữ A | 18/07/2021 | - |  |  |
-| 3 | [Việt Nam sử lược (bản chữ A)](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | Bản Chữ A | 22/08/2021 | - |  |  |
-| 4 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | Bản Chữ A | 20/09/2021 | - |  |  |
-| 5 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | Bản Chữ Ô | 20/09/2021 | - |  |  |
-| 6 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 7 | [Chàng ngốc](../../../data/book/fyodor-dostoevsky-chang-ngoc.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 8 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 9 | [Một chiến dịch ở Bắc Kỳ](../../../data/book/charles-edouard-hocquard-mot-chien-dich-o-bac-ky.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 10 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 11 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 12 | [Ông già và biển cả](../../../data/book/ernest-hemingway-the-old-man-and-the-sea.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 13 | [Quo Vadis](../../../data/book/henryk-sienkiewicz-quo-vadis.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 14 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 15 | [Tội ác và hình phạt](../../../data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 16 | [Truyện cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 17 | [Truyện ngắn Nguyễn Huy Thiệp](../../../data/book/nguyen-huy-thiep-truyen-ngan-nguyen-huy-thiep.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 18 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 19 | [Đôi lứa xứng đôi / Nửa đêm / Cười](../../../data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 20 | [Gió đầu mùa & Hà Nội băm sáu phố phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 21 | [Hoàng tử bé](../../../data/book/antoine-de-saint-exupery-le-petit-prince.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 22 | [Nghệ thuật Dessin](../../../data/book/nguyen-dinh-dang-nghe-thuat-dessin.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 23 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 24 | [Ngụ ngôn La Fontaine](../../../data/book/la-fontaine-the-fables-of-la-fontaine.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 25 | [Số đỏ](../../../data/book/vu-trong-phung-so-do.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 26 | [Việt Nam văn hóa sử cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | Bản Chữ A | 18/01/2025 | - | - |  |
-| 27 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 28 | [Con Bim trắng tai đen](../../../data/book/gavriil-troyepolsky-con-bim-trang-tai-den.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 29 | [Hành Trình Thám Hiểm Đông Dương](../../../data/book/francis-garnier-voyage-dexploration-en-indo-chine.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 30 | [Lịch sử Việt Nam bằng hình](../../../data/book/dong-a-the-illustrated-history-of-vietnam.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 31 | [Nhà Thờ Đức Bà Paris](../../../data/book/victor-hugo-notre-dame-de-paris.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 32 | [Thần khúc](../../../data/book/dante-alighieri-la-divina-commedia.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 33 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | Bản Chữ A | 19/01/2025 | - | - |  |
-| 34 | [Bách khoa toàn thư biểu tượng và hoa văn Mật Tạng](../../../data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json) | Bản Chữ A | 25/01/2026 | - |  |  |
+| 3 | [Việt Nam sử lược (bản chữ Ô)](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | Bản Chữ Ô | 13/08/2021 | - |  |  |
+| 4 | [Việt Nam sử lược (bản chữ A)](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | Bản Chữ A | 22/08/2021 | - |  |  |
+| 5 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | Bản Chữ A | 20/09/2021 | - |  |  |
+| 6 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | Bản Chữ Ô | 20/09/2021 | - |  |  |
+| 7 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 8 | [Chàng ngốc](../../../data/book/fyodor-dostoevsky-chang-ngoc.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 9 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 10 | [Một chiến dịch ở Bắc Kỳ](../../../data/book/charles-edouard-hocquard-mot-chien-dich-o-bac-ky.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 11 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 12 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 13 | [Ông già và biển cả](../../../data/book/ernest-hemingway-the-old-man-and-the-sea.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 14 | [Quo Vadis](../../../data/book/henryk-sienkiewicz-quo-vadis.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 15 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 16 | [Tội ác và hình phạt](../../../data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 17 | [Truyện cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 18 | [Truyện ngắn Nguyễn Huy Thiệp](../../../data/book/nguyen-huy-thiep-truyen-ngan-nguyen-huy-thiep.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 19 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 20 | [Đôi lứa xứng đôi / Nửa đêm / Cười](../../../data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 21 | [Gió đầu mùa & Hà Nội băm sáu phố phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 22 | [Hoàng tử bé](../../../data/book/antoine-de-saint-exupery-le-petit-prince.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 23 | [Nghệ thuật Dessin](../../../data/book/nguyen-dinh-dang-nghe-thuat-dessin.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 24 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 25 | [Ngụ ngôn La Fontaine](../../../data/book/la-fontaine-the-fables-of-la-fontaine.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 26 | [Số đỏ](../../../data/book/vu-trong-phung-so-do.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 27 | [Việt Nam văn hóa sử cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | Bản Chữ A | 18/01/2025 | - | - |  |
+| 28 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 29 | [Con Bim trắng tai đen](../../../data/book/gavriil-troyepolsky-con-bim-trang-tai-den.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 30 | [Hành Trình Thám Hiểm Đông Dương](../../../data/book/francis-garnier-voyage-dexploration-en-indo-chine.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 31 | [Lịch sử Việt Nam bằng hình](../../../data/book/dong-a-the-illustrated-history-of-vietnam.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 32 | [Nhà Thờ Đức Bà Paris](../../../data/book/victor-hugo-notre-dame-de-paris.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 33 | [Thần khúc](../../../data/book/dante-alighieri-la-divina-commedia.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 34 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | Bản Chữ A | 19/01/2025 | - | - |  |
+| 35 | [Bách khoa toàn thư biểu tượng và hoa văn Mật Tạng](../../../data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json) | Bản Chữ A | 25/01/2026 | - |  |  |
 
 ### S100 “hậu” New Collection
 
@@ -85,7 +86,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 1 | [Truyện ngắn Nguyễn Huy Thiệp](../../../data/book/nguyen-huy-thiep-truyen-ngan-nguyen-huy-thiep.json) | S100 | 31/01/2021 | 4tr500k |  |  |
 | 2 | [Người kép già](../../../data/book/kim-lan-nguoi-kep-gia.json) | S100 (101 bản) | 23/03/2021 | 999k |  |  |
 | 3 | [Đảo mộng mơ](../../../data/book/nguyen-nhat-anh-dao-mong-mo.json) | S100 (106 bản) | 08/04/2021 | 1tr900k |  |  |
-| 4 | [Việt Nam sử lược](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | S100 | 28/05/2021 | - |  |  |
+| 4 | [Việt Nam sử lược](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | S100 (106 bản) | 28/05/2021 | - |  |  |
 | 5 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | S100 | 09/08/2021 | - |  |  |
 | 6 | [Truyện cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | S100 | 27/12/2021 | - |  |  |
 | 7 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | S100 | 01/01/2022 | - |  |  |
@@ -103,7 +104,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 19 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | S100 | 15/04/2023 | 12tr |  |  |
 | 20 | [Việt Nam văn hóa sử cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | S100 | 26/06/2023 | 5tr |  |  |
 | 21 | [Ngụ ngôn La Fontaine](../../../data/book/la-fontaine-the-fables-of-la-fontaine.json) | S100 | 01/08/2023 | 6tr |  |  |
-| 22 | [Gió đầu mùa & Hà Nội băm sáu phố phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | S100 | 12/10/2023 | 3tr800k |  |  |
+| 22 | [Gió đầu mùa & Hà Nội băm sáu phố phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | S100 (105 bản) | 12/10/2023 | 3tr800k |  |  |
 | 23 | [Đôi lứa xứng đôi / Nửa đêm / Cười](../../../data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json) | S100 | 05/11/2023 | 3tr800k |  |  |
 | 24 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | S100 | 23/01/2024 | - |  |  |
 | 25 | [Nhà thờ Đức Bà Paris](../../../data/book/victor-hugo-notre-dame-de-paris.json) | S100 | 26/05/2024 | 8tr500k |  |  |
@@ -115,6 +116,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 31 | [Kho tàng truyện cổ tích Việt Nam](../../../data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json) | S100 (112 bộ) | 08/08/2025 | Bản V: 18tr, bản S: 13tr |  |  |
 | 32 | [Văn mới 10 năm 2015 - 2025](../../../data/book/van-moi-10-nam-2015-2025-dong-a.json) | S100 | 05/11/2025 | 3tr |  |  |
 | 33 | [Hồ Chí Minh – Tiểu sử bằng hình](../../../data/book/dong-a-ho-chi-minh-tieu-su-bang-hinh.json) | S100 | 01/12/2025 | Bản V: 9tr500k, bản S: 7tr500k |  |  |
+| 34 | [Anh hùng ca Odyssée](../../../data/book/homere-odyssee.json) | S100 | 16/11/2026 | - |  |  |
 
 ### S khác và các ấn bản còn lại
 
@@ -128,7 +130,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 6 | [Truyện ngắn Nguyễn Huy Thiệp](../../../data/book/nguyen-huy-thiep-truyen-ngan-nguyen-huy-thiep.json) | S500 | 18/12/2020 | 900k |  |  |
 | 7 | [Việt Nam sử lược](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | S500 | 01/02/2021 | 900k |  |  |
 | 8 | [Đông Dương xinh đẹp và kỳ vĩ](../../../data/book/pierre-dieulefils-indo-chine-pittoresque-monumentale.json) | S365 | 24/02/2021 | 3tr |  |  |
-| 9 | [Người kép già](../../../data/book/kim-lan-nguoi-kep-gia.json) | S365 | 01/03/2021 | 1tr500k |  |  |
+| 9 | [Người kép già](../../../data/book/kim-lan-nguoi-kep-gia.json) | S365 (370 bản) | 01/03/2021 | 1tr500k |  |  |
 | 10 | [Truyện cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | S500 | 28/06/2021 | 2tr200k |  |  |
 | 11 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | S365 | 26/07/2021 | 2tr |  |  |
 | 12 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | S500 | 15/09/2021 | 2tr100k |  |  |
@@ -136,17 +138,17 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 14 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | S1200 | 19/01/2022 | 1tr500k |  |  |
 | 15 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | S895 | 02/04/2022 | 2tr500k |  |  |
 | 16 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | S895 (896 bản) | 29/04/2022 | 1tr500k |  |  |
-| 17 | [Mahabharata / Sử thi Ấn Độ](../../../data/book/dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do.json) | S365 | 08/06/2022 | 3tr500k |  |  |
-| 18 | [Thần khúc](../../../data/book/dante-alighieri-la-divina-commedia.json) | S1200 | 21/06/2022; 02/02/2023 | 2tr600k |  |  |
+| 17 | [Mahabharata / Sử thi Ấn Độ](../../../data/book/dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do.json) | S365 (370 bản) | 08/06/2022 | 3tr500k |  |  |
+| 18 | [Thần khúc](../../../data/book/dante-alighieri-la-divina-commedia.json) | S1200 (1211 bản) | 21/06/2022; 02/02/2023 | 2tr600k |  |  |
 | 19 | [Chàng ngốc](../../../data/book/fyodor-dostoevsky-chang-ngoc.json) | S1200 | 30/07/2022 | 1tr |  |  |
 | 20 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | S895 (896 bản) | 25/08/2022 | 1tr500k |  |  |
-| 21 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | S500 | 30/08/2022 | 1tr200k |  |  |
+| 21 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | S500 (502 bản) | 30/08/2022 | 1tr200k |  |  |
 | 22 | [Việt Nam văn hóa sử cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | S500 | 20/09/2022 | 1tr500k |  |  |
 | 23 | [Ông già và biển cả](../../../data/book/ernest-hemingway-the-old-man-and-the-sea.json) | S500 | 29/09/2022 | 1tr200k |  |  |
 | 24 | [Nhà thờ Đức Bà Paris](../../../data/book/victor-hugo-notre-dame-de-paris.json) | S500 | 15/10/2022 | 1tr800k |  |  |
 | 25 | [Hoàng tử bé](../../../data/book/antoine-de-saint-exupery-le-petit-prince.json) | S500 | 25/10/2022 | 1tr200k |  |  |
 | 26 | [Đất tiền đất bạc](../../../data/book/mario-puzo-the-fortunate-pilgrim.json) | S500 | 08/11/2022 | 700k |  |  |
-| 27 | [Nghệ thuật Dessin](../../../data/book/nguyen-dinh-dang-nghe-thuat-dessin.json) | S1200 | 17/11/2022 | 1tr400k |  |  |
+| 27 | [Nghệ thuật Dessin](../../../data/book/nguyen-dinh-dang-nghe-thuat-dessin.json) | S1200 (1231 bản) | 17/11/2022 | 1tr400k |  |  |
 | 28 | [Ngụ ngôn La Fontaine](../../../data/book/la-fontaine-the-fables-of-la-fontaine.json) | S895 | 11/01/2023 | 2tr400k |  |  |
 | 29 | [Dại thì chết](../../../data/book/mario-puzo-fools-die.json) | S500 | 20/02/2023 | 800k |  |  |
 | 30 | [Đấu trường u ám](../../../data/book/mario-puzo-the-dark-arena.json) | S500 | 31/03/2023 | 700k |  |  |
@@ -174,24 +176,27 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 52 | [60 bí quyết vẽ sơn dầu](../../../data/book/nguyen-dinh-dang-60-bi-quyet-ve-son-dau.json) | S500 | 16/03/2026 | 1tr200k |  |  |
 | 53 | [Trần Tiến – Người hát thơ mình](../../../data/book/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen.json) | S365 | 20/04/2026 | 2500k |  |  |
 | 54 | [Những tầng ký ức](../../../data/book/tran-dai-thang-layers-of-memory.json) | S365 | 16/05/2026 | 2tr6 |  |  |
-| 55 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | S895 | 22/07/2026 | Bìa da thật: 6tr; Bìa buckram: 5tr |  |  |
-| 56 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | S500 | 26/07/2026 | 2tr400k |  |  |
-| 57 | [Lục Vân Tiên](../../../data/book/nguyen-dinh-chieu-luc-van-tien.json) | S500 | 26/07/2026 | 2tr200k |  |  |
-| 58 | [Thép đã tôi thế đấy](../../../data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json) | S500 | 26/07/2026 | 2tr300k |  |  |
-| 59 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | S500 | 26/07/2026 | 2tr200k |  |  |
-| 60 | [Anh hùng ca Odyssée](../../../data/book/homere-odyssee.json) | S365 | 15/08/2026 | 2tr500k |  |  |
-| 61 | [Khâm định Việt sử thông giám cương mục](../../../data/book/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc.json) | S365 | 18/11/2026 | 3tr900k |  |  |
+| 55 | [Bố già (kỷ niệm 50 năm Fahasa, bìa cứng)](../../../data/book/mario-puzo-the-godfather.json) | Ấn Bản Giới Hạn (1000 bản) | 26/06/2026 | 990k |  |  |
+| 56 | [Thép đã tôi thế đấy (bìa cứng)](../../../data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json) | Ấn Bản Giới Hạn | 26/06/2026 | 890k | - |  |
+| 57 | [Lục Vân Tiên (bìa cứng)](../../../data/book/nguyen-dinh-chieu-luc-van-tien.json) | Ấn Bản Giới Hạn | 03/07/2026 | 690k |  |  |
+| 58 | [Đại Việt sử ký toàn thư](../../../data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json) | S895 | 22/07/2026 | Bìa da thật: 6tr; Bìa buckram: 5tr |  |  |
+| 59 | [Bố già](../../../data/book/mario-puzo-the-godfather.json) | S500 | 26/07/2026 | 2tr400k |  |  |
+| 60 | [Lục Vân Tiên](../../../data/book/nguyen-dinh-chieu-luc-van-tien.json) | S500 | 26/07/2026 | 2tr200k |  |  |
+| 61 | [Thép đã tôi thế đấy](../../../data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json) | S500 | 26/07/2026 | 2tr300k |  |  |
+| 62 | [Truyện Kiều](../../../data/book/nguyen-du-truyen-kieu.json) | S500 | 26/07/2026 | 2tr200k |  |  |
+| 63 | [Anh hùng ca Odyssée](../../../data/book/homere-odyssee.json) | S365 | 15/08/2026 | 2tr500k |  |  |
+| 64 | [Khâm định Việt sử thông giám cương mục](../../../data/book/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc.json) | S365 | 18/11/2026 | 3tr900k |  |  |
 
 ### Sách Tết
 
 | STT | Sách | Mã bản | Phát hành | Giá | Hình | Memo |
 | --- | --- | --- | --- | ---: | :---: | --- |
-| 1 | [Sách Tết Kỷ Hợi 2019](../../../data/book/ho-anh-thai-sach-tet-ky-hoi-2019.json) | S100 | 10/01/2019 | 1200k |  |  |
-| 2 | [Sách Tết Canh Tý 2020](../../../data/book/ho-anh-thai-sach-tet-canh-ty-2020.json) | S100 | 06/01/2020 | 888k |  |  |
-| 3 | [Sách Tết Tân Sửu 2021](../../../data/book/ho-anh-thai-sach-tet-tan-suu-2021.json) | S365 | 05/01/2021 | 999k |  |  |
-| 4 | [Sách Tết Nhâm Dần 2022](../../../data/book/ho-anh-thai-sach-tet-nham-dan-2022.json) | S500 | 29/12/2021 | 1100k |  |  |
-| 5 | [Sách Tết Quý Mão 2023](../../../data/book/ho-anh-thai-sach-tet-quy-mao-2023.json) | S500 | 23/12/2022 | 1200k |  |  |
-| 6 | [Sách Tết Giáp Thìn 2024](../../../data/book/ho-anh-thai-sach-tet-giap-thin-2024.json) | S500 | 05/01/2024 | 1200k |  |  |
+| 1 | [Sách Tết Kỷ Hợi 2019](../../../data/book/ho-anh-thai-sach-tet-ky-hoi-2019.json) | Ấn Bản Giới Hạn | 10/01/2019 | 1200k |  |  |
+| 2 | [Sách Tết Canh Tý 2020](../../../data/book/ho-anh-thai-sach-tet-canh-ty-2020.json) | Ấn Bản Giới Hạn | 06/01/2020 | 888k |  |  |
+| 3 | [Sách Tết Tân Sửu 2021](../../../data/book/ho-anh-thai-sach-tet-tan-suu-2021.json) | Ấn Bản Giới Hạn | 05/01/2021 | 999k |  |  |
+| 4 | [Sách Tết Nhâm Dần 2022](../../../data/book/ho-anh-thai-sach-tet-nham-dan-2022.json) | Ấn Bản Giới Hạn | 29/12/2021 | 1100k |  |  |
+| 5 | [Sách Tết Quý Mão 2023](../../../data/book/ho-anh-thai-sach-tet-quy-mao-2023.json) | Ấn Bản Giới Hạn | 23/12/2022 | 1200k |  |  |
+| 6 | [Sách Tết Giáp Thìn 2024](../../../data/book/ho-anh-thai-sach-tet-giap-thin-2024.json) | Ấn Bản Giới Hạn | 05/01/2024 | 1200k |  |  |
 | 7 | [Sách Tết Ất Tỵ 2025](../../../data/book/ho-anh-thai-sach-tet-at-ty-2025.json) | Ấn Bản Giới Hạn | 02/01/2025 | 1300k |  |  |
 | 8 | [Sách Tết Bính Ngọ 2026](../../../data/book/ho-anh-thai-sach-tet-binh-ngo-2026.json) | Ấn Bản Giới Hạn | 05/01/2026 | 1400k |  |  |
 

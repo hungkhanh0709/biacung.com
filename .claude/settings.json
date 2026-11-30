@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run sort-book:*)",
+      "Bash(npm run generate-award-pages:*)",
+      "Bash(npm run generate-sitemap:*)",
+      "Bash(npm run audit:release:*)",
+      "Bash(npm run release:check:*)",
+      "Bash(node script/book-intake.js:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(ffprobe:*)",
+      "Bash(jq:*)",
+      "Bash(npm run book-input-server)",
+      "Bash(npm run static-server)",
+      "Bash(python3 script/book-images.py:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}

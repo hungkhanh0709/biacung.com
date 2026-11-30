@@ -33,7 +33,7 @@ function createPublicationFixture() {
     write('data/series.json', []);
     write('data/home.json', [{ id: 'recently-archived', limit: 12 }]);
     write('data/template/book-detail.json', template);
-    for (const name of ['script/book-input-server.js', 'assets/js/publication-date.js']) {
+    for (const name of ['script/book-input-server.js', 'script/static-server.js', 'assets/js/publication-date.js']) {
         fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
         fs.copyFileSync(path.join(repo, name), path.join(root, name));
     }

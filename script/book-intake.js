@@ -51,7 +51,7 @@ function vocabulary(root) {
     }
     return {
         source: 'data/book/*.json', advisory_only: true,
-        canonical_reference: '.agents/skills/book-intake/references/caption-format.md',
+        canonical_reference: '.claude/skills/book-intake/references/caption-format.md',
         ...Object.fromEntries(Object.entries(counts).map(([field, values]) => [field,
             [...values].map(([value, count]) => ({ value, count }))
                 .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, 'vi'))]))

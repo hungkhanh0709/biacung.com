@@ -1,6 +1,7 @@
 ---
 name: book-intake
 description: "Nhập trọn sách từ tin phát hành/ảnh: tra nguồn, lập nháp, lưu qua form book-input bằng Chrome MCP, xử lý ảnh và kiểm tra UI. Cập nhật sách đã có khi người dùng yêu cầu; chỉ dừng ở nháp nếu được chỉ định."
+disable-model-invocation: true
 ---
 
 # Nhập sách
