@@ -34,7 +34,9 @@
       "size_cm": "16 x 24",
       "weight_g": 500,
       "thumbnail": "/assets/img/books/tadeusz-doega-mostowicz-znachor/dong-a-bia-mem-cover.jpeg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/tadeusz-doega-mostowicz-znachor/dong-a-bia-mem-anh-chup-thuc-te.jpg"
+      ],
       "detail": "- Nguyễn Hữu Dũng dịch từ nguyên tác tiếng Ba Lan."
     }
   ]
