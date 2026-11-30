@@ -48,7 +48,7 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/tokens.css?v=20260719-1" />
-  <link rel="stylesheet" href="assets/css/home.css?v=20261127-3" />
+  <link rel="stylesheet" href="assets/css/home.css?v=20261201-2" />
   <script src="assets/js/page-loader.js" defer></script>
   <script src="assets/js/nav.js?v=20260914-1" defer></script>
   <script src="/assets/js/publication-date.js?v=20261118-4" defer></script>
@@ -182,7 +182,18 @@
         </div>
 
         <div class="hero-book-wrap" aria-hidden="true">
-          <img class="hero-book" src="assets/img/core/hero-image.png" alt="" />
+          <div class="hero-book-stage">
+            <div class="hero-book-object">
+              <span class="hero-book-back"></span>
+              <span class="hero-book-pages"></span>
+              <span class="hero-book-cover">
+                <img class="hero-book" src="assets/img/core/hero-book-800.webp"
+                  srcset="assets/img/core/hero-book-480.webp 480w, assets/img/core/hero-book-800.webp 800w, assets/img/core/hero-book-1200.webp 1200w"
+                  sizes="(max-width: 44rem) 13.5rem, (max-width: 62rem) 16rem, 20rem" width="800" height="1103"
+                  fetchpriority="high" decoding="async" alt="" />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
