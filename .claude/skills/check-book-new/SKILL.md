@@ -1,6 +1,6 @@
 ---
 name: check-book-new
-description: "Điểm tin sách mới trong ngày từ danh sách fanpage công ty phát hành qua Chrome MCP, bỏ bài marketing và lưu bảng booknew_yyyymmdd.md. Dùng khi gọi /check-book-new, $check-book-new hoặc yêu cầu kiểm tra tin sách mới trên các fanpage đã lưu; không dùng cho bước nhập sách vào website."
+description: "Điểm tin sách mới trong ngày từ danh sách fanpage công ty phát hành qua Chrome MCP, bỏ bài marketing và lưu bảng booknew_yyyymmdd.md. Dùng khi gọi /check-book-new hoặc yêu cầu kiểm tra tin sách mới trên các fanpage đã lưu; không dùng cho bước nhập sách vào website."
 ---
 
 # Check Book New

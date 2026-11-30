@@ -1,8 +1,26 @@
-# Nhập sách cho biacung.com
+# biacung.com
 
-Khi được yêu cầu nhập trọn sách mới từ tin phát hành/nội dung tự nhiên và ảnh,
-đọc `.agents/skills/book-intake/SKILL.md` và dùng workflow trong
-`.agents/skills/book-intake/references/book-intake-workflow.md`. Skill này điều phối `book-batch-input`
+Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `data/`, script Node ở `script/`.
+
+## Lệnh thường dùng
+- Kiểm thử: `npm test`
+- Trước khi phát hành: `npm run release:check`
+- Server form nhập sách: `npm run book-input-server`; xem site tĩnh: `npm run static-server`
+
+## Skills dự án (`.claude/skills/`)
+- `/book-intake` — nhập trọn một tựa sách (chỉ chạy khi gọi thủ công).
+- `/book-batch-input`, `/book-image-crop-safe` — bước con: lưu form / xử lý ảnh.
+- `/check-book-new`, `/award-data-collector`, `/chauchaubook-input`.
+
+## Quy tắc chung
+- Trả lời người dùng bằng tiếng Việt.
+- Không commit/push/deploy khi chưa được yêu cầu.
+
+## Nhập sách
+
+Khi người dùng gọi `/book-intake` để nhập trọn sách mới từ tin phát hành/nội dung tự nhiên và ảnh,
+đọc `.claude/skills/book-intake/SKILL.md` và dùng workflow trong
+`.claude/skills/book-intake/references/book-intake-workflow.md`. Skill này điều phối `book-batch-input`
 và `book-image-crop-safe`; không dừng sau khi chỉ tạo JSON.
 
 Chỉ dùng `book-batch-input` cho yêu cầu riêng về form/lưu dữ liệu đã chuẩn bị;
@@ -24,7 +42,7 @@ Không đưa nguồn thô/preview vào git,
 mỗi ảnh nguồn tạo một file website; giữ bố cục, chỉ resize khi cần, không tự
 clone/crop thành nhiều ảnh hoặc tạo backup. Schema chuẩn nằm ở
 `data/template/book-detail.json`; nguồn chuẩn tập trung cho keyword Caption/Format
-là `.agents/skills/book-intake/references/caption-format.md`. Đọc file này khi nhập/cập nhật các trường đó;
+là `.claude/skills/book-intake/references/caption-format.md`. Đọc file này khi nhập/cập nhật các trường đó;
 ưu tiên keyword và Memo trong bảng, Format chưa rõ thì hỏi người dùng trước khi lưu.
 
 Workflow/skill xử lý dữ liệu nháp và kiểm tra riêng. Không thêm whitelist,

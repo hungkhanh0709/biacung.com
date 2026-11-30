@@ -31,7 +31,7 @@ Nếu đầu vào chỉ gồm tên giải và năm thì tự thực hiện toàn
 9. Nếu giải/năm có trong [checklist thu thập](COLLECTION_PLAN_1901_2026.md), chỉ đánh dấu hoàn tất sau khi các kiểm tra tương ứng đạt. Checklist chỉ lưu trạng thái, không thêm nhật ký phiên làm việc.
 
 ```bash
-node .agents/skills/award-data-collector/scripts/validate-award-year.js <nobel|pulitzer|booker|goncourt|goodreads> <year>
+node .claude/skills/award-data-collector/scripts/validate-award-year.js <nobel|pulitzer|booker|goncourt|goodreads> <year>
 npm run release:check
 ```
 
