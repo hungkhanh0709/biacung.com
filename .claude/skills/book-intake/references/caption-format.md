@@ -4,12 +4,13 @@
 
 - Dùng keyword đúng cách viết trong bảng và áp dụng Memo theo nguồn của edition.
 - Caption theo ký hiệu ấn bản; đơn vị phát hành trong Memo là gợi ý.
+- Không suy mã S từ `print_run`; chỉ dùng mã S khi nguồn hoặc người dùng xác nhận. Sách Tết Đông A 2019–2024 in 100–500 bản vẫn là `Ấn Bản Giới Hạn` (người dùng xác nhận 30/11/2026).
 - Ghi mốc kỷ niệm xuất bản trong `detail`.
 - Format ưu tiên vật liệu cụ thể. Quy cách phụ ghi trong `detail`.
 - Format chưa rõ hoặc cần keyword mới thì hỏi người dùng; keyword đã chốt bổ sung tại đây.
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 
-Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 545 phiên bản**, 269 Caption trống và không có Format trống. `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 555 phiên bản**, 269 Caption trống và không có Format trống. `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -18,10 +19,10 @@ Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 54
 | Bản Chữ A | 33 | Độc bản ký hiệu A của Đông A. |
 | Bản Chữ Ô | 2 | Độc bản ký hiệu Ô của Đông A. |
 | Bản Tri Ân | 1 | Số đỏ Đông A tặng bạn đọc đổi S100 Thiên hoàng Minh Trị. |
-| S100 | 43 | Thường dùng cho Đông A |
+| S100 | 48 | Thường dùng cho Đông A |
 | S200 | 0 | Thường dùng cho Đông A |
-| S365 | 14 | Thường dùng cho Đông A |
-| S500 | 31 | Thường dùng cho Đông A |
+| S365 | 15 | Thường dùng cho Đông A |
+| S500 | 34 | Thường dùng cho Đông A |
 | S895 | 6 | Dùng chung cho các bản từng ghi S896; giữ số lượng in thực tế trong `print_run` và `detail`. Thương nhớ mười hai, Bỉ vỏ: 896 bản, gồm 6 bản tặng và 890 bản phát hành. |
 | S1200 | 5 | Thường dùng cho Đông A |
 | S111 | 2 | — |
@@ -35,7 +36,7 @@ Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 54
 | H666 | 4 | Thường dùng cho Đông Tây |
 | H999 | 1 | Thường dùng cho Đông Tây |
 | Z555 | 0 | `Z` nghĩa là Zalo Group. |
-| Ấn Bản Giới Hạn | 110 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
+| Ấn Bản Giới Hạn | 108 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
 | Ấn Bản Đặt Trước | 2 | Số lượng ấn bản được chốt theo đăng ký đặt trước của bạn đọc. Giữ số lượng thực tế trong `print_run` và `detail`. |
 | Bìa Vẽ Tay Bởi Châu Châu Book | 14 | Chỉ dùng cho Chauchaubook |
 
@@ -57,27 +58,27 @@ Thống kê từ `data/book/*.json` ngày 28/11/2026 ghi nhận **342 tựa / 54
 | --- | ---: | --- |
 | Bìa cứng | 159 | — |
 | Bìa mềm | 154 | — |
-| Bìa cứng áo ôm | 31 | — |
+| Bìa cứng áo ôm | 33 | — |
 | Bìa mềm áo ôm | 3 | — |
 | Boxset | 2 | — |
 | Boxset, bìa cứng | 8 | — |
 | Boxset, bìa mềm | 2 | — |
 | Bìa vải | 22 | Chưa rõ loại vải. |
-| Bìa buckram | 25 | Gồm Heritage Library Buckram. |
+| Bìa buckram | 26 | Gồm Heritage Library Buckram. |
 | Chauchaubook | 14 | — |
 | Bìa da thật | 1 | Dùng khi chưa rõ loại da. |
 | Bìa da bò | 24 | Chưa rõ xuất xứ hoặc dòng da. |
-| Bìa da bò Ý | 22 | — |
+| Bìa da bò Ý | 25 | — |
 | Bìa da bò Mỹ | 1 | — |
 | Bìa da bò Vachetta | 1 | — |
 | Bìa da dê | 2 | Chưa rõ xuất xứ. |
-| Bìa da dê Pháp | 28 | — |
+| Bìa da dê Pháp | 30 | — |
 | Bìa da dê Anh | 10 | — |
 | Bìa da bê Ý | 1 | — |
 | Bìa da nhân tạo | 2 | Dùng khi chưa rõ loại da. |
-| Bìa da PU | 19 | Gồm 16 edition Đông A và 3 Nhã Nam |
-| Bìa da microfiber | 20 | Gồm 20 edition Đông A |
-| Bìa bonded leather | 17 | — |
+| Bìa da PU | 20 | Gồm 17 edition Đông A và 3 Nhã Nam |
+| Bìa da microfiber | 22 | Gồm 22 edition Đông A |
+| Bìa bonded leather | 18 | — |
 | Bìa Si BN-Baladek Masanti | 2 | — |
 | Bìa giấy mỹ thuật | 1 | — |
 | Bìa giấy Kraft | 0 | — |
