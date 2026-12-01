@@ -9,11 +9,12 @@
   "series": [],
   "editions": [
     {
-      "id": "la-quan-trung-tam-quoc-dien-nghia-2026-dong-a-bia-cung-ao-om-1tr",
+      "id": "la-quan-trung-tam-quoc-dien-nghia-2026-dong-a-bia-cung-ao-om-990k",
       "isbn": null,
       "series_ids": [],
       "caption": "",
       "pub_year": 2026,
+      "pub_date": "2026-09-30",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -26,12 +27,12 @@
       "format": [
         "Bìa cứng áo ôm"
       ],
-      "cover_price": "1tr",
+      "cover_price": "990k",
       "print_run": null,
       "page_count": 1898,
       "copy_numbering": null,
       "size_cm": "24 x 16 x 15",
-      "weight_g": null,
+      "weight_g": 3000,
       "thumbnail": "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/thumbnail.jpg",
       "gellery_imgs": [
         "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/three-volume-front-covers.jpg",

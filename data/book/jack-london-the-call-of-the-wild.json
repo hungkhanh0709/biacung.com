@@ -18,9 +18,10 @@
       "series_ids": [
         "dong-a-classics-bia-vai"
       ],
-      "isbn": null,
+      "isbn": "978-632-631-951-4",
       "caption": "",
       "pub_year": 2026,
+      "pub_date": "2026-08-28",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -39,7 +40,7 @@
       "print_run": 1000,
       "page_count": 156,
       "copy_numbering": null,
-      "size_cm": "13 x 20,5c",
+      "size_cm": "13 x 20,5",
       "weight_g": 400,
       "thumbnail": "/assets/img/books/jack-london-the-call-of-the-wild/dong-a-classics-bia-vai-cover-photo.jpg",
       "gellery_imgs": [
@@ -50,13 +51,14 @@
       "detail": "- Bìa cứng bọc vải, sang trọng và bền đẹp.\n- Mạ vàng cạnh sách, tạo điểm nhấn tinh tế.\n- Bản dịch mới của dịch giả Nguyễn Minh.\n- Minh họa của họa sĩ Đức Lâm."
     },
     {
-      "id": "jack-london-the-call-of-the-wild-2025-dong-a-bia-mem-90k",
+      "id": "jack-london-the-call-of-the-wild-2018-dong-a-bia-mem-90k",
       "isbn": "978-604-323-715-3",
       "series_ids": [
         "dong-a-classic-hoa-van"
       ],
       "caption": "",
-      "pub_year": 2025,
+      "pub_year": 2018,
+      "pub_date": "2018-11-09",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"

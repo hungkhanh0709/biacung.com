@@ -76,6 +76,33 @@
       "detail": "- Ấn bản đặc biệt S100 thứ ba phát hành năm 2023, gồm 20 bản V20 và 80 bản S80; tổng cộng 100 bản dành cho bạn đọc đã đăng ký loạt S100 năm 2023.\n- V20: bìa bọc da dê Pháp của hãng Alran Sully, màu xanh Sapin hoặc đỏ Espelette; bìa 1 gắn tag da hình đôi chim phượng; bìa 1 và bìa 4 có tổng 8 tag đồng; bìa 4 có logo chữ V. Giá phát hành 8tr500k.\n- S80: bìa bọc da bò màu xanh Turquoise; bìa 1 gắn tag da hình đôi chim phượng; bìa 4 có logo chữ S. Bản chỉ có tag da giá 5tr; bản có tag da và tổng 8 tag đồng trên bìa 1, bìa 4 giá 7tr, tùy lựa chọn bạn đọc.\n- Cả hai phiên bản có khung hoa văn và họa tiết ép nhũ vàng, đen; lõi bìa kết cấu 3 lớp; các cạnh bìa mài tay vát cạnh.\n- Gáy có 5 bộ gân siết thủ công; băng chỉ đầu/cổ áo (endband) làm bằng da thật; mũ lưỡi trai (head cap) ôm sát cổ áo; khung tên và hoa văn dập lồng, ép nhũ 2 màu; bồi gáy 4 lớp bằng vải và giấy.\n- Ruột in trên giấy mỹ thuật Conqeror Laid Cream 120 gsm, in 2 màu bằng công nghệ mực vi sinh; mạ nhũ vàng 3 cạnh sách.\n- Hai tờ gác đầu và cuối làm thủy ấn thủ công từng tờ, mỗi tờ là duy nhất.\n- Hộp sách bọc giấy in thủy ấn, viền da cùng loại với bìa.\n- Kèm giấy chứng nhận đóng dấu đỏ của Đông A và Ex libris (dấu sở hữu sách)."
     },
     {
+      "id": "dao-duy-anh-viet-nam-van-hoa-su-cuong-2023-dong-a-bia-cung-390k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-06-09",
+      "publisher": "NXB Đại Học Sư Phạm",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "390k",
+      "print_run": null,
+      "page_count": 368,
+      "copy_numbering": null,
+      "size_cm": "26.5 x 18.5 x 2",
+      "weight_g": 500,
+      "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/b/_/b_a-ngo_i.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
       "id": "dao-duy-anh-viet-nam-van-hoa-su-cuong-2022-dong-a-bia-da-nhan-tao-1tr500k",
       "series_ids": [],
       "isbn": null,
@@ -113,33 +140,6 @@
         "/assets/img/books/dao-duy-anh-viet-nam-van-hoa-su-cuong/dong-a-s500-both-covers-standing.jpg"
       ],
       "detail": "- 500 bản giới hạn S500, đánh số từ SC 001 đến SC 500; mỗi số chỉ có một bản phát hành tới bạn đọc.\n- Bìa bọc da microfiber: màu nâu mang số SC 001–SC 250; màu đỏ đậm mang số SC 251–SC 500.\n- Hoa văn dập chìm; tên sách và một số họa tiết ép nhũ hai màu đen và vàng.\n- Ruột sách 368 trang, khổ 18,5 x 26,5 cm, in hai màu bằng công nghệ mực vi sinh trên giấy GV76-BB 100 gsm.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ của Đông A và kèm Ex-Libris (dấu sở hữu sách).\n- Hộp carton trang trí bằng hoa văn in thủy ấn.\n- Nội dung được biên tập từ bản Quan-hải tùng-thư xuất bản năm 1938, đối chiếu thêm một số chi tiết ở bản Bốn phương – Viện Giáo khoa – Hiên Tân Biên năm 1951.\n- Minh họa được tuyển từ sách tiếng Pháp về Đông Dương, tư liệu bảo tàng, tranh dân gian và báo sách cũ."
-    },
-    {
-      "id": "dao-duy-anh-viet-nam-van-hoa-su-cuong-2022-dong-a-bia-cung-390k",
-      "isbn": null,
-      "series_ids": [],
-      "caption": "",
-      "pub_year": 2022,
-      "pub_date": "2022-07-28",
-      "publisher": "NXB Đại Học Sư Phạm",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [],
-      "illustrators": [],
-      "proofreaders": [],
-      "format": [
-        "Bìa cứng"
-      ],
-      "cover_price": "390k",
-      "print_run": null,
-      "page_count": 368,
-      "copy_numbering": null,
-      "size_cm": "26.5 x 18.5 x 2",
-      "weight_g": 500,
-      "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/b/_/b_a-ngo_i.jpg",
-      "gellery_imgs": [],
-      "detail": ""
     }
   ]
 }

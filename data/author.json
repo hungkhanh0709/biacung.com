@@ -1688,5 +1688,12 @@
     "work_ids": [
       "mathias-enard-zone"
     ]
+  },
+  {
+    "id": "dale-carnegie",
+    "name": "Dale Carnegie",
+    "work_ids": [
+      "dale-carnegie-how-to-win-friends-and-influence-people"
+    ]
   }
 ]

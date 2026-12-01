@@ -1,7 +1,7 @@
 {
   "id": "dk-nghe-thuat-khai-luoc-nhung-tu-tuong-lon",
-  "title": "Nghệ thuật – Khái lược những tư tưởng lớn",
-  "title_original": "",
+  "title": "Nghệ thuật - Khái lược những tư tưởng lớn",
+  "title_original": "The Art Book",
   "authors": [
     "DK"
   ],
@@ -11,13 +11,14 @@
   ],
   "editions": [
     {
-      "id": "dk-nghe-thuat-khai-luoc-nhung-tu-tuong-lon-dong-a-bia-cung-450k",
+      "id": "dk-nghe-thuat-khai-luoc-nhung-tu-tuong-lon-2021-dong-a-bia-cung-ao-om-450k",
       "isbn": "978-604-88-6734-8",
       "series_ids": [
         "khai-luoc-nhung-tu-tuong-lon"
       ],
       "caption": "",
-      "pub_year": null,
+      "pub_year": 2021,
+      "pub_date": "2021-05-26",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,7 +29,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "450k",
       "print_run": null,
@@ -38,7 +39,7 @@
       "weight_g": null,
       "thumbnail": "https://product.hstatic.net/1000328521/product/0000_4d1733e9403240f18ee8a4c58de06dee_master.jpg",
       "gellery_imgs": [],
-      "detail": "Bìa cứng, có áo, in màu toàn bộ."
+      "detail": "- Bìa cứng, có áo, in màu toàn bộ."
     }
   ]
 }

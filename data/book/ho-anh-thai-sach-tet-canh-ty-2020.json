@@ -42,13 +42,14 @@
       "detail": "- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bìa cứng, giới hạn 100 bản.\n- Đánh số từ ST 0001 đến ST 0100.\n- Kèm hộp sơn mài truyền thống.\n- Kèm tranh sơn mài “Đám cưới chuột”."
     },
     {
-      "id": "ho-anh-thai-sach-tet-canh-ty-2020-2020-dong-a-bia-mem-288k",
+      "id": "ho-anh-thai-sach-tet-canh-ty-2020-2019-dong-a-bia-mem-288k",
       "isbn": "978-604-9877-31-5",
       "series_ids": [
         "sach-tet-dong-a"
       ],
       "caption": "",
-      "pub_year": 2020,
+      "pub_year": 2019,
+      "pub_date": "2019-12-05",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -61,10 +62,10 @@
       ],
       "cover_price": "288k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 284,
       "copy_numbering": "Mỗi cuốn được đánh số thứ tự riêng",
-      "size_cm": "",
-      "weight_g": null,
+      "size_cm": "16,5 x 24",
+      "weight_g": 600,
       "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-canh-ty-2020/dong-a-bia-mem-cover.jpg",
       "gellery_imgs": [
         "/assets/img/books/ho-anh-thai-sach-tet-canh-ty-2020/dong-a-interior-illustration-2.jpg"

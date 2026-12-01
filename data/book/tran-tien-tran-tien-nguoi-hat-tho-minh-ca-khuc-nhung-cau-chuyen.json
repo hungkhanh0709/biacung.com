@@ -45,8 +45,9 @@
       "series_ids": []
     },
     {
-      "id": "tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen-2026-dong-a-bia-cung-1200k",
+      "id": "tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen-2026-dong-a-bia-cung-1tr200k",
       "isbn": "978-632-04-0367-7",
+      "series_ids": [],
       "caption": "",
       "pub_year": 2026,
       "pub_date": "2026-01-20",
@@ -60,7 +61,7 @@
       "format": [
         "Bìa cứng"
       ],
-      "cover_price": "1200k",
+      "cover_price": "1tr200k",
       "print_run": null,
       "page_count": 540,
       "copy_numbering": null,
@@ -71,8 +72,7 @@
         "/assets/img/books/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen/dong-a-bia-cung-gallery-1.jpg",
         "/assets/img/books/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen/dong-a-bia-cung-gallery-2.jpg"
       ],
-      "detail": "Nhà văn Hồ Anh Thái trong vai trò biên soạn đã chắt lọc, sắp xếp và dẫn dắt nội dung bằng con mắt của một người viết giàu trải nghiệm, giúp dòng văn - dòng nhạc giữ được mạch cảm xúc và chiều sâu tư tưởng. \n\nTừ bản thảo ban đầu là một tuyển tập ca khúc và văn xuôi, cuốn sách được phát triển thành một artbook với tư duy thị giác đương đại. Vai trò này thuộc về Duy Đào & Studio Duy - người chịu trách nhiệm sáng tạo và thiết kế. Duy Đào, nghệ sĩ sáng tạo trẻ, ứng viên Grammy, đã tiếp cận di sản Trần Tiến không bằng sự minh họa đơn thuần, mà bằng một cấu trúc thị giác mới: mạnh mẽ, tiết chế, tôn trọng tinh thần du ca và cá tính tự do của tác giả.\n\nHàng trăm hình ảnh, tư liệu - nhiều trong số đó chưa từng công bố - được sắp đặt như một dòng chảy ký ức, nơi âm nhạc, con người và thời đại soi chiếu lẫn nhau.\n\n- Có hộp vỏ sò.",
-      "series_ids": []
+      "detail": "Nhà văn Hồ Anh Thái trong vai trò biên soạn đã chắt lọc, sắp xếp và dẫn dắt nội dung bằng con mắt của một người viết giàu trải nghiệm, giúp dòng văn - dòng nhạc giữ được mạch cảm xúc và chiều sâu tư tưởng. \n\nTừ bản thảo ban đầu là một tuyển tập ca khúc và văn xuôi, cuốn sách được phát triển thành một artbook với tư duy thị giác đương đại. Vai trò này thuộc về Duy Đào & Studio Duy - người chịu trách nhiệm sáng tạo và thiết kế. Duy Đào, nghệ sĩ sáng tạo trẻ, ứng viên Grammy, đã tiếp cận di sản Trần Tiến không bằng sự minh họa đơn thuần, mà bằng một cấu trúc thị giác mới: mạnh mẽ, tiết chế, tôn trọng tinh thần du ca và cá tính tự do của tác giả.\n\nHàng trăm hình ảnh, tư liệu - nhiều trong số đó chưa từng công bố - được sắp đặt như một dòng chảy ký ức, nơi âm nhạc, con người và thời đại soi chiếu lẫn nhau.\n\n- Có hộp vỏ sò."
     }
   ]
 }
