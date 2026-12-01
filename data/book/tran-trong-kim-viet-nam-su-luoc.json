@@ -9,32 +9,6 @@
   "series": [],
   "editions": [
     {
-      "id": "tran-trong-kim-viet-nam-su-luoc-2023-dong-a-bia-cung-660k",
-      "isbn": null,
-      "caption": "",
-      "pub_year": 2023,
-      "publisher": "NXB Văn Học",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [],
-      "illustrators": [],
-      "proofreaders": [],
-      "format": [
-        "Bìa cứng"
-      ],
-      "cover_price": "660k",
-      "print_run": null,
-      "page_count": 656,
-      "copy_numbering": null,
-      "size_cm": "18.5 x 26.5 x 7",
-      "weight_g": 1400,
-      "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/v/i/vi_t-nam-s_-l_c-k_m-qu_-t_ng.jpg",
-      "gellery_imgs": [],
-      "detail": "- Ấn Bản Kỉ Niệm 100 Năm Ngày Tác Phẩm Ra Đời 1920 - 2020.",
-      "series_ids": []
-    },
-    {
       "id": "tran-trong-kim-viet-nam-su-luoc-2021-dong-a-bia-da-that",
       "isbn": null,
       "series_ids": [],
@@ -105,6 +79,33 @@
         "/assets/img/books/tran-trong-kim-viet-nam-su-luoc/dong-a-chu-o-hop-trang.jpeg"
       ],
       "detail": "- Bìa bọc da bò Ý màu xanh navy; đầu rồng nổi 3D vẽ nhũ vàng trên da, khung hoa văn và tên sách dập lồng, ép nhũ vàng và bạc.\n- Lõi bìa gồm 3 lớp MDF và carton chống cong vênh; các cạnh bìa mài tay vát cạnh.\n- Gáy có 6 bộ gân đôi siết thủ công, cố định 24 giờ; băng chỉ đầu và cổ áo bằng da thật, head cap ôm sát cổ áo. Khung tên và hoa văn gáy ép nhũ vàng và bạc; bồi gáy 4 lớp vải và giấy.\n- Ruột in trên giấy Conqueror High White Laid 120 gsm; bổ sung 6 trang trắng đầu và 6 trang trắng cuối bằng giấy Contact Laid Ivory 120 gsm.\n- Đục lỗ, khâu sách theo lối Passé-carton (khâu rết) cổ điển châu Âu; mạ nhũ vàng thủ công cả 3 cạnh sách.\n- Hai tờ gác thủy ấn đầu và cuối làm thủ công từng tờ.\n- Hộp bọc da microfiber màu trắng, lót nhung, gắn logo Đông A và S100; có dây da microfiber để lấy sách.\n- Có giấy chứng nhận đóng dấu đỏ Đông A và Ex libris; kèm 8 postcards, 1 bookmark và bản đồ Hà Nội năm 1873 do Phạm Đình Bách thực hiện."
+    },
+    {
+      "id": "tran-trong-kim-viet-nam-su-luoc-2021-dong-a-bia-cung-660k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2021,
+      "pub_date": "2021-07-06",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "660k",
+      "print_run": null,
+      "page_count": 656,
+      "copy_numbering": null,
+      "size_cm": "18.5 x 26.5 x 7",
+      "weight_g": 1400,
+      "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/v/i/vi_t-nam-s_-l_c-k_m-qu_-t_ng.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn Bản Kỉ Niệm 100 Năm Ngày Tác Phẩm Ra Đời 1920 - 2020."
     },
     {
       "id": "tran-trong-kim-viet-nam-su-luoc-2021-dong-a-bia-da-that-s100",

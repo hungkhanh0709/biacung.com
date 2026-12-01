@@ -3,7 +3,7 @@
   "title": "Những Trận Chiến Thay Đổi Lịch Sử",
   "title_original": "Battles That Changed History",
   "authors": [
-    "Dk"
+    "DK"
   ],
   "awards": [],
   "series": [],
@@ -45,10 +45,11 @@
     },
     {
       "id": "dk-nhung-tran-chien-thay-doi-lich-su-2022-dong-a-bia-cung-500k",
-      "isbn": null,
+      "isbn": "978-604-314-736-0",
       "series_ids": [],
       "caption": "",
       "pub_year": 2022,
+      "pub_date": "2022-11-23",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"

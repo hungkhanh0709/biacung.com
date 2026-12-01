@@ -11,13 +11,14 @@
   ],
   "editions": [
     {
-      "id": "dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon-dong-a-bia-cung-450k",
+      "id": "dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon-2024-dong-a-bia-cung-ao-om-450k",
       "isbn": "978-604-40-4435-4",
       "series_ids": [
         "khai-luoc-nhung-tu-tuong-lon"
       ],
       "caption": "",
-      "pub_year": null,
+      "pub_year": 2024,
+      "pub_date": "2024-12-02",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,7 +29,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "450k",
       "print_run": null,
@@ -38,7 +39,7 @@
       "weight_g": 1500,
       "thumbnail": "https://product.hstatic.net/1000328521/product/1_da_edf5c1aa863b496cb518fbd1079dc5c9_master.jpg",
       "gellery_imgs": [],
-      "detail": "Bìa cứng, có áo, in màu toàn bộ."
+      "detail": "- Bìa cứng, có áo, in màu toàn bộ."
     }
   ]
 }

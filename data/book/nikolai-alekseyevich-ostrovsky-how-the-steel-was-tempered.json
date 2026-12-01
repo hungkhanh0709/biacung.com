@@ -83,6 +83,36 @@
       "detail": "- Kỉ niệm 50 năm Fahasa."
     },
     {
+      "id": "nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered-2026-dong-a-bia-mem-190k",
+      "isbn": "978-632-624-834-0",
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-01-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thép Mới",
+        "Huy Vân"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "190k",
+      "print_run": null,
+      "page_count": 532,
+      "copy_numbering": null,
+      "size_cm": "16 x 24 cm",
+      "weight_g": 900,
+      "thumbnail": "https://cdn.hstatic.net/products/1000328521/1_da_e416eed37eb54926831a711391e69905_master.jpg",
+      "gellery_imgs": [],
+      "detail": "",
+      "series_ids": []
+    },
+    {
       "id": "nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered-2026-chauchaubook",
       "series_ids": [
         "chauchaubook"
@@ -136,35 +166,6 @@
       "size_cm": "20.5 x 14.5 x 3",
       "weight_g": 610,
       "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/8/9/8935230012757.jpg",
-      "gellery_imgs": [],
-      "detail": "",
-      "series_ids": []
-    },
-    {
-      "id": "nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered-2026-dong-a-bia-mem-190k",
-      "isbn": "978-632-624-834-0",
-      "caption": "",
-      "pub_year": 2026,
-      "publisher": "NXB Văn Học",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [
-        "Thép Mới",
-        "Huy Vân"
-      ],
-      "illustrators": [],
-      "proofreaders": [],
-      "format": [
-        "Bìa mềm"
-      ],
-      "cover_price": "190k",
-      "print_run": null,
-      "page_count": 532,
-      "copy_numbering": null,
-      "size_cm": "16 x 24 cm",
-      "weight_g": 900,
-      "thumbnail": "https://cdn.hstatic.net/products/1000328521/1_da_e416eed37eb54926831a711391e69905_master.jpg",
       "gellery_imgs": [],
       "detail": "",
       "series_ids": []

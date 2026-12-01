@@ -11,6 +11,40 @@
   ],
   "editions": [
     {
+      "id": "mario-puzo-the-godfather-2026-dong-a-bia-mem-250k",
+      "isbn": "978-632-00-6583-7",
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-08-19",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [
+        "Art Werger"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "250k",
+      "print_run": null,
+      "page_count": 652,
+      "copy_numbering": null,
+      "size_cm": "12 x 19",
+      "weight_g": 400,
+      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-cover-photo.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-back-cover.jpg",
+        "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-spine-angle.jpg"
+      ],
+      "detail": "- Phiên Bản Trung Thu.",
+      "series_ids": []
+    },
+    {
       "id": "mario-puzo-the-godfather-2026-dong-a-bia-vai-2tr400k",
       "isbn": null,
       "series_ids": [
@@ -123,39 +157,6 @@
       "series_ids": [
         "50-nam-fahasa"
       ]
-    },
-    {
-      "id": "mario-puzo-the-godfather-2026-dong-a-bia-mem-250k",
-      "isbn": null,
-      "caption": "",
-      "pub_year": 2026,
-      "publisher": "NXB Dân Trí",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [
-        "Nguyễn Minh"
-      ],
-      "illustrators": [
-        "Art Werger"
-      ],
-      "proofreaders": [],
-      "format": [
-        "Bìa mềm"
-      ],
-      "cover_price": "250k",
-      "print_run": null,
-      "page_count": 652,
-      "copy_numbering": null,
-      "size_cm": "12 x 19",
-      "weight_g": null,
-      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-cover-photo.jpg",
-      "gellery_imgs": [
-        "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-back-cover.jpg",
-        "/assets/img/books/mario-puzo-the-godfather/dong-a-mid-autumn-paperback-spine-angle.jpg"
-      ],
-      "detail": "- Phiên Bản Trung Thu.",
-      "series_ids": []
     },
     {
       "id": "mario-puzo-the-godfather-2025-dong-a-bia-da-that",

@@ -1,7 +1,7 @@
 {
   "id": "dk-tam-li-hoc-khai-luoc-nhung-tu-tuong-lon",
   "title": "Tâm lí học - Khái lược những tư tưởng lớn",
-  "title_original": "",
+  "title_original": "The Psychology Book",
   "authors": [
     "DK"
   ],
@@ -11,13 +11,14 @@
   ],
   "editions": [
     {
-      "id": "dk-tam-li-hoc-khai-luoc-nhung-tu-tuong-lon-dong-a-bia-cung-450k",
+      "id": "dk-tam-li-hoc-khai-luoc-nhung-tu-tuong-lon-2023-dong-a-bia-cung-ao-om-450k",
       "isbn": "978-604-88-6733-1",
       "series_ids": [
         "khai-luoc-nhung-tu-tuong-lon"
       ],
       "caption": "",
-      "pub_year": null,
+      "pub_year": 2023,
+      "pub_date": "2023-04-25",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,7 +29,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "450k",
       "print_run": null,

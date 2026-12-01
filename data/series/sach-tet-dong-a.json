@@ -1,16 +1,16 @@
 {
-    "id": "sach-tet-dong-a",
-    "name": "Sách Tết Đông A",
-    "description": "",
-    "thumbnail": "/assets/img/series/sach-tet-dong-a.jpg",
-    "work_ids": [
-        "ho-anh-thai-sach-tet-binh-ngo-2026",
-        "ho-anh-thai-sach-tet-at-ty-2025",
-        "ho-anh-thai-sach-tet-giap-thin-2024",
-        "ho-anh-thai-sach-tet-quy-mao-2023",
-        "ho-anh-thai-sach-tet-nham-dan-2022",
-        "ho-anh-thai-sach-tet-tan-suu-2021",
-        "ho-anh-thai-sach-tet-canh-ty-2020",
-        "ho-anh-thai-sach-tet-ky-hoi-2019"
-    ]
+  "id": "sach-tet-dong-a",
+  "name": "Sách Tết Đông A",
+  "description": "",
+  "thumbnail": "/assets/img/series/sach-tet-dong-a.jpg",
+  "work_ids": [
+    "ho-anh-thai-sach-tet-binh-ngo-2026",
+    "ho-anh-thai-sach-tet-at-ty-2025",
+    "ho-anh-thai-sach-tet-giap-thin-2024",
+    "ho-anh-thai-sach-tet-quy-mao-2023",
+    "ho-anh-thai-sach-tet-nham-dan-2022",
+    "ho-anh-thai-sach-tet-tan-suu-2021",
+    "ho-anh-thai-sach-tet-canh-ty-2020",
+    "ho-anh-thai-sach-tet-ky-hoi-2019"
+  ]
 }

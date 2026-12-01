@@ -1,7 +1,7 @@
 {
   "id": "dk-nu-quyen-khai-luoc-nhung-tu-tuong-lon",
   "title": "Nữ quyền - Khái lược những tư tưởng lớn",
-  "title_original": "",
+  "title_original": "The Feminism Book",
   "authors": [
     "DK"
   ],
@@ -11,13 +11,14 @@
   ],
   "editions": [
     {
-      "id": "dk-nu-quyen-khai-luoc-nhung-tu-tuong-lon-dong-a-bia-cung-450k",
+      "id": "dk-nu-quyen-khai-luoc-nhung-tu-tuong-lon-2022-dong-a-bia-cung-ao-om-450k",
       "isbn": "978-604-88-8774-2",
       "series_ids": [
         "khai-luoc-nhung-tu-tuong-lon"
       ],
       "caption": "",
-      "pub_year": null,
+      "pub_year": 2022,
+      "pub_date": "2022-05-31",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,7 +29,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "450k",
       "print_run": null,
@@ -38,7 +39,7 @@
       "weight_g": 1200,
       "thumbnail": "https://product.hstatic.net/1000328521/product/111_4bdfcb3951d448e2a422e13c250b1205_master.jpg",
       "gellery_imgs": [],
-      "detail": "Bìa cứng, có áo, in màu toàn bộ."
+      "detail": "- Bìa cứng, có áo, in màu toàn bộ."
     }
   ]
 }

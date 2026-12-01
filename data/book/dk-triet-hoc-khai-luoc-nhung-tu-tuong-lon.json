@@ -1,7 +1,7 @@
 {
   "id": "dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon",
   "title": "Triết học - Khái lược những tư tưởng lớn",
-  "title_original": "",
+  "title_original": "The Philosophy Book",
   "authors": [
     "DK"
   ],
@@ -11,13 +11,14 @@
   ],
   "editions": [
     {
-      "id": "dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon-2019-dong-a-bia-cung-390k",
+      "id": "dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon-2022-dong-a-bia-cung-ao-om-390k",
       "isbn": "978-604-88-6430-9",
       "series_ids": [
         "khai-luoc-nhung-tu-tuong-lon"
       ],
       "caption": "",
-      "pub_year": 2019,
+      "pub_year": 2022,
+      "pub_date": "2022-07-25",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,7 +29,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "390k",
       "print_run": null,

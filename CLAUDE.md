@@ -10,6 +10,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 ## Skills dự án (`.claude/skills/`)
 - `/book-intake` — nhập trọn một tựa sách (chỉ chạy khi gọi thủ công).
 - `/book-batch-input`, `/book-image-crop-safe` — bước con: lưu form / xử lý ảnh.
+- `/book-queue [list] [n | chọn tựa]` — nhập 1-n tựa từ checklist (theo thứ tự hoặc STT/khoảng/handle/từ khóa) qua queue JSON (`script/book-queue.js`).
 - `/check-book-new`, `/award-data-collector`, `/chauchaubook-input`.
 
 ## Quy tắc chung

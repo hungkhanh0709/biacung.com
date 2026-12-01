@@ -19,7 +19,7 @@
       "caption": "Ấn Bản Giới Hạn",
       "pub_year": 2026,
       "pub_date": "2026-01-05",
-      "publisher": "NXB Văn Học",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -46,14 +46,15 @@
       "detail": "- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bản giới hạn bìa cứng, đánh số nhảy; mỗi bản phát hành là duy nhất.\n- Kèm hộp sơn mài.\n- Tặng kèm tranh sơn mài."
     },
     {
-      "id": "ho-anh-thai-sach-tet-binh-ngo-2026-2026-dong-a-bia-mem-419k",
+      "id": "ho-anh-thai-sach-tet-binh-ngo-2026-2025-dong-a-bia-mem-419k",
       "isbn": "978-632-00-0779-0",
       "series_ids": [
         "sach-tet-dong-a"
       ],
       "caption": "",
-      "pub_year": 2026,
-      "publisher": "NXB Văn Học",
+      "pub_year": 2025,
+      "pub_date": "2025-12-02",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -65,10 +66,10 @@
       ],
       "cover_price": "419k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 292,
       "copy_numbering": "Mỗi cuốn được đánh số thứ tự riêng",
-      "size_cm": "",
-      "weight_g": null,
+      "size_cm": "16,5 x 24",
+      "weight_g": 800,
       "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-binh-ngo-2026/dong-a-bia-mem-cover-standing.jpg",
       "gellery_imgs": [
         "/assets/img/books/ho-anh-thai-sach-tet-binh-ngo-2026/dong-a-bia-mem-cover-and-postcard-photo.jpg",

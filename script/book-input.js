@@ -162,9 +162,10 @@ function authorIdentityName(value) {
 function normalizeAuthorDisplayName(value) {
     const normalized = normalizeText(value);
     const role = normalized.match(/\s*\((tuyển chọn|biên soạn|chủ biên|sưu tầm)\)\s*$/iu);
-    return role
-        ? `${toTitleCase(authorIdentityName(normalized))} (${role[1].toLocaleLowerCase('vi')})`
-        : toTitleCase(normalized);
+    const identity = authorIdentityName(normalized);
+    // NXB DK đứng tên tác giả: giữ nguyên chữ viết tắt, không đổi thành "Dk".
+    const name = /^dk$/i.test(identity) ? 'DK' : toTitleCase(identity);
+    return role ? `${name} (${role[1].toLocaleLowerCase('vi')})` : name;
 }
 
 function normalizeBookTitle(value) {

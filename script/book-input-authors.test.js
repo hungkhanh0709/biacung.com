@@ -43,3 +43,9 @@ test('author lookup and suggested book slug exclude the role suffix', () => {
     assert.equal(context.getBookSlugFromFormData(data), 'ho-anh-thai-van-moi');
     assert.equal(context.getBookSlugFromFormData(formData({ bookId: 'existing-book', authors: 'Hồ Anh Thái (tuyển chọn)' })), 'existing-book');
 });
+
+test('DK keeps its acronym casing; other names are still title-cased', () => {
+    for (const value of ['DK', 'dk', ' Dk ']) assert.equal(context.normalizeAuthorDisplayName(value), 'DK');
+    assert.equal(context.normalizeAuthorDisplayName('dk (biên soạn)'), 'DK (biên soạn)');
+    assert.equal(context.normalizeAuthorDisplayName('DKNY SMITH'), 'Dkny Smith');
+});

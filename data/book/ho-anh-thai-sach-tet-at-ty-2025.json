@@ -19,7 +19,7 @@
       "caption": "Ấn Bản Giới Hạn",
       "pub_year": 2025,
       "pub_date": "2025-01-02",
-      "publisher": "NXB Văn Học",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -44,14 +44,15 @@
       "detail": "- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bản giới hạn bìa cứng, số lượng 500 bản.\n- Đánh số nhảy từ ST 0001 đến ST 0500; mỗi bản phát hành là duy nhất.\n- Kèm hộp sơn mài.\n- Tặng kèm tranh sơn mài."
     },
     {
-      "id": "ho-anh-thai-sach-tet-at-ty-2025-2025-dong-a-bia-mem-419k",
+      "id": "ho-anh-thai-sach-tet-at-ty-2025-2024-dong-a-bia-mem-419k",
       "isbn": "978-604-40-6588-5",
       "series_ids": [
         "sach-tet-dong-a"
       ],
       "caption": "",
-      "pub_year": 2025,
-      "publisher": "NXB Văn Học",
+      "pub_year": 2024,
+      "pub_date": "2024-12-06",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -63,10 +64,10 @@
       ],
       "cover_price": "419k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 296,
       "copy_numbering": "Mỗi cuốn được đánh số thứ tự riêng",
-      "size_cm": "",
-      "weight_g": null,
+      "size_cm": "16,5 x 24",
+      "weight_g": 800,
       "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-at-ty-2025/dong-a-bia-mem-cover.jpg",
       "gellery_imgs": [
         "/assets/img/books/ho-anh-thai-sach-tet-at-ty-2025/dong-a-interior-illustration.jpg",

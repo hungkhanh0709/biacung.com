@@ -1,0 +1,41 @@
+{
+  "id": "dale-carnegie-how-to-win-friends-and-influence-people",
+  "title": "Đắc nhân tâm",
+  "title_original": "How to Win Friends and Influence People",
+  "authors": [
+    "Dale Carnegie"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "dale-carnegie-how-to-win-friends-and-influence-people-2026-dong-a-bia-mem-126k",
+      "isbn": "978-632-00-5910-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-07-21",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thanh Hoa"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "126k",
+      "print_run": null,
+      "page_count": 340,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 500,
+      "thumbnail": "/assets/img/books/dale-carnegie-how-to-win-friends-and-influence-people/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}
