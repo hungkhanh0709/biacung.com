@@ -9,6 +9,37 @@
   "series": [],
   "editions": [
     {
+      "id": "mario-puzo-the-fourth-k-2023-dong-a-bia-mem-200k",
+      "isbn": "978-604-349-266-8",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-06-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Orkid"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "200k",
+      "print_run": null,
+      "page_count": 598,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 700,
+      "thumbnail": "https://product.hstatic.net/1000328521/product/thumb___logo_8b8d83f00cde47cd942f2eb58eee800a_master.jpg",
+      "gellery_imgs": [
+        "https://product.hstatic.net/1000328521/product/thumb___logo_8b8d83f00cde47cd942f2eb58eee800a_master.jpg"
+      ],
+      "detail": ""
+    },
+    {
       "id": "mario-puzo-the-fourth-k-2023-dong-a-bia-bonded-leather-800k",
       "isbn": null,
       "series_ids": [],
@@ -40,36 +71,6 @@
         "/assets/img/books/mario-puzo-the-fourth-k/dong-a-2023-s500-hoa-van-gay.jpg"
       ],
       "detail": "- Bìa bọc bonded leather màu xanh rêu đậm nhập từ Mỹ. Chất liệu có gốc da thật, phủ sơn gốc nước và ép vân nổi.\n- Hai mặt bìa ép nhũ vàng cùng họa tiết.\n- Ruột in trên giấy Ford kem GHS 100 gsm.\n- Cạnh sách mạ nhũ vàng, có dấu đỏ Đông A và Ex Libris.\n- Hộp carton in hình và thông tin ở bìa trước và bìa sau."
-    },
-    {
-      "id": "mario-puzo-the-fourth-k-dong-a-bia-mem-200",
-      "isbn": null,
-      "caption": "",
-      "pub_year": null,
-      "publisher": "NXB Văn Học",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [
-        "Orkid"
-      ],
-      "illustrators": [],
-      "proofreaders": [],
-      "format": [
-        "Bìa mềm"
-      ],
-      "cover_price": "200",
-      "print_run": null,
-      "page_count": 598,
-      "copy_numbering": null,
-      "size_cm": "16 x 24",
-      "weight_g": 700,
-      "thumbnail": "https://product.hstatic.net/1000328521/product/thumb___logo_8b8d83f00cde47cd942f2eb58eee800a_master.jpg",
-      "gellery_imgs": [
-        "https://product.hstatic.net/1000328521/product/thumb___logo_8b8d83f00cde47cd942f2eb58eee800a_master.jpg"
-      ],
-      "detail": "",
-      "series_ids": []
     }
   ]
 }

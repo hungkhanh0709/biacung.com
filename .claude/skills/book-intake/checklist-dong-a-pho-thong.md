@@ -51,65 +51,80 @@
 | 35 | [Gia đình Robinson Thụy Sỹ](../../../data/book/johann-david-wyss-der-schweizerische-robinson.json) | 01/07/2025 | 120k | - |  |
 | 36 | [Về với gia đình](../../../data/book/hector-malot-romain-kalbris.json) | 10/06/2025 | 320k |  |  |
 | 37 | [Toán học - Khái lược những tư tưởng lớn](../../../data/book/dk-toan-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 15/04/2025 | 450k | - |  |
-| 38 | [Về với gia đình](../../../data/book/hector-malot-romain-kalbris.json) | 20/03/2025 | 100k | - |  |
-| 39 | [Sách Tết Ất Tỵ 2025](../../../data/book/ho-anh-thai-sach-tet-at-ty-2025.json) | 06/12/2024 | 419k |  |  |
-| 40 | [Thế chiến II - Khái lược những tư tưởng lớn](../../../data/book/dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon.json) | 02/12/2024 | 450k | - |  |
-| 41 | [Lịch Sử Việt Nam Bằng Hình](../../../data/book/dong-a-the-illustrated-history-of-vietnam.json) | 06/09/2024 | 900k | - |  |
-| 42 | [Gia đình Robinson Thụy Sỹ](../../../data/book/johann-david-wyss-der-schweizerische-robinson.json) | 10/07/2024 | 350k |  |  |
-| 43 | [Trên sa mạc và trong rừng thẳm](../../../data/book/henryk-sienkiewicz-w-pustyni-i-w-puszczy.json) | 10/07/2024 | 420k |  |  |
-| 44 | [Tâm Hồn Cao Thượng](../../../data/book/edmondo-de-amicis-cuore.json) | 10/07/2024 | 400k |  |  |
-| 45 | [Nghìn Lẻ Một Đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | 05/07/2024 | 100k | - |  |
-| 46 | [Truyện Cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | 02/07/2024 | 180k | - |  |
-| 47 | [Gió đùa trong liễu](../../../data/book/kenneth-grahame-the-wind-in-the-willows.json) | 06/03/2024 | 100k | - |  |
-| 48 | [Sinh thái học - Khái lược những tư tưởng lớn](../../../data/book/dk-sinh-thai-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
-| 49 | [Sinh học - Khái lược những tư tưởng lớn](../../../data/book/dk-sinh-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
-| 50 | [Thiên văn học - Khái lược những tư tưởng lớn](../../../data/book/dk-thien-van-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
-| 51 | [Không Gia Đình](../../../data/book/hector-malot-sans-famille.json) | 23/12/2023 | 180k | - |  |
-| 52 | [Heidi](../../../data/book/johanna-spyri-heidi.json) | 23/12/2023 | 100k | - |  |
-| 53 | [Alice ở xứ sở diệu kì & Alice ở xứ sở trong gương](../../../data/book/lewis-carroll-alices-adventures-in-wonderland.json) | 18/12/2023 | 100k | - |  |
-| 54 | [Sách Tết Giáp Thìn 2024](../../../data/book/ho-anh-thai-sach-tet-giap-thin-2024.json) | 05/12/2023 | 399k |  |  |
-| 55 | [Ông Trùm Cuối Cùng](../../../data/book/mario-puzo-the-last-don.json) | 14/10/2023 | 230k | - |  |
-| 56 | [Cha con Giáo hoàng](../../../data/book/mario-puzo-the-family.json) | 14/10/2023 | 200k | - |  |
-| 57 | [Luật im lặng](../../../data/book/mario-puzo-omerta.json) | 04/10/2023 | 150k | - |  |
-| 58 | [Đất máu Sicily](../../../data/book/mario-puzo-the-sicilian.json) | 04/10/2023 | 180k | - |  |
-| 59 | [Y học - Khái lược những tư tưởng lớn](../../../data/book/dk-y-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 06/09/2023 | 450k | - |  |
-| 60 | [Kinh doanh - Khái lược những tư tưởng lớn](../../../data/book/dk-kinh-doanh-khai-luoc-nhung-tu-tuong-lon.json) | 02/08/2023 | 450k | - |  |
-| 61 | [Hai vạn dặm dưới biển](../../../data/book/jules-verne-vingt-mille-lieues-sous-les-mers.json) | 29/06/2023 | 110k | - |  |
-| 62 | [Đảo giấu vàng](../../../data/book/robert-louis-stevenson-treasure-island.json) | 29/06/2023 | 100k | - |  |
-| 63 | [Việt Nam Văn Hoá Sử Cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | 09/06/2023 | 390k | - |  |
-| 64 | [Bản Du Ca Cuối Cùng](../../../data/book/erich-maria-remarque-liebe-deinen-nachsten.json) | 09/06/2023 | 110k | - |  |
-| 65 | [Luật pháp - Khái lược những tư tưởng lớn](../../../data/book/dk-luat-phap-khai-luoc-nhung-tu-tuong-lon.json) | 01/06/2023 | 450k | - |  |
-| 66 | [Kinh tế học - Khái lược những tư tưởng lớn](../../../data/book/dk-kinh-te-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/05/2023 | 450k | - |  |
-| 67 | [Tâm lí học - Khái lược những tư tưởng lớn](../../../data/book/dk-tam-li-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/04/2023 | 450k | - |  |
-| 68 | [Hành Trình Thám Hiểm Đông Dương](../../../data/book/francis-garnier-voyage-dexploration-en-indo-chine.json) | 21/03/2023 | 790k |  |  |
-| 69 | [Đôi Lứa Xứng Đôi - Nửa Đêm - Cười](../../../data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json) | 21/12/2022 | 360k |  |  |
-| 70 | [Những Trận Chiến Thay Đổi Lịch Sử](../../../data/book/dk-nhung-tran-chien-thay-doi-lich-su.json) | 23/11/2022 | 500k | - |  |
-| 71 | [Gió Đầu Mùa & Hà Nội Băm Sáu Phố Phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | 27/07/2022 | 160k |  |  |
-| 72 | [Triết học - Khái lược những tư tưởng lớn](../../../data/book/dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/07/2022 | 390k | - |  |
-| 73 | [Xã hội học - Khái lược những tư tưởng lớn](../../../data/book/dk-xa-hoi-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 31/05/2022 | 450k | - |  |
-| 74 | [Nữ quyền - Khái lược những tư tưởng lớn](../../../data/book/dk-nu-quyen-khai-luoc-nhung-tu-tuong-lon.json) | 31/05/2022 | 450k | - |  |
-| 75 | [Văn học - Khái lược những tư tưởng lớn](../../../data/book/dk-van-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 14/02/2022 | 390k | - |  |
-| 76 | [Thương Nhớ Mười Hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | 07/12/2021 | 350k |  |  |
-| 77 | [Việt Nam Sử Lược](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | 06/07/2021 | 660k | - |  |
-| 78 | [Khoa học - Khái lược những tư tưởng lớn](../../../data/book/dk-khoa-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/06/2021 | 450k | - |  |
-| 79 | [Nghệ thuật - Khái lược những tư tưởng lớn](../../../data/book/dk-nghe-thuat-khai-luoc-nhung-tu-tuong-lon.json) | 26/05/2021 | 450k | - |  |
-| 80 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | 30/03/2021 | 630k |  |  |
-| 81 | [Người Kép Già](../../../data/book/kim-lan-nguoi-kep-gia.json) | 06/02/2021 | 360k |  |  |
-| 82 | [Bố Già](../../../data/book/mario-puzo-the-godfather.json) | 2021 | 250 | - |  |
-| 83 | [Đảo Mộng Mơ](../../../data/book/nguyen-nhat-anh-dao-mong-mo.json) | 31/12/2020 | 200k | - |  |
-| 84 | [Số Đỏ](../../../data/book/vu-trong-phung-so-do.json) | 27/07/2020 | 320k |  |  |
-| 85 | [Lũ trẻ đường ray](../../../data/book/e-nesbit-the-railway-children.json) | 13/06/2020 | 90k | - |  |
-| 86 | [Những tấm lòng cao cả](../../../data/book/edmondo-de-amicis-cuore.json) | 16/01/2020 | 110k | - |  |
-| 87 | [Con Bim Trắng Tai Đen](../../../data/book/gavriil-troyepolsky-con-bim-trang-tai-den.json) | 16/01/2020 | 100k | - |  |
-| 88 | [Sách Tết Canh Tý 2020](../../../data/book/ho-anh-thai-sach-tet-canh-ty-2020.json) | 05/12/2019 | 288k |  |  |
-| 89 | [Thiên hoàng Minh Trị](../../../data/book/donald-keene-emperor-of-japan-meiji-and-his-world-1852-1912.json) | 04/11/2019 | 350k | - |  |
-| 90 | [Tôn giáo - Khái lược những tư tưởng lớn](../../../data/book/dk-ton-giao-khai-luoc-nhung-tu-tuong-lon.json) | 07/03/2019 | 390k | - |  |
-| 91 | [Chính trị - Khái lược những tư tưởng lớn](../../../data/book/dk-chinh-tri-khai-luoc-nhung-tu-tuong-lon.json) | 07/03/2019 | 450k | - |  |
-| 92 | [Tiếng gọi của Hoang Dã](../../../data/book/jack-london-the-call-of-the-wild.json) | 09/11/2018 | 90k | - |  |
-| 93 | [Ông Già Khottabych](../../../data/book/lazar-lagin-ong-gia-khottabych.json) | 09/11/2018 | 120k | - |  |
-| 94 | [Bóng Tối Thiên Đường](../../../data/book/erich-maria-remarque-schatten-im-paradies.json) | 19/10/2018 | 85k | - |  |
-| 95 | [Thời Gian Để Sống Và Thời Gian Để Chết](../../../data/book/erich-maria-remarque-zeit-zu-leben-und-zeit-zu-sterben.json) | 19/10/2018 | 100k | - |  |
-| 96 | [Đường Về](../../../data/book/erich-maria-remarque-der-weg-zuruck.json) | 19/10/2018 | 70k | - |  |
-| 97 | [Bia Mộ Đen](../../../data/book/erich-maria-remarque-der-schwarze-obelisk.json) | 19/10/2018 | 75k | - |  |
-| 98 | [Ba Người Bạn](../../../data/book/erich-maria-remarque-drei-kameraden.json) | 19/10/2018 | 150k | - |  |
-| 99 | [Đỉnh Gió Hú](../../../data/book/emily-jane-bronte-wuthering-heights.json) | 18/10/2018 | 100k | - |  |
+| 38 | [Kho tàng truyện cổ tích Việt Nam](../../../data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json) | 09/04/2025 | 1200k | - |  |
+| 39 | [Về với gia đình](../../../data/book/hector-malot-romain-kalbris.json) | 20/03/2025 | 100k | - |  |
+| 40 | [Phía Tây Không Có Gì Lạ](../../../data/book/erich-maria-remarque-im-westen-nichts-neues.json) | 2025 | 100k | - |  |
+| 41 | [Sách Tết Ất Tỵ 2025](../../../data/book/ho-anh-thai-sach-tet-at-ty-2025.json) | 06/12/2024 | 419k |  |  |
+| 42 | [Thế chiến II - Khái lược những tư tưởng lớn](../../../data/book/dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon.json) | 02/12/2024 | 450k | - |  |
+| 43 | [Lịch Sử Việt Nam Bằng Hình](../../../data/book/dong-a-the-illustrated-history-of-vietnam.json) | 06/09/2024 | 900k | - |  |
+| 44 | [Gia đình Robinson Thụy Sỹ](../../../data/book/johann-david-wyss-der-schweizerische-robinson.json) | 10/07/2024 | 350k |  |  |
+| 45 | [Trên sa mạc và trong rừng thẳm](../../../data/book/henryk-sienkiewicz-w-pustyni-i-w-puszczy.json) | 10/07/2024 | 420k |  |  |
+| 46 | [Tâm Hồn Cao Thượng](../../../data/book/edmondo-de-amicis-cuore.json) | 10/07/2024 | 400k |  |  |
+| 47 | [Nghìn Lẻ Một Đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | 05/07/2024 | 100k | - |  |
+| 48 | [Bách khoa toàn thư biểu tượng và hoa văn Mật Tạng](../../../data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json) | 04/07/2024 | 690k | - |  |
+| 49 | [Truyện Cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | 02/07/2024 | 180k | - |  |
+| 50 | [Gió đùa trong liễu](../../../data/book/kenneth-grahame-the-wind-in-the-willows.json) | 06/03/2024 | 100k | - |  |
+| 51 | [Sinh thái học - Khái lược những tư tưởng lớn](../../../data/book/dk-sinh-thai-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
+| 52 | [Sinh học - Khái lược những tư tưởng lớn](../../../data/book/dk-sinh-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
+| 53 | [Thiên văn học - Khái lược những tư tưởng lớn](../../../data/book/dk-thien-van-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/02/2024 | 450k | - |  |
+| 54 | [Không Gia Đình](../../../data/book/hector-malot-sans-famille.json) | 23/12/2023 | 180k | - |  |
+| 55 | [Heidi](../../../data/book/johanna-spyri-heidi.json) | 23/12/2023 | 100k | - |  |
+| 56 | [Alice ở xứ sở diệu kì & Alice ở xứ sở trong gương](../../../data/book/lewis-carroll-alices-adventures-in-wonderland.json) | 18/12/2023 | 100k | - |  |
+| 57 | [Sách Tết Giáp Thìn 2024](../../../data/book/ho-anh-thai-sach-tet-giap-thin-2024.json) | 05/12/2023 | 399k |  |  |
+| 58 | [Ông Trùm Cuối Cùng](../../../data/book/mario-puzo-the-last-don.json) | 14/10/2023 | 230k | - |  |
+| 59 | [Cha con Giáo hoàng](../../../data/book/mario-puzo-the-family.json) | 14/10/2023 | 200k | - |  |
+| 60 | [Luật im lặng](../../../data/book/mario-puzo-omerta.json) | 04/10/2023 | 150k | - |  |
+| 61 | [Đất máu Sicily](../../../data/book/mario-puzo-the-sicilian.json) | 04/10/2023 | 180k | - |  |
+| 62 | [Y học - Khái lược những tư tưởng lớn](../../../data/book/dk-y-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 06/09/2023 | 450k | - |  |
+| 63 | [Kinh doanh - Khái lược những tư tưởng lớn](../../../data/book/dk-kinh-doanh-khai-luoc-nhung-tu-tuong-lon.json) | 02/08/2023 | 450k | - |  |
+| 64 | [Hai vạn dặm dưới biển](../../../data/book/jules-verne-vingt-mille-lieues-sous-les-mers.json) | 29/06/2023 | 110k | - |  |
+| 65 | [Đảo giấu vàng](../../../data/book/robert-louis-stevenson-treasure-island.json) | 29/06/2023 | 100k | - |  |
+| 66 | [Việt Nam Văn Hoá Sử Cương](../../../data/book/dao-duy-anh-viet-nam-van-hoa-su-cuong.json) | 09/06/2023 | 390k | - |  |
+| 67 | [Bản Du Ca Cuối Cùng](../../../data/book/erich-maria-remarque-liebe-deinen-nachsten.json) | 09/06/2023 | 110k | - |  |
+| 68 | [Tổng thống K. thứ tư](../../../data/book/mario-puzo-the-fourth-k.json) | 09/06/2023 | 200k |  |  |
+| 69 | [Đấu trường u ám](../../../data/book/mario-puzo-the-dark-arena.json) | 09/06/2023 | 150k | - |  |
+| 70 | [Đất tiền đất bạc](../../../data/book/mario-puzo-the-fortunate-pilgrim.json) | 09/06/2023 | 150k | - |  |
+| 71 | [Dại thì chết](../../../data/book/mario-puzo-fools-die.json) | 09/06/2023 | 250k | - |  |
+| 72 | [Luật pháp - Khái lược những tư tưởng lớn](../../../data/book/dk-luat-phap-khai-luoc-nhung-tu-tuong-lon.json) | 01/06/2023 | 450k | - |  |
+| 73 | [Kinh tế học - Khái lược những tư tưởng lớn](../../../data/book/dk-kinh-te-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/05/2023 | 450k | - |  |
+| 74 | [Tâm lí học - Khái lược những tư tưởng lớn](../../../data/book/dk-tam-li-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/04/2023 | 450k | - |  |
+| 75 | [Hành Trình Thám Hiểm Đông Dương](../../../data/book/francis-garnier-voyage-dexploration-en-indo-chine.json) | 21/03/2023 | 790k |  |  |
+| 76 | [Đôi Lứa Xứng Đôi - Nửa Đêm - Cười](../../../data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json) | 21/12/2022 | 360k |  |  |
+| 77 | [Quả Dưa Đỏ](../../../data/book/nguyen-trong-thuat-qua-dua-do.json) | 21/12/2022 | 390k |  |  |
+| 78 | [Những Trận Chiến Thay Đổi Lịch Sử](../../../data/book/dk-nhung-tran-chien-thay-doi-lich-su.json) | 23/11/2022 | 500k | - |  |
+| 79 | [Gió Đầu Mùa & Hà Nội Băm Sáu Phố Phường](../../../data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json) | 27/07/2022 | 160k |  |  |
+| 80 | [Triết học - Khái lược những tư tưởng lớn](../../../data/book/dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 25/07/2022 | 390k | - |  |
+| 81 | [Xã hội học - Khái lược những tư tưởng lớn](../../../data/book/dk-xa-hoi-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 31/05/2022 | 450k | - |  |
+| 82 | [Nữ quyền - Khái lược những tư tưởng lớn](../../../data/book/dk-nu-quyen-khai-luoc-nhung-tu-tuong-lon.json) | 31/05/2022 | 450k | - |  |
+| 83 | [Văn học - Khái lược những tư tưởng lớn](../../../data/book/dk-van-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 14/02/2022 | 390k | - |  |
+| 84 | [Thương Nhớ Mười Hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | 07/12/2021 | 350k |  |  |
+| 85 | [Việt Nam Sử Lược](../../../data/book/tran-trong-kim-viet-nam-su-luoc.json) | 06/07/2021 | 660k | - |  |
+| 86 | [Khoa học - Khái lược những tư tưởng lớn](../../../data/book/dk-khoa-hoc-khai-luoc-nhung-tu-tuong-lon.json) | 01/06/2021 | 450k | - |  |
+| 87 | [Nghệ thuật - Khái lược những tư tưởng lớn](../../../data/book/dk-nghe-thuat-khai-luoc-nhung-tu-tuong-lon.json) | 26/05/2021 | 450k | - |  |
+| 88 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | 30/03/2021 | 630k |  |  |
+| 89 | [Truyện Cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | 09/03/2021 | 990k | - |  |
+| 90 | [Người Kép Già](../../../data/book/kim-lan-nguoi-kep-gia.json) | 06/02/2021 | 360k |  |  |
+| 91 | [Bố Già](../../../data/book/mario-puzo-the-godfather.json) | 2021 | 250 | - |  |
+| 92 | [Đảo Mộng Mơ](../../../data/book/nguyen-nhat-anh-dao-mong-mo.json) | 31/12/2020 | 200k | - |  |
+| 93 | [Số Đỏ](../../../data/book/vu-trong-phung-so-do.json) | 27/07/2020 | 320k |  |  |
+| 94 | [Lũ trẻ đường ray](../../../data/book/e-nesbit-the-railway-children.json) | 13/06/2020 | 90k | - |  |
+| 95 | [Heidi](../../../data/book/johanna-spyri-heidi.json) | 03/06/2020 | 280k | - |  |
+| 96 | [Một chiến dịch ở Bắc Kỳ](../../../data/book/charles-edouard-hocquard-mot-chien-dich-o-bac-ky.json) | 18/05/2020 | 600k | - |  |
+| 97 | [Những Cuốn Sách Thay Đổi Lịch Sử](../../../data/book/michael-collins-remarkable-books.json) | 10/02/2020 | 390k | - |  |
+| 98 | [Khát Vọng Sống](../../../data/book/irving-stone-lust-for-life.json) | 05/02/2020 | 268k | - |  |
+| 99 | [Những tấm lòng cao cả](../../../data/book/edmondo-de-amicis-cuore.json) | 16/01/2020 | 110k | - |  |
+| 100 | [Con Bim Trắng Tai Đen](../../../data/book/gavriil-troyepolsky-con-bim-trang-tai-den.json) | 16/01/2020 | 100k | - |  |
+| 101 | [Robinson Crusoe](../../../data/book/daniel-defoe-robinson-crusoe.json) | 07/01/2020 | 260k | - |  |
+| 102 | [Ba Người Lính Ngự Lâm](../../../data/book/alexandre-dumas-les-trois-mousquetaires.json) | 2020 | 250k | - |  |
+| 103 | [Sách Tết Canh Tý 2020](../../../data/book/ho-anh-thai-sach-tet-canh-ty-2020.json) | 05/12/2019 | 288k |  |  |
+| 104 | [Thiên hoàng Minh Trị](../../../data/book/donald-keene-emperor-of-japan-meiji-and-his-world-1852-1912.json) | 04/11/2019 | 350k | - |  |
+| 105 | [Tôn giáo - Khái lược những tư tưởng lớn](../../../data/book/dk-ton-giao-khai-luoc-nhung-tu-tuong-lon.json) | 07/03/2019 | 390k | - |  |
+| 106 | [Chính trị - Khái lược những tư tưởng lớn](../../../data/book/dk-chinh-tri-khai-luoc-nhung-tu-tuong-lon.json) | 07/03/2019 | 450k | - |  |
+| 107 | [Tiếng gọi của Hoang Dã](../../../data/book/jack-london-the-call-of-the-wild.json) | 09/11/2018 | 90k | - |  |
+| 108 | [Ông Già Khottabych](../../../data/book/lazar-lagin-ong-gia-khottabych.json) | 09/11/2018 | 120k | - |  |
+| 109 | [Bóng Tối Thiên Đường](../../../data/book/erich-maria-remarque-schatten-im-paradies.json) | 19/10/2018 | 85k | - |  |
+| 110 | [Thời Gian Để Sống Và Thời Gian Để Chết](../../../data/book/erich-maria-remarque-zeit-zu-leben-und-zeit-zu-sterben.json) | 19/10/2018 | 100k | - |  |
+| 111 | [Đường Về](../../../data/book/erich-maria-remarque-der-weg-zuruck.json) | 19/10/2018 | 70k | - |  |
+| 112 | [Bia Mộ Đen](../../../data/book/erich-maria-remarque-der-schwarze-obelisk.json) | 19/10/2018 | 75k | - |  |
+| 113 | [Ba Người Bạn](../../../data/book/erich-maria-remarque-drei-kameraden.json) | 19/10/2018 | 150k | - |  |
+| 114 | [Đỉnh Gió Hú](../../../data/book/emily-jane-bronte-wuthering-heights.json) | 18/10/2018 | 100k | - |  |

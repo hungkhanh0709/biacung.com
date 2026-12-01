@@ -10,7 +10,7 @@
   "editions": [
     {
       "id": "alexandre-dumas-les-trois-mousquetaires-2020-dong-a-bia-mem-250k",
-      "isbn": null,
+      "isbn": "978-604-477-510-4",
       "series_ids": [],
       "caption": "",
       "pub_year": 2020,
@@ -19,8 +19,8 @@
         "Đông A"
       ],
       "translators": [
-        "Trần Vũ",
-        "Anh Việt"
+        "Anh Vũ",
+        "Trần Việt"
       ],
       "illustrators": [],
       "proofreaders": [],

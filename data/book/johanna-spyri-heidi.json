@@ -76,13 +76,14 @@
       "detail": ""
     },
     {
-      "id": "johanna-spyri-heidi-2023-dong-a-bia-cung-280k",
+      "id": "johanna-spyri-heidi-2020-dong-a-bia-cung-ao-om-280k",
+      "isbn": null,
       "series_ids": [
         "dong-a-classic"
       ],
-      "isbn": null,
       "caption": "",
-      "pub_year": 2023,
+      "pub_year": 2020,
+      "pub_date": "2020-06-03",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -95,7 +96,7 @@
       ],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "280k",
       "print_run": null,
