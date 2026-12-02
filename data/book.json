@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
+    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-02 12:24"
+  },
+  {
     "detail": "data/book/gustave-flaubert-madame-bovary.json",
     "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
     "last_pub_year": 2026,
@@ -1410,7 +1417,7 @@
     "search_text": "charlesedouard hocquard une campagne au tonkin mot chien dich o bac ky nxb van hoc dong a dinh khac phach ban chu a s100 s500 bia da de phap bia da bo bia da microfiber bia cung ao om",
     "last_pub_year": 2023,
     "last_pub_date": "2023-01-08",
-    "updated_at": "2026-12-01 17:55"
+    "updated_at": "2026-12-02 12:21"
   },
   {
     "detail": "data/book/adam-zamoyski-napoleon-a-life.json",

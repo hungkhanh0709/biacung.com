@@ -110,7 +110,7 @@
       "detail": "- Ấn bản S500 gồm 500 bản bìa cứng, đánh số nhảy từ DA 001 đến DA 500; mỗi bản là duy nhất.\n- DA 001–DA 100: bìa da màu xanh lá cây nhạt; DA 101–DA 500: bìa da màu xanh lá cây đậm.\n- Bìa cứng làm thủ công bằng da Microfiber, có hộp viền da.\n- Ruột in trên giấy GV76-BB định lượng 100 gsm.\n- Đóng dấu đỏ của Đông A."
     },
     {
-      "id": "charles-edouard-hocquard-mot-chien-dich-o-bac-ky-2020-dong-a-bia-cung-ao-om-320k",
+      "id": "charles-edouard-hocquard-mot-chien-dich-o-bac-ky-2020-dong-a-bia-cung-ao-om-600k",
       "isbn": null,
       "series_ids": [],
       "caption": "",
@@ -128,17 +128,15 @@
       "format": [
         "Bìa cứng áo ôm"
       ],
-      "cover_price": "320k",
+      "cover_price": "600k",
       "print_run": null,
-      "page_count": 632,
+      "page_count": 592,
       "copy_numbering": null,
-      "size_cm": "16 x 24",
+      "size_cm": "18,5 x 26,5",
       "weight_g": null,
-      "thumbnail": "/assets/img/books/charles-edouard-hocquard-mot-chien-dich-o-bac-ky/dong-a-bia-cung-ao-om-cao-cap-cover.webp",
-      "gellery_imgs": [
-        "/assets/img/books/charles-edouard-hocquard-mot-chien-dich-o-bac-ky/dong-a-bia-cung-ao-om-metalize-cover.jpg"
-      ],
-      "detail": "- Có hai phiên bản: phổ thông và cao cấp.\n- Cả hai bản có bìa áo in bằng công nghệ metalize; ruột in bằng mực vi sinh trên giấy GV76-BB định lượng 100 gsm (giấy S100 trước đây).\n- Bản phổ thông: khổ 16 x 24 cm, dày 632 trang; giá bìa 320k.\n- Bản cao cấp: khổ 18,5 x 26,5 cm, dày 592 trang; ruột in hai màu xanh và đen; giá bìa 600k.\n- Mỗi bản tặng kèm hộp postcard 12 tấm.\n- Đinh Khắc Phách dịch và chú giải."
+      "thumbnail": "/assets/img/books/charles-edouard-hocquard-mot-chien-dich-o-bac-ky/dong-a-2020-bia-cung-ao-om-cao-cap-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bìa áo in bằng công nghệ metalize.\n- Ruột in hai màu xanh và đen bằng mực vi sinh trên giấy GV76-BB định lượng 100 gsm (giấy S100 trước đây).\n- Tặng kèm hộp postcard 12 tấm.\n- Đinh Khắc Phách dịch và chú giải."
     }
   ]
 }
