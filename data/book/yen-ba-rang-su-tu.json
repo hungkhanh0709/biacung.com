@@ -1,0 +1,41 @@
+{
+  "id": "yen-ba-rang-su-tu",
+  "title": "Răng sư tử",
+  "title_original": "Răng sư tử",
+  "authors": [
+    "Yên Ba"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "yen-ba-rang-su-tu-2019-dong-a-bia-mem-250k",
+      "isbn": "978-604-72-3229-1",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-01-04",
+      "publisher": "NXB Công An Nhân Dân",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "250k",
+      "print_run": null,
+      "page_count": 860,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/yen-ba-rang-su-tu/dong-a-bia-mem-cover-xanh.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/yen-ba-rang-su-tu/dong-a-bia-mem-cover-vang.jpg"
+      ],
+      "detail": "- Bìa xanh: tái bản lần thứ nhất\n- Bìa vàng: tái bản lần thứ hai"
+    }
+  ]
+}

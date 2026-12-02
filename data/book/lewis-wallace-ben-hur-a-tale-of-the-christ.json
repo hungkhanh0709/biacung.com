@@ -1,0 +1,41 @@
+{
+  "id": "lewis-wallace-ben-hur-a-tale-of-the-christ",
+  "title": "Ben-Hur",
+  "title_original": "Ben-Hur: A Tale of the Christ",
+  "authors": [
+    "Lewis Wallace"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "lewis-wallace-ben-hur-a-tale-of-the-christ-2018-dong-a-bia-mem-80k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Bích Như"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "80k",
+      "print_run": null,
+      "page_count": 228,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/lewis-wallace-ben-hur-a-tale-of-the-christ/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

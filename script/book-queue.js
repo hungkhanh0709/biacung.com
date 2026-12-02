@@ -1,5 +1,5 @@
 // Checklist queue helper: checklist .md → queue .json, compact web facts, local match and raw draft prep.
-// It never writes data/book/* or indexes: saving still goes through the book-input form (Chrome MCP).
+// It never writes data/book/* or indexes: saving still goes through the book-input form (book-queue-browser.js).
 const fs = require('fs');
 const path = require('path');
 const publication = require('../assets/js/publication-date');
@@ -37,14 +37,16 @@ function htmlLines(html) {
         .split('\n').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 // "Tác giả: A. Minh họa: B" gộp một dòng: tách trước nhãn vai trò đi kèm dấu ":".
-const EMBEDDED_LABEL = /[.;,]\s+(?=(?:minh họa|minh hoạ|người dịch|dịch giả)\s*:)/i;
+const EMBEDDED_LABEL = /[.;,]\s+(?=(?:minh họa|minh hoạ|họa sĩ|hoạ sĩ|người dịch|dịch giả|hiệu đính)\s*:)/i;
 const SPEC_KEYS = [
     ['authors', /^tác giả$/i], ['translators', /^(dịch giả|người dịch|biên dịch)$/i],
-    ['illustrators', /^(minh họa|minh hoạ|họa sĩ|hoạ sĩ)$/i], ['size', /^(kích thước|khổ sách|khổ)$/i],
+    ['proofreaders', /^(người )?hiệu đính$/i], ['illustrators', /^(minh họa|minh hoạ|họa sĩ|hoạ sĩ)$/i], ['size', /^(kích thước|khổ sách|khổ)$/i],
     ['pages', /^số trang$/i], ['format', /^(hình thức( bìa)?|loại bìa)$/i], ['price', /^giá bìa$/i],
     ['weight', /^(trọng lượng|khối lượng)$/i], ['isbn', /^(mã )?isbn$/i], ['sku', /^mã sản phẩm$/i],
     ['publisher', /^(nhà xuất bản|nxb)$/i], ['year', /^năm (xuất bản|phát hành)$/i]
 ];
+// Một số trang ghi khổ không có dấu hai chấm: "Kích thước 15.5 x 22 cm".
+const SIZE_NO_COLON = /^(?:kích thước|khổ sách|khổ)\s+(\d+(?:[.,]\d+)?\s*(?:cm)?\s*[x×*]\s*\d.*)$/i;
 function parseSpecs(lines) {
     const specs = {};
     for (const raw of lines.flatMap((l) => l.normalize('NFC').split(EMBEDDED_LABEL))) {
@@ -53,9 +55,17 @@ function parseSpecs(lines) {
         if (m) {
             const entry = SPEC_KEYS.find(([, re]) => re.test(m[1].trim()));
             if (entry && !specs[entry[0]]) specs[entry[0]] = m[2].trim();
-        } else if (!specs.imprint && /^sách do .+ (liên kết )?(ấn hành|phát hành|xuất bản)/i.test(line)) {
+        } else if (!specs.size && SIZE_NO_COLON.test(line)) {
+            specs.size = SIZE_NO_COLON.exec(line)[1];
+        } else if (!specs.imprint && /^(sách do .+|công ty .+ và (nxb|nhà xuất bản) .+) (liên kết )?(ấn hành|phát hành|xuất bản)/i.test(line)) {
             specs.imprint = line;
         }
+    }
+    // "Nguyễn Du. Nguyễn Thạch Giang khảo đính và chú giải": tách tác giả và người hiệu đính.
+    const edited = /^(.*\p{L}{2,})\.\s+(\p{Lu}[^.,;]+?)\s+(?:khảo đính|hiệu đính)(?:\s+và\s+chú\s+(?:giải|thích))?\.?$/u.exec(specs.authors || '');
+    if (edited) {
+        specs.authors = edited[1];
+        specs.proofreaders ||= edited[2];
     }
     return specs;
 }
@@ -69,12 +79,23 @@ function formatPrice(vnd) {
 // Chỉ lấy số tiền đầu tiên: "1.200.000đ/ trọn bộ 2 tập" không được nối số tập vào giá.
 const vnd = (text) => { const m = /\d+(?:[.,\s]\d{3}(?!\d))*/.exec(String(text || '')); return m ? Number(m[0].replace(/\D/g, '')) : null; };
 const intOf = (text) => { const m = /\d[\d.,]*/.exec(String(text || '')); return m ? Number(m[0].replace(/[.,]/g, '')) : null; };
+// Bộ nhiều tập ghi "tập 1 - 596, tập 2 - 600": cộng số trang; "2040 trang (bộ 5 tập)" lấy số đầu.
+function pageCount(text) {
+    const volumes = [...String(text || '').matchAll(/(?:tập|quyển)\s*\d+\s*[-–:]\s*([\d.]+)/giu)];
+    return volumes.length > 1 ? volumes.reduce((sum, m) => sum + Number(m[1].replace(/\./g, '')), 0) : intOf(text);
+}
 // Web hay ghi kèm vai trò ("Nguyễn Minh dịch, giới thiệu"): bỏ cụm vai trò viết thường, giữ tên.
 const ROLE = '(?:biên dịch|chuyển ngữ|dịch(?: từ [^,;]+)?|giới thiệu|chú giải|chú thích|hiệu đính|khảo đính|tuyển chọn|biên soạn|minh họa|minh hoạ)';
 const ROLE_ONLY = new RegExp(`^${ROLE}(?: ${ROLE})*\\.?$`);
 const ROLE_TAIL = new RegExp(`(?: ${ROLE})+\\.?$`);
-const names = (text) => String(text || '').normalize('NFC').replace(/\s+/g, ' ').split(/\s*(?:,|;|\s&\s|\svà\s)\s*/)
-    .map((s) => s.trim()).filter((s) => !ROLE_ONLY.test(s)).map((s) => s.replace(ROLE_TAIL, '').trim())
+// Dữ liệu hiện có ghi tên người không kèm học hàm/học vị ("TS. Vũ Văn Liên" → "Vũ Văn Liên").
+const HONORIFIC = /^(?:(?:GS|PGS|TSKH|TS|ThS)\.\s*)+/;
+// Quy ước tên người theo vai trò: viết cách các chữ tắt ("H. J. Hord").
+const spaceInitials = (name) => name.replace(/(\p{Lu})\.(?=\p{Lu})/gu, '$1. ');
+// Web hay ghi liền "H.G.Wells": tách họ để form viết hoa đúng ("H.G. Wells").
+const spaceSurname = (name) => name.replace(/\.(?=\p{Lu}\p{Ll})/gu, '. ');
+const names = (text) => String(text || '').normalize('NFC').replace(/\s+/g, ' ').split(/\s*(?:,|;|\s&\s|\svà\s|\s[-–]\s)\s*/)
+    .map((s) => s.trim().replace(HONORIFIC, '')).filter((s) => !ROLE_ONLY.test(s)).map((s) => s.replace(ROLE_TAIL, '').trim().replace(/(?<![JS]r)(?<=\p{L}{2})\.$/u, ''))
     .filter((s) => s && !/^(một số|nhiều|các)(\s|$)/i.test(s));
 function normalizeSize(text) {
     const nums = String(text || '').replace(/cm/gi, '').split(/\s*[x×*]\s*/i).map((s) => s.trim()).filter(Boolean);
@@ -87,8 +108,11 @@ function formatLabels() {
 }
 function matchFormat(raw, labels) {
     const text = String(raw || '').normalize('NFC').trim().toLocaleLowerCase('vi');
-    // Người dùng chốt: "Bìa cứng, có (bìa) áo" trên web là Format `Bìa cứng áo ôm`.
-    const wanted = /^bìa cứng,?\s*(có\s+)?(bìa\s+)?áo(?![\p{L}])/u.test(text) ? 'bìa cứng áo ôm' : text;
+    // Người dùng chốt: "Bìa cứng/mềm, có (bìa) áo" trên web là Format `Bìa cứng áo ôm` / `Bìa mềm áo ôm`.
+    const boxed = /^bìa (cứng|mềm),?\s*(\d+\s+(tập|quyển|cuốn),?\s*)?(có\s+|kèm\s+)?hộp(?![\p{L}])/u.exec(text);
+    const jacket = /^bìa (cứng|mềm)(?:,?\s*(?:có\s+)?(?:bìa\s+)?áo|(?![\p{L}]).*,\s*(?:có|kèm)\s+(?:bìa\s+)?áo)(?![\p{L}])/u.exec(text);
+    const wanted = jacket ? `bìa ${jacket[1]} áo ôm`
+        : boxed ? `boxset, bìa ${boxed[1]}` : text.replace(/[,.]\s*(?:ruột in|in (?:màu|hai màu|2 màu|bốn màu|4 màu))(?![\p{L}]).*$/u, '');
     const hit = labels.find((label) => label.toLocaleLowerCase('vi') === wanted);
     return hit ? [hit] : [];
 }
@@ -107,10 +131,16 @@ function byBinding(text, binding) {
     return parts.find((part) => part.toLocaleLowerCase('vi').includes(binding)) || text;
 }
 function publisherFrom(specs) {
-    const raw = specs.publisher || (/(NXB|Nhà xuất bản)\s+(.+?)\s+(liên kết|ấn hành|phát hành|xuất bản)/i.exec(specs.imprint || '') || [])[2];
+    const raw = specs.publisher || (/(NXB|Nhà xuất bản)\s+(.+?)\s*(liên kết|ấn hành|phát hành|xuất bản)/i.exec(specs.imprint || '') || [])[2];
     if (!raw) return '';
     const name = raw.replace(/^(NXB|Nhà xuất bản)\s+/i, '').trim();
     return 'NXB ' + name.split(/\s+/).map((w) => w[0].toLocaleUpperCase('vi') + w.slice(1)).join(' ');
+}
+// Bộ nhiều tập liệt kê ISBN từng tập: không ghi vào trường isbn của edition.
+function singleIsbn(text) {
+    const value = String(text || '').trim();
+    if (!value || /tập/i.test(value.normalize('NFC')) || (value.match(/97[89][- ]?\d/g) || []).length > 1) return null;
+    return value;
 }
 function vnDate(iso) {
     if (!iso) return null;
@@ -124,8 +154,12 @@ function buildEditionId(bookId, edition) {
     return slug([bookId, year, issuers, format, edition.cover_price || ''].filter(Boolean).join(' '));
 }
 function cleanTitle(title) {
-    return String(title || '').replace(/\[.*?\]|\(.*?\)/g, ' ').replace(/\s+-\s+\d+\s*$/, '').replace(/^văn mới\s*-\s*/i, '')
-        .replace(/\s+-\s+.*$/, '').replace(/\s+/g, ' ').trim();
+    // Khoảng năm trong tựa ("Văn mới 2009 - 2010") không phải hậu tố giá/phụ đề: giữ lại.
+    return String(title || '').normalize('NFC').replace(/\[.*?\]|\(.*?\)/g, ' ')
+        .replace(/\b((?:19|20)\d{2})\s+-\s+(?=(?:19|20)\d{2}\b)/g, '$1\u0000')
+        .replace(/\s+-\s+\d+\s*$/, '').replace(/^văn mới\s*-\s*/i, '')
+        .replace(/^\s*sách trinh thám cổ điển\s*:\s*/i, '')
+        .replace(/\s+-\s+.*$/, '').replace(/\u0000/g, ' - ').replace(/\s+/g, ' ').trim();
 }
 
 // ---------- checklist ↔ queue ----------
@@ -239,7 +273,10 @@ function upsertCleanRow(file, book, edition, { memo, previousPrice } = {}) {
             'Giá': edition.cover_price || '-', 'Hình': (edition.gellery_imgs || []).length ? '' : '-' };
         const prices = new Set([edition.cover_price, previousPrice].filter(Boolean));
         const sameBook = rows.filter((r) => r['Sách'].includes(`(${link})`));
-        row = sameBook.find((r) => prices.has(r['Giá'])) || (sameBook.length === 1 && book.editions.length === 1 ? sameBook[0] : null);
+        // Dòng khớp giá nhưng mang đúng ngày của một edition khác cùng giá là dòng của edition đó, không ghi đè.
+        const others = book.editions.filter((e) => e.id !== edition.id && prices.has(e.cover_price)).map(releaseText);
+        const own = (r) => r['Phát hành'] === releaseText(edition) || !others.includes(r['Phát hành']);
+        row = sameBook.find((r) => prices.has(r['Giá']) && own(r)) || (sameBook.length === 1 && book.editions.length === 1 ? sameBook[0] : null);
         inserted = !row;
         if (!row) { row = Object.fromEntries(header.map((h) => [h, ''])); rows.push(row); }
         Object.assign(row, Object.fromEntries(Object.entries(values).filter(([k]) => header.includes(k))));
@@ -282,16 +319,17 @@ async function fetchWeb(item) {
         specs,
         ...(listed && listed !== formatPrice(coverVnd) ? { price_needs_review: { specs: formatPrice(coverVnd), listed } } : {}),
         edition: {
-            authors: names(specs.authors),
-            translators: names(specs.translators),
-            illustrators: names(specs.illustrators),
+            authors: names(specs.authors).map(spaceSurname),
+            translators: names(specs.translators).map(spaceInitials),
+            illustrators: names(specs.illustrators).map(spaceInitials),
+            proofreaders: names(specs.proofreaders).map(spaceInitials),
             publisher: publisherFrom(specs),
             issuers: /đông a/i.test(`${product.vendor} ${specs.imprint || ''}`) ? ['Đông A'] : [],
             format: matchFormat(specs.format, labels),
             format_raw: specs.format || '',
             cover_price: formatPrice(coverVnd),
-            isbn: specs.isbn || null,
-            page_count: intOf(specs.pages),
+            isbn: singleIsbn(specs.isbn),
+            page_count: pageCount(specs.pages),
             size_cm: normalizeSize(specs.size),
             weight_g: weightText ? intOf(weightText) * (/kg/i.test(weightText) ? 1000 : 1) : null,
             // Theo yêu cầu người dùng: published_at (giờ VN) → pub_date; bản đặt trước không lấy ngày.
@@ -317,6 +355,11 @@ function priceKey(text) {
 function applyPubDate(web, input) {
     if (input === undefined) return web;
     const text = String(input).trim();
+    // "none": không ghi ngày (hồ sơ cũ giữ nguyên); "YYYY": chỉ ghi năm có nguồn.
+    if (text === 'none' || /^(19|20)\d{2}$/.test(text)) {
+        const pub_year = text === 'none' ? null : Number(text);
+        return { ...web, edition: { ...web.edition, pub_date: null, ...(pub_year ? { pub_year } : {}) }, pub_date_source: 'người dùng chỉ định' };
+    }
     const date = /^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2}\/\d{4})$/.test(text) && publication.normalizePubDate(text);
     if (!date) throw new Error(`--pub-date cần ngày đầy đủ DD/MM/YYYY hoặc YYYY-MM-DD, nhận "${input}".`);
     if (web.edition.is_upcoming) throw new Error('Web đang ghi ĐẶT TRƯỚC; không đặt --pub-date cho bản chưa phát hành.');
@@ -329,7 +372,9 @@ function loadBooks() {
     return fs.readdirSync(dir).filter((n) => n.endsWith('.json')).map((n) => read(path.join(dir, n)));
 }
 function matchLocal(item, web, books = loadBooks()) {
-    const titles = new Set([web.title, item.title, cleanTitle(web.title), cleanTitle(item.title)].map(slug).filter(Boolean));
+    // Tựa web có thể kèm tiền tố tủ sách/NXB ("The Usbone - Bách khoa ..."): thử từng đoạn, vẫn cần khớp tác giả.
+    const segments = [web.title, item.title].flatMap((t) => String(t || '').replace(/\[.*?\]|\(.*?\)/g, ' ').split(/\s+[-–]\s+/));
+    const titles = new Set([web.title, item.title, cleanTitle(web.title), cleanTitle(item.title), ...segments].map(slug).filter(Boolean));
     const authors = new Set(web.edition.authors.map(slug));
     const candidates = books.map((book) => {
         const bookTitles = [book.title, book.title_original, ...(book.editions || []).map((e) => e.title)].map(slug).filter(Boolean);
@@ -357,7 +402,7 @@ function matchLocal(item, web, books = loadBooks()) {
         book, edition
     };
 }
-const EDITION_FIELDS = ['translators', 'illustrators', 'publisher', 'issuers', 'format', 'cover_price', 'isbn', 'page_count', 'size_cm', 'weight_g', 'pub_date', 'is_upcoming'];
+const EDITION_FIELDS = ['translators', 'illustrators', 'proofreaders', 'publisher', 'issuers', 'format', 'cover_price', 'isbn', 'page_count', 'size_cm', 'weight_g', 'pub_date', 'is_upcoming'];
 function compare(web, match) {
     const show = (v) => (Array.isArray(v) ? v.join('; ') : v ?? '∅');
     const line = (a, b, same) => (b === undefined || !match.book ? `web: ${show(a)}`
@@ -450,10 +495,12 @@ function candidateUpdate(book, editionId, web, take = []) {
     return { book: next, editionId: newId, changed, conflicts, idMap };
 }
 async function downloadImage(url, handle) {
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (book-queue)' }, signal: AbortSignal.timeout(30000) });
-    if (!res.ok) throw new Error(`${res.status} ${url}`);
     const ext = (/\.(jpe?g|png|webp)(?:$|\?)/i.exec(url) || [, 'jpg'])[1].toLowerCase();
     const file = path.join(RAW, `${handle}-web.${ext}`);
+    // Prepare lại cùng tựa: giữ ảnh đã tải. CDN có thể trả bytes khác, làm source-inventory lệch với bản đã xem.
+    if (fs.existsSync(file)) return path.relative(ROOT, file);
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (book-queue)' }, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error(`${res.status} ${url}`);
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     return path.relative(ROOT, file);
 }
@@ -496,6 +543,9 @@ async function prepare(list, key, { image = false, pubDate, editionId, addTo, ta
             { ...book.editions[0], ...Object.fromEntries(Object.entries(edition).filter(([k]) => k !== 'authors')) });
         if (match.action === 'add-edition') {
             write(path.join(RAW, 'baseline-book.json'), match.book);
+            // Cần scope.baseline để cleanup giữ nguyên giá/URL cũ không thuộc phạm vi lượt này.
+            const evidence = read(path.join(RAW, 'evidence.json'));
+            write(path.join(RAW, 'evidence.json'), { ...evidence, scope: { baseline: 'data/_raw/baseline-book.json' } });
             report.note = 'Sách đã có, chưa có edition khớp: thêm edition vào baseline theo book-intake (giữ Book ID).';
         } else {
             report.todo = ['id (tác giả + tựa gốc)', 'title_original'];
@@ -549,6 +599,12 @@ function done(list, key, { memo } = {}) {
         clean_row: clean, raw_row_removed: rawRemoved, remaining: queue.items.length, counts: counts(queue.items) };
 }
 
+function linkItem(list, key, ids) {
+    const { p, queue } = loadQueue(list);
+    Object.assign(findItem(queue, key), pick(ids, ['book_id', 'edition_id']));
+    write(p.json, queue);
+}
+
 async function main(args) {
     const [command, ...rest] = args;
     const opt = (name) => { const i = rest.indexOf(name); return i < 0 ? undefined : rest[i + 1]; };
@@ -591,12 +647,7 @@ async function main(args) {
     if (command === 'compare') return compareSaved();
     if (command === 'sort') return rewriteCleanTable(listPaths(list).clean);
     if (command === 'done') {
-        if (opt('--book') || opt('--edition')) {
-            const { p, queue } = loadQueue(list);
-            const item = findItem(queue, key);
-            Object.assign(item, pick({ book_id: opt('--book'), edition_id: opt('--edition') }, ['book_id', 'edition_id']));
-            write(p.json, queue);
-        }
+        if (opt('--book') || opt('--edition')) linkItem(list, key, { book_id: opt('--book'), edition_id: opt('--edition') });
         return done(list, key, { memo: opt('--memo') });
     }
     if (command === 'mark') {
@@ -614,4 +665,4 @@ if (require.main === module) {
     main(process.argv.slice(2)).then((r) => console.log(JSON.stringify(r, null, 2)))
         .catch((error) => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { vnd, detailIssues, selectItems, upsertCleanRow, compareRelease, releaseText, decodeEntities, htmlLines, parseSpecs, formatPrice, normalizeSize, publisherFrom, vnDate, parseChecklist, cleanTitle, buildEditionId, candidateUpdate, matchFormat, names, applyPubDate, matchLocal, bindingOf, byBinding, forceAdd };
+module.exports = { singleIsbn, spaceInitials, spaceSurname, pageCount, vnd, detailIssues, selectItems, upsertCleanRow, compareRelease, releaseText, decodeEntities, htmlLines, parseSpecs, formatPrice, normalizeSize, publisherFrom, vnDate, parseChecklist, cleanTitle, buildEditionId, candidateUpdate, matchFormat, names, applyPubDate, matchLocal, bindingOf, byBinding, forceAdd, loadQueue, findItem, linkItem, compareSaved, done };

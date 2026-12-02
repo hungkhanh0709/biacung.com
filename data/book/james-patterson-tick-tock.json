@@ -1,0 +1,42 @@
+{
+  "id": "james-patterson-tick-tock",
+  "title": "Tick Tock",
+  "title_original": "Tick Tock",
+  "authors": [
+    "James Patterson",
+    "Michael Ledwidge"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "james-patterson-tick-tock-2018-dong-a-bia-mem-100k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đặng Kim Trâm"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 428,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/james-patterson-tick-tock/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

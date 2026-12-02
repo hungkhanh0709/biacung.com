@@ -9,11 +9,12 @@
   "series": [],
   "editions": [
     {
-      "id": "ton-tu-ton-tu-binh-phap-2026-dong-a-bia-cung-250k",
+      "id": "ton-tu-ton-tu-binh-phap-2017-dong-a-bia-cung-ao-om-160k",
       "isbn": null,
       "series_ids": [],
       "caption": "",
-      "pub_year": 2026,
+      "pub_year": 2017,
+      "pub_date": "2017-11-04",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -24,15 +25,15 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
-      "cover_price": "250k",
+      "cover_price": "160k",
       "print_run": null,
       "page_count": 130,
       "copy_numbering": null,
-      "size_cm": "25.5 x 21 x 0.8",
-      "weight_g": 600,
-      "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/u/n/untitled-2_1_41.jpg",
+      "size_cm": "21 x 25.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/ton-tu-ton-tu-binh-phap/dong-a-2017-bia-cung-ao-om-cover.jpg",
       "gellery_imgs": [],
       "detail": ""
     }

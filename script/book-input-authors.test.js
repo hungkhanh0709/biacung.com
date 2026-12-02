@@ -49,3 +49,19 @@ test('DK keeps its acronym casing; other names are still title-cased', () => {
     assert.equal(context.normalizeAuthorDisplayName('dk (biên soạn)'), 'DK (biên soạn)');
     assert.equal(context.normalizeAuthorDisplayName('DKNY SMITH'), 'Dkny Smith');
 });
+
+test('inner capitals are kept while ordinary names are still normalized', () => {
+    for (const name of ['MinaLima', 'Cormac McCarthy', 'John MacDonald']) {
+        assert.equal(context.normalizeAuthorDisplayName(name), name);
+    }
+    assert.equal(context.normalizeAuthorDisplayName('NGUYỄN du'), 'Nguyễn Du');
+    assert.equal(context.slugify('MinaLima'), 'minalima');
+});
+
+test('initials keep every letter capitalized without changing the author id', () => {
+    for (const name of ['J.K. Rowling', 'J.R.R. Tolkien', 'George R.R Martin', 'A. B. Frost', 'J.M.G. Le Clézio']) {
+        assert.equal(context.normalizeAuthorDisplayName(name), name);
+    }
+    assert.equal(context.normalizeAuthorDisplayName('J.k. Rowling'), 'J.K. Rowling');
+    assert.equal(context.slugify('J.K. Rowling'), 'jk-rowling');
+});

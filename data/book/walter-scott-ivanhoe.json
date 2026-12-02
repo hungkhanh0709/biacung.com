@@ -1,0 +1,45 @@
+{
+  "id": "walter-scott-ivanhoe",
+  "title": "Ivanhoe",
+  "title_original": "Ivanhoe",
+  "authors": [
+    "Walter Scott"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "walter-scott-ivanhoe-2018-dong-a-bia-mem-120k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Trần Kiêm"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "120k",
+      "print_run": null,
+      "page_count": 584,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/walter-scott-ivanhoe/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

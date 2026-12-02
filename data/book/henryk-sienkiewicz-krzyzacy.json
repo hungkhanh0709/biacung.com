@@ -1,0 +1,41 @@
+{
+  "id": "henryk-sienkiewicz-krzyzacy",
+  "title": "Hiệp sĩ Thánh chiến",
+  "title_original": "Krzyżacy",
+  "authors": [
+    "Henryk Sienkiewicz"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "henryk-sienkiewicz-krzyzacy-2022-dong-a-boxset-bia-mem-450k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-09-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Hữu Dũng"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "450k",
+      "print_run": null,
+      "page_count": 1244,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 1500,
+      "thumbnail": "/assets/img/books/henryk-sienkiewicz-krzyzacy/dong-a-2022-boxset-bia-mem-2-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 2 tập, đựng trong hộp.\n- Tập 1: 624 trang; tập 2: 620 trang."
+    }
+  ]
+}

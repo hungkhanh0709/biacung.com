@@ -1,4 +1,4 @@
-// Chrome MCP evaluate_script (sourcePath): bấm nút "Lưu tất cả" của form và chờ trạng thái.
+// Chạy trong trang /book-input.html (script/book-queue-browser.js): bấm nút "Lưu tất cả" của form và chờ trạng thái.
 async () => {
   const status = () => document.getElementById('form-status')?.textContent || '';
   const before = status();

@@ -1,0 +1,39 @@
+{
+  "id": "mario-puzo-boxset-5-tieu-thuyet",
+  "title": "Boxset 5 tiểu thuyết của Mario Puzo",
+  "title_original": "",
+  "authors": [
+    "Mario Puzo"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "mario-puzo-boxset-5-tieu-thuyet-2022-dong-a-boxset-bia-mem-665k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-06-07",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "665k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 3000,
+      "thumbnail": "/assets/img/books/mario-puzo-boxset-5-tieu-thuyet/dong-a-boxset-bia-mem-5-tieu-thuyet.jpg",
+      "gellery_imgs": [],
+      "detail": "- Gồm 5 tiểu thuyết: Bố Già, Đất máu Sicily, Ông trùm cuối cùng, Luật im lặng, Cha con Giáo hoàng."
+    }
+  ]
+}

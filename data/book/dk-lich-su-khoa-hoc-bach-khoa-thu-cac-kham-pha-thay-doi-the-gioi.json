@@ -1,0 +1,44 @@
+{
+  "id": "dk-lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi",
+  "title": "Lịch Sử Khoa Học - Bách Khoa Thư Các Khám Phá Thay Đổi Thế Giới",
+  "title_original": "Science Year by Year",
+  "authors": [
+    "DK"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "dk-lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi-2022-dong-a-bia-cung-ao-om-620k",
+      "isbn": "978-604-356-873-8",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-09-13",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Quí Hiển",
+        "Hoàng Bích Thu"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Lê Ngọc Tân"
+      ],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "620k",
+      "print_run": null,
+      "page_count": 400,
+      "copy_numbering": null,
+      "size_cm": "30 x 25",
+      "weight_g": 2200,
+      "thumbnail": "/assets/img/books/dk-lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi/dong-a-2022-bia-cung-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Dòng thời gian trực quan về các phát kiến và phát minh khoa học.\n- In màu toàn bộ."
+    }
+  ]
+}

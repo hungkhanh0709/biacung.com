@@ -7,7 +7,8 @@
   ],
   "awards": [],
   "series": [
-    "Sách Decor Đông A"
+    "Sách Decor Đông A",
+    "Đông A Classic"
   ],
   "editions": [
     {
@@ -82,6 +83,37 @@
         "/assets/img/books/fyodor-dostoevsky-anh-em-nha-karamazov/dong-a-s100-rebound-spine-detail.jpg"
       ],
       "detail": "- Ấn bản đầu tiên của S100 New Collection, phát hành tháng 7/2019; 100 bản đánh số ĐA01–ĐA100, giá phát hành 1.200.000đ/cuốn.\n- Bìa PU làm thủ công bởi nghệ nhân Nguyễn Đức Khuynh và cộng sự; ruột in 2 màu trên giấy 100 gsm, có dấu đỏ xác nhận của Đông A và nghệ nhân.\n- 11/2023 Đông A thông báo bảo dưỡng, dự kiến trả sách 03/2024. \n- Thay bìa bonded leather nhập từ Mỹ miễn phí; da bò 1tr; da dê Pháp 2tr; da dê Anh 5tr. Hộp slipcase: 600k."
+    },
+    {
+      "id": "fyodor-dostoevsky-anh-em-nha-karamazov-2019-dong-a-bia-cung-350k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-06-11",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phạm Mạnh Hùng"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "350k",
+      "print_run": null,
+      "page_count": 992,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/fyodor-dostoevsky-anh-em-nha-karamazov/dong-a-classic-2019-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }

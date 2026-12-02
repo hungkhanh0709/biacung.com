@@ -1,0 +1,41 @@
+{
+  "id": "hg-wells-the-island-of-doctor-moreau",
+  "title": "Hòn đảo của tiến sĩ Moreau",
+  "title_original": "The Island of Doctor Moreau",
+  "authors": [
+    "H.G. Wells"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "hg-wells-the-island-of-doctor-moreau-2018-dong-a-bia-mem-60k",
+      "isbn": "978-604-969-561-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Thành Nhân"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "60k",
+      "print_run": null,
+      "page_count": 208,
+      "copy_numbering": null,
+      "size_cm": "14.5 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hg-wells-the-island-of-doctor-moreau/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

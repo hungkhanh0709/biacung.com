@@ -1,0 +1,43 @@
+{
+  "id": "charles-perrault-histoires-ou-contes-du-temps-passe",
+  "title": "Truyện trẻ con",
+  "title_original": "Histoires ou contes du temps passé",
+  "authors": [
+    "Charles Perrault"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "charles-perrault-histoires-ou-contes-du-temps-passe-2019-dong-a-bia-cung-180k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-12-19",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Văn Vĩnh"
+      ],
+      "illustrators": [
+        "Élodie Nouhen"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "180k",
+      "print_run": null,
+      "page_count": 156,
+      "copy_numbering": null,
+      "size_cm": "24 x 29",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/charles-perrault-histoires-ou-contes-du-temps-passe/dong-a-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

@@ -128,6 +128,38 @@
       "detail": "- 500 bản giới hạn, đánh số từ CB 001 đến CB 500 phát hành tới bạn đọc; mỗi bản phát hành là duy nhất.\n- Bìa bọc da microfiber; hoa văn dập chìm, tên sách và một số họa tiết ép nhũ ba màu xanh, trắng và vàng.\n- Sách dày 360 trang, khổ 16 x 24 cm; ruột in bốn màu trên giấy Ford 150 gsm.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ của Đông A và có Ex-Libris (dấu sở hữu sách).\n- Hộp carton, hoa văn trang trí in thủy ấn."
     },
     {
+      "id": "gavriil-troyepolsky-con-bim-trang-tai-den-2022-dong-a-bia-cung-ao-om-320k",
+      "isbn": "978-604-347-865-5",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-07-21",
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Trần Thư",
+        "Tuân Nguyễn"
+      ],
+      "illustrators": [
+        "Đức Lâm"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "320k",
+      "print_run": null,
+      "page_count": 360,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 600,
+      "thumbnail": "/assets/img/books/gavriil-troyepolsky-con-bim-trang-tai-den/dong-a-2022-bia-cung-ao-om.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản mới, tặng kèm 2 postcard."
+    },
+    {
       "id": "gavriil-troyepolsky-con-bim-trang-tai-den-2020-dong-a-bia-mem-100k",
       "isbn": "978-604-477-507-4",
       "series_ids": [

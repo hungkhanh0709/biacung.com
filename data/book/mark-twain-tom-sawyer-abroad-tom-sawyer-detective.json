@@ -1,0 +1,48 @@
+{
+  "id": "mark-twain-tom-sawyer-abroad-tom-sawyer-detective",
+  "title": "Tom Sawyer trên khinh khí cầu & Tom Sawyer làm thám tử",
+  "title_original": "Tom Sawyer Abroad & Tom Sawyer, Detective",
+  "authors": [
+    "Mark Twain"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "mark-twain-tom-sawyer-abroad-tom-sawyer-detective-2018-dong-a-bia-mem-70k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đăng Thư"
+      ],
+      "illustrators": [
+        "Daniel Beard",
+        "A. B. Frost"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "70k",
+      "print_run": null,
+      "page_count": 240,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mark-twain-tom-sawyer-abroad-tom-sawyer-detective/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

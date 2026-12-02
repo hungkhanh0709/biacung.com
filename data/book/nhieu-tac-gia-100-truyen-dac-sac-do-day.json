@@ -1,0 +1,47 @@
+{
+  "id": "nhieu-tac-gia-100-truyen-dac-sac-do-day",
+  "title": "100 Truyện Đặc Sắc Đó Đây",
+  "title_original": "",
+  "authors": [
+    "Nhiều Tác Giả"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "nhieu-tac-gia-100-truyen-dac-sac-do-day-2026-dong-a-bia-mem-220k",
+      "isbn": "978-632-624-651-3",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-04-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Mai Văn Thành",
+        "Ngọc Thùy",
+        "Thanh Loan"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "220k",
+      "print_run": null,
+      "page_count": 648,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 800,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-100-truyen-dac-sac-do-day/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Tuyển tập truyện kể đặc sắc từ nhiều xứ sở."
+    }
+  ]
+}

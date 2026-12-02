@@ -1,0 +1,43 @@
+{
+  "id": "bo-tung-linh-liao-zhai-zhi-yi",
+  "title": "Liêu Trai Chí Dị",
+  "title_original": "聊齋志異",
+  "authors": [
+    "Bồ Tùng Linh"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "bo-tung-linh-liao-zhai-zhi-yi-2019-dong-a-boxset-bia-mem-720k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-08-30",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đàm Quang Hưng"
+      ],
+      "illustrators": [
+        "Thái Thúc Minh"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "720k",
+      "print_run": null,
+      "page_count": 2886,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/bo-tung-linh-liao-zhai-zhi-yi/dong-a-boxset-bia-mem-5-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 5 tập.\n- Giá bìa không gồm hộp."
+    }
+  ]
+}

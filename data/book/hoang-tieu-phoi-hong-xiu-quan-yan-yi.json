@@ -46,6 +46,35 @@
         "/assets/img/books/hoang-tieu-phoi-hong-xiu-quan-yan-yi/dong-a-s365-bia-sau.jpg"
       ],
       "detail": "- 365 bản giới hạn, đánh số từ TBTQ 001 đến TBTQ 365.\n- Bìa bọc da nhân tạo bonded leather nhập khẩu từ Mỹ, có gốc da thật và lớp sơn phủ gốc nước.\n- Ruột in trên giấy GI76-BB định lượng 100 gsm bằng công nghệ mực vi sinh.\n- Mạ cạnh sách bằng nhũ vàng, đóng dấu đỏ của Đông A, có Ex-Libris.\n- Hộp carton, hoa văn trang trí in thủy ấn."
+    },
+    {
+      "id": "hoang-tieu-phoi-hong-xiu-quan-yan-yi-2023-dong-a-bia-cung-ao-om-420k",
+      "isbn": "978-604-391-478-8",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-06-01",
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Châu Hải Đường"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "420k",
+      "print_run": null,
+      "page_count": 952,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/hoang-tieu-phoi-hong-xiu-quan-yan-yi/dong-a-bia-cung-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }

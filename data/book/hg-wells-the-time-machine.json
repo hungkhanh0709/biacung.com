@@ -1,0 +1,41 @@
+{
+  "id": "hg-wells-the-time-machine",
+  "title": "Cỗ máy thời gian",
+  "title_original": "The Time Machine",
+  "authors": [
+    "H.G. Wells"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "hg-wells-the-time-machine-2018-dong-a-bia-mem-60k",
+      "isbn": "978-604-969-559-9",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Thành Nhân"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "60k",
+      "print_run": null,
+      "page_count": 200,
+      "copy_numbering": null,
+      "size_cm": "14.5 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hg-wells-the-time-machine/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

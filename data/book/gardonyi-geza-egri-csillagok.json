@@ -7,6 +7,7 @@
   ],
   "awards": [],
   "series": [
+    "Đông A Classic",
     "Sách Decor Đông A"
   ],
   "editions": [
@@ -18,7 +19,7 @@
       ],
       "caption": "",
       "pub_year": 2024,
-      "publisher": "NXB Văn Học",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -50,7 +51,7 @@
       "caption": "S100",
       "pub_year": 2019,
       "pub_date": "2019-08-01",
-      "publisher": "NXB Văn Học",
+      "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
@@ -76,6 +77,37 @@
         "/assets/img/books/gardonyi-geza-egri-csillagok/dong-a-s100-ba-tua-nam-2019-gay-sach.jpg"
       ],
       "detail": "- Giới hạn 100 bản, mỗi cuốn được đánh số riêng.\n- Bìa đỏ bọc da PU, đóng thủ công bởi nghệ nhân Nguyễn Đức Khuynh và cộng sự.\n- Bìa trước dập hoa văn chìm, ép nhũ vàng hình khiên và kiếm.\n- Khổ 16 × 24 cm, ruột in hai màu trên giấy định lượng 100 gsm.\n- Có dấu và chữ ký của dịch giả Lê Xuân Giang và nghệ nhân đóng sách."
+    },
+    {
+      "id": "gardonyi-geza-egri-csillagok-2019-dong-a-bia-cung-260k",
+      "isbn": "978-604-88-7111-6",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-06-12",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Lê Xuân Giang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "260k",
+      "print_run": null,
+      "page_count": 700,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/gardonyi-geza-egri-csillagok/dong-a-2019-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }

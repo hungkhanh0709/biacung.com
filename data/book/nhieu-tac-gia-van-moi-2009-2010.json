@@ -1,0 +1,43 @@
+{
+  "id": "nhieu-tac-gia-van-moi-2009-2010",
+  "title": "Văn mới 2009 - 2010",
+  "title_original": "",
+  "authors": [
+    "Nhiều Tác Giả",
+    "Hồ Anh Thái (tuyển chọn)"
+  ],
+  "awards": [],
+  "series": [
+    "Văn Mới Đông A"
+  ],
+  "editions": [
+    {
+      "id": "nhieu-tac-gia-van-moi-2009-2010-2010-dong-a-bia-mem-68k",
+      "isbn": null,
+      "series_ids": [
+        "van-moi-dong-a"
+      ],
+      "caption": "",
+      "pub_year": 2010,
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "68k",
+      "print_run": null,
+      "page_count": 332,
+      "copy_numbering": null,
+      "size_cm": "13.5 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-van-moi-2009-2010/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Tuyển văn xuôi của tác giả mới và tác giả đang được mến mộ, do Hồ Anh Thái tuyển chọn."
+    }
+  ]
+}

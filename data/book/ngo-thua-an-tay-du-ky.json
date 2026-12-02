@@ -1,0 +1,43 @@
+{
+  "id": "ngo-thua-an-tay-du-ky",
+  "title": "Tây du ký",
+  "title_original": "西遊記",
+  "authors": [
+    "Ngô Thừa Ân"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "ngo-thua-an-tay-du-ky-2022-dong-a-boxset-bia-mem-650k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-12-06",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thụy Đình"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Chu Thiên"
+      ],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "650k",
+      "print_run": null,
+      "page_count": 1972,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 1500,
+      "thumbnail": "/assets/img/books/ngo-thua-an-tay-du-ky/dong-a-2022-boxset-bia-mem-3-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 3 tập, đựng trong hộp.\n- Tập 1: 652 trang; tập 2: 664 trang; tập 3: 656 trang.\n- Bổ sung gần 300 minh họa của họa sĩ khuyết danh thời nhà Thanh."
+    }
+  ]
+}

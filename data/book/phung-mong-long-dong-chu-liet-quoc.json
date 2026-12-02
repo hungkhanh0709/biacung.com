@@ -1,0 +1,74 @@
+{
+  "id": "phung-mong-long-dong-chu-liet-quoc",
+  "title": "Đông Chu Liệt Quốc",
+  "title_original": "東周列國志",
+  "authors": [
+    "Phùng Mộng Long"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "phung-mong-long-dong-chu-liet-quoc-2018-dong-a-boxset-bia-mem-600k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-18",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Đỗ Mục"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Châu Hải Đường"
+      ],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "600k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/phung-mong-long-dong-chu-liet-quoc/dong-a-boxset-bia-mem-6-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 6 tập, đựng trong hộp.\n- Sái Nguyên Phóng tu đính.\n- Bổ sung hơn 400 trang so với bản dịch cũ.\n- Kèm bản đồ thời Chiến Quốc."
+    },
+    {
+      "id": "phung-mong-long-dong-chu-liet-quoc-2018-dong-a-boxset-bia-cung-750k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-18",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Đỗ Mục"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Châu Hải Đường"
+      ],
+      "format": [
+        "Boxset, bìa cứng"
+      ],
+      "cover_price": "750k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/phung-mong-long-dong-chu-liet-quoc/dong-a-2018-boxset-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 3 tập, đựng trong hộp.\n- Sái Nguyên Phóng tu đính.\n- Bổ sung hơn 400 trang so với bản dịch cũ."
+    }
+  ]
+}

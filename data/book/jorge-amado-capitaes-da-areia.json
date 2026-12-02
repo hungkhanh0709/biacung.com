@@ -1,0 +1,41 @@
+{
+  "id": "jorge-amado-capitaes-da-areia",
+  "title": "Hảo hán nơi Trảng cát",
+  "title_original": "Capitães da Areia",
+  "authors": [
+    "Jorge Amado"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "jorge-amado-capitaes-da-areia-2018-dong-a-bia-mem-100k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Kim Đồng",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Hoàng Thái Anh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 342,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jorge-amado-capitaes-da-areia/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

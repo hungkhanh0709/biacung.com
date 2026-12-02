@@ -1,5 +1,5 @@
-// Chrome MCP evaluate_script (sourcePath) trên /detail?id=<bookId>: đối chiếu edition đang xem với data/_raw/book.json.
-// Dùng sau navigate tới detail; trả về dữ liệu gọn để ghi verification.json.
+// Chạy trong trang /detail?id=<bookId>&edition=<id> (script/book-queue-browser.js): đối chiếu edition đang xem với data/_raw/book.json.
+// Trả về dữ liệu gọn để ghi verification.json.
 async () => {
   const draft = await (await fetch('/data/_raw/book.json', { cache: 'no-store' })).json();
   const editionId = new URL(location.href).searchParams.get('edition');
@@ -10,7 +10,10 @@ async () => {
     edition.page_count && String(edition.page_count)].filter(Boolean);
   const missing = expect.filter((w) => !text.includes(w));
   const folder = `/assets/img/books/${draft.id}/`;
-  const images = [...main.querySelectorAll('img')].filter((i) => i.src.includes(folder));
+  const images = [...main.querySelectorAll('img')].filter((i) => i.src.includes(folder) || i.src === edition.thumbnail);
+  // Ảnh lazy ngoài khung nhìn chưa tải: ép tải và chờ tối đa 8 giây trước khi kết luận.
+  images.forEach((i) => { i.loading = 'eager'; });
+  await Promise.race([Promise.all(images.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 8000))]);
   const m = /Phát hành:\s*([^\s]+)/.exec(text);
   return {
     url: location.href, edition_id: editionId, missing, release_shown: m ? m[1] : null,

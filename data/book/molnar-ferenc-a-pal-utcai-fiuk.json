@@ -1,0 +1,47 @@
+{
+  "id": "molnar-ferenc-a-pal-utcai-fiuk",
+  "title": "Những Cậu Con Trai Phố Pál",
+  "title_original": "A Pál utcai fiúk",
+  "authors": [
+    "Molnár Ferenc"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "molnar-ferenc-a-pal-utcai-fiuk-2020-dong-a-bia-cung-ao-om-215k",
+      "isbn": "978-604-88-9978-3",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2020,
+      "pub_date": "2020-08-31",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Vũ Ngọc Cân"
+      ],
+      "illustrators": [
+        "Reich Károly"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "215k",
+      "print_run": null,
+      "page_count": 270,
+      "copy_numbering": null,
+      "size_cm": "15,5 x 24",
+      "weight_g": 500,
+      "thumbnail": "/assets/img/books/molnar-ferenc-a-pal-utcai-fiuk/dong-a-2020-bia-cung-ao-om.jpg",
+      "gellery_imgs": [],
+      "detail": "- Dịch giả Vũ Ngọc Cân, bút danh Vũ Thanh Xuân.\n- Minh họa của Reich Károly.\n- In màu toàn bộ."
+    }
+  ]
+}

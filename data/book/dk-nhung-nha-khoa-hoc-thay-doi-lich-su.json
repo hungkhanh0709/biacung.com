@@ -1,0 +1,41 @@
+{
+  "id": "dk-nhung-nha-khoa-hoc-thay-doi-lich-su",
+  "title": "Những Nhà Khoa Học Thay Đổi Lịch Sử",
+  "title_original": "Scientists Who Changed History",
+  "authors": [
+    "DK"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "dk-nhung-nha-khoa-hoc-thay-doi-lich-su-2021-dong-a-bia-cung-ao-om-390k",
+      "isbn": "978-604-304-811-7",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2021,
+      "pub_date": "2021-01-06",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "390k",
+      "print_run": null,
+      "page_count": 320,
+      "copy_numbering": null,
+      "size_cm": "19,3 x 23,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/dk-nhung-nha-khoa-hoc-thay-doi-lich-su/dong-a-2021-bia-cung-ao-om.jpg",
+      "gellery_imgs": [],
+      "detail": "- Cuộc đời và thành tựu của các nhà khoa học kiệt xuất.\n- In màu toàn bộ."
+    }
+  ]
+}

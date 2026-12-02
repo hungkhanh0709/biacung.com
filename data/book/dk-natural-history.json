@@ -1,0 +1,46 @@
+{
+  "id": "dk-natural-history",
+  "title": "Lịch sử tự nhiên - Bách khoa thư bằng hình về vạn vật trên trái đất",
+  "title_original": "Natural History",
+  "authors": [
+    "DK"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "dk-natural-history-2018-dong-a-bia-cung-690k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-11-06",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Vũ Văn Liên",
+        "Nguyễn Xuân Tâm"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Nguyễn Việt Long",
+        "Nguyễn Thế Cường",
+        "Nguyễn Quảng Trường"
+      ],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "690k",
+      "print_run": null,
+      "page_count": 648,
+      "copy_numbering": null,
+      "size_cm": "25 x 30",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/dk-natural-history/dong-a-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

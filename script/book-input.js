@@ -148,6 +148,14 @@ function toTitleCase(value) {
                     if (!segment || /[-']/.test(segment)) {
                         return segment;
                     }
+                    // Cụm chữ viết tắt (J.K., J.R.R., R.R) giữ hoa toàn bộ.
+                    if (/^(?:\p{L}\.)+\p{L}?$/u.test(segment)) {
+                        return segment.toUpperCase();
+                    }
+                    // Tên đã có chữ hoa giữa từ (MinaLima, McCarthy) giữ nguyên phần sau.
+                    if (/\p{Ll}\p{Lu}/u.test(segment)) {
+                        return segment.charAt(0).toUpperCase() + segment.slice(1);
+                    }
                     return segment.charAt(0).toUpperCase() + segment.slice(1).toLowerCase();
                 })
                 .join('');

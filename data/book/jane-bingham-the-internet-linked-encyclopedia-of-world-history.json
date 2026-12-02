@@ -12,7 +12,7 @@
   "editions": [
     {
       "id": "jane-bingham-the-internet-linked-encyclopedia-of-world-history-2022-dong-a-bia-cung-550k",
-      "isbn": null,
+      "isbn": "978-604-344-161-1",
       "series_ids": [],
       "caption": "",
       "pub_year": 2022,
@@ -26,14 +26,14 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "550k",
       "print_run": null,
       "page_count": 416,
       "copy_numbering": null,
-      "size_cm": "28.2 x 22.3 x 3",
-      "weight_g": 2055,
+      "size_cm": "21,5 x 27,5",
+      "weight_g": 2900,
       "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/8/9/8936203360936.jpg",
       "gellery_imgs": [],
       "detail": ""

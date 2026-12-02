@@ -1,0 +1,47 @@
+{
+  "id": "andre-gide-les-faux-monnayeurs",
+  "title": "Bọn làm bạc giả",
+  "title_original": "Les Faux-monnayeurs",
+  "authors": [
+    "André Gide"
+  ],
+  "awards": [
+    "Nobel Văn Chương"
+  ],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "andre-gide-les-faux-monnayeurs-2018-dong-a-bia-mem-100k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-20",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Bửu Ý"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 396,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/andre-gide-les-faux-monnayeurs/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

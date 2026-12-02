@@ -49,19 +49,21 @@
     },
     {
       "id": "dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do-2021-dong-a-bia-cung-ao-om-720k",
-      "isbn": null,
+      "isbn": "978-604-331-181-5",
       "caption": "",
       "pub_year": 2021,
+      "pub_date": "2021-10-01",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
       ],
       "translators": [
-        "Lê Thị Oanh",
-        "Hồ Anh Thái"
+        "Lê Thị Oanh"
       ],
       "illustrators": [],
-      "proofreaders": [],
+      "proofreaders": [
+        "Hồ Anh Thái"
+      ],
       "format": [
         "Bìa cứng áo ôm"
       ],
