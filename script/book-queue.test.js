@@ -142,3 +142,57 @@ test('thông số dạng gạch đầu dòng vẫn đọc được', () => {
     const specs = q.parseSpecs(['• Tác giả: DK', '- Người dịch: Nguyễn Minh', '• Số trang: 352']);
     assert.deepEqual([specs.authors, specs.translators, specs.pages], ['DK', 'Nguyễn Minh', '352']);
 });
+
+test('giá bìa chỉ lấy số tiền đầu tiên, không nối số tập phía sau', () => {
+    assert.equal(q.vnd('1.200.000đ/ trọn bộ 2 tập'), 1200000);
+    assert.equal(q.vnd('690.000 đ'), 690000);
+    assert.equal(q.vnd('150000'), 150000);
+    assert.equal(q.vnd(''), null);
+});
+
+test('báo edition có detail không phải danh sách phẳng', () => {
+    const book = { editions: [
+        { id: 'ok', detail: '- Một.\n\n- Hai.' }, { id: 'rong', detail: '' },
+        { id: 'cau-dan', detail: 'Có các điểm sau:\n- Một.' }, { id: 'thut-dong', detail: '- Hộp:\n - Cuốn một.' }
+    ] };
+    assert.deepEqual(q.detailIssues(book), ['cau-dan', 'thut-dong']);
+    assert.deepEqual(q.detailIssues(undefined), []);
+});
+
+test('tách "Minh họa:" gộp chung dòng tác giả', () => {
+    const specs = q.parseSpecs(['Tác giả: Johanna Spyri. Minh họa: Elena Selivanova']);
+    assert.deepEqual(q.names(specs.authors), ['Johanna Spyri']);
+    assert.deepEqual(q.names(specs.illustrators), ['Elena Selivanova']);
+});
+
+test('lấy giá và khối lượng đúng loại bìa của sản phẩm', () => {
+    const hard = q.bindingOf('Khát vọng sống (Bìa cứng)');
+    assert.equal(q.vnd(q.byBinding('195.000đ/bìa mềm, 268.000đ/bìa cứng', hard)), 268000);
+    assert.equal(q.vnd(q.byBinding('Bìa cứng: 260.000đ; Bìa mềm: 190.000đ', hard)), 260000);
+    assert.equal(q.byBinding('800gr/bìa mềm, 1000gr/bìa cứng', hard), '1000gr/bìa cứng');
+    assert.equal(q.byBinding('1,5 kg', hard), '1,5 kg');
+    assert.equal(q.byBinding('280.000đ', hard), '280.000đ');
+});
+
+test('"Bìa cứng, có áo" là Bìa cứng áo ôm và khớp hồ sơ ghi Bìa cứng', () => {
+    const labels = ['Bìa cứng', 'Bìa cứng áo ôm'];
+    assert.deepEqual(q.matchFormat('Bìa cứng, có áo. In màu toàn bộ', labels), ['Bìa cứng áo ôm']);
+    assert.deepEqual(q.matchFormat('Bìa cứng, có bìa áo in metalize', labels), ['Bìa cứng áo ôm']);
+    assert.deepEqual(q.matchFormat('Bìa cứng', labels), ['Bìa cứng']);
+    const book = { id: 'b', title: 'Tựa', authors: ['A'], editions: [{ id: 'cung', cover_price: '280k', issuers: ['Đông A'], format: ['Bìa cứng'] }] };
+    const web = { title: 'Tựa', edition: { authors: ['A'], issuers: ['Đông A'], format: ['Bìa cứng áo ôm'], cover_price: '280k', isbn: null } };
+    assert.equal(q.matchLocal({ title: 'Tựa' }, web, [book]).edition_id, 'cung');
+});
+
+test('--add ép thêm edition vào sách chỉ định', () => {
+    const books = [{ id: 'b', editions: [] }];
+    const forced = q.forceAdd({ action: 'update-edition', edition_id: 'x', candidates: [] }, 'b', books);
+    assert.equal(forced.action, 'add-edition');
+    assert.equal(forced.edition_id, null);
+    assert.equal(forced.book_id, 'b');
+    assert.throws(() => q.forceAdd({}, 'khong-co', books), /Không thấy sách/);
+});
+
+test('đọc nhãn "Hình thức bìa"', () => {
+    assert.equal(q.parseSpecs(['Hình thức bìa: Bìa cứng, có áo']).format, 'Bìa cứng, có áo');
+});

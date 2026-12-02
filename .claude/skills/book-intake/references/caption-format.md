@@ -58,7 +58,7 @@ Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 55
 | --- | ---: | --- |
 | Bìa cứng | 159 | — |
 | Bìa mềm | 154 | — |
-| Bìa cứng áo ôm | 33 | — |
+| Bìa cứng áo ôm | 33 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 3 | — |
 | Boxset | 2 | — |
 | Boxset, bìa cứng | 8 | — |

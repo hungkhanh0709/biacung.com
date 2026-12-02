@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
+    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-02 12:24"
+  },
+  {
     "detail": "data/book/gustave-flaubert-madame-bovary.json",
     "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
     "last_pub_year": 2026,
@@ -81,7 +88,7 @@
     "detail": "data/book/rabindranath-tagore-muoi-tap-tho.json",
     "search_text": "rabindranath tagore muoi tap tho nxb dong tay nxb van hoc bui xuan an ban gioi han bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-29 12:35",
+    "updated_at": "2026-12-01 17:39",
     "last_pub_date": "2026-11-29"
   },
   {
@@ -93,9 +100,9 @@
   },
   {
     "detail": "data/book/johanna-spyri-heidi.json",
-    "search_text": "johanna spyri heidi nxb van hoc nha nam dong a huyen vu thanh van elena selivanova dong a classic dong a classics bo tui dong a classic hoa van an ban gioi han bia cung bia mem",
+    "search_text": "johanna spyri heidi nxb van hoc nha nam dong a huyen vu thanh van elena selivanova dong a classic dong a classics bo tui dong a classic hoa van an ban gioi han bia cung bia mem bia cung ao om",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 16:46",
+    "updated_at": "2026-12-01 17:49",
     "last_pub_date": "2026-11-18"
   },
   {
@@ -145,7 +152,7 @@
     "search_text": "ly thuan bay bai giang hi khuc trung quoc nxb phu nu viet nam cam tu tai dinh bich thao nguyen thi ha thuy bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-11-09",
-    "updated_at": "2026-11-09"
+    "updated_at": "2026-12-01 17:38"
   },
   {
     "detail": "data/book/jeffrey-archer-kane-and-abel.json",
@@ -164,7 +171,7 @@
   {
     "detail": "data/book/lev-tolstoy-anna-karenina.json",
     "search_text": "lev tolstoy anna karenina nxb phu nu viet nam nxb hoi nha van nha nam le duc man duong tuong nhi ca bia ve tay boi chau chau book bia mem chauchaubook",
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-01 17:37",
     "last_pub_year": 2026,
     "last_pub_date": "2026-11-06"
   },
@@ -207,14 +214,14 @@
     "detail": "data/book/y-nhi-con-ngua-tren-bai-bien.json",
     "search_text": "y nhi con ngua tren bai bien nxb dan tri dong a van moi dong a bia mem",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-30 16:03",
+    "updated_at": "2026-12-01 17:40",
     "last_pub_date": "2026-10-13"
   },
   {
     "detail": "data/book/la-quan-trung-tam-quoc-dien-nghia.json",
     "search_text": "la quan trung tam quoc dien nghia nxb van hoc dong a phan ke binh bia cung ao om",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 15:35",
+    "updated_at": "2026-12-01 17:37",
     "last_pub_date": "2026-09-30"
   },
   {
@@ -236,7 +243,7 @@
     "search_text": "vuong hong sen hieu co dac san nxb tre boxset bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-09-04",
-    "updated_at": "2026-11-12"
+    "updated_at": "2026-12-01 17:40"
   },
   {
     "detail": "data/book/antoine-de-saint-exupery-le-petit-prince.json",
@@ -262,7 +269,7 @@
   {
     "detail": "data/book/mario-puzo-the-godfather.json",
     "search_text": "mario puzo the godfather bo gia bo gia ky niem 55 nam nxb dan tri nxb van hoc nxb hoi nha van dong a nguyen minh ngoc thu lang ngoc thu lan art werger 50 nam fahasa s500 an ban gioi han ban chu a an ban dat truoc s100 bia mem bia vai bia cung ao om bia cung bia da de anh bia da de phap bia buckram bia bonded leather bia da de bia da pu bia da bo y",
-    "updated_at": "2026-12-01 15:25",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_year": 2026,
     "last_pub_date": "2026-08-19"
   },
@@ -276,14 +283,14 @@
   {
     "detail": "data/book/nguyen-dinh-chieu-luc-van-tien.json",
     "search_text": "nguyen dinh chieu luc van tien nxb van hoc dong a nguyen thach giang nguyen cong hoan bia vai bia cung 50 nam fahasa an ban gioi han s500",
-    "updated_at": "2026-11-30 16:04",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
   {
     "detail": "data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json",
     "search_text": "nikolai alekseyevich ostrovsky how the steel was tempered thep da toi the day nxb van hoc dong a tri viet thep moi huy van 50 nam fahasa chauchaubook s500 an ban gioi han bia ve tay boi chau chau book bia vai bia cung bia mem",
-    "updated_at": "2026-12-01 15:52",
+    "updated_at": "2026-12-01 17:39",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
@@ -291,7 +298,7 @@
     "detail": "data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json",
     "search_text": "nhieu tac gia dai viet su ky toan thu nxb van hoc dong a ngo duc tho hoang van lau s895 ban chu a s100 bia da bo bia buckram bia da de phap bia da bo y boxset bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-28 14:06",
+    "updated_at": "2026-12-01 17:39",
     "last_pub_date": "2026-07-22"
   },
   {
@@ -318,7 +325,7 @@
   {
     "detail": "data/book/jk-rowling-harry-potter.json",
     "search_text": "jk rowling harry potter nxb tre ly lan 50 nam fahasa an ban gioi han boxset bia cung",
-    "updated_at": "2026-11-11",
+    "updated_at": "2026-12-01 17:37",
     "last_pub_year": 2026,
     "last_pub_date": "2026-06-20"
   },
@@ -360,7 +367,7 @@
   {
     "detail": "data/book/tran-tien-tran-tien-nguoi-hat-tho-minh-ca-khuc-nhung-cau-chuyen.json",
     "search_text": "tran tien ho anh thai bien soan tran tien nguoi hat tho minh ca khuc nhung cau chuyen nxb hoi nha van dong a s365 bia vai bia cung",
-    "updated_at": "2026-12-01 15:54",
+    "updated_at": "2026-12-01 17:40",
     "last_pub_year": 2026,
     "last_pub_date": "2026-04-20"
   },
@@ -394,10 +401,10 @@
   },
   {
     "detail": "data/book/robert-beer-the-encyclopedia-of-tibetan-symbols-and-motifs.json",
-    "search_text": "robert beer the encyclopedia of tibetan symbols and motifs bach khoa toan thu bieu tuong va hoa van mat tang nxb dan tri dong a jigme ban chu a s500 bia da de anh bia son mai bia buckram bia vai",
+    "search_text": "robert beer the encyclopedia of tibetan symbols and motifs bach khoa toan thu bieu tuong va hoa van mat tang nxb dan tri dong a jigme ban chu a s500 bia da de anh bia son mai bia buckram bia vai bia cung ao om",
     "last_pub_year": 2026,
     "last_pub_date": "2026-01-25",
-    "updated_at": "2026-11-15"
+    "updated_at": "2026-12-01 17:22"
   },
   {
     "detail": "data/book/emily-jane-bronte-wuthering-heights.json",
@@ -423,7 +430,7 @@
     "detail": "data/book/nhieu-tac-gia-boxset-bo-sach-dau-an-10-nam-omega.json",
     "search_text": "nhieu tac gia boxset bo sach dau an 10 nam omega nxb the gioi tri thuc van hoc dan tri omega plus nhieu nguoi dich dau an 10 nam omega 50 nam fahasa an ban gioi han",
     "last_pub_year": 2026,
-    "updated_at": "2026-10-30"
+    "updated_at": "2026-12-01 17:39"
   },
   {
     "detail": "data/book/khai-hung-doi-mua-gio.json",
@@ -440,7 +447,7 @@
   {
     "detail": "data/book/thach-lam-ha-noi-bam-sau-pho-phuong.json",
     "search_text": "thach lam ha noi bam sau pho phuong nxb ha noi nxb hoi nha van nha nam viet nam danh tac nha nam viet nam danh tac artbook nha nam an ban gioi han bia cung bia cung ao om",
-    "updated_at": "2026-10-28",
+    "updated_at": "2026-12-01 17:39",
     "last_pub_year": 2026
   },
   {
@@ -452,7 +459,7 @@
   {
     "detail": "data/book/hector-malot-sans-famille.json",
     "search_text": "hector malot sans famille khong gia dinh nxb van hoc huy hoang dong a nhu phong huynh ly dong a classic hoa van dong a classics bo tui chauchaubook bia ve tay boi chau chau book bia mem",
-    "updated_at": "2026-12-01 16:46",
+    "updated_at": "2026-12-01 17:36",
     "last_pub_year": 2026
   },
   {
@@ -471,7 +478,7 @@
     "detail": "data/book/rf-kuang-babel.json",
     "search_text": "r.f. kuang babel babel hay su can thiet cua bao luc nxb lao dong rainbow lam vu chauchaubook bia ve tay boi chau chau book",
     "last_pub_year": 2026,
-    "updated_at": "2026-09-15"
+    "updated_at": "2026-12-01 17:39"
   },
   {
     "detail": "data/book/kawabata-yasunari-co-do.json",
@@ -543,7 +550,7 @@
     "detail": "data/book/thomas-harris-hannibal.json",
     "search_text": "thomas harris hannibal nxb hoi nha van nha nam thu le chauchaubook bia ve tay boi chau chau book",
     "last_pub_year": 2026,
-    "updated_at": "2026-09-12"
+    "updated_at": "2026-12-01 17:39"
   },
   {
     "detail": "data/book/yukio-mishima-chieu-hom-lai-dat.json",
@@ -555,7 +562,7 @@
     "detail": "data/book/keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya.json",
     "search_text": "keigo higashino dieu ky dieu cua tiem tap hoa namiya nxb hoi nha van nha nam phuong nam chauchaubook bia ve tay boi chau chau book",
     "last_pub_year": 2026,
-    "updated_at": "2026-09-06"
+    "updated_at": "2026-12-01 17:37"
   },
   {
     "detail": "data/book/chu-lai-mua-do.json",
@@ -567,37 +574,37 @@
     "detail": "data/book/fredrik-backman-en-man-som-heter-ove.json",
     "search_text": "nguoi dan ong mang ten ove en man som heter ove fredrik backman nxb tre hoang anh bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:36"
   },
   {
     "detail": "data/book/harper-lee-to-kill-a-mockingbird.json",
     "search_text": "giet con chim nhai to kill a mockingbird harper lee nxb hoi nha van nha nam huynh kim oanh pham viem phuong bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:36"
   },
   {
     "detail": "data/book/j-d-salinger-the-catcher-in-the-rye.json",
     "search_text": "bat tre dong xanh the catcher in the rye j d salinger nxb hoi nha van nha nam phung khanh bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:36"
   },
   {
     "detail": "data/book/jk-rowling-harry-potter-and-the-goblet-of-fire.json",
     "search_text": "harry potter va chiec coc lua harry potter and the goblet of fire jk rowling nxb tre ly lan bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:37"
   },
   {
     "detail": "data/book/jk-rowling-harry-potter-and-the-prisoner-of-azkaban.json",
     "search_text": "harry potter va ten tu nhan nguc azkaban harry potter and the prisoner of azkaban jk rowling nxb tre ly lan bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:37"
   },
   {
     "detail": "data/book/shinkai-makoto-khu-vuon-ngon-tu.json",
     "search_text": "khu vuon ngon tu shinkai makoto nxb hong duc ipm bia ve tay boi chau chau book chauchaubook",
     "last_pub_year": 2026,
-    "updated_at": "2026-08-25"
+    "updated_at": "2026-12-01 17:39"
   },
   {
     "detail": "data/book/knut-hamsun-sult.json",
@@ -668,13 +675,13 @@
   {
     "detail": "data/book/fyodor-dostoevsky-dem-trang.json",
     "search_text": "dem trang fyodor dostoevsky nxb ha noi dong tay doan tu huyen h999 bia cung",
-    "updated_at": "2026-11-26 12:48",
+    "updated_at": "2026-12-01 17:36",
     "last_pub_year": 2026
   },
   {
     "detail": "data/book/marai-sandor-a-gyertyak-csonkig-egnek.json",
     "search_text": "nhung ngon nen chay tan a gyertyak csonkig egnek marai sandor nxb ha noi dong tay giap van chung h365 bia cung ao om",
-    "updated_at": "2026-11-26 12:48",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_year": 2026
   },
   {
@@ -832,7 +839,7 @@
   {
     "detail": "data/book/dong-a-ho-chi-minh-tieu-su-bang-hinh.json",
     "search_text": "dong a bien soan ho chi minh tieu su bang hinh nxb dai hoc su pham dong a s100 s500 bia da bo y bia da de phap bia vai bia cung ao om",
-    "updated_at": "2026-12-01 15:56",
+    "updated_at": "2026-12-01 17:36",
     "last_pub_year": 2025,
     "last_pub_date": "2025-12-01"
   },
@@ -845,8 +852,8 @@
   },
   {
     "detail": "data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json",
-    "search_text": "nguyen dong chi kho tang truyen co tich viet nam nxb hoi nha van dong a pham ngoc tuan pham ngoc tan s100 s365 bia da de phap bia da bo y bia bonded leather bia cung",
-    "updated_at": "2026-11-28 09:48",
+    "search_text": "nguyen dong chi kho tang truyen co tich viet nam nxb hoi nha van dong a pham ngoc tuan pham ngoc tan s100 s365 bia da bo y bia da de phap bia bonded leather bia cung",
+    "updated_at": "2026-12-01 17:29",
     "last_pub_year": 2025,
     "last_pub_date": "2025-08-08"
   },
@@ -895,7 +902,7 @@
   {
     "detail": "data/book/dong-a-the-illustrated-history-of-vietnam.json",
     "search_text": "dong a the illustrated history of vietnam lich su viet nam bang hinh nxb dai hoc su pham s100 ban chu a bia vai bia da de phap bia da be y bia cung ao om",
-    "updated_at": "2026-12-01 16:19",
+    "updated_at": "2026-12-01 17:36",
     "last_pub_year": 2025,
     "last_pub_date": "2025-02-26"
   },
@@ -959,14 +966,14 @@
     "detail": "data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json",
     "search_text": "thach lam gio dau mua ha noi bam sau pho phuong nxb van hoc dong a dao hai phong van chuong va my thuat ban chu a s100 s500 bia da de phap bia da bo bia da microfiber bia mem",
     "last_pub_year": 2025,
-    "updated_at": "2026-12-01 16:48",
+    "updated_at": "2026-12-01 17:39",
     "last_pub_date": "2025-01-18"
   },
   {
     "detail": "data/book/nam-cao-doi-lua-xung-doi-nua-dem-cuoi.json",
     "search_text": "nam cao doi lua xung doi nua dem cuoi nxb van hoc dong a dang xuan hoa van chuong va my thuat ban chu a s100 s500 bia da de phap bia da bo bia da microfiber bia cung",
     "last_pub_year": 2025,
-    "updated_at": "2026-12-01 16:47",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_date": "2025-01-18"
   },
   {
@@ -1001,7 +1008,7 @@
     "detail": "data/book/vu-trong-phung-so-do.json",
     "search_text": "vu trong phung so do nxb van hoc nxb hoi nha van dong a nha nam thanh phong van chuong va my thuat viet nam danh tac nha nam ban chu a s100 an ban gioi han s500 ban tri an bia da bo bia da bo y bia da de phap bia da microfiber bia cung bia bonded leather bia buckram bia vai",
     "last_pub_year": 2025,
-    "updated_at": "2026-12-01 16:48",
+    "updated_at": "2026-12-01 17:40",
     "last_pub_date": "2025-01-18"
   },
   {
@@ -1044,7 +1051,7 @@
   {
     "detail": "data/book/mikhail-bulgakov-trai-tim-cho.json",
     "search_text": "trai tim cho mikhail bulgakov nxb lao dong dong tay doan tu huyen h666 bia cung",
-    "updated_at": "2026-11-26 12:44",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_year": 2025
   },
   {
@@ -1094,9 +1101,9 @@
   },
   {
     "detail": "data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json",
-    "search_text": "jacob ludwig karl grimm wilhelm carl grimm kinder und hausmarchen truyen co grimm nxb van hoc nxb ha noi dong a nha nam huu ngoc huu ngoc luong van hong nguy huu tam lan young philipp grot johann robert leinweber dong a classic hoa van ban chu a s300 s100 s500 bia mem bia da bo y bia da pu bia da microfiber bia buckram bia da de phap",
+    "search_text": "jacob ludwig karl grimm wilhelm carl grimm kinder und hausmarchen truyen co grimm nxb van hoc nxb ha noi dong a nha nam huu ngoc huu ngoc luong van hong nguy huu tam lan young philipp grot johann robert leinweber dong a classic hoa van ban chu a s300 s100 s500 bia mem bia da bo y bia da pu bia da microfiber bia buckram bia da de phap bia cung ao om",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-01 16:45",
+    "updated_at": "2026-12-01 17:30",
     "last_pub_date": "2024-07-02"
   },
   {
@@ -1209,15 +1216,15 @@
   },
   {
     "detail": "data/book/irving-stone-lust-for-life.json",
-    "search_text": "irving stone lust for life khat vong song nxb van hoc dong a vu dinh binh dong a classic sach decor dong a s100 bia giay phu van da bia da nhan tao bia mem",
+    "search_text": "irving stone lust for life khat vong song nxb van hoc dong a vu dinh binh dong a classic sach decor dong a s100 bia giay phu van da bia da nhan tao bia cung ao om",
     "last_pub_year": 2024,
-    "updated_at": "2026-11-27 14:42"
+    "updated_at": "2026-12-01 17:54"
   },
   {
     "detail": "data/book/daniel-defoe-robinson-crusoe.json",
-    "search_text": "daniel defoe robinson crusoe nxb van hoc dong a nguyen minh sach decor dong a s100 bia giay phu van da bia da pu bia buckram bia da bo y bia da de phap",
+    "search_text": "daniel defoe robinson crusoe nxb van hoc dong a nguyen minh sach decor dong a s100 bia giay phu van da bia cung ao om bia da pu bia buckram bia da bo y bia da de phap",
     "last_pub_year": 2024,
-    "updated_at": "2026-11-30 14:37"
+    "updated_at": "2026-12-01 17:51"
   },
   {
     "detail": "data/book/gardonyi-geza-egri-csillagok.json",
@@ -1304,7 +1311,7 @@
     "detail": "data/book/nguyen-trong-thuat-qua-dua-do.json",
     "search_text": "nguyen trong thuat qua dua do nxb van hoc dong a ta huy long van chuong va my thuat s365 bia da microfiber bia cung",
     "last_pub_year": 2023,
-    "updated_at": "2026-11-28 04:44",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_date": "2023-06-20"
   },
   {
@@ -1312,6 +1319,34 @@
     "search_text": "erich maria remarque liebe deinen nachsten ban du ca cuoi cung nxb van hoc dong a vu kim thu bia mem",
     "last_pub_year": 2023,
     "updated_at": "2026-12-01 17:01",
+    "last_pub_date": "2023-06-09"
+  },
+  {
+    "detail": "data/book/mario-puzo-the-fourth-k.json",
+    "search_text": "mario puzo the fourth k tong thong k thu tu nxb van hoc dong a orkid s500 bia mem bia bonded leather",
+    "updated_at": "2026-12-01 17:22",
+    "last_pub_year": 2023,
+    "last_pub_date": "2023-06-09"
+  },
+  {
+    "detail": "data/book/mario-puzo-the-dark-arena.json",
+    "search_text": "mario puzo the dark arena dau truong u am nxb van hoc dong a thanh hoa s500 bia mem bia bonded leather",
+    "last_pub_year": 2023,
+    "last_pub_date": "2023-06-09",
+    "updated_at": "2026-12-01 17:23"
+  },
+  {
+    "detail": "data/book/mario-puzo-the-fortunate-pilgrim.json",
+    "search_text": "mario puzo the fortunate pilgrim dat tien dat bac nxb van hoc dong a ngoc thu lang s500 bia mem bia bonded leather",
+    "last_pub_year": 2023,
+    "last_pub_date": "2023-06-09",
+    "updated_at": "2026-12-01 17:23"
+  },
+  {
+    "detail": "data/book/mario-puzo-fools-die.json",
+    "search_text": "mario puzo fools die dai thi chet nxb van hoc dong a nguyen minh s500 bia mem bia bonded leather",
+    "updated_at": "2026-12-01 17:29",
+    "last_pub_year": 2023,
     "last_pub_date": "2023-06-09"
   },
   {
@@ -1336,27 +1371,6 @@
     "last_pub_date": "2023-04-25"
   },
   {
-    "detail": "data/book/mario-puzo-the-fourth-k.json",
-    "search_text": "mario puzo the fourth k tong thong k thu tu nxb van hoc dong a orkid s500 bia bonded leather bia mem",
-    "updated_at": "2026-11-28 05:17",
-    "last_pub_year": 2023,
-    "last_pub_date": "2023-04-18"
-  },
-  {
-    "detail": "data/book/mario-puzo-the-dark-arena.json",
-    "search_text": "mario puzo the dark arena dau truong u am nxb van hoc dong a thanh hoa s500 bia bonded leather",
-    "last_pub_year": 2023,
-    "last_pub_date": "2023-03-31",
-    "updated_at": "2026-11-15"
-  },
-  {
-    "detail": "data/book/mario-puzo-fools-die.json",
-    "search_text": "mario puzo fools die dai thi chet nxb van hoc dong a nguyen minh s500 bia bonded leather bia mem",
-    "updated_at": "2026-11-15",
-    "last_pub_year": 2023,
-    "last_pub_date": "2023-02-20"
-  },
-  {
     "detail": "data/book/henryk-sienkiewicz-quo-vadis.json",
     "search_text": "henryk sienkiewicz quo vadis nxb van hoc dong a nguyen huu dung charles jouas abraham janssens s100 ban chu a s500 nobel van chuong bia da bo y bia da de phap bia da microfiber",
     "last_pub_year": 2023,
@@ -1374,14 +1388,14 @@
     "detail": "data/book/vu-bang-thuong-nho-muoi-hai.json",
     "search_text": "vu bang thuong nho muoi hai nxb van hoc nxb hoi nha van dong a nha nam duy hung van chuong va my thuat viet nam danh tac nha nam ban chu a s100 s895 an ban gioi han bia da bo y bia da bo bia da microfiber bia cung",
     "last_pub_year": 2023,
-    "updated_at": "2026-12-01 16:48",
+    "updated_at": "2026-12-01 17:40",
     "last_pub_date": "2023-01-08"
   },
   {
     "detail": "data/book/nguyen-hong-bi-vo.json",
     "search_text": "nguyen hong bi vo nxb van hoc nxb hoi nha van dong a nha nam hoang phuong vy viet nam danh tac nha nam van chuong va my thuat ban chu a s100 s895 an ban gioi han bia da bo y bia da bo bia da microfiber bia cung",
     "last_pub_year": 2023,
-    "updated_at": "2026-11-28 14:10",
+    "updated_at": "2026-12-01 17:38",
     "last_pub_date": "2023-01-08"
   },
   {
@@ -1403,7 +1417,7 @@
     "search_text": "charlesedouard hocquard une campagne au tonkin mot chien dich o bac ky nxb van hoc dong a dinh khac phach ban chu a s100 s500 bia da de phap bia da bo bia da microfiber bia cung ao om",
     "last_pub_year": 2023,
     "last_pub_date": "2023-01-08",
-    "updated_at": "2026-11-26 15:02"
+    "updated_at": "2026-12-02 12:21"
   },
   {
     "detail": "data/book/adam-zamoyski-napoleon-a-life.json",
@@ -1533,13 +1547,6 @@
     "last_pub_year": 2022,
     "updated_at": "2026-11-28 08:56",
     "last_pub_date": "2022-11-15"
-  },
-  {
-    "detail": "data/book/mario-puzo-the-fortunate-pilgrim.json",
-    "search_text": "mario puzo the fortunate pilgrim dat tien dat bac nxb van hoc dong a ngoc thu lang s500 bia bonded leather",
-    "last_pub_year": 2022,
-    "last_pub_date": "2022-11-08",
-    "updated_at": "2026-11-15"
   },
   {
     "detail": "data/book/jacinto-benavente-tuyen-tap-kich-jacinto-benavente.json",
@@ -1707,7 +1714,7 @@
     "detail": "data/book/daniel-keyes-flowers-for-algernon.json",
     "search_text": "daniel keyes flowers for algernon hoa tren mo algernon nxb van hoc nha nam le khanh toan an ban gioi han bia cung",
     "last_pub_year": 2022,
-    "updated_at": "2026-09-20"
+    "updated_at": "2026-12-01 17:36"
   },
   {
     "detail": "data/book/gabriel-garcia-marquez-cien-anos-de-soledad.json",
@@ -1776,7 +1783,7 @@
     "detail": "data/book/tran-trong-kim-viet-nam-su-luoc.json",
     "search_text": "tran trong kim viet nam su luoc nxb van hoc nxb hoi nha van dong a nha nam ban chu a ban chu o s100 s500 s111 bia da de phap bia da bo y bia cung bia da pu bia da bo",
     "last_pub_year": 2021,
-    "updated_at": "2026-12-01 17:01",
+    "updated_at": "2026-12-01 17:40",
     "last_pub_date": "2021-08-22"
   },
   {
@@ -1797,7 +1804,7 @@
     "detail": "data/book/kim-lan-nguoi-kep-gia.json",
     "search_text": "kim lan nguoi kep gia nxb hoi nha van dong a thanh chuong van chuong va my thuat s100 s365 bia cung bia da pu",
     "last_pub_year": 2021,
-    "updated_at": "2026-12-01 16:48",
+    "updated_at": "2026-12-01 17:37",
     "last_pub_date": "2021-03-23"
   },
   {
@@ -1913,9 +1920,9 @@
   },
   {
     "detail": "data/book/michael-collins-remarkable-books.json",
-    "search_text": "michael collins remarkable books nhung cuon sach thay doi lich su nxb dan tri dong a le ngoc tan s100 bia da pu bia cung",
+    "search_text": "michael collins remarkable books nhung cuon sach thay doi lich su nxb dan tri dong a le ngoc tan s100 bia da pu bia cung ao om",
     "last_pub_year": 2020,
-    "updated_at": "2026-11-26 16:52",
+    "updated_at": "2026-12-01 17:50",
     "last_pub_date": "2020-05-01"
   },
   {
@@ -1927,9 +1934,9 @@
   },
   {
     "detail": "data/book/alexandre-dumas-les-trois-mousquetaires.json",
-    "search_text": "ba nguoi linh ngu lam les trois mousquetaires alexandre dumas nxb van hoc dong a tran vu anh viet bia mem",
+    "search_text": "alexandre dumas les trois mousquetaires ba nguoi linh ngu lam nxb van hoc dong a anh vu tran viet bia mem",
     "last_pub_year": 2020,
-    "updated_at": "2026-07-12"
+    "updated_at": "2026-12-01 17:29"
   },
   {
     "detail": "data/book/chan-vi-han-so-dien-nghia.json",

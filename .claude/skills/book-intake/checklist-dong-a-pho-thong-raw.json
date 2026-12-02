@@ -1,23 +1,7 @@
 {
   "source": ".claude/skills/book-intake/checklist-dong-a-pho-thong-raw.md",
-  "updated_at": "2026-12-01T17:14:21.416Z",
+  "updated_at": "2026-12-01T17:51:38.952Z",
   "items": [
-    {
-      "stt": 44,
-      "title": "Kho tàng truyện cổ tích Việt Nam",
-      "url": "https://sachdonga.vn/products/kho-tang-truyen-co-tich-viet-nam-2-quyen",
-      "handle": "kho-tang-truyen-co-tich-viet-nam-2-quyen",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "1tr200k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/04/2025",
-        "updated_at": "13/11/2026",
-        "published_at": "09/04/2025"
-      },
-      "status": "TODO"
-    },
     {
       "stt": 47,
       "title": "BỐ GIÀ - ẤN BẢN KỶ NIỆM 55 NĂM XUẤT BẢN LẦN ĐẦU",
@@ -31,22 +15,6 @@
         "created_at": "01/10/2024",
         "updated_at": "27/11/2026",
         "published_at": "07/10/2024"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 50,
-      "title": "BÁCH KHOA TOÀN THƯ BIỂU TƯỢNG VÀ HOA VĂN MẬT TẠNG",
-      "url": "https://sachdonga.vn/products/bach-khoa-toan-thu-bieu-tuong-va-hoa-van-mat-tang",
-      "handle": "bach-khoa-toan-thu-bieu-tuong-va-hoa-van-mat-tang",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "690k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "04/07/2024",
-        "updated_at": "29/10/2026",
-        "published_at": "04/07/2024"
       },
       "status": "TODO"
     },
@@ -99,70 +67,6 @@
       "status": "TODO"
     },
     {
-      "stt": 78,
-      "title": "Tổng thống K. thứ tư",
-      "url": "https://sachdonga.vn/products/tong-thong-k-thu-tu",
-      "handle": "tong-thong-k-thu-tu",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "200k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/06/2023",
-        "updated_at": "29/10/2026",
-        "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 79,
-      "title": "Đấu trường u ám",
-      "url": "https://sachdonga.vn/products/dau-truong-u-am",
-      "handle": "dau-truong-u-am",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "150k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/06/2023",
-        "updated_at": "29/10/2026",
-        "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 80,
-      "title": "Đất tiền đất bạc",
-      "url": "https://sachdonga.vn/products/dat-tien-dat-bac",
-      "handle": "dat-tien-dat-bac",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "150k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/06/2023",
-        "updated_at": "29/10/2026",
-        "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 81,
-      "title": "Dại thì chết",
-      "url": "https://sachdonga.vn/products/dai-thi-chet",
-      "handle": "dai-thi-chet",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "250k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/06/2023",
-        "updated_at": "29/10/2026",
-        "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
       "stt": 83,
       "title": "The Usbone - Bách khoa lịch sử thế giới (Encyclopedia of world history)",
       "url": "https://sachdonga.vn/products/bach-khoa-lich-su-the-gioi-1",
@@ -191,38 +95,6 @@
         "created_at": "09/06/2023",
         "updated_at": "29/10/2026",
         "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 85,
-      "title": "Ba người lính ngự lâm",
-      "url": "https://sachdonga.vn/products/ba-nguoi-linh-ngu-lam",
-      "handle": "ba-nguoi-linh-ngu-lam",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "250k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/06/2023",
-        "updated_at": "09/11/2026",
-        "published_at": "09/06/2023"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 124,
-      "title": "Quả dưa đỏ",
-      "url": "https://sachdonga.vn/products/qua-dua-do",
-      "handle": "qua-dua-do",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "390k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "21/12/2022",
-        "updated_at": "30/11/2026",
-        "published_at": "21/12/2022"
       },
       "status": "TODO"
     },
@@ -371,22 +243,6 @@
       "status": "TODO"
     },
     {
-      "stt": 142,
-      "title": "Phía Tây không có gì lạ",
-      "url": "https://sachdonga.vn/products/phia-tay-khong-co-gi-la-1",
-      "handle": "phia-tay-khong-co-gi-la-1",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "100k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "18/04/2022",
-        "updated_at": "26/11/2026",
-        "published_at": "18/04/2022"
-      },
-      "status": "TODO"
-    },
-    {
       "stt": 147,
       "title": "Ngụ ngôn La Fontaine",
       "url": "https://sachdonga.vn/products/ngu-ngon-la-fontaine",
@@ -415,22 +271,6 @@
         "created_at": "10/12/2021",
         "updated_at": "29/10/2026",
         "published_at": "07/12/2021"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 172,
-      "title": "Truyện cổ Grimm",
-      "url": "https://sachdonga.vn/products/truyen-co-grimm-voi-184-minh-hoa",
-      "handle": "truyen-co-grimm-voi-184-minh-hoa",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "990k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "09/03/2021",
-        "updated_at": "01/12/2026",
-        "published_at": "09/03/2021"
       },
       "status": "TODO"
     },
@@ -483,38 +323,6 @@
       "status": "TODO"
     },
     {
-      "stt": 183,
-      "title": "Heidi",
-      "url": "https://sachdonga.vn/products/heidi",
-      "handle": "heidi",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "280k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "03/06/2020",
-        "updated_at": "29/10/2026",
-        "published_at": "03/06/2020"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 186,
-      "title": "Một chiến dịch ở Bắc Kỳ",
-      "url": "https://sachdonga.vn/products/mot-chien-dich-o-bac-ky-an-ban-cao-cap",
-      "handle": "mot-chien-dich-o-bac-ky-an-ban-cao-cap",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "600k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "05/05/2020",
-        "updated_at": "29/10/2026",
-        "published_at": "05/05/2020"
-      },
-      "status": "TODO"
-    },
-    {
       "stt": 187,
       "title": "Quo vadis",
       "url": "https://sachdonga.vn/products/quo-vadis-bia-cung",
@@ -531,38 +339,6 @@
       "status": "TODO"
     },
     {
-      "stt": 188,
-      "title": "Những Cuốn Sách Thay Đổi Lịch Sử",
-      "url": "https://sachdonga.vn/products/nhung-cuon-sach-thay-doi-lich-su",
-      "handle": "nhung-cuon-sach-thay-doi-lich-su",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "390k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "10/02/2020",
-        "updated_at": "27/11/2026",
-        "published_at": "10/02/2020"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 189,
-      "title": "Khát vọng sống",
-      "url": "https://sachdonga.vn/products/khat-vong-song-bia-cung",
-      "handle": "khat-vong-song-bia-cung",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "268k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "05/02/2020",
-        "updated_at": "29/10/2026",
-        "published_at": "05/02/2020"
-      },
-      "status": "TODO"
-    },
-    {
       "stt": 193,
       "title": "Những người phụ nữ thay đổi thế giới",
       "url": "https://sachdonga.vn/products/nhung-nguoi-phu-nu-thay-doi-the-gioi",
@@ -575,22 +351,6 @@
         "created_at": "09/01/2020",
         "updated_at": "29/10/2026",
         "published_at": "09/01/2020"
-      },
-      "status": "TODO"
-    },
-    {
-      "stt": 194,
-      "title": "Robinson Crusoe",
-      "url": "https://sachdonga.vn/products/robinson-crusoe-sach-bia-cung",
-      "handle": "robinson-crusoe-sach-bia-cung",
-      "checklist": {
-        "Phát hành": "-",
-        "Giá": "260k",
-        "Hình": "-",
-        "Memo": "",
-        "created_at": "07/01/2020",
-        "updated_at": "29/10/2026",
-        "published_at": "07/01/2020"
       },
       "status": "TODO"
     },

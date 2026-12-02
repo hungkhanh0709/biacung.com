@@ -16,20 +16,12 @@ Danh sách thô từ sachdonga.vn, làm hàng đợi đầu vào cho `/book-queu
 
 | STT | Sách | Phát hành | Giá | Hình | Memo | created_at | updated_at | published_at |
 | --- | --- | --- | ---: | :---: | --- | --- | --- | --- |
-| 44 | [Kho tàng truyện cổ tích Việt Nam](https://sachdonga.vn/products/kho-tang-truyen-co-tich-viet-nam-2-quyen) | - | 1tr200k | - |  | 09/04/2025 | 13/11/2026 | 09/04/2025 |
 | 47 | [BỐ GIÀ - ẤN BẢN KỶ NIỆM 55 NĂM XUẤT BẢN LẦN ĐẦU](https://sachdonga.vn/products/bo-gia-55-nam) | - | 200k | - |  | 01/10/2024 | 27/11/2026 | 07/10/2024 |
-| 50 | [BÁCH KHOA TOÀN THƯ BIỂU TƯỢNG VÀ HOA VĂN MẬT TẠNG](https://sachdonga.vn/products/bach-khoa-toan-thu-bieu-tuong-va-hoa-van-mat-tang) | - | 690k | - |  | 04/07/2024 | 29/10/2026 | 04/07/2024 |
 | 70 | [Kho tàng truyện cổ tích Việt Nam](https://sachdonga.vn/products/kho-tang-truyen-co-tich-viet-nam) | - | 680k | - |  | 14/07/2023 | 29/10/2026 | 19/07/2023 |
 | 76 | [100 Truyện Đặc Sắc Đó Đây](https://sachdonga.vn/products/100-truyen-dac-sac-do-day) | - | 220k | - |  | 09/06/2023 | 30/11/2026 | 09/06/2023 |
 | 77 | [Du ký Phan Quang - Tiếc nuối hoa hồng](https://sachdonga.vn/products/du-ky-phan-quang-tiec-nuoi-hoa-hong) | - | 450k | - |  | 09/06/2023 | 18/11/2026 | 09/06/2023 |
-| 78 | [Tổng thống K. thứ tư](https://sachdonga.vn/products/tong-thong-k-thu-tu) | - | 200k | - |  | 09/06/2023 | 29/10/2026 | 09/06/2023 |
-| 79 | [Đấu trường u ám](https://sachdonga.vn/products/dau-truong-u-am) | - | 150k | - |  | 09/06/2023 | 29/10/2026 | 09/06/2023 |
-| 80 | [Đất tiền đất bạc](https://sachdonga.vn/products/dat-tien-dat-bac) | - | 150k | - |  | 09/06/2023 | 29/10/2026 | 09/06/2023 |
-| 81 | [Dại thì chết](https://sachdonga.vn/products/dai-thi-chet) | - | 250k | - |  | 09/06/2023 | 29/10/2026 | 09/06/2023 |
 | 83 | [The Usbone - Bách khoa lịch sử thế giới (Encyclopedia of world history)](https://sachdonga.vn/products/bach-khoa-lich-su-the-gioi-1) | - | 550k | - |  | 09/06/2023 | 01/12/2026 | 09/06/2023 |
 | 84 | [Bá tước Monte-Cristo](https://sachdonga.vn/products/ba-tuoc-monte-cristo-tron-bo-3-tap) | - | 590k | - |  | 09/06/2023 | 29/10/2026 | 09/06/2023 |
-| 85 | [Ba người lính ngự lâm](https://sachdonga.vn/products/ba-nguoi-linh-ngu-lam) | - | 250k | - |  | 09/06/2023 | 09/11/2026 | 09/06/2023 |
-| 124 | [Quả dưa đỏ](https://sachdonga.vn/products/qua-dua-do) | - | 390k | - |  | 21/12/2022 | 30/11/2026 | 21/12/2022 |
 | 125 | [Tây du ký](https://sachdonga.vn/products/tay-du-ky) | - | 650k | - |  | 06/12/2022 | 29/10/2026 | 06/12/2022 |
 | 126 | [Hiệp sĩ Thánh chiến](https://sachdonga.vn/products/hiep-si-thanh-chien) | - | 450k | - |  | 22/09/2022 | 28/11/2026 | 22/09/2022 |
 | 127 | [Lịch sử Khoa học - Bách khoa thư các khám phá thay đổi thế giới](https://sachdonga.vn/products/lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi) | - | 620k | - |  | 13/09/2022 | 01/12/2026 | 13/09/2022 |
@@ -39,20 +31,13 @@ Danh sách thô từ sachdonga.vn, làm hàng đợi đầu vào cho `/book-queu
 | 135 | [Gatsby vĩ đại](https://sachdonga.vn/products/gatsby-vi-dai) | - | 280k | - |  | 01/07/2022 | 29/10/2026 | 18/07/2022 |
 | 140 | [Nhà văn: Cuộc đời và tác phẩm](https://sachdonga.vn/products/nha-van-cuoc-doi-va-tac-pham) | - | 750k | - |  | 11/05/2022 | 09/11/2026 | 20/05/2022 |
 | 141 | [Hoàng tử bé (Song ngữ Việt - Pháp)](https://sachdonga.vn/products/hoang-tu-be-song-ngu) | - | 260k | - |  | 13/04/2022 | 29/10/2026 | 22/04/2022 |
-| 142 | [Phía Tây không có gì lạ](https://sachdonga.vn/products/phia-tay-khong-co-gi-la-1) | - | 100k | - |  | 18/04/2022 | 26/11/2026 | 18/04/2022 |
 | 147 | [Ngụ ngôn La Fontaine](https://sachdonga.vn/products/ngu-ngon-la-fontaine) | - | 1tr100k | - |  | 24/12/2021 | 29/10/2026 | 28/12/2021 |
 | 150 | [Bỉ vỏ](https://sachdonga.vn/products/bi-vo-2) | - | 320k | - |  | 10/12/2021 | 29/10/2026 | 07/12/2021 |
-| 172 | [Truyện cổ Grimm](https://sachdonga.vn/products/truyen-co-grimm-voi-184-minh-hoa) | - | 990k | - |  | 09/03/2021 | 01/12/2026 | 09/03/2021 |
 | 174 | [Những nhà lãnh đạo thay đổi lịch sử](https://sachdonga.vn/products/nhung-nha-lanh-dao-thay-doi-lich-su) | - | 390k | - |  | 15/01/2021 | 30/11/2026 | 15/01/2021 |
 | 175 | [Những nhà khoa học thay đổi lịch sử](https://sachdonga.vn/products/nhung-nha-khoa-hoc-thay-doi-lich-su) | - | 390k | - |  | 06/01/2021 | 30/11/2026 | 06/01/2021 |
 | 178 | [Những Cậu Con Trai Phố Pál](https://sachdonga.vn/products/nhung-cau-con-trai-pho-pal) | - | 215k | - |  | 31/08/2020 | 29/10/2026 | 31/08/2020 |
-| 183 | [Heidi](https://sachdonga.vn/products/heidi) | - | 280k | - |  | 03/06/2020 | 29/10/2026 | 03/06/2020 |
-| 186 | [Một chiến dịch ở Bắc Kỳ](https://sachdonga.vn/products/mot-chien-dich-o-bac-ky-an-ban-cao-cap) | - | 600k | - |  | 05/05/2020 | 29/10/2026 | 05/05/2020 |
 | 187 | [Quo vadis](https://sachdonga.vn/products/quo-vadis-bia-cung) | - | 350k | - |  | 24/03/2020 | 29/10/2026 | 30/03/2020 |
-| 188 | [Những Cuốn Sách Thay Đổi Lịch Sử](https://sachdonga.vn/products/nhung-cuon-sach-thay-doi-lich-su) | - | 390k | - |  | 10/02/2020 | 27/11/2026 | 10/02/2020 |
-| 189 | [Khát vọng sống](https://sachdonga.vn/products/khat-vong-song-bia-cung) | - | 268k | - |  | 05/02/2020 | 29/10/2026 | 05/02/2020 |
 | 193 | [Những người phụ nữ thay đổi thế giới](https://sachdonga.vn/products/nhung-nguoi-phu-nu-thay-doi-the-gioi) | - | 200k | - |  | 09/01/2020 | 29/10/2026 | 09/01/2020 |
-| 194 | [Robinson Crusoe](https://sachdonga.vn/products/robinson-crusoe-sach-bia-cung) | - | 260k | - |  | 07/01/2020 | 29/10/2026 | 07/01/2020 |
 | 196 | [Vụ án viên nhộng xanh](https://sachdonga.vn/products/vu-an-vien-nhong-xanh) | - | 100k | - |  | 24/10/2019 | 29/10/2026 | 24/10/2019 |
 | 197 | [Chiếc bản lề cong](https://sachdonga.vn/products/chiec-ban-le-cong) | - | 90k | - |  | 24/10/2019 | 29/10/2026 | 24/10/2019 |
 | 198 | [Người rỗng](https://sachdonga.vn/products/nguoi-rong) | - | 100k | - |  | 24/10/2019 | 29/10/2026 | 24/10/2019 |

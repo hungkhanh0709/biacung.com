@@ -42,11 +42,12 @@
       "detail": "- In giới hạn 105 bản, gồm 100 bản đánh số từ ĐA - 01 đến ĐA - 100 và 5 bản ký hiệu Đ, Ô, N, G, A.\n- Khổ 25 × 30 cm.\n- Bìa cứng bọc da PU, đóng thủ công, kèm hộp.\n- Ruột in bốn màu trên giấy Ford kem 180 gsm.\n- Có dấu đỏ của Đông A và chữ ký dịch giả Lê Ngọc Tân."
     },
     {
-      "id": "michael-collins-remarkable-books-2020-dong-a-bia-cung-390k",
-      "isbn": null,
+      "id": "michael-collins-remarkable-books-2020-dong-a-bia-cung-ao-om-390k",
+      "isbn": "978-604-88-8196-2",
       "series_ids": [],
       "caption": "",
       "pub_year": 2020,
+      "pub_date": "2020-02-10",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -57,7 +58,7 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
       "cover_price": "390k",
       "print_run": null,

@@ -9,6 +9,35 @@
   "series": [],
   "editions": [
     {
+      "id": "mario-puzo-fools-die-2023-dong-a-bia-mem-250k",
+      "isbn": "978-604-349-264-4",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-06-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "250k",
+      "print_run": null,
+      "page_count": 780,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "https://product.hstatic.net/1000328521/product/thumb___logo_c2c2fc54d0bb4b6082b899af87dfeae5_master.jpg",
+      "gellery_imgs": [],
+      "detail": "- Sách dành cho độc giả trên 18 tuổi."
+    },
+    {
       "id": "mario-puzo-fools-die-2023-dong-a-bia-da-nhan-tao-800k",
       "isbn": null,
       "series_ids": [],
@@ -39,34 +68,6 @@
         "/assets/img/books/mario-puzo-fools-die/dong-a-s500-title-page.jpg"
       ],
       "detail": "- 500 bản giới hạn, đánh số từ DA 001 đến DA 500 phát hành tới bạn đọc; mỗi bản phát hành là duy nhất.\n- Bìa bọc da nhân tạo bonded leather màu xanh rêu đậm, nhập khẩu từ Mỹ; có gốc da thật, phủ lớp sơn gốc nước và ép vân nổi. Hai mặt bìa ép nhũ vàng họa tiết đồng nhất.\n- Sách dày 780 trang, khổ 16 x 24 cm; ruột in một màu đen trên giấy Ford kem GHS 100 gsm.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ của Đông A và có Ex-Libris (dấu sở hữu sách).\n- Hộp carton, in hình và thông tin bìa 1 và bìa 4 của sách."
-    },
-    {
-      "id": "mario-puzo-fools-die-2022-dong-a-bia-mem-250",
-      "isbn": null,
-      "caption": "",
-      "pub_year": 2022,
-      "publisher": "NXB Văn Học",
-      "issuers": [
-        "Đông A"
-      ],
-      "translators": [
-        "Nguyễn Minh"
-      ],
-      "illustrators": [],
-      "proofreaders": [],
-      "format": [
-        "Bìa mềm"
-      ],
-      "cover_price": "250",
-      "print_run": null,
-      "page_count": 780,
-      "copy_numbering": null,
-      "size_cm": "16 x 24",
-      "weight_g": 900,
-      "thumbnail": "https://product.hstatic.net/1000328521/product/thumb___logo_c2c2fc54d0bb4b6082b899af87dfeae5_master.jpg",
-      "gellery_imgs": [],
-      "detail": "- Sách dành cho độc giả trên 18 tuổi.",
-      "series_ids": []
     }
   ]
 }

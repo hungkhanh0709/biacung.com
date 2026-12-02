@@ -9,6 +9,35 @@
   "series": [],
   "editions": [
     {
+      "id": "mario-puzo-the-dark-arena-2023-dong-a-bia-mem-150k",
+      "isbn": "978-604-349-268-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-06-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thanh Hoa"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "150k",
+      "print_run": null,
+      "page_count": 372,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 500,
+      "thumbnail": "/assets/img/books/mario-puzo-the-dark-arena/dong-a-2023-bia-mem-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
       "id": "mario-puzo-the-dark-arena-2023-dong-a-bia-da-nhan-tao-700k",
       "isbn": null,
       "series_ids": [],

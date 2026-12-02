@@ -1,0 +1,45 @@
+{
+  "id": "henryk-sienkiewicz-ogniem-i-mieczem",
+  "title": "Bằng lửa và gươm",
+  "title_original": "Ogniem i mieczem",
+  "authors": [
+    "Henryk Sienkiewicz"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "henryk-sienkiewicz-ogniem-i-mieczem-dong-a-bia-mem-390k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Hữu Dũng"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "390k",
+      "print_run": null,
+      "page_count": 960,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/henryk-sienkiewicz-ogniem-i-mieczem/dong-a-bia-mem-bo-hai-tap-bia-truoc.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/henryk-sienkiewicz-ogniem-i-mieczem/dong-a-bia-mem-tap-1-bia-truoc.jpg",
+        "/assets/img/books/henryk-sienkiewicz-ogniem-i-mieczem/dong-a-bia-mem-tap-2-bia-truoc.jpg"
+      ],
+      "detail": "- Bộ 2 tập.\n- Tập 1: 492 trang.\n- Tập 2: 468 trang.\n- Tổng cộng: 960 trang; giá bìa bộ 390k."
+    }
+  ]
+}

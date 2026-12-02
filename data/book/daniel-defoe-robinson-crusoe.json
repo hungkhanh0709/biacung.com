@@ -44,6 +44,35 @@
       "detail": "- Bìa cứng màu đen, bọc giấy phủ vân da, thiết kế cổ điển đồng bộ trong dòng Sách Decor Đông A.\n- Dùng ruột sách của ấn bản phổ thông bìa mềm đã phát hành.\n- Đông A giới thiệu dòng sách decor ngày 19/06/2024."
     },
     {
+      "id": "daniel-defoe-robinson-crusoe-2020-dong-a-bia-cung-ao-om-260k",
+      "isbn": "978-604-9868-93-1",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2020,
+      "pub_date": "2020-01-07",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "260k",
+      "print_run": null,
+      "page_count": 520,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 1000,
+      "thumbnail": "/assets/img/books/daniel-defoe-robinson-crusoe/dong-a-2020-bia-cung-ao-om-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
       "id": "daniel-defoe-robinson-crusoe-2020-dong-a-bia-buckram-bia-da-bo-y-bia-da-de-phap-bia-da-pu-1tr200k",
       "isbn": null,
       "series_ids": [],

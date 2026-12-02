@@ -39,7 +39,11 @@ Giữ nguyên quy tắc bắt buộc của [book-intake](../book-intake/SKILL.md
 1. `node script/book-queue.js prepare <stt>` (sách mới: thêm `--image` để tải đúng 1 ảnh featured làm thumbnail). Đọc `action`, `check` (✓/✗ tựa, tác giả, giá bìa, Format), `diff`, `conflicts`, `format_needs_review`.
    - Người dùng chỉ định ngày phát hành cho một tựa (vd. `published_at` chỉ là ngày đăng lại): thêm `--pub-date DD/MM/YYYY`; chỉ áp cho tựa đó, không đổi quy ước `published_at` của các tựa khác.
    - Người dùng xác nhận web là đúng ấn bản đã có dù giá/Format lệch: `--edition <edition_id>`; trường họ yêu cầu lấy theo web: `--take cover_price` (nhiều trường cách nhau dấu phẩy). Không tự dùng hai tùy chọn này khi chưa được xác nhận.
+   - Người dùng xác nhận là **ấn bản mới** của sách đã có (helper khớp nhầm edition khác, hoặc không nhận ra sách): `--add <bookId>` (thường kèm `--image`). Không tự dùng khi chưa được xác nhận.
+   - `price_needs_review`: giá trong khối thông số khác giá niêm yết của sản phẩm (trang có thể gộp nhiều ấn bản); đối chiếu mô tả trước khi lưu.
+   - Trang ghi giá/khối lượng của cả bìa mềm lẫn bìa cứng: chỉ lưu một edition đúng loại bìa của sản phẩm đang xét, không thêm edition cho loại còn lại.
    - `check` có ✗ ở tựa/tác giả, hoặc nhiều `candidates` điểm gần nhau: dừng tựa này, hỏi người dùng (hoặc `mark <stt> SKIP --note ...`).
+   - `detail_needs_review`: edition của sách có `detail` không phải danh sách phẳng `- `. Đưa vào bảng duyệt/báo cáo kèm bản trước và sau; chỉ sửa khi người dùng đồng ý, giữ nguyên nội dung.
    - `format_needs_review`: tra [bảng Format](../book-intake/references/caption-format.md); chưa chắc thì hỏi trước khi lưu.
 2. Theo `action`:
    - **update-edition**: helper đã tạo `baseline-book.json`, candidate `book.json` (chỉ điền trường đang trống, `published_at` → `pub_year`/`pub_date`; giữ `is_upcoming: true` đã có trong hồ sơ dù web không ghi ĐẶT TRƯỚC — chỉ người dùng quyết định bỏ; web ghi ĐẶT TRƯỚC thì không lấy ngày) và `evidence.json` (scope.baseline, edition_id_map). `conflicts` là giá trị khác giữa web và hồ sơ: **không tự ghi đè**, báo người dùng ở cuối. `changed` rỗng → xóa các file nháp vừa tạo trong `data/_raw/` (giữ `.gitkeep`), chạy `done <stt>` (hồ sơ đã đủ, vẫn chuyển sang checklist sạch) và sang tựa tiếp.
