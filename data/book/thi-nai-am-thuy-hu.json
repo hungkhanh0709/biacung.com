@@ -1,0 +1,41 @@
+{
+  "id": "thi-nai-am-thuy-hu",
+  "title": "Thủy Hử",
+  "title_original": "水滸傳",
+  "authors": [
+    "Thi Nại Am"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "thi-nai-am-thuy-hu-2019-dong-a-bia-cung-320k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-04-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Trần Tuấn Khải"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "320k",
+      "print_run": null,
+      "page_count": 1350,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/thi-nai-am-thuy-hu/dong-a-bia-cung-bo-2-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 2 tập.\n- Tập 1: 708 trang; tập 2: 642 trang."
+    }
+  ]
+}

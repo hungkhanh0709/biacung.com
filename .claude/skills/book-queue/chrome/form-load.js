@@ -1,4 +1,4 @@
-// Chrome MCP evaluate_script (sourcePath) trên /book-input.html: nạp data/_raw/book.json bằng hàm sẵn có của form,
+// Chạy trong trang /book-input.html (script/book-queue-browser.js): nạp data/_raw/book.json bằng hàm sẵn có của form,
 // bỏ card edition trống, trả về khác biệt draft ↔ preview và entry index. Chỉ GET, không ghi.
 async () => {
   const draft = await (await fetch('/data/_raw/book.json', { cache: 'no-store' })).json();

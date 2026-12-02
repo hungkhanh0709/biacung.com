@@ -7,6 +7,7 @@
   ],
   "awards": [],
   "series": [
+    "Đông A Classic",
     "Đông A Classic (hoa văn)",
     "Đông A Classics (bỏ túi)",
     "Chauchaubook"
@@ -78,6 +79,68 @@
       "size_cm": "13,5 x 20,5",
       "weight_g": 800,
       "thumbnail": "https://product.hstatic.net/1000328521/product/ko_gia_dinh_da_1aed8c9277d54fb586d0a3520fa612f7_master.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "hector-malot-sans-famille-2019-dong-a-bia-cung-200k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-01-23",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Huỳnh Lý"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "200k",
+      "print_run": null,
+      "page_count": 568,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hector-malot-sans-famille/dong-a-2019-bia-cung-cover.png",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "hector-malot-sans-famille-2018-dong-a-bia-mem-150k",
+      "isbn": "978-604-477-520-3",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-18",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Huỳnh Lý"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "150k",
+      "print_run": null,
+      "page_count": 568,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 800,
+      "thumbnail": "/assets/img/books/hector-malot-sans-famille/dong-a-2018-bia-mem-cover.jpg",
       "gellery_imgs": [],
       "detail": ""
     },

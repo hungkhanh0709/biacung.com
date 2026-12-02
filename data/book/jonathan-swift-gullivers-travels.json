@@ -7,9 +7,42 @@
   ],
   "awards": [],
   "series": [
+    "Đông A Classic",
     "Đông A Classics (bỏ túi)"
   ],
   "editions": [
+    {
+      "id": "jonathan-swift-gullivers-travels-2018-dong-a-bia-mem-100k",
+      "isbn": "978-604-477-884-6",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đỗ Đức Hiểu",
+        "Phan Thái"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 345,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 500,
+      "thumbnail": "/assets/img/books/jonathan-swift-gullivers-travels/dong-a-2018-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
     {
       "id": "jonathan-swift-gullivers-travels-2013-dong-a-bia-mem-28k",
       "series_ids": [

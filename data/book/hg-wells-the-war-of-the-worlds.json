@@ -1,0 +1,41 @@
+{
+  "id": "hg-wells-the-war-of-the-worlds",
+  "title": "Chiến tranh giữa các hành tinh",
+  "title_original": "The War of the Worlds",
+  "authors": [
+    "H.G. Wells"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "hg-wells-the-war-of-the-worlds-2018-dong-a-bia-mem-80k",
+      "isbn": "978-604-969-558-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "80k",
+      "print_run": null,
+      "page_count": 288,
+      "copy_numbering": null,
+      "size_cm": "14.5 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hg-wells-the-war-of-the-worlds/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "susie-hodge-the-short-story-of-art",
+  "title": "Câu chuyện nghệ thuật",
+  "title_original": "The Short Story of Art",
+  "authors": [
+    "Susie Hodge"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "susie-hodge-the-short-story-of-art-2023-dong-a-bia-mem-300k",
+      "isbn": "978-604-385-122-9",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-02-16",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Nữ Ngọc Linh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "300k",
+      "print_run": null,
+      "page_count": 224,
+      "copy_numbering": null,
+      "size_cm": "18 x 23,5",
+      "weight_g": 700,
+      "thumbnail": "/assets/img/books/susie-hodge-the-short-story-of-art/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

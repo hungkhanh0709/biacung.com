@@ -1,0 +1,43 @@
+{
+  "id": "j-m-barrie-peter-and-wendy",
+  "title": "Peter Pan",
+  "title_original": "Peter and Wendy",
+  "authors": [
+    "J. M. Barrie"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "j-m-barrie-peter-and-wendy-2023-dong-a-bia-cung-450k",
+      "isbn": "978-604-394-340-5",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-02-28",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nấm Hương"
+      ],
+      "illustrators": [
+        "MinaLima"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "450k",
+      "print_run": null,
+      "page_count": 263,
+      "copy_numbering": null,
+      "size_cm": "15,5 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/j-m-barrie-peter-and-wendy/dong-a-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Nhiều tranh vẽ cùng các trò chơi tương tác."
+    }
+  ]
+}

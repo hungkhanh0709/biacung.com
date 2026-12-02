@@ -75,6 +75,35 @@
       "thumbnail": "https://cdn.hstatic.net/products/1000328521/1_da_a8334223742c4557be19510579ae8810_master.jpg",
       "gellery_imgs": [],
       "detail": ""
+    },
+    {
+      "id": "niccolo-machiavelli-il-principe-2017-dong-a-bia-cung-ao-om-160k",
+      "isbn": "978-604-88-4965-8",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2017,
+      "pub_date": "2017-11-04",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đăng Thư"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "160k",
+      "print_run": null,
+      "page_count": 130,
+      "copy_numbering": null,
+      "size_cm": "21 x 25.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/niccolo-machiavelli-il-principe/dong-a-2017-bia-cung-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- In màu toàn bộ."
     }
   ]
 }

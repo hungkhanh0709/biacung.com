@@ -1,0 +1,41 @@
+{
+  "id": "maurice-leblanc-arsene-lupin-contre-herlock-sholmes",
+  "title": "Arsène Lupin đối đầu Herlock Sholmès",
+  "title_original": "Arsène Lupin contre Herlock Sholmès",
+  "authors": [
+    "Maurice Leblanc"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "maurice-leblanc-arsene-lupin-contre-herlock-sholmes-2018-dong-a-bia-mem-100k",
+      "isbn": "978-604-969-562-9",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-11-05",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thùy Phương"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 368,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 455,
+      "thumbnail": "/assets/img/books/maurice-leblanc-arsene-lupin-contre-herlock-sholmes/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

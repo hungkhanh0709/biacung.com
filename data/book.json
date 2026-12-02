@@ -100,9 +100,9 @@
   },
   {
     "detail": "data/book/johanna-spyri-heidi.json",
-    "search_text": "johanna spyri heidi nxb van hoc nha nam dong a huyen vu thanh van elena selivanova dong a classic dong a classics bo tui dong a classic hoa van an ban gioi han bia cung bia mem bia cung ao om",
+    "search_text": "johanna spyri heidi nxb van hoc nha nam dong a huyen vu thanh van elena selivanova dong a classic dong a classics bo tui dong a classic hoa van dong a classics 2013 an ban gioi han bia cung bia mem bia cung ao om",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 17:49",
+    "updated_at": "2026-12-02 16:59",
     "last_pub_date": "2026-11-18"
   },
   {
@@ -163,8 +163,8 @@
   },
   {
     "detail": "data/book/niccolo-machiavelli-il-principe.json",
-    "search_text": "niccolo machiavelli il principe quan vuong quan vuong thuat cai tri nxb the gioi nxb van hoc omega plus dong a vu thai ha dang thu dau an 10 nam omega 50 nam fahasa bia cung bia mem",
-    "updated_at": "2026-12-01 15:48",
+    "search_text": "niccolo machiavelli il principe quan vuong quan vuong thuat cai tri nxb the gioi nxb van hoc nxb dan tri omega plus dong a vu thai ha dang thu dau an 10 nam omega 50 nam fahasa bia cung bia mem bia cung ao om",
+    "updated_at": "2026-12-02 16:27",
     "last_pub_year": 2026,
     "last_pub_date": "2026-11-06"
   },
@@ -219,9 +219,9 @@
   },
   {
     "detail": "data/book/la-quan-trung-tam-quoc-dien-nghia.json",
-    "search_text": "la quan trung tam quoc dien nghia nxb van hoc dong a phan ke binh bia cung ao om",
+    "search_text": "la quan trung tam quoc dien nghia nxb van hoc dong a phan ke binh nhieu hoa si bui ky bia cung ao om boxset bia mem bia mem ao om bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 17:37",
+    "updated_at": "2026-12-02 17:36",
     "last_pub_date": "2026-09-30"
   },
   {
@@ -247,9 +247,9 @@
   },
   {
     "detail": "data/book/antoine-de-saint-exupery-le-petit-prince.json",
-    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb dan tri dong a vinh lac dong a classics bia vai ban chu a s100 s500 bia vai bia da bo bia da microfiber",
+    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb dan tri dong a vinh lac dong a classics bia vai ban chu a s100 s500 bia vai bia da bo bia da microfiber bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 15:22",
+    "updated_at": "2026-12-02 14:54",
     "last_pub_date": "2026-08-28"
   },
   {
@@ -269,21 +269,21 @@
   {
     "detail": "data/book/mario-puzo-the-godfather.json",
     "search_text": "mario puzo the godfather bo gia bo gia ky niem 55 nam nxb dan tri nxb van hoc nxb hoi nha van dong a nguyen minh ngoc thu lang ngoc thu lan art werger 50 nam fahasa s500 an ban gioi han ban chu a an ban dat truoc s100 bia mem bia vai bia cung ao om bia cung bia da de anh bia da de phap bia buckram bia bonded leather bia da de bia da pu bia da bo y",
-    "updated_at": "2026-12-01 17:38",
+    "updated_at": "2026-12-02 12:45",
     "last_pub_year": 2026,
     "last_pub_date": "2026-08-19"
   },
   {
     "detail": "data/book/nguyen-du-truyen-kieu.json",
-    "search_text": "nguyen du truyen kieu nxb van hoc dong a nguyen thach giang dang xuan hoa 50 nam fahasa s500 s100 ban chu a bia vai bia cung bia son mai bia mem",
-    "updated_at": "2026-11-30 16:04",
+    "search_text": "nguyen du truyen kieu nxb van hoc dong a nguyen thach giang dang xuan hoa 50 nam fahasa s500 s100 ban chu a bia vai bia cung bia son mai bia cung ao om",
+    "updated_at": "2026-12-02 16:34",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
   {
     "detail": "data/book/nguyen-dinh-chieu-luc-van-tien.json",
-    "search_text": "nguyen dinh chieu luc van tien nxb van hoc dong a nguyen thach giang nguyen cong hoan bia vai bia cung 50 nam fahasa an ban gioi han s500",
-    "updated_at": "2026-12-01 17:38",
+    "search_text": "nguyen dinh chieu luc van tien nxb van hoc dong a nguyen thach giang nguyen cong hoan 50 nam fahasa s500 an ban gioi han bia vai bia cung bia cung ao om",
+    "updated_at": "2026-12-02 16:35",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
@@ -298,7 +298,7 @@
     "detail": "data/book/nhieu-tac-gia-dai-viet-su-ky-toan-thu.json",
     "search_text": "nhieu tac gia dai viet su ky toan thu nxb van hoc dong a ngo duc tho hoang van lau s895 ban chu a s100 bia da bo bia buckram bia da de phap bia da bo y boxset bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 17:39",
+    "updated_at": "2026-12-02 14:44",
     "last_pub_date": "2026-07-22"
   },
   {
@@ -323,9 +323,16 @@
     "last_pub_date": "2026-07-16"
   },
   {
+    "detail": "data/book/nguyen-nhat-anh-dao-mong-mo.json",
+    "search_text": "nguyen nhat anh dao mong mo nxb tre dong a do hoang tuong s100 bia mem bia da nhan tao bia cung ao om",
+    "updated_at": "2026-12-02 14:49",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-07-14"
+  },
+  {
     "detail": "data/book/jk-rowling-harry-potter.json",
     "search_text": "jk rowling harry potter nxb tre ly lan 50 nam fahasa an ban gioi han boxset bia cung",
-    "updated_at": "2026-12-01 17:37",
+    "updated_at": "2026-12-02 16:25",
     "last_pub_year": 2026,
     "last_pub_date": "2026-06-20"
   },
@@ -370,6 +377,13 @@
     "updated_at": "2026-12-01 17:40",
     "last_pub_year": 2026,
     "last_pub_date": "2026-04-20"
+  },
+  {
+    "detail": "data/book/nhieu-tac-gia-100-truyen-dac-sac-do-day.json",
+    "search_text": "nhieu tac gia 100 truyen dac sac do day nxb van hoc dong a mai van thanh ngoc thuy thanh loan dong a classic bia mem",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-02 14:34",
+    "last_pub_date": "2026-04-09"
   },
   {
     "detail": "data/book/craig-silvey-runt.json",
@@ -458,8 +472,8 @@
   },
   {
     "detail": "data/book/hector-malot-sans-famille.json",
-    "search_text": "hector malot sans famille khong gia dinh nxb van hoc huy hoang dong a nhu phong huynh ly dong a classic hoa van dong a classics bo tui chauchaubook bia ve tay boi chau chau book bia mem",
-    "updated_at": "2026-12-01 17:36",
+    "search_text": "hector malot sans famille khong gia dinh nxb van hoc huy hoang dong a nhu phong huynh ly dong a classic dong a classic hoa van dong a classics bo tui chauchaubook bia ve tay boi chau chau book bia mem bia cung",
+    "updated_at": "2026-12-02 16:58",
     "last_pub_year": 2026
   },
   {
@@ -590,15 +604,15 @@
   },
   {
     "detail": "data/book/jk-rowling-harry-potter-and-the-goblet-of-fire.json",
-    "search_text": "harry potter va chiec coc lua harry potter and the goblet of fire jk rowling nxb tre ly lan bia ve tay boi chau chau book chauchaubook",
+    "search_text": "jk rowling harry potter and the goblet of fire harry potter va chiec coc lua nxb tre ly lan chauchaubook bia ve tay boi chau chau book",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 17:37"
+    "updated_at": "2026-12-02 16:25"
   },
   {
     "detail": "data/book/jk-rowling-harry-potter-and-the-prisoner-of-azkaban.json",
-    "search_text": "harry potter va ten tu nhan nguc azkaban harry potter and the prisoner of azkaban jk rowling nxb tre ly lan bia ve tay boi chau chau book chauchaubook",
+    "search_text": "jk rowling harry potter and the prisoner of azkaban harry potter va ten tu nhan nguc azkaban nxb tre ly lan chauchaubook bia ve tay boi chau chau book",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 17:37"
+    "updated_at": "2026-12-02 16:25"
   },
   {
     "detail": "data/book/shinkai-makoto-khu-vuon-ngon-tu.json",
@@ -769,12 +783,6 @@
     "last_pub_year": 2026
   },
   {
-    "detail": "data/book/nguyen-nhat-anh-dao-mong-mo.json",
-    "search_text": "nguyen nhat anh dao mong mo nxb tre dong a do hoang tuong s100 bia mem bia da nhan tao bia cung ao om",
-    "updated_at": "2026-12-01 16:55",
-    "last_pub_year": 2026
-  },
-  {
     "detail": "data/book/r-f-kuang-yellowface.json",
     "search_text": "doi lot da vang yellowface r f kuang goodreads choice award nxb lao dong rainbow lam vu bia mem",
     "updated_at": "2026-07-05",
@@ -803,12 +811,6 @@
     "search_text": "nhung giac mo o hieu sach morisaki yagisawa satoshi nxb ha noi nha nam tran quynh anh bia mem",
     "updated_at": "2026-07-05",
     "last_pub_year": 2026
-  },
-  {
-    "detail": "data/book/ton-tu-ton-tu-binh-phap.json",
-    "search_text": "ton tu binh phap ton tu nxb dan tri dong a ngo van trien bia cung",
-    "last_pub_year": 2026,
-    "updated_at": "2026-07-01"
   },
   {
     "detail": "data/book/john-steinbeck-the-red-pony.json",
@@ -852,8 +854,8 @@
   },
   {
     "detail": "data/book/nguyen-dong-chi-kho-tang-truyen-co-tich-viet-nam.json",
-    "search_text": "nguyen dong chi kho tang truyen co tich viet nam nxb hoi nha van dong a pham ngoc tuan pham ngoc tan s100 s365 bia da bo y bia da de phap bia bonded leather bia cung",
-    "updated_at": "2026-12-01 17:29",
+    "search_text": "nguyen dong chi kho tang truyen co tich viet nam nxb hoi nha van dong a pham ngoc tuan pham ngoc tan s100 s365 bia da bo y bia da de phap bia bonded leather bia cung boxset bia mem",
+    "updated_at": "2026-12-02 12:46",
     "last_pub_year": 2025,
     "last_pub_date": "2025-08-08"
   },
@@ -866,15 +868,15 @@
   },
   {
     "detail": "data/book/mark-twain-the-adventures-of-tom-sawyer.json",
-    "search_text": "mark twain the adventures of tom sawyer nhung cuoc phieu luu cua tom sawyer nxb van hoc dong a dang thu nguy mong huyen hoang van phuong dong a classics bo tui dong a classics bia vai dong a classic hoa van bia vai bia mem",
-    "updated_at": "2026-12-01 16:01",
+    "search_text": "mark twain the adventures of tom sawyer nhung cuoc phieu luu cua tom sawyer nxb van hoc dong a dang thu nguy mong huyen hoang van phuong dong a classics bo tui dong a classics bia vai dong a classic hoa van dong a classics 2013 bia vai bia mem",
+    "updated_at": "2026-12-02 16:58",
     "last_pub_year": 2025,
     "last_pub_date": "2025-08-01"
   },
   {
     "detail": "data/book/hector-malot-en-famille.json",
-    "search_text": "hector malot en famille trong gia dinh nxb van hoc dong a huynh ly mai huong dong a classic hoa van bia mem",
-    "updated_at": "2026-12-01 16:02",
+    "search_text": "hector malot en famille trong gia dinh nxb van hoc dong a huynh ly mai huong dong a classic hoa van dong a classic bia mem",
+    "updated_at": "2026-12-02 17:06",
     "last_pub_year": 2025,
     "last_pub_date": "2025-07-01"
   },
@@ -922,9 +924,9 @@
   },
   {
     "detail": "data/book/gavriil-troyepolsky-con-bim-trang-tai-den.json",
-    "search_text": "gavriil troyepolsky con bim trang tai den nxb van hoc nxb hoi nha van dong a tran thu tuan nguyen tuan nguyen tran thu duc lam dong a classics bo tui dong a classic hoa van ban chu a s100 s500 bia da de anh bia da de phap bia da bo bia da microfiber bia mem",
+    "search_text": "gavriil troyepolsky con bim trang tai den nxb van hoc nxb hoi nha van dong a tran thu tuan nguyen tuan nguyen tran thu duc lam dong a classics bo tui dong a classic hoa van ban chu a s100 s500 bia da de anh bia da de phap bia da bo bia da microfiber bia cung ao om bia mem",
     "last_pub_year": 2025,
-    "updated_at": "2026-12-01 17:02",
+    "updated_at": "2026-12-02 14:53",
     "last_pub_date": "2025-01-19"
   },
   {
@@ -936,10 +938,10 @@
   },
   {
     "detail": "data/book/victor-hugo-notre-dame-de-paris.json",
-    "search_text": "victor hugo notredame de paris nha tho duc ba paris nxb van hoc dong a mai vu minh khoa ban chu a s100 s500 bia da de anh bia da de phap bia da bo bia da microfiber",
+    "search_text": "victor hugo notredame de paris nha tho duc ba paris nxb van hoc dong a mai vu minh khoa ban chu a s100 s500 bia da de anh bia da de phap bia da bo bia da microfiber bia cung ao om",
     "last_pub_year": 2025,
     "last_pub_date": "2025-01-19",
-    "updated_at": "2026-11-18 16:32"
+    "updated_at": "2026-12-02 17:17"
   },
   {
     "detail": "data/book/dante-alighieri-la-divina-commedia.json",
@@ -957,10 +959,10 @@
   },
   {
     "detail": "data/book/nhieu-tac-gia-van-moi-5-nam-2011-2015.json",
-    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 5 nam 20112015 nxb hoi nha van dong a van moi dong a s100 bia da de anh bia giay thuy an bia cung ao om",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 5 nam 20112015 nxb hoi nha van dong a van moi dong a s100 bia da de anh bia giay thuy an bia cung ao om bia mem",
     "last_pub_year": 2025,
     "last_pub_date": "2025-01-19",
-    "updated_at": "2026-11-28 14:56"
+    "updated_at": "2026-12-02 17:09"
   },
   {
     "detail": "data/book/thach-lam-gio-dau-mua-ha-noi-bam-sau-pho-phuong.json",
@@ -994,7 +996,7 @@
     "detail": "data/book/antoine-galland-nghin-le-mot-dem.json",
     "search_text": "antoine galland les mille et une nuits nghin le mot dem nxb van hoc dong a phan quang francais h baron ed wattier laville dong a classic hoa van ban chu a s100 s895 bia da bo bia mem bia da pu bia cung ao om",
     "last_pub_year": 2025,
-    "updated_at": "2026-12-01 16:45",
+    "updated_at": "2026-12-02 17:28",
     "last_pub_date": "2025-01-18"
   },
   {
@@ -1096,7 +1098,7 @@
     "detail": "data/book/henryk-sienkiewicz-w-pustyni-i-w-puszczy.json",
     "search_text": "henryk sienkiewicz w pustyni i w puszczy tren sa mac va trong rung tham nxb van hoc dong a nguyen huu dung duc lam dong a classics bo tui dong a classics bia vai dong a classic hoa van bia vai bia mem",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-01 15:23",
+    "updated_at": "2026-12-02 17:36",
     "last_pub_date": "2024-07-10"
   },
   {
@@ -1108,10 +1110,10 @@
   },
   {
     "detail": "data/book/dk-writers-their-lives-and-works.json",
-    "search_text": "dk writers their lives and works nha van cuoc doi va tac pham nxb dan tri dong a nguyen anh hong s365 bia bonded leather",
+    "search_text": "dk writers their lives and works nha van cuoc doi va tac pham nxb dan tri dong a nguyen anh hong s365 bia bonded leather bia cung",
     "last_pub_year": 2024,
     "last_pub_date": "2024-07-01",
-    "updated_at": "2026-11-18 16:47"
+    "updated_at": "2026-12-02 14:54"
   },
   {
     "detail": "data/book/theodor-mommsen-the-history-of-rome-vol-3.json",
@@ -1129,9 +1131,9 @@
   },
   {
     "detail": "data/book/kenneth-grahame-the-wind-in-the-willows.json",
-    "search_text": "kenneth grahame the wind in the willows gio dua trong lieu nxb van hoc dong a nguyen thi cam linh dong a classic hoa van bia mem",
+    "search_text": "kenneth grahame the wind in the willows gio dua trong lieu nxb van hoc dong a nguyen thi cam linh richard johnson dong a classic hoa van dong a classic bia mem bia cung",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-01 16:46",
+    "updated_at": "2026-12-02 17:11",
     "last_pub_date": "2024-03-06"
   },
   {
@@ -1173,7 +1175,7 @@
     "detail": "data/book/mario-puzo-the-last-don.json",
     "search_text": "mario puzo the last don ong trum cuoi cung nxb van hoc dong a trinh huy ninh s500 bia bonded leather bia mem",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-01 16:46",
+    "updated_at": "2026-12-02 17:21",
     "last_pub_date": "2024-01-23"
   },
   {
@@ -1228,9 +1230,9 @@
   },
   {
     "detail": "data/book/gardonyi-geza-egri-csillagok.json",
-    "search_text": "gardonyi geza egri csillagok nhung ngoi sao eger nxb van hoc dong a le xuan giang pham ngoc tan sach decor dong a s100 bia giay phu van da bia da pu",
+    "search_text": "gardonyi geza egri csillagok nhung ngoi sao eger nxb dan tri dong a le xuan giang pham ngoc tan dong a classic sach decor dong a s100 bia giay phu van da bia da pu bia cung",
     "last_pub_year": 2024,
-    "updated_at": "2026-11-27 14:43"
+    "updated_at": "2026-12-02 15:29"
   },
   {
     "detail": "data/book/donald-keene-emperor-of-japan-meiji-and-his-world-1852-1912.json",
@@ -1240,9 +1242,9 @@
   },
   {
     "detail": "data/book/fyodor-dostoevsky-anh-em-nha-karamazov.json",
-    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc dong a pham manh hung sach decor dong a s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh",
+    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc dong a pham manh hung sach decor dong a dong a classic s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh bia cung",
     "last_pub_year": 2024,
-    "updated_at": "2026-11-27 14:44"
+    "updated_at": "2026-12-02 17:24"
   },
   {
     "detail": "data/book/bjrnstjerne-bjrnson-bi-mat-cua-synnve-chuyen-tinh-chang-arne-cau-trai-vui-ve-cua-bjrnstjerne-bjrnson.json",
@@ -1253,9 +1255,9 @@
   },
   {
     "detail": "data/book/lewis-carroll-alices-adventures-in-wonderland.json",
-    "search_text": "lewis carroll alices adventures in wonderland alice o xu so dieu ki alice o xu so dieu ki alice o xu so trong guong nxb van hoc dong a le thi oanh dong a classics bo tui dong a classic hoa van bia mem",
+    "search_text": "lewis carroll alices adventures in wonderland alice o xu so dieu ki alice o xu so dieu ki alice o xu so trong guong nxb van hoc dong a le thi oanh dong a classic dong a classics bo tui dong a classic hoa van bia mem",
     "last_pub_year": 2023,
-    "updated_at": "2026-12-01 16:46",
+    "updated_at": "2026-12-02 16:46",
     "last_pub_date": "2023-12-18"
   },
   {
@@ -1267,17 +1269,17 @@
   },
   {
     "detail": "data/book/irving-stone-the-agony-and-the-ecstasy-a-biographical-novel-of-michelangelo.json",
-    "search_text": "irving stone the agony and the ecstasy a biographical novel of michelangelo thong kho va phieu linh nxb van hoc dong a nguyen minh dong a classic s365 bia bonded leather bia cung",
-    "updated_at": "2026-11-19 15:14",
+    "search_text": "irving stone the agony and the ecstasy a biographical novel of michelangelo thong kho va phieu linh nxb van hoc dong a nguyen minh dong a classic s365 bia bonded leather bia cung ao om",
+    "updated_at": "2026-12-02 16:46",
     "last_pub_year": 2023,
     "last_pub_date": "2023-10-29"
   },
   {
     "detail": "data/book/hoang-tieu-phoi-hong-xiu-quan-yan-yi.json",
-    "search_text": "hoang tieu phoi thai binh thien quoc dien nghia nxb hoi nha van dong a chau hai duong s365 bia bonded leather",
+    "search_text": "hoang tieu phoi thai binh thien quoc dien nghia nxb hoi nha van dong a chau hai duong s365 bia bonded leather bia cung ao om",
     "last_pub_year": 2023,
     "last_pub_date": "2023-09-22",
-    "updated_at": "2026-11-19 14:45"
+    "updated_at": "2026-12-02 16:51"
   },
   {
     "detail": "data/book/dk-y-hoc-khai-luoc-nhung-tu-tuong-lon.json",
@@ -1302,9 +1304,16 @@
   },
   {
     "detail": "data/book/robert-louis-stevenson-treasure-island.json",
-    "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a dang khanh dong a classics bo tui dong a classic hoa van bia mem",
+    "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a dang khanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
     "last_pub_year": 2023,
-    "updated_at": "2026-12-01 17:01",
+    "updated_at": "2026-12-02 16:51",
+    "last_pub_date": "2023-06-29"
+  },
+  {
+    "detail": "data/book/frances-hodgson-burnett-a-little-princess.json",
+    "search_text": "frances hodgson burnett a little princess cong chua nho nxb van hoc dong a nguyen thi nga le thi oanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem ao om bia mem",
+    "last_pub_year": 2023,
+    "updated_at": "2026-12-02 17:33",
     "last_pub_date": "2023-06-29"
   },
   {
@@ -1371,11 +1380,25 @@
     "last_pub_date": "2023-04-25"
   },
   {
+    "detail": "data/book/j-m-barrie-peter-and-wendy.json",
+    "search_text": "j m barrie peter and wendy peter pan nxb van hoc dong a nam huong minalima bia cung",
+    "last_pub_year": 2023,
+    "last_pub_date": "2023-02-28",
+    "updated_at": "2026-12-02 17:17"
+  },
+  {
     "detail": "data/book/henryk-sienkiewicz-quo-vadis.json",
-    "search_text": "henryk sienkiewicz quo vadis nxb van hoc dong a nguyen huu dung charles jouas abraham janssens s100 ban chu a s500 nobel van chuong bia da bo y bia da de phap bia da microfiber",
+    "search_text": "henryk sienkiewicz quo vadis nxb van hoc dong a nguyen huu dung charles jouas abraham janssens dong a classic s100 ban chu a s500 bia da bo y bia da de phap bia da microfiber bia cung ao om nobel van chuong",
     "last_pub_year": 2023,
     "last_pub_date": "2023-02-20",
-    "updated_at": "2026-11-19 15:08"
+    "updated_at": "2026-12-02 15:05"
+  },
+  {
+    "detail": "data/book/susie-hodge-the-short-story-of-art.json",
+    "search_text": "susie hodge the short story of art cau chuyen nghe thuat nxb dan tri dong a phan nu ngoc linh bia mem",
+    "last_pub_year": 2023,
+    "last_pub_date": "2023-02-16",
+    "updated_at": "2026-12-02 17:17"
   },
   {
     "detail": "data/book/ernest-hemingway-the-old-man-and-the-sea.json",
@@ -1395,7 +1418,7 @@
     "detail": "data/book/nguyen-hong-bi-vo.json",
     "search_text": "nguyen hong bi vo nxb van hoc nxb hoi nha van dong a nha nam hoang phuong vy viet nam danh tac nha nam van chuong va my thuat ban chu a s100 s895 an ban gioi han bia da bo y bia da bo bia da microfiber bia cung",
     "last_pub_year": 2023,
-    "updated_at": "2026-12-01 17:38",
+    "updated_at": "2026-12-02 15:02",
     "last_pub_date": "2023-01-08"
   },
   {
@@ -1403,7 +1426,7 @@
     "search_text": "f scott fitzgerald the great gatsby gatsby vi dai nxb van hoc dong a nguyen minh phuong vu ban chu a s100 s500 bia da de phap bia da bo bia da microfiber bia cung ao om",
     "last_pub_year": 2023,
     "last_pub_date": "2023-01-08",
-    "updated_at": "2026-11-14"
+    "updated_at": "2026-12-02 14:53"
   },
   {
     "detail": "data/book/fyodor-dostoevsky-chang-ngoc.json",
@@ -1509,25 +1532,19 @@
     "detail": "data/book/anna-sewell-black-beauty.json",
     "search_text": "anna sewell black beauty ngua o yeu dau nxb van hoc dong a thanh van dong a classics bo tui dong a classic hoa van bia mem",
     "last_pub_year": 2023,
-    "updated_at": "2026-10-19"
+    "updated_at": "2026-12-02 17:36"
   },
   {
     "detail": "data/book/ernest-seton-thompson-wild-animals-i-have-known.json",
     "search_text": "ernest seton thompson wild animals i have known truyen loai vat nxb van hoc dong a le thuy duong dong a classics bo tui dong a classic hoa van bia mem",
     "last_pub_year": 2023,
-    "updated_at": "2026-10-19"
-  },
-  {
-    "detail": "data/book/frances-hodgson-burnett-a-little-princess.json",
-    "search_text": "frances hodgson burnett a little princess cong chua nho nxb van hoc dong a nguyen thi nga dong a classics bo tui dong a classic hoa van bia mem",
-    "last_pub_year": 2023,
-    "updated_at": "2026-10-19"
+    "updated_at": "2026-12-02 17:25"
   },
   {
     "detail": "data/book/rudyard-kipling-just-so-stories.json",
-    "search_text": "rudyard kipling just so stories su tich cac loai vat nxb van hoc dong a le ha dong a classics bo tui dong a classic hoa van bia mem",
+    "search_text": "rudyard kipling just so stories su tich cac loai vat nxb van hoc dong a le ha dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
     "last_pub_year": 2023,
-    "updated_at": "2026-10-19"
+    "updated_at": "2026-12-02 17:25"
   },
   {
     "detail": "data/book/victor-hugo-les-miserables.json",
@@ -1540,6 +1557,13 @@
     "search_text": "ngon ngu the wonderful adventures of nils and further adventures of nils holgersson selma lagerlof canh cua mo rong nxb tre hoang thieu son bia mem",
     "updated_at": "2026-07-04",
     "last_pub_year": 2023
+  },
+  {
+    "detail": "data/book/ngo-thua-an-tay-du-ky.json",
+    "search_text": "ngo thua an tay du ky nxb van hoc dong a thuy dinh chu thien boxset bia mem",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-12-06",
+    "updated_at": "2026-12-02 14:46"
   },
   {
     "detail": "data/book/theodor-mommsen-the-history-of-rome-vol-1.json",
@@ -1556,6 +1580,27 @@
     "last_pub_date": "2022-10-28"
   },
   {
+    "detail": "data/book/henryk-sienkiewicz-krzyzacy.json",
+    "search_text": "henryk sienkiewicz krzyzacy hiep si thanh chien nxb van hoc dong a nguyen huu dung boxset bia mem",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-09-22",
+    "updated_at": "2026-12-02 14:46"
+  },
+  {
+    "detail": "data/book/dk-lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi.json",
+    "search_text": "dk science year by year lich su khoa hoc bach khoa thu cac kham pha thay doi the gioi nxb dan tri dong a nguyen qui hien hoang bich thu le ngoc tan bia cung ao om",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-09-13",
+    "updated_at": "2026-12-02 14:40"
+  },
+  {
+    "detail": "data/book/alexandre-dumas-le-comte-de-monte-cristo.json",
+    "search_text": "alexandre dumas le comte de montecristo ba tuoc montecristo nxb hoi nha van dong a mai vu minh khoa boxset bia mem",
+    "last_pub_year": 2022,
+    "updated_at": "2026-12-02 14:35",
+    "last_pub_date": "2022-08-23"
+  },
+  {
     "detail": "data/book/dk-triet-hoc-khai-luoc-nhung-tu-tuong-lon.json",
     "search_text": "dk the philosophy book triet hoc khai luoc nhung tu tuong lon nxb dan tri dong a le ngoc tan khai luoc nhung tu tuong lon bia cung ao om",
     "updated_at": "2026-12-01 16:39",
@@ -1564,10 +1609,17 @@
   },
   {
     "detail": "data/book/dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do.json",
-    "search_text": "dk the illustrated mahabharata mahabharata bang hinh thien su thi vi dai nhat cua an do nxb dan tri dong a le thi oanh le thi oanh ho anh thai ho anh thai s365 bia da microfiber bia cung ao om",
+    "search_text": "dk the illustrated mahabharata mahabharata bang hinh thien su thi vi dai nhat cua an do nxb dan tri dong a le thi oanh ho anh thai s365 bia da microfiber bia cung ao om",
     "last_pub_year": 2022,
-    "updated_at": "2026-11-26 16:28",
+    "updated_at": "2026-12-02 17:28",
     "last_pub_date": "2022-06-08"
+  },
+  {
+    "detail": "data/book/mario-puzo-boxset-5-tieu-thuyet.json",
+    "search_text": "mario puzo boxset 5 tieu thuyet cua mario puzo nxb van hoc dong a boxset bia mem",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-06-07",
+    "updated_at": "2026-12-02 17:20"
   },
   {
     "detail": "data/book/dk-xa-hoi-hoc-khai-luoc-nhung-tu-tuong-lon.json",
@@ -1742,9 +1794,9 @@
   },
   {
     "detail": "data/book/jane-bingham-the-internet-linked-encyclopedia-of-world-history.json",
-    "search_text": "bach khoa lich su the gioi the internetlinked encyclopedia of world history jane bingham fiona chandler sam taplin nxb dan tri dong a le thi oanh bia cung",
+    "search_text": "jane bingham fiona chandler sam taplin the internetlinked encyclopedia of world history bach khoa lich su the gioi nxb dan tri dong a le thi oanh bia cung ao om",
     "last_pub_year": 2022,
-    "updated_at": "2026-07-12"
+    "updated_at": "2026-12-02 14:34"
   },
   {
     "detail": "data/book/albert-camus-le-mythe-de-sisyphe.json",
@@ -1757,6 +1809,39 @@
     "search_text": "phai trai dung sai justice whats the right thing to do michael j sandel sach canh cua mo rong nxb tre ho dac phuong bia mem",
     "updated_at": "2026-07-05",
     "last_pub_year": 2022
+  },
+  {
+    "detail": "data/book/phan-quang-du-ky-tiec-nuoi-hoa-hong.json",
+    "search_text": "phan quang du ky phan quang tiec nuoi hoa hong nxb van hoc dong a bia mem",
+    "last_pub_year": 2022,
+    "updated_at": "2026-12-02 12:47"
+  },
+  {
+    "detail": "data/book/nguyen-van-khoa-than-thoai-hy-lap.json",
+    "search_text": "nguyen van khoa than thoai hy lap nxb van hoc dong a bia cung",
+    "last_pub_year": 2022,
+    "updated_at": "2026-12-02 17:24"
+  },
+  {
+    "detail": "data/book/jack-london-white-fang.json",
+    "search_text": "jack london white fang nanh trang nxb van hoc dong a bao hung trung dung bao hung dong a classics bo tui dong a classic hoa van bia mem",
+    "last_pub_year": 2021,
+    "updated_at": "2026-12-02 17:25",
+    "last_pub_date": "2021-12-07"
+  },
+  {
+    "detail": "data/book/charles-dickens-oliver-twist.json",
+    "search_text": "charles dickens oliver twist nxb van hoc dong a phan ngoc dong a classics bo tui dong a classic hoa van bia mem",
+    "last_pub_year": 2021,
+    "updated_at": "2026-12-02 17:25",
+    "last_pub_date": "2021-12-07"
+  },
+  {
+    "detail": "data/book/harriet-beecher-stowe-uncle-toms-cabin.json",
+    "search_text": "harriet beecher stowe uncle toms cabin tup leu bac tom nxb van hoc dong a do duc hieu dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
+    "last_pub_year": 2021,
+    "updated_at": "2026-12-02 17:25",
+    "last_pub_date": "2021-12-07"
   },
   {
     "detail": "data/book/anatole-france-toi-ac-cua-sylvestre-bonnard-dao-chim-canh-cut.json",
@@ -1815,17 +1900,25 @@
     "updated_at": "2026-11-26 15:03"
   },
   {
+    "detail": "data/book/dk-nhung-nha-lanh-dao-thay-doi-lich-su.json",
+    "search_text": "dk leaders who changed history nhung nha lanh dao thay doi lich su nxb dan tri dong a kim oanh bia cung ao om",
+    "last_pub_year": 2021,
+    "last_pub_date": "2021-01-15",
+    "updated_at": "2026-12-02 15:02"
+  },
+  {
+    "detail": "data/book/dk-nhung-nha-khoa-hoc-thay-doi-lich-su.json",
+    "search_text": "dk scientists who changed history nhung nha khoa hoc thay doi lich su nxb dan tri dong a nguyen minh bia cung ao om",
+    "last_pub_year": 2021,
+    "last_pub_date": "2021-01-06",
+    "updated_at": "2026-12-02 15:03"
+  },
+  {
     "detail": "data/book/ho-anh-thai-sach-tet-tan-suu-2021.json",
     "search_text": "ho anh thai tuyen chon sach tet tan suu 2021 nxb van hoc dong a sach tet dong a an ban gioi han bia cung bia mem",
     "last_pub_year": 2021,
     "updated_at": "2026-11-28 09:41",
     "last_pub_date": "2021-01-05"
-  },
-  {
-    "detail": "data/book/harriet-beecher-stowe-uncle-toms-cabin.json",
-    "search_text": "harriet beecher stowe uncle toms cabin tup leu bac tom nxb van hoc dong a do duc hieu dong a classics bo tui dong a classic hoa van bia mem",
-    "last_pub_year": 2021,
-    "updated_at": "2026-10-19"
   },
   {
     "detail": "data/book/e-h-gombrich-a-little-history-of-the-world.json",
@@ -1912,6 +2005,13 @@
     "updated_at": "2026-09-16"
   },
   {
+    "detail": "data/book/molnar-ferenc-a-pal-utcai-fiuk.json",
+    "search_text": "molnar ferenc a pal utcai fiuk nhung cau con trai pho pal nxb dan tri dong a vu ngoc can reich karoly dong a classic bia cung ao om",
+    "last_pub_year": 2020,
+    "last_pub_date": "2020-08-31",
+    "updated_at": "2026-12-02 15:06"
+  },
+  {
     "detail": "data/book/e-nesbit-the-railway-children.json",
     "search_text": "e nesbit the railway children lu tre duong ray nxb van hoc dong a dang thu dong a classics bo tui dong a classic hoa van bia mem",
     "last_pub_year": 2020,
@@ -1924,6 +2024,13 @@
     "last_pub_year": 2020,
     "updated_at": "2026-12-01 17:50",
     "last_pub_date": "2020-05-01"
+  },
+  {
+    "detail": "data/book/alexandre-dumas-la-tulipe-noire.json",
+    "search_text": "alexandre dumas la tulipe noire hoa tuylip den nxb van hoc dong a mai the sang dong a classic bia mem ao om",
+    "last_pub_year": 2020,
+    "last_pub_date": "2020-02-27",
+    "updated_at": "2026-12-02 17:37"
   },
   {
     "detail": "data/book/ho-anh-thai-sach-tet-canh-ty-2020.json",
@@ -1939,11 +2046,74 @@
     "updated_at": "2026-12-01 17:29"
   },
   {
+    "detail": "data/book/charles-perrault-histoires-ou-contes-du-temps-passe.json",
+    "search_text": "charles perrault histoires ou contes du temps passe truyen tre con nxb dan tri dong a nguyen van vinh elodie nouhen bia cung",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-12-19",
+    "updated_at": "2026-12-02 17:33"
+  },
+  {
+    "detail": "data/book/mike-tyson-undisputed-truth.json",
+    "search_text": "mike tyson larry sloman undisputed truth su that tran trui nxb van hoc dong a tran minh bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-12-18",
+    "updated_at": "2026-12-02 17:06"
+  },
+  {
+    "detail": "data/book/john-dickson-carr-the-problem-of-the-green-capsule.json",
+    "search_text": "john dickson carr the problem of the green capsule vu an vien nhong xanh nxb van hoc dong a do thu bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-10-24",
+    "updated_at": "2026-12-02 15:24"
+  },
+  {
+    "detail": "data/book/john-dickson-carr-the-crooked-hinge.json",
+    "search_text": "john dickson carr the crooked hinge chiec ban le cong nxb van hoc dong a nguyen minh bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-10-24",
+    "updated_at": "2026-12-02 15:24"
+  },
+  {
+    "detail": "data/book/john-dickson-carr-the-hollow-man.json",
+    "search_text": "john dickson carr the hollow man nguoi rong nxb van hoc dong a huy trong bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-10-24",
+    "updated_at": "2026-12-02 15:24"
+  },
+  {
     "detail": "data/book/chan-vi-han-so-dien-nghia.json",
-    "search_text": "chan vi han so dien nghia nxb van hoc dong a chau hai duong s100 bia da pu bia buckram bia da bo y bia da de phap bia da nhan tao bia cung",
+    "search_text": "chan vi han so dien nghia nxb van hoc dong a chau hai duong s100 bia da pu bia buckram bia da bo y bia da de phap bia mem",
     "last_pub_year": 2019,
     "last_pub_date": "2019-09-01",
-    "updated_at": "2026-11-30 14:37"
+    "updated_at": "2026-12-02 17:21"
+  },
+  {
+    "detail": "data/book/dk-lich-su-quan-su-bach-khoa-thu-cac-loai-vu-khi-dinh-hinh-the-gioi.json",
+    "search_text": "dk lich su quan su bach khoa thu cac loai vu khi dinh hinh the gioi nxb dan tri dong a nguyen minh bia cung",
+    "last_pub_year": 2019,
+    "updated_at": "2026-12-02 16:43",
+    "last_pub_date": "2019-08-30"
+  },
+  {
+    "detail": "data/book/bo-tung-linh-liao-zhai-zhi-yi.json",
+    "search_text": "bo tung linh lieu trai chi di nxb van hoc dong a dam quang hung thai thuc minh boxset bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-08-30",
+    "updated_at": "2026-12-02 17:05"
+  },
+  {
+    "detail": "data/book/lan-lang-tieu-tieu-sinh-jin-ping-mei.json",
+    "search_text": "lan lang tieu tieu sinh kim binh mai nxb van hoc dong a nguyen quoc hung doi don bang boxset bia mem",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-08-30",
+    "updated_at": "2026-12-02 17:36"
+  },
+  {
+    "detail": "data/book/thi-nai-am-thuy-hu.json",
+    "search_text": "thi nai am thuy hu nxb van hoc dong a tran tuan khai bia cung",
+    "last_pub_year": 2019,
+    "last_pub_date": "2019-04-09",
+    "updated_at": "2026-12-02 15:58"
   },
   {
     "detail": "data/book/dk-chinh-tri-khai-luoc-nhung-tu-tuong-lon.json",
@@ -1967,10 +2137,11 @@
     "last_pub_date": "2019-01-10"
   },
   {
-    "detail": "data/book/dk-lich-su-quan-su-bach-khoa-thu-cac-loai-vu-khi-dinh-hinh-the-gioi.json",
-    "search_text": "lich su quan su bach khoa thu cac loai vu khi dinh hinh the gioi dk nxb dan tri dong a nguyen minh bia cung",
+    "detail": "data/book/yen-ba-rang-su-tu.json",
+    "search_text": "yen ba rang su tu nxb cong an nhan dan dong a bia mem",
     "last_pub_year": 2019,
-    "updated_at": "2026-07-11"
+    "last_pub_date": "2019-01-04",
+    "updated_at": "2026-12-02 17:01"
   },
   {
     "detail": "data/book/michael-j-sandel-what-money-cant-buy-the-moral-limits-of-markets.json",
@@ -1990,6 +2161,139 @@
     "last_pub_year": 2018,
     "updated_at": "2026-12-01 17:02",
     "last_pub_date": "2018-11-09"
+  },
+  {
+    "detail": "data/book/dk-natural-history.json",
+    "search_text": "dk natural history lich su tu nhien bach khoa thu bang hinh ve van vat tren trai dat nxb dan tri dong a vu van lien nguyen xuan tam nguyen viet long nguyen the cuong nguyen quang truong bia cung",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-11-06",
+    "updated_at": "2026-12-02 16:11"
+  },
+  {
+    "detail": "data/book/maurice-leblanc-arsene-lupin-gentleman-cambrioleur.json",
+    "search_text": "maurice leblanc arsene lupin gentlemancambrioleur arsene lupin quy ong ke trom nxb van hoc dong a thuy phuong bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-11-05",
+    "updated_at": "2026-12-02 16:15"
+  },
+  {
+    "detail": "data/book/maurice-leblanc-arsene-lupin-contre-herlock-sholmes.json",
+    "search_text": "maurice leblanc arsene lupin contre herlock sholmes arsene lupin doi dau herlock sholmes nxb van hoc dong a thuy phuong bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-11-05",
+    "updated_at": "2026-12-02 16:15"
+  },
+  {
+    "detail": "data/book/anne-frank-het-achterhuis.json",
+    "search_text": "anne frank het achterhuis nhat ky anne frank nxb van hoc dong a dang kim tram bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-26",
+    "updated_at": "2026-12-02 16:15"
+  },
+  {
+    "detail": "data/book/jules-verne-le-tour-du-monde-en-quatre-vingts-jours.json",
+    "search_text": "jules verne le tour du monde en quatrevingts jours vong quanh the gioi trong 80 ngay nxb van hoc dong a duy lap dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:16"
+  },
+  {
+    "detail": "data/book/alexandre-dumas-fils-la-dame-aux-camelias.json",
+    "search_text": "alexandre dumas fils la dame aux camelias tra hoa nu nxb van hoc dong a nguyen bich nhu dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:16"
+  },
+  {
+    "detail": "data/book/mark-twain-tom-sawyer-abroad-tom-sawyer-detective.json",
+    "search_text": "mark twain tom sawyer abroad tom sawyer detective tom sawyer tren khinh khi cau tom sawyer lam tham tu nxb van hoc dong a dang thu daniel beard a b frost dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:21"
+  },
+  {
+    "detail": "data/book/james-grady-six-days-of-the-condor.json",
+    "search_text": "james grady six days of the condor sau ngay cua than ung nxb van hoc dong a nguyen duc duong bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:21"
+  },
+  {
+    "detail": "data/book/jorge-amado-capitaes-da-areia.json",
+    "search_text": "jorge amado capitaes da areia hao han noi trang cat nxb kim dong dong a hoang thai anh bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:21"
+  },
+  {
+    "detail": "data/book/jorge-amado-terras-do-sem-fim.json",
+    "search_text": "jorge amado terras do semfim dat du nxb van hoc dong a duong tuong ha huy thai bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:21"
+  },
+  {
+    "detail": "data/book/jonathan-swift-gullivers-travels.json",
+    "search_text": "jonathan swift gullivers travels gulliver du ki nxb van hoc dong a do duc hieu phan thai do duc hieu dong a classic dong a classics bo tui bia mem",
+    "last_pub_year": 2018,
+    "updated_at": "2026-12-02 16:42",
+    "last_pub_date": "2018-10-22"
+  },
+  {
+    "detail": "data/book/walter-scott-ivanhoe.json",
+    "search_text": "walter scott ivanhoe nxb van hoc dong a tran kiem dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:53"
+  },
+  {
+    "detail": "data/book/kathi-appelt-keeper.json",
+    "search_text": "kathi appelt keeper nxb van hoc dong a le quang toan bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:58"
+  },
+  {
+    "detail": "data/book/wm-thackeray-vanity-fair.json",
+    "search_text": "wm thackeray vanity fair hoi cho phu hoa nxb van hoc dong a tran kiem dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 16:59"
+  },
+  {
+    "detail": "data/book/james-patterson-tick-tock.json",
+    "search_text": "james patterson michael ledwidge tick tock nxb van hoc dong a dang kim tram bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 17:06"
+  },
+  {
+    "detail": "data/book/lewis-wallace-ben-hur-a-tale-of-the-christ.json",
+    "search_text": "lewis wallace benhur a tale of the christ benhur nxb van hoc dong a nguyen bich nhu bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 17:16"
+  },
+  {
+    "detail": "data/book/juan-ramon-jimenez-platero-y-yo.json",
+    "search_text": "juan ramon jimenez platero y yo con lua va toi nxb van hoc dong a buu y bia mem nobel van chuong",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-22",
+    "updated_at": "2026-12-02 17:30"
+  },
+  {
+    "detail": "data/book/jules-verne-deux-ans-de-vacances.json",
+    "search_text": "jules verne deux ans de vacances hai nam tren hoang dao nxb van hoc dong a dinh khac phach leon benett dong a classic bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-20",
+    "updated_at": "2026-12-02 16:22"
+  },
+  {
+    "detail": "data/book/andre-gide-les-faux-monnayeurs.json",
+    "search_text": "andre gide les fauxmonnayeurs bon lam bac gia nxb van hoc dong a buu y dong a classic bia mem nobel van chuong",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-20",
+    "updated_at": "2026-12-02 16:31"
   },
   {
     "detail": "data/book/erich-maria-remarque-drei-kameraden.json",
@@ -2027,10 +2331,52 @@
     "last_pub_date": "2018-10-19"
   },
   {
+    "detail": "data/book/hg-wells-the-island-of-doctor-moreau.json",
+    "search_text": "hg wells the island of doctor moreau hon dao cua tien si moreau nxb van hoc dong a nguyen thanh nhan bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-19",
+    "updated_at": "2026-12-02 16:37"
+  },
+  {
+    "detail": "data/book/hg-wells-the-war-of-the-worlds.json",
+    "search_text": "hg wells the war of the worlds chien tranh giua cac hanh tinh nxb van hoc dong a nguyen minh bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-19",
+    "updated_at": "2026-12-02 16:37"
+  },
+  {
+    "detail": "data/book/hg-wells-the-invisible-man.json",
+    "search_text": "hg wells the invisible man nguoi vo hinh nxb van hoc dong a nguyen minh bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-19",
+    "updated_at": "2026-12-02 16:37"
+  },
+  {
+    "detail": "data/book/hg-wells-the-time-machine.json",
+    "search_text": "hg wells the time machine co may thoi gian nxb van hoc dong a nguyen thanh nhan bia mem",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-19",
+    "updated_at": "2026-12-02 16:38"
+  },
+  {
+    "detail": "data/book/phung-mong-long-dong-chu-liet-quoc.json",
+    "search_text": "phung mong long dong chu liet quoc nxb van hoc dong a nguyen do muc chau hai duong boxset bia mem boxset bia cung",
+    "last_pub_year": 2018,
+    "last_pub_date": "2018-10-18",
+    "updated_at": "2026-12-02 17:05"
+  },
+  {
     "detail": "data/book/thomas-mann-der-tod-in-venedig.json",
     "search_text": "chet o venice der tod in venedig thomas mann nxb tre nguyen hong van bia mem",
     "updated_at": "2026-07-04",
     "last_pub_year": 2018
+  },
+  {
+    "detail": "data/book/ton-tu-ton-tu-binh-phap.json",
+    "search_text": "ton tu ton tu binh phap nxb dan tri dong a ngo van trien bia cung ao om",
+    "last_pub_year": 2017,
+    "updated_at": "2026-12-02 16:29",
+    "last_pub_date": "2017-11-04"
   },
   {
     "detail": "data/book/erich-maria-remarque-arc-de-triomphe.json",
@@ -2052,9 +2398,9 @@
   },
   {
     "detail": "data/book/dk-lich-su-the-gioi-lich-su-the-gioi-chan-dung-nhan-loai-theo-dong-su-kien.json",
-    "search_text": "lich su the gioi lich su the gioi chan dung nhan loai theo dong su kien dk nxb dan tri dong a le thi oanh bia cung",
+    "search_text": "dk lich su the gioi chan dung nhan loai theo dong su kien nxb dan tri dong a le thi oanh bia cung",
     "last_pub_year": 2017,
-    "updated_at": "2026-07-11"
+    "updated_at": "2026-12-02 16:11"
   },
   {
     "detail": "data/book/emile-chartlier-alain-noi-ve-hanh-phuc.json",
@@ -2099,16 +2445,10 @@
     "last_pub_year": 2014
   },
   {
-    "detail": "data/book/charles-dickens-oliver-twist.json",
-    "search_text": "charles dickens oliver twist nxb van hoc dong a phan ngoc dong a classics bo tui dong a classic hoa van bia mem",
-    "last_pub_year": 2013,
-    "updated_at": "2026-10-19"
-  },
-  {
-    "detail": "data/book/jack-london-white-fang.json",
-    "search_text": "jack london white fang nanh trang nxb van hoc dong a bao hung trung dung bao hung dong a classics bo tui dong a classic hoa van bia mem",
-    "last_pub_year": 2013,
-    "updated_at": "2026-10-19"
+    "detail": "data/book/nhieu-tac-gia-van-moi-2013-2014.json",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 2013 2014 nxb hoi nha van dong a van moi dong a bia mem",
+    "last_pub_year": 2014,
+    "updated_at": "2026-12-02 17:09"
   },
   {
     "detail": "data/book/e-nesbit-the-enchanted-castle.json",
@@ -2119,12 +2459,6 @@
   {
     "detail": "data/book/iar-larri-cuoc-phieu-luu-ki-la-cua-karik-va-valia.json",
     "search_text": "cuoc phieu luu ki la cua karik va valia iar larri dong a classics bo tui nxb van hoc dong a thieu huy phan thi men bia mem",
-    "last_pub_year": 2013,
-    "updated_at": "2026-08-26"
-  },
-  {
-    "detail": "data/book/jonathan-swift-gullivers-travels.json",
-    "search_text": "gulliver du ki gullivers travels jonathan swift dong a classics bo tui nxb van hoc dong a do duc hieu bia mem",
     "last_pub_year": 2013,
     "updated_at": "2026-08-26"
   },
@@ -2151,6 +2485,12 @@
     "search_text": "bao ung nemesis philip roth canh cua mo rong nxb tre bia mem",
     "updated_at": "2026-07-05",
     "last_pub_year": 2013
+  },
+  {
+    "detail": "data/book/nhieu-tac-gia-van-moi-2012-2013.json",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 2012 2013 nxb hoi nha van dong a van moi dong a bia mem",
+    "last_pub_year": 2013,
+    "updated_at": "2026-12-02 17:09"
   },
   {
     "detail": "data/book/raymond-queneau-zazie-dans-le-metro.json",
@@ -2199,6 +2539,18 @@
     "search_text": "rene leys nguoi tinh tre trong tu cam thanh rene leys victor segalen nxb tre que son bia mem",
     "updated_at": "2026-07-04",
     "last_pub_year": 2011
+  },
+  {
+    "detail": "data/book/nhieu-tac-gia-van-moi-2010-2011.json",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 2010 2011 nxb hoi nha van dong a van moi dong a bia mem",
+    "last_pub_year": 2011,
+    "updated_at": "2026-12-02 17:09"
+  },
+  {
+    "detail": "data/book/nhieu-tac-gia-van-moi-2009-2010.json",
+    "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 2009 2010 nxb hoi nha van dong a van moi dong a bia mem",
+    "last_pub_year": 2010,
+    "updated_at": "2026-12-02 17:09"
   },
   {
     "detail": "data/book/ho-anh-thai-sap-dat-va-dien.json",

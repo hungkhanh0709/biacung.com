@@ -7,7 +7,8 @@
   ],
   "awards": [],
   "series": [
-    "Đông A Classic (hoa văn)"
+    "Đông A Classic (hoa văn)",
+    "Đông A Classic"
   ],
   "editions": [
     {
@@ -38,6 +39,39 @@
       "size_cm": "13,5 x 20,5",
       "weight_g": 300,
       "thumbnail": "https://product.hstatic.net/1000328521/product/1_da_0f49936d80494b7d969ff36491502f82_master.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "kenneth-grahame-the-wind-in-the-willows-2018-dong-a-bia-cung-160k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Thị Cẩm Linh"
+      ],
+      "illustrators": [
+        "Richard Johnson"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "160k",
+      "print_run": null,
+      "page_count": 262,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/kenneth-grahame-the-wind-in-the-willows/dong-a-classic-2018-bia-cung-cover.jpg",
       "gellery_imgs": [],
       "detail": ""
     }

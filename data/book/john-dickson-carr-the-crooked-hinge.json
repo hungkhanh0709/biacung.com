@@ -1,0 +1,41 @@
+{
+  "id": "john-dickson-carr-the-crooked-hinge",
+  "title": "Chiếc bản lề cong",
+  "title_original": "The Crooked Hinge",
+  "authors": [
+    "John Dickson Carr"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "john-dickson-carr-the-crooked-hinge-2019-dong-a-bia-mem-90k",
+      "isbn": "978-604-9847-26-4",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-10-24",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "90k",
+      "print_run": null,
+      "page_count": 256,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 300,
+      "thumbnail": "/assets/img/books/john-dickson-carr-the-crooked-hinge/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

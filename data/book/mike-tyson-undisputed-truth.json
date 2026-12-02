@@ -1,0 +1,42 @@
+{
+  "id": "mike-tyson-undisputed-truth",
+  "title": "Sự thật trần trụi",
+  "title_original": "Undisputed Truth",
+  "authors": [
+    "Mike Tyson",
+    "Larry Sloman"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "mike-tyson-undisputed-truth-2019-dong-a-bia-mem-169k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-12-18",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Trần Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "169k",
+      "print_run": null,
+      "page_count": 584,
+      "copy_numbering": null,
+      "size_cm": "15.8 x 24",
+      "weight_g": 600,
+      "thumbnail": "/assets/img/books/mike-tyson-undisputed-truth/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Sách dành cho độc giả trên 18 tuổi."
+    }
+  ]
+}

@@ -50,6 +50,34 @@
         "/assets/img/books/chan-vi-han-so-dien-nghia/dong-a-s100-trang-danh-so.jpg"
       ],
       "detail": "- Bản dịch đầy đủ 101 hồi.\n- Bìa cứng thủ công do nghệ nhân Nguyễn Đức Khuynh và cộng sự thực hiện.\n- Ruột in trên giấy Ford kem Nhật 80 gsm.\n- Đóng dấu đỏ Đông A, có triện son và chữ ký của dịch giả Châu Hải Đường và nghệ nhân đóng sách.\n- Kèm bản đồ Hán Sở phân tranh.\n- 07/2025 Đông A thông báo bảo dưỡng, dự kiến trả sách 05/2026.\n- Các lựa chọn bảo dưỡng: thay bìa PU bằng buckram miễn phí; thay bằng da bò Ý 1tr/cuốn hoặc da dê Pháp 3tr/cuốn. \n- Tùy chọn bổ sung hộp vỏ sò bọc vải: 500k/hộp."
+    },
+    {
+      "id": "chan-vi-han-so-dien-nghia-2019-dong-a-bia-mem-199k",
+      "isbn": "978-604-976-758-6",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Châu Hải Đường"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "199k",
+      "print_run": null,
+      "page_count": 684,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 600,
+      "thumbnail": "/assets/img/books/chan-vi-han-so-dien-nghia/dong-a-2019-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bản dịch mới, đầy đủ 101 hồi."
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "dong-a-classics-2013",
+  "name": "Đông A Classics (2013)",
+  "description": "",
+  "thumbnail": "/assets/img/series/dong-a-classics-2013.webp",
+  "work_ids": [
+    "harriet-beecher-stowe-uncle-toms-cabin",
+    "rudyard-kipling-just-so-stories",
+    "robert-louis-stevenson-treasure-island",
+    "mark-twain-the-adventures-of-tom-sawyer",
+    "johanna-spyri-heidi",
+    "frances-hodgson-burnett-a-little-princess"
+  ]
+}

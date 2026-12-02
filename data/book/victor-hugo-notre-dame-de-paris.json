@@ -105,6 +105,35 @@
         "/assets/img/books/victor-hugo-notre-dame-de-paris/dong-a-s500-bia-va-hop.jpg"
       ],
       "detail": "- 500 bản giới hạn, đánh số từ NT 001 đến NT 500.\n- Bìa bọc da microfiber: màu nâu đánh số NT 001 đến NT 250; màu đen đánh số NT 251 đến NT 500.\n- Hoa văn dập chìm; tên sách và một số họa tiết ép nhũ vàng, cam và xanh ngọc.\n- Ruột in hai màu trên giấy GV76-BB 100 gsm bằng công nghệ mực vi sinh.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ Đông A và có Ex-Libris, dấu sở hữu sách.\n- Hộp carton trang trí hoa văn in thủy ấn."
+    },
+    {
+      "id": "victor-hugo-notre-dame-de-paris-2022-dong-a-bia-cung-ao-om-650k",
+      "isbn": "978-604-349-710-6",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "pub_date": "2022-08-03",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Mai Vũ Minh Khoa"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "650k",
+      "print_run": null,
+      "page_count": 700,
+      "copy_numbering": null,
+      "size_cm": "18,5 x 26,5",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/victor-hugo-notre-dame-de-paris/dong-a-2022-bia-cung-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }

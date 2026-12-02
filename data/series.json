@@ -70,5 +70,9 @@
   {
     "id": "sach-decor-dong-a",
     "detail": "data/series/sach-decor-dong-a.json"
+  },
+  {
+    "id": "dong-a-classics-2013",
+    "detail": "data/series/dong-a-classics-2013.json"
   }
 ]

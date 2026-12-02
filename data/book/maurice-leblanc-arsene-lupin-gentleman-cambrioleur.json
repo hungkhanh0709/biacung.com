@@ -1,0 +1,41 @@
+{
+  "id": "maurice-leblanc-arsene-lupin-gentleman-cambrioleur",
+  "title": "Arsène Lupin – Quý ông kẻ trộm",
+  "title_original": "Arsène Lupin, gentleman-cambrioleur",
+  "authors": [
+    "Maurice Leblanc"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "maurice-leblanc-arsene-lupin-gentleman-cambrioleur-2018-dong-a-bia-mem-95k",
+      "isbn": "978-604-969-563-6",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-11-05",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Thùy Phương"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "95k",
+      "print_run": null,
+      "page_count": 332,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 420,
+      "thumbnail": "/assets/img/books/maurice-leblanc-arsene-lupin-gentleman-cambrioleur/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

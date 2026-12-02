@@ -1,0 +1,45 @@
+{
+  "id": "jules-verne-le-tour-du-monde-en-quatre-vingts-jours",
+  "title": "Vòng quanh thế giới trong 80 ngày",
+  "title_original": "Le Tour du monde en quatre-vingts jours",
+  "authors": [
+    "Jules Verne"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "jules-verne-le-tour-du-monde-en-quatre-vingts-jours-2018-dong-a-bia-mem-80k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Duy Lập"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "80k",
+      "print_run": null,
+      "page_count": 320,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jules-verne-le-tour-du-monde-en-quatre-vingts-jours/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

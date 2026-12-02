@@ -1,0 +1,41 @@
+{
+  "id": "john-dickson-carr-the-problem-of-the-green-capsule",
+  "title": "Vụ án viên nhộng xanh",
+  "title_original": "The Problem of the Green Capsule",
+  "authors": [
+    "John Dickson Carr"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "john-dickson-carr-the-problem-of-the-green-capsule-2019-dong-a-bia-mem-100k",
+      "isbn": "978-604-9847-24-0",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-10-24",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đỗ Thư"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 294,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 300,
+      "thumbnail": "/assets/img/books/john-dickson-carr-the-problem-of-the-green-capsule/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

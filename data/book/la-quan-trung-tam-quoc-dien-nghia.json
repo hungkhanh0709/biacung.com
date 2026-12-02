@@ -49,6 +49,136 @@
         "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/title-page.jpg"
       ],
       "detail": "- Lần này Đông A giới thiệu phiên bản bìa cứng có bìa áo và in tranh trên cạnh sách, tái hiện những trường đoạn nổi bật trong tác phẩm.\n- Khi các tập được xếp đúng thứ tự, hình ảnh trên cạnh từng tập sẽ nối liền thành một bức tranh hoàn chỉnh."
+    },
+    {
+      "id": "la-quan-trung-tam-quoc-dien-nghia-2021-dong-a-boxset-bia-mem-690k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2021,
+      "pub_date": "2021-11-02",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Kế Bính"
+      ],
+      "illustrators": [
+        "Nhiều Họa Sĩ"
+      ],
+      "proofreaders": [
+        "Bùi Kỷ"
+      ],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "690k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 2500,
+      "thumbnail": "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/dong-a-boxset-bia-mem-6-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 6 tập, đựng trong hộp cứng.\n- 324 tranh minh họa.\n- Thêm 3 phụ lục."
+    },
+    {
+      "id": "la-quan-trung-tam-quoc-dien-nghia-2020-dong-a-boxset-bia-mem-390k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2020,
+      "pub_date": "2020-05-26",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Kế Bính"
+      ],
+      "illustrators": [],
+      "proofreaders": [
+        "Bùi Kỷ"
+      ],
+      "format": [
+        "Boxset, bìa mềm"
+      ],
+      "cover_price": "390k",
+      "print_run": null,
+      "page_count": 3200,
+      "copy_numbering": null,
+      "size_cm": "13 x 19",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/dong-a-boxset-bia-mem-13-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 13 tập."
+    },
+    {
+      "id": "la-quan-trung-tam-quoc-dien-nghia-2019-dong-a-bia-mem-ao-om-390k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-04-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Kế Bính"
+      ],
+      "illustrators": [
+        "Nhiều Họa Sĩ"
+      ],
+      "proofreaders": [
+        "Bùi Kỷ"
+      ],
+      "format": [
+        "Bìa mềm áo ôm"
+      ],
+      "cover_price": "390k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 1900,
+      "thumbnail": "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/dong-a-2019-bia-mem-ao-om-3-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 3 tập.\n- 120 hồi, cuối mỗi hồi có lời bàn của Mao Tôn Cương.\n- 324 tranh minh họa."
+    },
+    {
+      "id": "la-quan-trung-tam-quoc-dien-nghia-2019-dong-a-bia-cung-550k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-04-09",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Kế Bính"
+      ],
+      "illustrators": [
+        "Nhiều Họa Sĩ"
+      ],
+      "proofreaders": [
+        "Bùi Kỷ"
+      ],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "550k",
+      "print_run": null,
+      "page_count": 1892,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 2700,
+      "thumbnail": "/assets/img/books/la-quan-trung-tam-quoc-dien-nghia/dong-a-2019-bia-cung-2-tap.jpg",
+      "gellery_imgs": [],
+      "detail": "- Trọn bộ 2 tập.\n- Tập 1: 948 trang.\n- Tập 2: 944 trang.\n- 120 hồi, cuối mỗi hồi có lời bàn của Mao Tôn Cương.\n- 324 tranh minh họa."
     }
   ]
 }

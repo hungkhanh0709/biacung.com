@@ -1,0 +1,47 @@
+{
+  "id": "jules-verne-deux-ans-de-vacances",
+  "title": "Hai năm trên hoang đảo",
+  "title_original": "Deux ans de vacances",
+  "authors": [
+    "Jules Verne"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "jules-verne-deux-ans-de-vacances-2018-dong-a-bia-mem-108k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-20",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Đinh Khắc Phách"
+      ],
+      "illustrators": [
+        "Léon Benett"
+      ],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "108k",
+      "print_run": null,
+      "page_count": 428,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jules-verne-deux-ans-de-vacances/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

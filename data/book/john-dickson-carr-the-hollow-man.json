@@ -1,0 +1,41 @@
+{
+  "id": "john-dickson-carr-the-hollow-man",
+  "title": "Người rỗng",
+  "title_original": "The Hollow Man",
+  "authors": [
+    "John Dickson Carr"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "john-dickson-carr-the-hollow-man-2019-dong-a-bia-mem-100k",
+      "isbn": "978-604-9847-25-7",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-10-24",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Huy Trọng"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 299,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 300,
+      "thumbnail": "/assets/img/books/john-dickson-carr-the-hollow-man/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

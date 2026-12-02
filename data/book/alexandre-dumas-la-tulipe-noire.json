@@ -1,0 +1,45 @@
+{
+  "id": "alexandre-dumas-la-tulipe-noire",
+  "title": "Hoa tuylip đen",
+  "title_original": "La Tulipe noire",
+  "authors": [
+    "Alexandre Dumas"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "alexandre-dumas-la-tulipe-noire-2020-dong-a-bia-mem-ao-om-100k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2020,
+      "pub_date": "2020-02-27",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Mai Thế Sang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm áo ôm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 236,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/alexandre-dumas-la-tulipe-noire/dong-a-bia-mem-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

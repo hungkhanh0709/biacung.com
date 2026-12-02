@@ -1,0 +1,45 @@
+{
+  "id": "wm-thackeray-vanity-fair",
+  "title": "Hội chợ phù hoa",
+  "title_original": "Vanity Fair",
+  "authors": [
+    "W.M. Thackeray"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "wm-thackeray-vanity-fair-2018-dong-a-bia-mem-190k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Trần Kiêm"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "190k",
+      "print_run": null,
+      "page_count": 928,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/wm-thackeray-vanity-fair/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bộ 2 tập\n- Tập 1: 480 trang\n- Tập 2: 448 trang"
+    }
+  ]
+}

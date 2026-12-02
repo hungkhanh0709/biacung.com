@@ -7,7 +7,8 @@
   ],
   "awards": [],
   "series": [
-    "Đông A Classic (hoa văn)"
+    "Đông A Classic (hoa văn)",
+    "Đông A Classic"
   ],
   "editions": [
     {
@@ -39,6 +40,38 @@
       "size_cm": "13,5 x 20,5",
       "weight_g": 400,
       "thumbnail": "https://cdn.hstatic.net/products/1000328521/trong_gia_dinh_da_df6f83079aa74f4db5a66892a4912106_master.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "hector-malot-en-famille-2018-dong-a-bia-mem-100k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Huỳnh Lý",
+        "Mai Hương"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 350,
+      "copy_numbering": null,
+      "size_cm": "14.5 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hector-malot-en-famille/dong-a-classic-2018-bia-mem-cover.jpg",
       "gellery_imgs": [],
       "detail": ""
     }

@@ -1,0 +1,38 @@
+{
+  "id": "phan-quang-du-ky-tiec-nuoi-hoa-hong",
+  "title": "Du ký Phan Quang - Tiếc nuối hoa hồng",
+  "title_original": "",
+  "authors": [
+    "Phan Quang"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "phan-quang-du-ky-tiec-nuoi-hoa-hong-2022-dong-a-bia-mem-450k",
+      "isbn": "978-604-372-060-0",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2022,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "450k",
+      "print_run": null,
+      "page_count": 692,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/phan-quang-du-ky-tiec-nuoi-hoa-hong/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Tuyển tập du ký của nhà báo Phan Quang.\n- Ruột in màu."
+    }
+  ]
+}

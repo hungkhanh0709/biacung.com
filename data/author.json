@@ -18,7 +18,8 @@
       "mario-puzo-fools-die",
       "mario-puzo-the-dark-arena",
       "mario-puzo-the-fortunate-pilgrim",
-      "mario-puzo-the-fourth-k"
+      "mario-puzo-the-fourth-k",
+      "mario-puzo-boxset-5-tieu-thuyet"
     ]
   },
   {
@@ -88,7 +89,8 @@
       "henryk-sienkiewicz-lao-boc-hania-selim-mirza",
       "henryk-sienkiewicz-w-pustyni-i-w-puszczy",
       "henryk-sienkiewicz-quo-vadis",
-      "henryk-sienkiewicz-ogniem-i-mieczem"
+      "henryk-sienkiewicz-ogniem-i-mieczem",
+      "henryk-sienkiewicz-krzyzacy"
     ]
   },
   {
@@ -108,7 +110,11 @@
       "ho-anh-thai-sach-tet-tan-suu-2021",
       "ho-anh-thai-sach-tet-canh-ty-2020",
       "ho-anh-thai-sach-tet-ky-hoi-2019",
-      "ho-anh-thai-sap-dat-va-dien"
+      "ho-anh-thai-sap-dat-va-dien",
+      "nhieu-tac-gia-van-moi-2009-2010",
+      "nhieu-tac-gia-van-moi-2010-2011",
+      "nhieu-tac-gia-van-moi-2012-2013",
+      "nhieu-tac-gia-van-moi-2013-2014"
     ]
   },
   {
@@ -116,7 +122,8 @@
     "name": "Mark Twain",
     "work_ids": [
       "mark-twain-the-adventures-of-tom-sawyer",
-      "mark-twain-the-adventures-of-huckleberry-finn"
+      "mark-twain-the-adventures-of-huckleberry-finn",
+      "mark-twain-tom-sawyer-abroad-tom-sawyer-detective"
     ]
   },
   {
@@ -198,7 +205,11 @@
       "dk-sinh-thai-hoc-khai-luoc-nhung-tu-tuong-lon",
       "dk-sinh-hoc-khai-luoc-nhung-tu-tuong-lon",
       "dk-thien-van-hoc-khai-luoc-nhung-tu-tuong-lon",
-      "dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon"
+      "dk-the-chien-ii-khai-luoc-nhung-tu-tuong-lon",
+      "dk-lich-su-khoa-hoc-bach-khoa-thu-cac-kham-pha-thay-doi-the-gioi",
+      "dk-nhung-nha-lanh-dao-thay-doi-lich-su",
+      "dk-nhung-nha-khoa-hoc-thay-doi-lich-su",
+      "dk-natural-history"
     ]
   },
   {
@@ -391,7 +402,7 @@
   },
   {
     "id": "jk-rowling",
-    "name": "J.k. Rowling",
+    "name": "J.K. Rowling",
     "work_ids": [
       "jk-rowling-harry-potter",
       "jk-rowling-harry-potter-and-the-goblet-of-fire",
@@ -646,7 +657,12 @@
       "van-moi-10-nam-2015-2025-dong-a",
       "nhieu-tac-gia-van-moi-5-nam-dau-the-ky",
       "nhieu-tac-gia-van-moi-5-nam-2011-2015",
-      "nhieu-tac-gia-bach-khoa-tri-thuc-bang-hinh"
+      "nhieu-tac-gia-bach-khoa-tri-thuc-bang-hinh",
+      "nhieu-tac-gia-100-truyen-dac-sac-do-day",
+      "nhieu-tac-gia-van-moi-2009-2010",
+      "nhieu-tac-gia-van-moi-2010-2011",
+      "nhieu-tac-gia-van-moi-2012-2013",
+      "nhieu-tac-gia-van-moi-2013-2014"
     ]
   },
   {
@@ -702,7 +718,9 @@
     "id": "jules-verne",
     "name": "Jules Verne",
     "work_ids": [
-      "jules-verne-vingt-mille-lieues-sous-les-mers"
+      "jules-verne-vingt-mille-lieues-sous-les-mers",
+      "jules-verne-le-tour-du-monde-en-quatre-vingts-jours",
+      "jules-verne-deux-ans-de-vacances"
     ]
   },
   {
@@ -796,7 +814,9 @@
     "id": "alexandre-dumas",
     "name": "Alexandre Dumas",
     "work_ids": [
-      "alexandre-dumas-les-trois-mousquetaires"
+      "alexandre-dumas-les-trois-mousquetaires",
+      "alexandre-dumas-le-comte-de-monte-cristo",
+      "alexandre-dumas-la-tulipe-noire"
     ]
   },
   {
@@ -1695,6 +1715,216 @@
     "name": "Dale Carnegie",
     "work_ids": [
       "dale-carnegie-how-to-win-friends-and-influence-people"
+    ]
+  },
+  {
+    "id": "phan-quang",
+    "name": "Phan Quang",
+    "work_ids": [
+      "phan-quang-du-ky-tiec-nuoi-hoa-hong"
+    ]
+  },
+  {
+    "id": "ngo-thua-an",
+    "name": "Ngô Thừa Ân",
+    "work_ids": [
+      "ngo-thua-an-tay-du-ky"
+    ]
+  },
+  {
+    "id": "molnar-ferenc",
+    "name": "Molnár Ferenc",
+    "work_ids": [
+      "molnar-ferenc-a-pal-utcai-fiuk"
+    ]
+  },
+  {
+    "id": "john-dickson-carr",
+    "name": "John Dickson Carr",
+    "work_ids": [
+      "john-dickson-carr-the-problem-of-the-green-capsule",
+      "john-dickson-carr-the-crooked-hinge",
+      "john-dickson-carr-the-hollow-man"
+    ]
+  },
+  {
+    "id": "thi-nai-am",
+    "name": "Thi Nại Am",
+    "work_ids": [
+      "thi-nai-am-thuy-hu"
+    ]
+  },
+  {
+    "id": "maurice-leblanc",
+    "name": "Maurice Leblanc",
+    "work_ids": [
+      "maurice-leblanc-arsene-lupin-gentleman-cambrioleur",
+      "maurice-leblanc-arsene-lupin-contre-herlock-sholmes"
+    ]
+  },
+  {
+    "id": "anne-frank",
+    "name": "Anne Frank",
+    "work_ids": [
+      "anne-frank-het-achterhuis"
+    ]
+  },
+  {
+    "id": "alexandre-dumas-fils",
+    "name": "Alexandre Dumas Fils",
+    "work_ids": [
+      "alexandre-dumas-fils-la-dame-aux-camelias"
+    ]
+  },
+  {
+    "id": "james-grady",
+    "name": "James Grady",
+    "work_ids": [
+      "james-grady-six-days-of-the-condor"
+    ]
+  },
+  {
+    "id": "jorge-amado",
+    "name": "Jorge Amado",
+    "work_ids": [
+      "jorge-amado-capitaes-da-areia",
+      "jorge-amado-terras-do-sem-fim"
+    ]
+  },
+  {
+    "id": "andre-gide",
+    "name": "André Gide",
+    "work_ids": [
+      "andre-gide-les-faux-monnayeurs"
+    ]
+  },
+  {
+    "id": "hg-wells",
+    "name": "H.G. Wells",
+    "work_ids": [
+      "hg-wells-the-island-of-doctor-moreau",
+      "hg-wells-the-war-of-the-worlds",
+      "hg-wells-the-invisible-man",
+      "hg-wells-the-time-machine"
+    ]
+  },
+  {
+    "id": "phung-mong-long",
+    "name": "Phùng Mộng Long",
+    "work_ids": [
+      "phung-mong-long-dong-chu-liet-quoc"
+    ]
+  },
+  {
+    "id": "walter-scott",
+    "name": "Walter Scott",
+    "work_ids": [
+      "walter-scott-ivanhoe"
+    ]
+  },
+  {
+    "id": "kathi-appelt",
+    "name": "Kathi Appelt",
+    "work_ids": [
+      "kathi-appelt-keeper"
+    ]
+  },
+  {
+    "id": "wm-thackeray",
+    "name": "W.M. Thackeray",
+    "work_ids": [
+      "wm-thackeray-vanity-fair"
+    ]
+  },
+  {
+    "id": "yen-ba",
+    "name": "Yên Ba",
+    "work_ids": [
+      "yen-ba-rang-su-tu"
+    ]
+  },
+  {
+    "id": "bo-tung-linh",
+    "name": "Bồ Tùng Linh",
+    "work_ids": [
+      "bo-tung-linh-liao-zhai-zhi-yi"
+    ]
+  },
+  {
+    "id": "mike-tyson",
+    "name": "Mike Tyson",
+    "work_ids": [
+      "mike-tyson-undisputed-truth"
+    ]
+  },
+  {
+    "id": "larry-sloman",
+    "name": "Larry Sloman",
+    "work_ids": [
+      "mike-tyson-undisputed-truth"
+    ]
+  },
+  {
+    "id": "james-patterson",
+    "name": "James Patterson",
+    "work_ids": [
+      "james-patterson-tick-tock"
+    ]
+  },
+  {
+    "id": "michael-ledwidge",
+    "name": "Michael Ledwidge",
+    "work_ids": [
+      "james-patterson-tick-tock"
+    ]
+  },
+  {
+    "id": "lewis-wallace",
+    "name": "Lewis Wallace",
+    "work_ids": [
+      "lewis-wallace-ben-hur-a-tale-of-the-christ"
+    ]
+  },
+  {
+    "id": "j-m-barrie",
+    "name": "J. M. Barrie",
+    "work_ids": [
+      "j-m-barrie-peter-and-wendy"
+    ]
+  },
+  {
+    "id": "susie-hodge",
+    "name": "Susie Hodge",
+    "work_ids": [
+      "susie-hodge-the-short-story-of-art"
+    ]
+  },
+  {
+    "id": "nguyen-van-khoa",
+    "name": "Nguyễn Văn Khỏa",
+    "work_ids": [
+      "nguyen-van-khoa-than-thoai-hy-lap"
+    ]
+  },
+  {
+    "id": "juan-ramon-jimenez",
+    "name": "Juan Ramón Jiménez",
+    "work_ids": [
+      "juan-ramon-jimenez-platero-y-yo"
+    ]
+  },
+  {
+    "id": "charles-perrault",
+    "name": "Charles Perrault",
+    "work_ids": [
+      "charles-perrault-histoires-ou-contes-du-temps-passe"
+    ]
+  },
+  {
+    "id": "lan-lang-tieu-tieu-sinh",
+    "name": "Lan Lăng Tiếu Tiếu Sinh",
+    "work_ids": [
+      "lan-lang-tieu-tieu-sinh-jin-ping-mei"
     ]
   }
 ]

@@ -145,10 +145,12 @@
       "detail": "- Ấn bản đặc biệt S100 gồm V20 và S80, thuộc loạt đăng ký trước năm 2023.\n- Hộp sơn mài đỏ dùng cho V20 và S80; bản S80 bọc da bò Ý màu đỏ Santa Claus.\n- Hộp bọc da microfiber dùng cho V20 và S80; bản V20 bọc da dê Pháp Alran Sully màu vàng Curri.\n- Hộp bọc vải dùng cho V20 và S80; bản V20 bọc da bò Ý màu xanh đậm.\n- Mỗi hộp gồm tập I, tập II, một giấy chứng nhận, một Ex-Libris, một tờ hướng dẫn sử dụng và hai tấm sơn mài đỡ cạnh dưới sách.\n- Ruột in hai màu trên giấy mỹ thuật Festival #101 Ivory 120 gsm; khổ 25 x 30 cm. Hai tập nặng 12 kg, không tính hộp.\n- Ngô Đức Thọ và Hoàng Văn Lâu dịch."
     },
     {
-      "id": "nhieu-tac-gia-dai-viet-su-ky-toan-thu-2022-dong-a-boxset-bia-cung-2510k",
+      "id": "nhieu-tac-gia-dai-viet-su-ky-toan-thu-2022-dong-a-boxset-bia-cung-2tr500k",
       "isbn": null,
+      "series_ids": [],
       "caption": "",
       "pub_year": 2022,
+      "pub_date": "2022-08-09",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -162,7 +164,7 @@
       "format": [
         "Boxset, bìa cứng"
       ],
-      "cover_price": "2510k",
+      "cover_price": "2tr500k",
       "print_run": null,
       "page_count": 1768,
       "copy_numbering": null,
@@ -170,8 +172,7 @@
       "weight_g": 8780,
       "thumbnail": "https://cdn1.fahasa.com/media/catalog/product/8/9/8936203361834_1.jpg",
       "gellery_imgs": [],
-      "detail": "- Có bìa áo.",
-      "series_ids": []
+      "detail": "- Có bìa áo."
     }
   ]
 }

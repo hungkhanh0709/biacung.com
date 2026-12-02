@@ -8,7 +8,9 @@
   "awards": [
     "Nobel Văn Chương"
   ],
-  "series": [],
+  "series": [
+    "Đông A Classic"
+  ],
   "editions": [
     {
       "id": "henryk-sienkiewicz-quo-vadis-2023-dong-a-bia-da-that-6tr500k",
@@ -125,6 +127,37 @@
         "/assets/img/books/henryk-sienkiewicz-quo-vadis/dong-a-s500-ex-libris.jpg"
       ],
       "detail": "- Ấn bản S500 gồm 500 bản bìa cứng, đánh số nhảy từ DA 001 đến DA 500; mỗi bản là duy nhất.\n- Bìa cứng làm thủ công bằng da Microfiber, có hộp viền da.\n- Ruột in trên giấy GV76-BB định lượng 100 gsm.\n- Đóng dấu đỏ của Đông A.\n- Tặng kèm bookmark thiết kế riêng và dấu sở hữu sách ex libris."
+    },
+    {
+      "id": "henryk-sienkiewicz-quo-vadis-2020-dong-a-bia-cung-ao-om-350k",
+      "isbn": "978-604-9844-70-6",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2020,
+      "pub_date": "2020-03-30",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Hữu Dũng"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "350k",
+      "print_run": null,
+      "page_count": 776,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 800,
+      "thumbnail": "/assets/img/books/henryk-sienkiewicz-quo-vadis/dong-a-2020-bia-cung-ao-om.jpg",
+      "gellery_imgs": [],
+      "detail": "- Tặng kèm bookmark."
     }
   ]
 }

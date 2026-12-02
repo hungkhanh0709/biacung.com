@@ -1,0 +1,42 @@
+{
+  "id": "jorge-amado-terras-do-sem-fim",
+  "title": "Đất dữ",
+  "title_original": "Terras do Sem-Fim",
+  "authors": [
+    "Jorge Amado"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "jorge-amado-terras-do-sem-fim-2018-dong-a-bia-mem-79k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Dương Tường",
+        "Hà Huy Thái"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "79k",
+      "print_run": null,
+      "page_count": 380,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jorge-amado-terras-do-sem-fim/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

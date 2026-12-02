@@ -1,0 +1,45 @@
+{
+  "id": "alexandre-dumas-fils-la-dame-aux-camelias",
+  "title": "Trà hoa nữ",
+  "title_original": "La Dame aux camélias",
+  "authors": [
+    "Alexandre Dumas Fils"
+  ],
+  "awards": [],
+  "series": [
+    "Đông A Classic"
+  ],
+  "editions": [
+    {
+      "id": "alexandre-dumas-fils-la-dame-aux-camelias-2018-dong-a-bia-mem-100k",
+      "isbn": "978-604-477-511-1",
+      "series_ids": [
+        "dong-a-classic"
+      ],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-10-22",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Bích Như"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "100k",
+      "print_run": null,
+      "page_count": 296,
+      "copy_numbering": null,
+      "size_cm": "14,5 x 20,5",
+      "weight_g": 500,
+      "thumbnail": "/assets/img/books/alexandre-dumas-fils-la-dame-aux-camelias/dong-a-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    }
+  ]
+}

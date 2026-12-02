@@ -136,6 +136,9 @@ test('tên người bỏ cụm vai trò đi kèm, không tách thành tên giả
     assert.deepEqual(q.names('Hoa Bằng, Phạm Trọng Điềm, Trần Văn Giáp biên dịch và chú giải'), ['Hoa Bằng', 'Phạm Trọng Điềm', 'Trần Văn Giáp']);
     assert.deepEqual(q.names('Mai Anh dịch từ nguyên tác tiếng Pháp'), ['Mai Anh']);
     assert.deepEqual(q.names('Lê Dịch, Trần Giới'), ['Lê Dịch', 'Trần Giới']);
+    const multi = q.parseSpecs(['Người dịch: Nguyễn Quí Hiển - Hoàng Bích Thu. Hiệu đính: Lê Ngọc Tân']);
+    assert.deepEqual(q.names(multi.translators), ['Nguyễn Quí Hiển', 'Hoàng Bích Thu']);
+    assert.deepEqual(q.names(multi.proofreaders), ['Lê Ngọc Tân']);
 });
 
 test('thông số dạng gạch đầu dòng vẫn đọc được', () => {
@@ -195,4 +198,110 @@ test('--add ép thêm edition vào sách chỉ định', () => {
 
 test('đọc nhãn "Hình thức bìa"', () => {
     assert.equal(q.parseSpecs(['Hình thức bìa: Bìa cứng, có áo']).format, 'Bìa cứng, có áo');
+});
+
+test('bộ nhiều tập, bìa có hộp, chỉ năm, tựa kèm tiền tố tủ sách', () => {
+    assert.equal(q.pageCount('tập 1 - 596, tập 2 - 600, tập 3 - 612.'), 1808);
+    assert.equal(q.pageCount('2040 trang (bộ 5 tập)'), 2040);
+    assert.deepEqual(q.matchFormat('Bìa mềm, có hộp', ['Bìa mềm', 'Boxset, bìa mềm']), ['Boxset, bìa mềm']);
+    assert.deepEqual(q.matchFormat('Bìa mềm, 2 tập, có hộp', ['Bìa mềm', 'Boxset, bìa mềm']), ['Boxset, bìa mềm']);
+    assert.deepEqual(q.matchFormat('Bìa mềm, ruột in màu.', ['Bìa mềm']), ['Bìa mềm']);
+    assert.deepEqual(q.matchFormat('Bìa cứng, in màu toàn bộ', ['Bìa cứng']), ['Bìa cứng']);
+    assert.deepEqual(q.matchFormat('Bìa cứng, in hai màu.', ['Bìa cứng']), ['Bìa cứng']);
+    const web = { edition: { pub_date: '2023-06-09' } };
+    assert.deepEqual(q.applyPubDate(web, '2022').edition, { pub_date: null, pub_year: 2022 });
+    assert.deepEqual(q.applyPubDate(web, 'none').edition, { pub_date: null });
+    const books = [{ id: 'x', title: 'Bách Khoa Lịch Sử', authors: ['A'], editions: [] }];
+    const r = q.matchLocal({ title: 'The Usbone - Bách khoa lịch sử (World history)' },
+        { title: 'The Usbone - Bách khoa lịch sử (World history)', edition: { authors: ['A'], issuers: [], format: [] } }, books);
+    assert.equal(r.book_id, 'x');
+});
+
+test('đọc được khổ sách ghi thiếu dấu hai chấm', () => {
+    assert.equal(q.normalizeSize(q.parseSpecs(['Kích thước 15.5 x 22 cm']).size), '15.5 x 22');
+    assert.equal(q.parseSpecs(['Kích thước lớn hơn bản cũ']).size, undefined);
+});
+
+test('bỏ nhãn dòng sách trước tựa và tên tác giả phía sau', () => {
+    assert.equal(q.cleanTitle('Sách trinh thám cổ điển: Người rỗng - John Diskson Carr'), 'Người rỗng');
+});
+
+test('đọc NXB từ câu liên kết xuất bản không mở đầu bằng "Sách do"', () => {
+    const specs = q.parseSpecs(['Công ty Cổ phần Văn hóa Đông A và NXB Văn học liên kết xuất bản.']);
+    assert.equal(q.publisherFrom(specs), 'NXB Văn Học');
+});
+
+test('đọc NXB khi web gõ dính chữ trước "liên kết"', () => {
+    const specs = q.parseSpecs(['Sách do Công ty Cổ phần Văn hóa Đông A và NXB Văn họcliên kết ấn hành']);
+    assert.equal(q.publisherFrom(specs), 'NXB Văn Học');
+});
+
+test('giữ khoảng năm trong tựa, vẫn bỏ hậu tố giá và phụ đề', () => {
+    assert.equal(q.cleanTitle('Văn mới 2009 - 2010'), 'Văn mới 2009 - 2010');
+    assert.equal(q.cleanTitle('Văn mới 5 năm 2011 - 2015 - 159'), 'Văn mới 5 năm 2011 - 2015');
+    assert.equal(q.cleanTitle('Bố già - 250'), 'Bố già');
+});
+
+test('bộ nhiều tập không ghi ISBN từng tập vào edition', () => {
+    assert.equal(q.singleIsbn('Tập 1: 978-604-9863-83-7, Tập 2: 978-604-9863-07-3'), null);
+    assert.equal(q.singleIsbn('978-604-9863-83-7; 978-604-9863-07-3'), null);
+    assert.equal(q.singleIsbn('978-604-323-410-7'), '978-604-323-410-7');
+});
+
+test('tách "Họa sĩ:" viết cùng dòng tác giả', () => {
+    const specs = q.parseSpecs(['Tác giả: Lan Lăng Tiếu Tiếu Sinh. Họa sĩ: Đới Đôn Bang']);
+    assert.equal(specs.authors, 'Lan Lăng Tiếu Tiếu Sinh');
+    assert.equal(specs.illustrators, 'Đới Đôn Bang');
+});
+
+test('bỏ dấu chấm cuối tên, giữ chữ viết tắt', () => {
+    assert.deepEqual(q.names('Bùi Kỷ.'), ['Bùi Kỷ']);
+    assert.deepEqual(q.names('J.R.R., Sammy Davis Jr.'), ['J.R.R.', 'Sammy Davis Jr.']);
+});
+
+test('bỏ học hàm, học vị trước tên người', () => {
+    assert.deepEqual(q.names('TS. Vũ Văn Liên & Nguyễn Xuân Tâm'), ['Vũ Văn Liên', 'Nguyễn Xuân Tâm']);
+    assert.deepEqual(q.names('PGS.TS. Lê Văn A'), ['Lê Văn A']);
+});
+
+test('viết cách các chữ cái viết tắt trong tên người', () => {
+    assert.equal(q.spaceInitials('A.B. Frost'), 'A. B. Frost');
+    assert.equal(q.spaceInitials('H. J. Hord'), 'H. J. Hord');
+});
+
+test('nhận "có bìa áo" nằm sau mô tả ruột in', () => {
+    const labels = ['Bìa cứng', 'Bìa cứng áo ôm'];
+    assert.deepEqual(q.matchFormat('Bìa cứng, in màu toàn bộ, có bìa áo', labels), ['Bìa cứng áo ôm']);
+    assert.deepEqual(q.matchFormat('Bìa cứng, in màu toàn bộ', labels), ['Bìa cứng']);
+});
+
+test('tách tác giả khỏi người khảo đính ghi chung một dòng', () => {
+    const specs = q.parseSpecs(['Tác giả: Nguyễn Du. Nguyễn Thạch Giang khảo đính và chú giải']);
+    assert.deepEqual([specs.authors, specs.proofreaders], ['Nguyễn Du', 'Nguyễn Thạch Giang']);
+    assert.equal(q.parseSpecs(['Tác giả: J.R.R. Tolkien']).authors, 'J.R.R. Tolkien');
+});
+
+test('tách họ viết liền sau chữ tắt', () => {
+    assert.equal(q.spaceSurname('H.G.Wells'), 'H.G. Wells');
+    assert.equal(q.spaceSurname('J.R.R. Tolkien'), 'J.R.R. Tolkien');
+});
+
+test('bìa mềm có áo dùng nhãn Bìa mềm áo ôm', () => {
+    const labels = ['Bìa mềm', 'Bìa mềm áo ôm', 'Bìa cứng áo ôm'];
+    assert.deepEqual(q.matchFormat('Bìa mềm, có áo', labels), ['Bìa mềm áo ôm']);
+    assert.deepEqual(q.matchFormat('bìa cứng, có bìa áo', labels), ['Bìa cứng áo ôm']);
+    assert.deepEqual(q.matchFormat('Bìa mềm', labels), ['Bìa mềm']);
+});
+
+test('checklist sạch không ghi đè dòng của edition khác cùng giá', () => {
+    const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'clean-')), 'c.md');
+    fs.writeFileSync(file, '# t\n\n## Danh sách đối chiếu\n\n| STT | Sách | Phát hành | Giá | Hình | Memo |\n| --- | --- | --- | ---: | :---: | --- |\n');
+    const old = { id: 'a', cover_price: '100k', pub_year: 2023, pub_date: '2023-12-18', gellery_imgs: [] };
+    const next = { id: 'b', cover_price: '100k', pub_year: 2023, pub_date: '2023-06-09', gellery_imgs: [] };
+    q.upsertCleanRow(file, { id: 'x', title: 'X', editions: [old] }, old);
+    const book = { id: 'x', title: 'X', editions: [old, next] };
+    assert.equal(q.upsertCleanRow(file, book, next).inserted, true);
+    assert.equal(q.upsertCleanRow(file, book, next).inserted, false);
+    assert.match(fs.readFileSync(file, 'utf8'), /18\/12\/2023[\s\S]*09\/06\/2023/);
 });

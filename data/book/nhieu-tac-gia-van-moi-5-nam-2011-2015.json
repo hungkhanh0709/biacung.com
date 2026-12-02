@@ -73,6 +73,34 @@
         "/assets/img/books/nhieu-tac-gia-van-moi-5-nam-2011-2015/dong-a-s100-numbered-copy-95.jpg"
       ],
       "detail": "- Hợp tuyển tác phẩm của những tác giả đang được mến mộ và các tác giả mới, do nhà văn Hồ Anh Thái tuyển chọn.\n- 100 bản bìa cứng có áo ôm, đánh số từ 01 đến 100.\n- Khổ sách 15,5 x 24 cm; ruột in trên giấy Conqueror.\n- Có chữ ký trực tiếp của 40 tác giả và 3 họa sĩ.\n- Phát hành tháng 8/2015.\n- Tuyển chọn 40 tác phẩm; sách dày gần 650 trang."
+    },
+    {
+      "id": "nhieu-tac-gia-van-moi-5-nam-2011-2015-2015-dong-a-bia-mem-159k",
+      "isbn": null,
+      "series_ids": [
+        "van-moi-dong-a"
+      ],
+      "caption": "",
+      "pub_year": 2015,
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "159k",
+      "print_run": null,
+      "page_count": 632,
+      "copy_numbering": null,
+      "size_cm": "15,5 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-van-moi-5-nam-2011-2015/dong-a-2015-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Tuyển văn xuôi của tác giả mới và tác giả đang được mến mộ, do Hồ Anh Thái tuyển chọn."
     }
   ]
 }
