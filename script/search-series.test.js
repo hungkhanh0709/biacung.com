@@ -36,3 +36,19 @@ test('series search returns only editions in the series and keeps legacy work-le
         '/detail?id=mixed&edition=other', '/detail?id=mixed&edition=decor'
     ]);
 });
+
+test('shared search links still work after an app re-encodes them', () => {
+    const page = vm.createContext({
+        URLSearchParams,
+        window: { location: { search: '' } },
+        document: { querySelector: () => null }
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/js/search.js'), 'utf8'), page);
+    const once = encodeURIComponent('Đông A');
+    for (const value of ['Đông A', 'Đông%20A', once, encodeURIComponent(once), '%C4%90%C3%B4ng+A']) {
+        assert.equal(page.decodeSharedQuery(value), 'Đông A');
+    }
+    for (const value of ['C++', '100%', 'giảm 50% giá', '%E0%A4']) {
+        assert.equal(page.decodeSharedQuery(value), value);
+    }
+});

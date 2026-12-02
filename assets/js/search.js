@@ -18,7 +18,7 @@ const SEARCH_QUERY_PRESETS = {
 };
 
 const params = new URLSearchParams(window.location.search);
-const keyword = sanitizeQueryParam(params.get("q"));
+const keyword = sanitizeQueryParam(decodeSharedQuery(params.get("q")));
 
 const page = document.querySelector(".search-page");
 const headerInput = document.querySelector("#site-search");
@@ -34,6 +34,19 @@ let visibleCount = 0;
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
+}
+
+// Some apps re-encode a shared link (% becomes %25), so q arrives still percent-encoded.
+function decodeSharedQuery(value) {
+  let query = normalizeText(value);
+  for (let pass = 0; pass < 2 && /%[0-9a-f]{2}/i.test(query); pass += 1) {
+    try {
+      query = decodeURIComponent(query.replace(/\+/g, " "));
+    } catch (error) {
+      break;
+    }
+  }
+  return query;
 }
 
 function sanitizeQueryParam(value) {
