@@ -55,7 +55,7 @@ function buildDetailUrl(bookId, editionId = "") {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}`);
   }
@@ -103,6 +103,7 @@ function createCard(result) {
     imageNode: img,
     frameNode: media,
     src: normalizeUrl(result.image),
+    size: "card",
     alt: result.title ? `Bìa sách ${result.title}` : "Bìa sách",
     fallbackSrc: BOOK_FALLBACK_COVER
   });

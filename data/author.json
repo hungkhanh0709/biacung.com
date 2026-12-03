@@ -1704,13 +1704,6 @@
     ]
   },
   {
-    "id": "mathias-enard",
-    "name": "Mathias Énard",
-    "work_ids": [
-      "mathias-enard-zone"
-    ]
-  },
-  {
     "id": "dale-carnegie",
     "name": "Dale Carnegie",
     "work_ids": [
@@ -1925,6 +1918,21 @@
     "name": "Lan Lăng Tiếu Tiếu Sinh",
     "work_ids": [
       "lan-lang-tieu-tieu-sinh-jin-ping-mei"
+    ]
+  },
+  {
+    "id": "carson-mccullers",
+    "name": "Carson McCullers",
+    "work_ids": [
+      "carson-mccullers-the-member-of-the-wedding"
+    ]
+  },
+  {
+    "id": "son-nam",
+    "name": "Sơn Nam",
+    "work_ids": [
+      "son-nam-chuyen-sai-gon-xua",
+      "son-nam-mot-coi-huong-rung"
     ]
   }
 ]

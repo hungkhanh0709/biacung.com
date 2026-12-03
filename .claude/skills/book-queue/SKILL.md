@@ -19,7 +19,7 @@ Tham số sau `list` là **một** trong hai:
 
 Ví dụ: `/book-queue dong-a-pho-thong 5`, `/book-queue dong-a-pho-thong 17,25,41-42`, `/book-queue dong-a-pho-thong "Jane Eyre, thay-lang"`. Mọi lệnh chạy từ repo root, thêm `--list <list>` nếu khác mặc định; `prepare` nhận STT (luôn dùng STT từ `selected`/`next` để không mơ hồ).
 
-Giữ nguyên quy tắc bắt buộc của [book-intake](../book-intake/SKILL.md): **chỉ lưu qua form `/book-input.html`**, không API ghi/không sửa JSON chính thức. Riêng skill này điều khiển form bằng `script/book-queue-browser.js` (Playwright + Google Chrome cài sẵn), thay cho Chrome MCP; script lỗi thì báo, giữ nháp, dừng (không tự chuyển sang cách lưu khác). Helper `script/book-queue.js` chỉ đọc web, đối chiếu và ghi nháp trong `data/_raw/` + file queue.
+Giữ nguyên quy tắc bắt buộc của [book-intake](../book-intake/SKILL.md): **chỉ lưu qua form `/book-input.html`**, không API ghi/không sửa JSON chính thức. Skill này điều khiển form bằng `script/book-queue-browser.js` (dùng chung `script/book-form.js` với book-intake, thêm bước queue); script lỗi thì báo, giữ nháp, dừng (không tự chuyển sang cách lưu khác). Helper `script/book-queue.js` chỉ đọc web, đối chiếu và ghi nháp trong `data/_raw/` + file queue.
 
 ## Tiết kiệm token
 

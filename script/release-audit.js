@@ -4,9 +4,15 @@ const publication = require("../assets/js/publication-date");
 const { buildSitemapXml, buildSitemapEntries } = require("./generate-sitemap");
 const { buildYearPage, getPublishedYears, isCollectedAwardYear } = require("./generate-award-pages");
 const { resolveRequestPath } = require("./static-server");
+const { buildBookCatalog, serializeBookCatalog, CATALOG_PATH: BOOK_CATALOG_PATH } = require("./generate-book-catalog");
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
+}
+
+// Images must be local assets so Cloudflare Image Transformations can resize them (same domain only).
+function isExternalImage(value) {
+  return /^https?:\/\//i.test(normalizeText(value));
 }
 
 function readFileSafe(filePath) {
@@ -214,13 +220,13 @@ function auditStaticPages(rootDir, errors) {
   });
 
   const jsVersionChecks = [
-    { file: "index.html", snippets: ['assets/js/nav.js?v=', 'assets/js/home.js?v='] },
-    { file: "about.html", snippets: ['assets/js/nav.js?v='] },
+    { file: "index.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/book-data.js?v=', 'assets/js/home.js?v='] },
+    { file: "about.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v='] },
     { file: "chauchaubook.html", snippets: ['assets/js/nav.js?v='] },
-    { file: "chauchaubook/works/index.html", snippets: ['/assets/js/nav.js?v=', '/assets/js/chauchaubook.js?v='] },
-    { file: "search.html", snippets: ['assets/js/nav.js?v=', 'assets/js/search.js?v='] },
-    { file: "series.html", snippets: ['assets/js/nav.js?v=', 'assets/js/series.js?v='] },
-    { file: "detail.html", snippets: ['assets/js/nav.js?v=', 'assets/js/detail.js?v='] },
+    { file: "chauchaubook/works/index.html", snippets: ['/assets/js/page-loader.js?v=', '/assets/js/nav.js?v=', '/assets/js/chauchaubook.js?v='] },
+    { file: "search.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/book-data.js?v=', 'assets/js/search.js?v='] },
+    { file: "series.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/series.js?v='] },
+    { file: "detail.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/detail.js?v='] },
     { file: "award/index.html", snippets: ['/assets/js/nav.js?v=', '/assets/js/award.js?v='] }
   ];
 
@@ -237,6 +243,13 @@ function auditStaticPages(rootDir, errors) {
     const expected = buildYearPage(awardTemplate, awardPayloads, year);
     pushIfMissing(errors, generated === expected, `award/${year}/index.html is stale. Run npm run generate-award-pages.`);
   });
+
+  const catalog = readFileSafe(path.join(rootDir, BOOK_CATALOG_PATH));
+  pushIfMissing(
+    errors,
+    catalog === serializeBookCatalog(buildBookCatalog(rootDir)),
+    `${BOOK_CATALOG_PATH} is stale. Run npm run generate-book-catalog.`
+  );
 }
 
 function auditCoreFiles(rootDir, errors) {
@@ -505,6 +518,10 @@ function auditData(rootDir, errors, warnings) {
         return;
       }
 
+      if (isExternalImage(series.thumbnail)) {
+        errors.push(`External image URL in data/series/${file}: ${normalizeText(series.thumbnail)}. Copy it into assets/img/series/.`);
+      }
+
       seriesById.set(seriesId, series);
     });
 
@@ -530,6 +547,13 @@ function auditData(rootDir, errors, warnings) {
       }
 
       const editions = Array.isArray(payload.editions) ? payload.editions : [];
+      editions.forEach((edition, index) => {
+        [edition?.thumbnail, ...(Array.isArray(edition?.gellery_imgs) ? edition.gellery_imgs : [])]
+          .filter(isExternalImage)
+          .forEach((url) => errors.push(
+            `External image URL in data/book/${file}#${index + 1}: ${normalizeText(url)}. Run node script/book-image-localize.js prepare ${expectedId}.`
+          ));
+      });
       if (!Array.isArray(payload.authors) || !payload.authors.length) {
         warnings.push(`Book is missing authors: data/book/${file}`);
       }

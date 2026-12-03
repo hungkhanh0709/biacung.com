@@ -135,7 +135,7 @@ function getEditionCaption(book, edition) {
 }
 
 function fetchJson(url) {
-  return fetch(url, { cache: "no-store" }).then((response) => {
+  return fetch(url, { cache: "no-cache" }).then((response) => {
     if (!response.ok) {
       const error = new Error(`Failed to fetch ${url}`);
       error.status = response.status;
@@ -349,6 +349,7 @@ function setImageSource(imageNode, src, alt) {
     imageNode,
     frameNode: imageNode.parentElement,
     src: src || BOOK_FALLBACK_COVER,
+    size: "cover",
     alt,
     fallbackSrc: BOOK_FALLBACK_COVER
   });
@@ -640,6 +641,9 @@ function renderHeroImage(book, edition = null) {
     imageNode: heroCoverNode,
     frameNode: heroCoverNode.closest(".detail-cover-stage"),
     src: normalizeUrl(edition?.thumbnail) || getHeroImageUrl(book),
+    size: "cover",
+    loading: "eager",
+    fetchPriority: "high",
     alt: `Bìa sách ${getEditionTitle(book, edition)}`,
     fallbackSrc: BOOK_FALLBACK_COVER
   });
@@ -688,6 +692,7 @@ function renderEditionGallery(edition) {
       imageNode,
       frameNode: button,
       src: image,
+      size: "card",
       alt: "",
       fallbackSrc: BOOK_FALLBACK_COVER
     });
@@ -781,6 +786,7 @@ function renderEditions(book) {
       imageNode: image,
       frameNode: media,
       src: normalizeUrl(edition.thumbnail),
+      size: "card",
       alt: "",
       fallbackSrc: BOOK_FALLBACK_COVER
     });

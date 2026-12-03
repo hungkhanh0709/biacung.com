@@ -1,0 +1,40 @@
+{
+  "id": "son-nam-mot-coi-huong-rung",
+  "title": "Một cõi hương rừng",
+  "title_original": "",
+  "authors": [
+    "Sơn Nam"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "son-nam-mot-coi-huong-rung-2026-boxset-bia-cung-1tr300k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2026,
+      "pub_date": "2026-12-06",
+      "publisher": "NXB Trẻ",
+      "issuers": [],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Boxset, bìa cứng"
+      ],
+      "cover_price": "1tr300k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "14 x 20",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/son-nam-mot-coi-huong-rung/nxb-tre-boxset-bia-cung-cover.webp",
+      "gellery_imgs": [
+        "/assets/img/books/son-nam-mot-coi-huong-rung/nxb-tre-boxset-canh-sach.webp",
+        "/assets/img/books/son-nam-mot-coi-huong-rung/nxb-tre-boxset-3-tap-xep-chong.jpeg"
+      ],
+      "detail": "- Boxset 3 tập\n- Tập 1: Lịch sử khẩn hoang miền Nam\n- Tập 2: Đồng bằng sông Cửu Long: Nét sinh hoạt xưa; Văn minh Miệt Vườn\n- Tập 3: Nói về miền Nam; Cá tính miền Nam; Thuần phong mỹ tục Việt Nam"
+    }
+  ]
+}

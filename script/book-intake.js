@@ -360,8 +360,14 @@ function finish(root, folder) {
     if (JSON.stringify(stable(book)) !== JSON.stringify(stable(saved))) throw new Error('book.json nháp chưa khớp file đã lưu; đối chiếu form và đồng bộ lại.');
     const evidence = read(path.join(folder, 'evidence.json'));
     const baseline = updateBaseline(root, evidence.scope?.baseline, book.id);
-    const result = validate(root, saved, { relations: true, images: true, allowExisting: true, baseline,
-        editionIdMap: evidence.scope?.edition_id_map || {} });
+    const options = { relations: true, images: true, allowExisting: true, baseline, editionIdMap: evidence.scope?.edition_id_map || {} };
+    const result = validate(root, saved, options);
+    // Scoped updates do not fix old, out-of-scope problems: errors already in the baseline are reported, not blocking.
+    if (baseline) {
+        const existing = new Set(validate(root, baseline, options).errors);
+        result.preexisting_errors = result.errors.filter((error) => existing.has(error));
+        result.errors = result.errors.filter((error) => !existing.has(error));
+    }
     if (result.errors.length) throw new Error(result.errors.join('\n'));
     if (!Array.isArray(evidence.conflicts) || !Array.isArray(evidence.images)) throw new Error('evidence.json phải có conflicts/images là mảng.');
     if (evidence.conflicts.length) throw new Error('Còn mâu thuẫn chưa giải quyết trong evidence.json.');

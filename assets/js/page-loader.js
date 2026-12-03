@@ -95,6 +95,45 @@ function handoffPageLoader(message) {
   hidePageLoader();
 }
 
+// Cloudflare Image Transformations (zone biacung.com, allowed origin: biacung.com).
+// Used only on production; local and preview pages always load the original image.
+const IMAGE_CDN_HOSTNAME = "biacung.com";
+const IMAGE_CDN_SOURCE_PATTERN = /^\/assets\/img\/.+\.(?:jpe?g|png|webp)$/i;
+// Only 2 widths, to keep unique transformations low (5,000 per month are free).
+const IMAGE_SIZE_WIDTHS = {
+  card: 480,
+  cover: 1200
+};
+
+function getOptimizedImageUrl(src, size, locationLike = window.location) {
+  const width = IMAGE_SIZE_WIDTHS[size];
+  const value = src == null ? "" : String(src).trim();
+  if (!width || !value || locationLike?.hostname !== IMAGE_CDN_HOSTNAME) {
+    return "";
+  }
+
+  let url;
+  try {
+    url = new URL(value, locationLike.href);
+  } catch (error) {
+    return "";
+  }
+
+  if (url.origin !== locationLike.origin || url.search || !IMAGE_CDN_SOURCE_PATTERN.test(url.pathname)) {
+    return "";
+  }
+
+  // onerror=redirect: Cloudflare returns the original image if it cannot resize it; the JS fallback below is a second safety net.
+  return `/cdn-cgi/image/width=${width},fit=scale-down,format=auto,onerror=redirect${url.pathname}`;
+}
+
+function getImageSourceChain({ src, fallbackSrc, size }) {
+  const sources = [getOptimizedImageUrl(src, size), src, fallbackSrc]
+    .map((value) => (value == null ? "" : String(value).trim()))
+    .filter(Boolean);
+  return Array.from(new Set(sources));
+}
+
 function markImageState(frameNode, state) {
   if (!frameNode) {
     return;
@@ -109,7 +148,9 @@ function mountManagedImage({
   src,
   alt = "",
   fallbackSrc = "",
+  size = "",
   loading = "lazy",
+  fetchPriority = "",
   decoding = "async",
   defer = true
 }) {
@@ -118,12 +159,19 @@ function mountManagedImage({
   }
 
   const resolvedFrameNode = frameNode || imageNode.parentElement;
-  let fallbackApplied = false;
+  // Try in order: Cloudflare-resized image → original image → default image.
+  const sources = getImageSourceChain({ src, fallbackSrc, size });
+  let sourceIndex = 0;
   let settled = false;
 
   imageNode.alt = alt;
   imageNode.loading = loading;
   imageNode.decoding = decoding;
+  if (fetchPriority) {
+    imageNode.fetchPriority = fetchPriority;
+  } else {
+    imageNode.removeAttribute("fetchpriority");
+  }
   imageNode.classList.remove("is-loaded");
   imageNode.removeAttribute("data-image-state");
   markImageState(resolvedFrameNode, "loading");
@@ -151,10 +199,10 @@ function mountManagedImage({
   };
 
   imageNode.onerror = () => {
-    if (fallbackSrc && !fallbackApplied) {
-      fallbackApplied = true;
+    if (sourceIndex < sources.length - 1) {
+      sourceIndex += 1;
       settled = false;
-      imageNode.src = fallbackSrc;
+      imageNode.src = sources[sourceIndex];
       return;
     }
 
@@ -162,7 +210,7 @@ function mountManagedImage({
   };
 
   const assignSource = () => {
-    imageNode.src = src || fallbackSrc || "";
+    imageNode.src = sources[0] || "";
 
     if (imageNode.complete) {
       if (imageNode.naturalWidth > 0) {
@@ -239,7 +287,8 @@ window.BiaCungPageLoader = {
 };
 
 window.BiaCungImageLoader = {
-  mount: mountManagedImage
+  mount: mountManagedImage,
+  getOptimizedUrl: getOptimizedImageUrl
 };
 
 window.BiaCungSkeleton = {

@@ -136,6 +136,9 @@ function toTitleCase(value) {
         return '';
     }
 
+    // Short all-caps acronyms (AZ, VN) are kept when the user typed mixed case; an all-caps line is still title-cased.
+    const keepAcronyms = normalized !== normalized.toUpperCase();
+
     return normalized
         .split(/(\s+)/)
         .map((token) => {
@@ -151,6 +154,9 @@ function toTitleCase(value) {
                     // Cụm chữ viết tắt (J.K., J.R.R., R.R) giữ hoa toàn bộ.
                     if (/^(?:\p{L}\.)+\p{L}?$/u.test(segment)) {
                         return segment.toUpperCase();
+                    }
+                    if (keepAcronyms && /^[A-Z]{2,3}$/.test(segment)) {
+                        return segment;
                     }
                     // Tên đã có chữ hoa giữa từ (MinaLima, McCarthy) giữ nguyên phần sau.
                     if (/\p{Ll}\p{Lu}/u.test(segment)) {

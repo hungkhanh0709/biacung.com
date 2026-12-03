@@ -1,0 +1,39 @@
+{
+  "id": "son-nam-chuyen-sai-gon-xua",
+  "title": "Chuyện Sài Gòn xưa",
+  "title_original": "",
+  "authors": [
+    "Sơn Nam"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "son-nam-chuyen-sai-gon-xua-2026-boxset-bia-cung-900k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2026,
+      "pub_date": "2026-12-06",
+      "publisher": "NXB Trẻ",
+      "issuers": [],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Boxset, bìa cứng"
+      ],
+      "cover_price": "900k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "14 x 20",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/son-nam-chuyen-sai-gon-xua/nxb-tre-boxset-bia-cung-cover.webp",
+      "gellery_imgs": [
+        "/assets/img/books/son-nam-chuyen-sai-gon-xua/nxb-tre-boxset-hop-va-2-tap.jpeg"
+      ],
+      "detail": "- Boxset 2 tập\n- Tập 1: Đất Gia Định xưa; Bến Nghé xưa; Người Sài Gòn\n- Tập 2: Giới thiệu Sài Gòn xưa; Ấn tượng 300 năm; Tiếp cận với đồng bằng sông Cửu Long"
+    }
+  ]
+}

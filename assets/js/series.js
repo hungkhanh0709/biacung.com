@@ -157,7 +157,7 @@ function getEditionMeta(edition) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}`);
   }
@@ -227,6 +227,7 @@ function createCard({ title, subtitle, description, image, href, meta, isUpcomin
     imageNode: img,
     frameNode: media,
     src: normalizeUrl(image),
+    size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
     fallbackSrc: BOOK_FALLBACK_COVER
   });

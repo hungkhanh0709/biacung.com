@@ -1,14 +1,14 @@
 ---
 name: book-intake
-description: "Nhập trọn sách từ tin phát hành/ảnh: tra nguồn, lập nháp, lưu qua form book-input bằng Chrome MCP, xử lý ảnh và kiểm tra UI. Cập nhật sách đã có khi người dùng yêu cầu; chỉ dừng ở nháp nếu được chỉ định."
+description: "Nhập trọn sách từ tin phát hành/ảnh: tra nguồn, lập nháp, lưu qua form book-input bằng script Playwright, xử lý ảnh và kiểm tra UI. Cập nhật sách đã có khi người dùng yêu cầu; chỉ dừng ở nháp nếu được chỉ định."
 disable-model-invocation: true
 ---
 
 # Nhập sách
 
-Đọc [workflow](references/book-intake-workflow.md) trước khi làm; lệnh chạy từ repo root. Luồng mặc định: đọc raw → bổ sung dữ kiện còn thiếu → xử lý ảnh → điền form bằng Chrome MCP, preview và lưu một lần → mở đúng link detail xác nhận sách/edition → cleanup. Tự hoàn tất, không đòi người dùng điền schema hoặc duyệt từng bước.
+Đọc [workflow](references/book-intake-workflow.md) trước khi làm; lệnh chạy từ repo root. Luồng mặc định: đọc raw → bổ sung dữ kiện còn thiếu → xử lý ảnh → preview và lưu một lần qua form bằng `script/book-form.js` → xác nhận detail đúng sách/edition → cleanup. Tự hoàn tất, không đòi người dùng điền schema hoặc duyệt từng bước.
 
-**Bắt buộc Chrome MCP qua form `book-input`:** mọi thao tác nhập mới và cập nhật thông tin sách phải dùng Chrome MCP để điền các control hiện có, xem trước và bấm nút lưu trên `/book-input.html`. Form là nguồn quy tắc thống nhất về chuẩn hóa, ID và đồng bộ dữ liệu. Không gọi API ghi trực tiếp, kể cả `fetch`/POST trong `evaluate_script`, không dùng shell/script hoặc sửa JSON chính thức để thay bước lưu form. Có thể dùng Chrome MCP gọi hàm điền form sẵn có như `populateFormFromBookDetail`, nhưng vẫn phải xem preview và lưu bằng nút của form. Nếu Chrome MCP treo, bị khóa hoặc không kết nối được, báo ngay lỗi thực tế cho người dùng, giữ nháp và dừng nhập/lưu; không tự chuyển sang API, trình duyệt/công cụ khác hay khởi chạy MCP thay thế. CLI chỉ phục vụ chuẩn bị nháp/asset và các bước kiểm tra, sắp xếp đã có trong workflow. Ngoại lệ duy nhất: `/book-queue` điều khiển cùng form này (xem preview, bấm **Lưu tất cả**) bằng `script/book-queue-browser.js` (Playwright).
+**Bắt buộc lưu qua form `book-input`:** mọi thao tác nhập mới và cập nhật thông tin sách phải đi qua `/book-input.html`, xem preview rồi bấm nút lưu của form, điều khiển bằng `script/book-form.js` (Playwright + Google Chrome cài sẵn; cách dùng ở [book-batch-input](../book-batch-input/SKILL.md)). Form là nguồn quy tắc thống nhất về chuẩn hóa, ID và đồng bộ dữ liệu. Không gọi API ghi trực tiếp, kể cả `fetch`/POST trong file `--fill`, không dùng shell/script khác hoặc sửa JSON chính thức để thay bước lưu form. Script lỗi, không mở được Chrome hoặc thiếu server thì báo ngay lỗi thực tế, giữ nháp và dừng nhập/lưu; không tự chuyển sang API, Chrome MCP hay công cụ khác. CLI còn lại chỉ phục vụ chuẩn bị nháp/asset và các bước kiểm tra, sắp xếp đã có trong workflow.
 
 - **Sách mới:** một tựa mỗi lượt, đầu vào/nháp tại `data/_raw/`. Tiếp tục nháp đang dở của cùng lượt, không nhập trùng.
 - **Book ID:** dùng tên tác giả và tựa gốc đã xác minh khi tạo được slug Latin; sách có tựa gốc tiếng Anh phải dùng tựa đó, không mặc định tựa Việt. Không tự dịch ngược để tạo tên tiếng Anh. Không đổi hàng loạt ID cũ.
@@ -26,6 +26,6 @@ Bắt đầu bằng `node script/book-intake.js sources` và xem `git status --s
 
 Chỉ tra cứu dữ kiện còn thiếu; dừng khi có nguồn đủ rõ. Không thử nhiều keyword để kiểm chức năng search. Form tự sort edition và index khi lưu theo [quy ước ngày](references/book-intake-workflow.md#ngày-phát-hành): sắp phát hành đứng đầu; index nhóm này dùng `updated_at` mới nhất. Các bản đã phát hành dùng năm/ngày giảm dần, không dùng `updated_at`. Chỉ chạy `sort-book` nếu index thực tế chưa đúng.
 
-Khi sửa lỗi quy trình, sửa hướng dẫn/nháp trước rồi lưu lại qua form `book-input` bằng Chrome MCP; không vá JSON đầu ra hoặc đổi logic ứng dụng. Không commit/push/deploy khi chưa được yêu cầu.
+Khi sửa lỗi quy trình, sửa hướng dẫn/nháp trước rồi lưu lại qua form `book-input` bằng script; không vá JSON đầu ra hoặc đổi logic ứng dụng. Không commit/push/deploy khi chưa được yêu cầu.
 
 Báo ngắn gọn sách/edition đã lưu, link detail đã kiểm tra, dữ kiện thiếu và trạng thái dọn nháp. Xác minh đúng edition mới/cập nhật và ảnh trên detail là đủ; không bắt kiểm home, search, các trang tác giả/series. Chạy `cleanup` một lần sau xác minh (đã bao gồm kiểm tra cuối); `finish` chỉ dùng khi muốn kiểm mà chưa dọn.
