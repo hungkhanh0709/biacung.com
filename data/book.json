@@ -43,13 +43,6 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/mathias-enard-zone.json",
-    "search_text": "mathias enard zone vung nxb van hoc znz phung hong minh bia mem",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-11-28 04:03"
-  },
-  {
     "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
     "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
     "is_upcoming": true,
@@ -82,14 +75,14 @@
     "search_text": "son nam chuyen sai gon xua nxb tre an ban gioi han boxset bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-06",
-    "updated_at": "2026-12-03 14:32"
+    "updated_at": "2026-12-03 14:34"
   },
   {
     "detail": "data/book/son-nam-mot-coi-huong-rung.json",
     "search_text": "son nam mot coi huong rung nxb tre an ban gioi han boxset bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-06",
-    "updated_at": "2026-12-03 14:31"
+    "updated_at": "2026-12-03 14:36"
   },
   {
     "detail": "data/book/aldous-huxley-brave-new-world.json",
