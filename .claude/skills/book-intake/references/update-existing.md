@@ -1,6 +1,6 @@
 # Cập nhật sách đã có
 
-Chỉ đổi sách/trường người dùng yêu cầu, bằng Chrome MCP qua form `book-input` hiện có. Tuân thủ quy tắc bắt buộc trong [SKILL.md](../SKILL.md): không gọi API ghi trực tiếp; Chrome MCP treo/bị khóa/không kết nối được thì báo người dùng và giữ nháp. Không vá `data/book/*.json` hoặc `data/book.json` trực tiếp.
+Chỉ đổi sách/trường người dùng yêu cầu, qua form `book-input` hiện có, bằng `script/book-form.js` ([cách dùng](../../book-batch-input/SKILL.md#lệnh)). Tuân thủ quy tắc bắt buộc trong [SKILL.md](../SKILL.md): không gọi API ghi trực tiếp; script hoặc Chrome lỗi thì báo người dùng và giữ nháp. Không vá `data/book/*.json` hoặc `data/book.json` trực tiếp.
 
 ## Chuẩn bị trước khi lưu
 
@@ -31,23 +31,23 @@ Khi năm/giá làm đổi edition ID, ghi `evidence.scope.edition_id_map` dạng
 
 Book ID dùng chung cho file, ảnh, edition ID và liên kết. Không tạo hồ sơ trùng để đổi ID. Chuẩn bị candidate, baseline và bản đồ ID cũ → mới ở raw; chỉ đổi khi form hỗ trợ đủ tham chiếu. Nếu chưa hỗ trợ, báo giới hạn và giữ nháp, không dùng API/script thay form. Cập nhật liên kết bằng control/nút lưu của form; rà tham chiếu cũ bằng rg. Không thêm endpoint/logic ứng dụng cho việc nhập dữ liệu.
 
-Kiểm tra `GET /api/index-state` và `GET /api/books/<bookId>` cùng origin; tải form, điền trường cần đổi, xem preview so baseline. Nếu Lưu tất cả chuẩn hóa ngoài phạm vi, dùng các nút lưu riêng trong phần Xem trước JSON của form. Nếu vẫn không giữ được đúng phạm vi thì báo lỗi và giữ nháp; không tự gửi candidate tới API:
+Kiểm tra `GET /api/index-state` và `GET /api/books/<bookId>` cùng origin; chạy `preview --show index` với candidate (thêm `--fill` nếu cần), so baseline. Nếu Lưu tất cả chuẩn hóa ngoài phạm vi, dùng `save --only` (các nút lưu riêng của form). Nếu vẫn không giữ được đúng phạm vi thì báo lỗi và giữ nháp; không tự gửi candidate tới API:
 
 Trước khi lưu, rà riêng các giá trị/phần tử bị xóa hoặc làm rỗng so baseline. Mỗi thay đổi giảm dữ liệu phải có yêu cầu sửa/xóa tương ứng của người dùng; nếu chưa có thì giữ baseline và chỉ bổ sung. Không coi việc thêm thông tin đó vào `detail` là thay thế cho dữ liệu có cấu trúc đã lưu.
 
-Dùng Chrome MCP điền form, xem preview rồi bấm **Lưu tất cả** hoặc các nút **Lưu detail.json**, **Lưu book.json**, **Lưu author.json**, **Lưu series.json** đúng phạm vi. Các request do nút lưu của ứng dụng phát sinh là một phần của form; agent không tự tạo request ghi.
+Chạy `preview`, rồi `save` (**Lưu tất cả**) hoặc `save --only detail,index,authors,series` (**Lưu detail.json**, **Lưu book.json**, **Lưu author.json**, **Lưu series.json**) đúng phạm vi. Các request do nút lưu của ứng dụng phát sinh là một phần của form; agent không tự tạo request ghi.
 
 - Giữ metadata/search_text cũ, bổ sung keyword mới không trùng theo cách form chuẩn hóa; đồng bộ caption/format/awards cuối. `updated_at` là thời điểm sửa dữ liệu cho sitemap, chỉ dùng sort trong nhóm sắp phát hành. API tự suy `is_upcoming`/`last_pub_date`/`last_pub_year` từ edition, kể cả khi xóa/sửa ngày hoặc bỏ trạng thái sắp phát hành. Chỉ thêm `pub_date` cho edition đã đối chứng trong phạm vi; giữ edition cũ thiếu key nếu chưa tra.
 - Khi sửa `format`, kiểm tra preview và output `book.json` chứa đầy đủ keyword Format mới trong `search_text`. Nếu nút Lưu detail.json chưa đồng bộ index, lưu thêm book.json bằng nút form sau khi đối chiếu và giữ các cụm tìm kiếm cũ; kiểm tra lại index sau lưu.
 - Giữ cụm từ trong search_text cũ; chỉ nối keyword/cụm còn thiếu, không loại trùng từng từ làm mất tựa/tên tác giả. Đối chiếu field với baseline; không bắt kiểm UI search khi chỉ nhập dữ liệu.
 - Chỉ sửa awards thì không lưu lại author/series. Trước mỗi lần ghi, đọc lại so baseline để tránh đè thay đổi mới.
-- Các nút lưu riêng có thể chỉ hoàn tất một phần: lỗi thì đọc lại, xác định phần đã lưu và chỉ thao tác lại phần còn thiếu qua form. Sai dữ liệu/quy tắc thì sửa nháp/hướng dẫn rồi điền và lưu lại bằng Chrome MCP, không vá output.
+- Các nút lưu riêng có thể chỉ hoàn tất một phần: lỗi thì đọc lại, xác định phần đã lưu và chỉ thao tác lại phần còn thiếu qua form. Sai dữ liệu/quy tắc thì sửa nháp/hướng dẫn rồi lưu lại qua form bằng script, không vá output.
 - Khi đổi năm làm đổi edition ID, kiểm lại thumbnail/gallery sau khi lưu hoàn tất. Nếu thao tác lưu form làm mất ảnh so với candidate đã duyệt, điền lại URL ảnh trên form, xem preview và bấm nút lưu rồi đọc lại đối chiếu; nếu form tiếp tục làm mất ảnh thì báo lỗi, giữ nháp, không dùng API fallback; không lấy bản đã mất ảnh làm baseline mới.
 
 ## Xác minh và kết thúc
 
 1. Đọc lại đúng output sách và entry index; phần sửa khớp candidate, dữ liệu/ảnh ngoài phạm vi khớp baseline (trừ thứ tự sort). Form đã sort, không chạy sort-book/check riêng nếu output đúng. cleanup tự kiểm quan hệ liên quan và dùng evidence.scope.baseline để giữ giá/URL cũ không sửa; không chuẩn hóa edition khác để vượt kiểm tra.
    - Cập nhật metadata không bắt bổ sung thumbnail vốn đã rỗng trong baseline của đúng edition. Giữ trạng thái thiếu ảnh/Memo; helper cho phép thumbnail rỗng không đổi khi khớp edition ID (hoặc ánh xạ ID), vẫn chặn xóa thumbnail đã có và edition mới thiếu thumbnail.
-2. Mở trực tiếp `/detail?id=<bookId>` bằng Chrome MCP, chọn edition vừa thêm/sửa, kiểm metadata/ảnh; ghi verification.json theo workflow. Không kiểm home/search hay trang tác giả/series. Khi sửa awards ở cấp sách, xác nhận nhãn trên detail đúng sách.
+2. Chạy `node script/book-form.js verify` (mở detail của edition vừa thêm/sửa, kiểm metadata/ảnh, ghi verification.json theo workflow). Không kiểm home/search hay trang tác giả/series. Khi sửa awards ở cấp sách, xác nhận nhãn trên detail đúng sách.
 3. Nếu raw chứa nháp của sách này, chỉ merge trường được yêu cầu cùng evidence; giữ các thay đổi chưa lưu khác. Trường đó đã đổi độc lập thì đối chiếu/hợp nhất trước; không chép toàn bộ output đè nháp.
-4. Chạy cleanup một lần (đã gồm finish), không check → finish → cleanup. Báo thay đổi, link detail, dữ kiện thiếu và trạng thái dọn; giữ thư mục raw/.gitkeep. Không tạo hồ sơ lâu dài.
+4. Chạy cleanup một lần (`verify --cleanup` đã gồm cả bước này), không check → finish → cleanup. Báo thay đổi, link detail, dữ kiện thiếu và trạng thái dọn; giữ thư mục raw/.gitkeep. Không tạo hồ sơ lâu dài.

@@ -64,13 +64,6 @@
     "updated_at": "2026-11-24 17:30"
   },
   {
-    "detail": "data/book/aldous-huxley-brave-new-world.json",
-    "search_text": "aldous huxley brave new world the gioi moi huy hoang nxb ha noi nha nam do duc lap an ban gioi han bia cung",
-    "last_pub_year": "",
-    "updated_at": "2026-11-18 16:09",
-    "is_upcoming": true
-  },
-  {
     "detail": "data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json",
     "search_text": "do am son thanh cat tu han y chi chinh phuc the gioi nxb dan tri dong a tran hoai thu bia mem",
     "last_pub_year": "",
@@ -83,6 +76,34 @@
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:03",
     "is_upcoming": true
+  },
+  {
+    "detail": "data/book/son-nam-chuyen-sai-gon-xua.json",
+    "search_text": "son nam chuyen sai gon xua nxb tre an ban gioi han boxset bia cung",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-12-06",
+    "updated_at": "2026-12-03 14:32"
+  },
+  {
+    "detail": "data/book/son-nam-mot-coi-huong-rung.json",
+    "search_text": "son nam mot coi huong rung nxb tre an ban gioi han boxset bia cung",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-12-06",
+    "updated_at": "2026-12-03 14:31"
+  },
+  {
+    "detail": "data/book/aldous-huxley-brave-new-world.json",
+    "search_text": "aldous huxley brave new world the gioi moi huy hoang nxb ha noi nha nam le minh duc an ban gioi han bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-03 13:11",
+    "last_pub_date": "2026-12-03"
+  },
+  {
+    "detail": "data/book/carson-mccullers-the-member-of-the-wedding.json",
+    "search_text": "carson mccullers the member of the wedding dam cuoi ba nguoi nxb van hoc tao dan vinh ngan an ban gioi han bia cung",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-12-03",
+    "updated_at": "2026-12-03 13:09"
   },
   {
     "detail": "data/book/rabindranath-tagore-muoi-tap-tho.json",
@@ -275,8 +296,8 @@
   },
   {
     "detail": "data/book/nguyen-du-truyen-kieu.json",
-    "search_text": "nguyen du truyen kieu nxb van hoc dong a nguyen thach giang dang xuan hoa 50 nam fahasa s500 s100 ban chu a bia vai bia cung bia son mai bia cung ao om",
-    "updated_at": "2026-12-02 16:34",
+    "search_text": "nguyen du truyen kieu nxb van hoc dong a nguyen thach giang dang xuan hoa 50 nam fahasa s500 an ban gioi han s100 ban chu a bia vai bia cung bia son mai bia cung ao om",
+    "updated_at": "2026-12-03 14:26",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },

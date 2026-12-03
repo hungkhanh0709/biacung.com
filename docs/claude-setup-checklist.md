@@ -16,7 +16,7 @@ Cập nhật: 2026-11-30. Đánh dấu `[x]` khi xong.
 - [x] Đã thêm vào `allow` của `.claude/settings.json` (Claude không được tự nới quyền): `Bash(npm run book-input-server)`, `Bash(npm run static-server)`, `Bash(python3 script/book-images.py:*)`; xoá `Bash(npm run test:*)` (không có script tương ứng).
 
 ## 2. Việc bạn tự làm
-- [x] Chrome MCP cho `/book-intake`, `/book-batch-input`, `/check-book-new`: chuyển từ Codex (`~/.codex/config.toml`) sang `.mcp.json` của dự án — server `chrome-devtools` (`chrome-devtools-mcp@1.13.0`, ghim phiên bản thay cho `@latest`). Đã thử bắt tay MCP: liệt kê được 33 tool.
+- [x] Chrome MCP cho `/book-intake`, `/book-batch-input`, `/check-book-new`: chuyển từ Codex (`~/.codex/config.toml`) sang `.mcp.json` của dự án — server `chrome-devtools` (`chrome-devtools-mcp@1.13.0`, ghim phiên bản thay cho `@latest`). Đã thử bắt tay MCP: liệt kê được 33 tool. — 2026-12-03: `/book-intake`, `/book-batch-input`, `/book-queue` chuyển sang Playwright (`script/book-form.js`); chỉ `/check-book-new` còn dùng Chrome MCP.
 - [x] Đã approve server `chrome-devtools`, `/mcp` báo connected; `list_pages` gọi được (2026-11-30).
 - [x] `~/.claude/settings.json` (gói Pro): `model: sonnet`, `effortLevel: high`, `language: vietnamese`, `theme: auto`, `defaultMode: auto`. Việc khó → `/model opus` cho phiên đó.
 - [ ] `/permissions` → xem quyền; sau vài ngày chạy `/fewer-permission-prompts` để tự gợi ý allowlist.

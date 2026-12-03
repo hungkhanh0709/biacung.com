@@ -46,7 +46,7 @@ def context(root, draft, plan_name):
     if not SLUG.fullmatch(plan.get("book_id", "")):
         raise ValueError("book_id không hợp lệ.")
     # The draft includes newly added editions even for an existing work.
-    # Only the Chrome form may save official book metadata.
+    # Only the book-input form may save official book metadata.
     book_file = child(folder, "book.json")
     book = load(book_file)
     if book.get("id") != plan["book_id"]:
