@@ -65,3 +65,12 @@ test('initials keep every letter capitalized without changing the author id', ()
     assert.equal(context.normalizeAuthorDisplayName('J.k. Rowling'), 'J.K. Rowling');
     assert.equal(context.slugify('J.K. Rowling'), 'jk-rowling');
 });
+
+test('chữ viết tắt ngắn (AZ, VN) giữ nguyên khi gõ chữ thường lẫn hoa; chuỗi viết hoa toàn bộ vẫn chuẩn hóa', () => {
+    assert.equal(context.toTitleCase('AZ Việt Nam'), 'AZ Việt Nam');
+    assert.equal(context.toTitleCase('cty sách VN'), 'Cty Sách VN');
+    assert.equal(context.toTitleCase('NHÃ NAM'), 'Nhã Nam');
+    assert.equal(context.toTitleCase('AZ VIỆT NAM'), 'Az Việt Nam');
+    assert.equal(context.toTitleCase('Az Việt Nam'), 'Az Việt Nam');
+    assert.equal(context.toTitleCase(context.toTitleCase('AZ Việt Nam')), 'AZ Việt Nam');
+});

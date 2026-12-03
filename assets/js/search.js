@@ -27,6 +27,7 @@ const resultsNode = document.querySelector("[data-search-results]");
 const actionsNode = document.querySelector("[data-search-actions]");
 const loadMoreButton = document.querySelector("[data-search-load-more]");
 const managedImageLoader = window.BiaCungImageLoader;
+const bookData = window.BiaCungBookData;
 const skeletonRenderer = window.BiaCungSkeleton;
 
 let currentResults = [];
@@ -199,7 +200,7 @@ function getEditionMeta(edition) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}`);
   }
@@ -263,6 +264,7 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
     imageNode: img,
     frameNode: media,
     src: normalizeUrl(image),
+    size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
     fallbackSrc: BOOK_FALLBACK_COVER
   });
@@ -377,7 +379,13 @@ async function loadSeriesMatches(normalizedKeyword) {
     }));
 }
 
+function loadBookDetail(entry) {
+  return bookData ? bookData.loadBook(entry) : fetchOptionalJson(normalizeText(entry?.detail));
+}
+
 async function loadBookMatches(searchNeedles) {
+  // Load the catalog in parallel with book.json; only books missing or outdated in the catalog load their own JSON.
+  bookData?.loadCatalog();
   const bookIndex = await fetchJson(BOOK_INDEX_URL);
   const needles = Array.isArray(searchNeedles) ? searchNeedles.filter(Boolean) : [];
   const matchesQuery = needles.length ? createSearchMatcher(needles) : null;
@@ -401,7 +409,7 @@ async function loadBookMatches(searchNeedles) {
         return [];
       }
 
-      const book = await fetchOptionalJson(detailPath);
+      const book = await loadBookDetail(entry);
       if (!book) {
         return [];
       }

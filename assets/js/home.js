@@ -4,6 +4,7 @@ const BOOK_INDEX_URL = "data/book.json";
 const BOOK_DETAIL_FALLBACK = "assets/img/core/book-cover.png.avif";
 const SERIES_DETAIL_URL = "data/series";
 const managedImageLoader = window.BiaCungImageLoader;
+const bookData = window.BiaCungBookData;
 const skeletonRenderer = window.BiaCungSkeleton;
 const DEFAULT_HOME_SKELETON_COUNT = {
   "series-focus": 4,
@@ -32,7 +33,7 @@ function buildSeriesDetailUrlPage(seriesId) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}`);
   }
@@ -75,25 +76,36 @@ function buildSeriesDetailUrl(seriesId) {
   return `${SERIES_DETAIL_URL}/${encodeURIComponent(seriesId)}.json`;
 }
 
+let bookIndexPromise = null;
+
+function loadBookIndex() {
+  if (!bookIndexPromise) {
+    bookIndexPromise = fetchJson(BOOK_INDEX_URL);
+  }
+
+  return bookIndexPromise;
+}
+
+function loadBookDetail(entry) {
+  return bookData ? bookData.loadBook(entry) : fetchOptionalJson(normalizeText(entry?.detail));
+}
+
 async function loadRecentBooks(bookIndex, limit) {
-  const entries = publication.sortBookEntries(bookIndex);
+  const entries = publication.sortBookEntries(bookIndex).filter((entry) => normalizeText(entry?.detail));
   const maxItems = limit > 0 ? limit : entries.length;
   const books = [];
+  let nextIndex = 0;
 
-  for (const entry of entries) {
-    if (books.length >= maxItems) {
-      break;
-    }
-
-    const detailPath = normalizeText(entry.detail);
-    if (!detailPath) {
-      continue;
-    }
-
-    const book = await fetchOptionalJson(detailPath);
-    if (book) {
-      books.push(book);
-    }
+  // Load books in parallel batches; load another batch only if some books failed.
+  while (books.length < maxItems && nextIndex < entries.length) {
+    const batch = entries.slice(nextIndex, nextIndex + maxItems - books.length);
+    nextIndex += batch.length;
+    const loadedBooks = await Promise.all(batch.map(loadBookDetail));
+    loadedBooks.forEach((book) => {
+      if (book && books.length < maxItems) {
+        books.push(book);
+      }
+    });
   }
 
   return books;
@@ -116,6 +128,7 @@ function createCard({ title, subtitle, description, image, href, meta, isUpcomin
     imageNode: img,
     frameNode: media,
     src: image || BOOK_DETAIL_FALLBACK,
+    size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
     fallbackSrc: BOOK_DETAIL_FALLBACK
   });
@@ -221,7 +234,7 @@ async function renderRecentSection(sectionConfig, sectionElement) {
     return;
   }
 
-  const bookIndex = await fetchJson(BOOK_INDEX_URL);
+  const bookIndex = await loadBookIndex();
   const recentEntries = Array.isArray(bookIndex) ? bookIndex : [];
 
   if (!recentEntries.length) {
@@ -274,6 +287,10 @@ async function main() {
     const sectionId = sectionElement.dataset.homeSection;
     renderSectionSkeletons(sectionElement, DEFAULT_HOME_SKELETON_COUNT[sectionId] || 4);
   });
+
+  // Start loading book data now, in parallel with home.json, instead of one after another.
+  loadBookIndex().catch(() => null);
+  bookData?.loadCatalog();
 
   try {
     const homeConfig = await fetchJson(HOME_DATA_URL);

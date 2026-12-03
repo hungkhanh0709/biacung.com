@@ -22,8 +22,8 @@ async function main() {
 
   try {
     const [authorsResponse, bookIndexResponse] = await Promise.all([
-      fetch("data/author.json", { cache: "no-store" }),
-      fetch("data/book.json", { cache: "no-store" })
+      fetch("data/author.json", { cache: "no-cache" }),
+      fetch("data/book.json", { cache: "no-cache" })
     ]);
 
     if (!authorsResponse.ok || !bookIndexResponse.ok) {
@@ -39,7 +39,7 @@ async function main() {
     const bookDetails = await Promise.all(
       bookFiles.map(async (detailPath) => {
         try {
-          const response = await fetch(detailPath, { cache: "no-store" });
+          const response = await fetch(detailPath, { cache: "no-cache" });
           return response.ok ? response.json() : null;
         } catch (error) {
           return null;

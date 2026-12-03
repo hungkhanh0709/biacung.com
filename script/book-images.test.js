@@ -46,3 +46,40 @@ for existing in (False, True):
         assert evidence['images'][0]['asset_sha256'] == module.digest(root / evidence['images'][0]['asset'])
 `, path.join(__dirname, 'book-images.py')], { encoding: 'utf8' });
 });
+
+test('optimize thu nhỏ ảnh đã có tại cùng đường dẫn, dry-run không ghi', () => {
+    execFileSync('python3', ['-c', `
+import importlib.util
+import tempfile
+from pathlib import Path
+from PIL import Image
+import sys
+
+spec = importlib.util.spec_from_file_location('book_images', sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory(prefix='book-images-optimize-') as temp:
+    root = Path(temp)
+    folder = root / 'assets/img/books/test-book'
+    folder.mkdir(parents=True)
+    big = folder / 'big-cover.jpg'
+    Image.effect_noise((2000, 2400), 64).convert('RGB').save(big, quality=98)
+    small = folder / 'small.png'
+    Image.new('RGB', (40, 40), 'ivory').save(small, optimize=True)
+    before = big.read_bytes()
+
+    dry = module.optimize(root, ['assets/img/books'], dry_run=True)
+    assert big.read_bytes() == before
+    entry = next(item for item in dry['images'] if item['path'].endswith('big-cover.jpg'))
+    assert entry['action'] == 'resized' and entry['size_after'] == [1200, 1440]
+
+    result = module.optimize(root, ['assets/img/books'])
+    with Image.open(big) as image:
+        assert image.size == (1200, 1440) and image.format == 'JPEG'
+    assert big.stat().st_size < len(before)
+    kept = next(item for item in result['images'] if item['path'].endswith('small.png'))
+    assert kept['action'] == 'kept' and kept['bytes_after'] == kept['bytes_before']
+    assert sorted(p.name for p in folder.iterdir()) == ['big-cover.jpg', 'small.png']
+    assert result['bytes_saved'] > 0
+`, path.join(__dirname, 'book-images.py')], { encoding: 'utf8' });
+});

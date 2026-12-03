@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp|avif)")
 FORMATS = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP", ".avif": "AVIF"}
+# Largest website image. Pages show at most 1200px wide (Cloudflare widths 480/1200), so larger files only waste space.
+MAX_SIZE = (1200, 1600)
 
 
 def digest(file):
@@ -83,6 +85,23 @@ def context(root, draft, plan_name):
     return folder, plan_file, plan, book_file, book, editions
 
 
+def encode(raw, image, target, codec):
+    """Shrink image in place to MAX_SIZE and save it once with the project's settings. Returns the quality used."""
+    image.thumbnail(MAX_SIZE, Image.Resampling.LANCZOS)
+    quality = None
+    options = {"icc_profile": raw.info["icc_profile"]} if raw.info.get("icc_profile") else {}
+    if codec in {"JPEG", "WEBP", "AVIF"}:
+        options["quality"] = quality = 85
+    if codec == "JPEG":
+        options.update(optimize=True, progressive=True)
+        if image.mode not in ("RGB", "L", "CMYK"):
+            image = image.convert("RGB")
+    elif codec == "PNG":
+        options["optimize"] = True
+    image.save(target, format=codec, **options)
+    return quality
+
+
 def preview(root, draft="data/_raw", plan_name="image-plan.json"):
     root = root.resolve()
     folder, plan_file, plan, book_file, book, _ = context(root, draft, plan_name)
@@ -94,18 +113,8 @@ def preview(root, draft="data/_raw", plan_name="image-plan.json"):
         with Image.open(source) as raw:
             image = ImageOps.exif_transpose(raw)
             original_size = image.size
-            image.thumbnail((1680, 2240), Image.Resampling.LANCZOS)
+            quality = encode(raw, image, target, FORMATS[Path(entry["name"]).suffix])
             unchanged = image.size == original_size and raw.getexif().get(274, 1) == 1
-            codec = FORMATS[Path(entry["name"]).suffix]
-            quality = None
-            options = {"icc_profile": raw.info["icc_profile"]} if raw.info.get("icc_profile") else {}
-            if codec in {"JPEG", "WEBP", "AVIF"}:
-                options["quality"] = quality = 85
-            if codec == "JPEG":
-                options.update(optimize=True, progressive=True)
-            elif codec == "PNG":
-                options["optimize"] = True
-            image.save(target, format=codec, **options)
             action = "compressed" if unchanged else "resized" if image.size != original_size else "oriented"
             if target.stat().st_size >= source.stat().st_size and raw.getexif().get(274, 1) == 1:
                 shutil.copyfile(source, target)
@@ -177,14 +186,73 @@ def apply(root, draft="data/_raw", plan_name="image-plan.json"):
     return {"book_id": book["id"], "imported": mappings}
 
 
+def optimize(root, paths, dry_run=False):
+    """Re-encode existing website images at the same path, only when the new file is smaller (or fixes EXIF rotation)."""
+    root = root.resolve()
+    assets = (root / "assets/img").resolve()
+    files = []
+    for value in paths:
+        target = (root / value).resolve()
+        if not target.is_relative_to(assets):
+            raise ValueError(f"Chỉ tối ưu ảnh trong assets/img: {value}")
+        found = sorted(target.rglob("*")) if target.is_dir() else [target]
+        files += [f for f in found if f.is_file() and not f.is_symlink() and f.suffix.lower() in FORMATS]
+    report = {"dry_run": dry_run, "images": [], "bytes_saved": 0}
+    for file in dict.fromkeys(files):
+        item = {"path": str(file.relative_to(root)), "bytes_before": file.stat().st_size}
+        temp = file.with_name(file.name + ".tmp")
+        try:
+            with Image.open(file) as raw:
+                if getattr(raw, "is_animated", False):
+                    raise ValueError("ảnh động")
+                rotated = raw.getexif().get(274, 1) != 1
+                image = ImageOps.exif_transpose(raw)
+                image.load()
+                item["size_before"] = list(image.size)
+                # Encode to the codec the extension promises, so the URL stays valid and the file type matches it.
+                item["quality"] = encode(raw, image, temp, FORMATS[file.suffix.lower()])
+            with Image.open(temp) as result:
+                item["size_after"] = list(result.size)
+            item["bytes_after"] = temp.stat().st_size
+            if item["bytes_after"] >= item["bytes_before"] and not rotated:
+                item.update(action="kept", bytes_after=item["bytes_before"], size_after=item["size_before"], quality=None)
+            else:
+                item["action"] = "resized" if item["size_after"] != item["size_before"] else "oriented" if rotated else "compressed"
+                if not dry_run:
+                    os.replace(temp, file)
+        except (OSError, ValueError, KeyError) as error:
+            item.update(action="skipped", reason=str(error)[:200], bytes_after=item["bytes_before"])
+        finally:
+            temp.unlink(missing_ok=True)
+        report["bytes_saved"] += item["bytes_before"] - item["bytes_after"]
+        report["images"].append(item)
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["preview", "apply"])
+    parser.add_argument("command", choices=["preview", "apply", "optimize"])
+    parser.add_argument("paths", nargs="*", help="optimize: image files or folders under assets/img")
     parser.add_argument("--draft", default="data/_raw")
     parser.add_argument("--plan", default="image-plan.json")
+    parser.add_argument("--dry-run", action="store_true", help="optimize: report only, write nothing")
+    parser.add_argument("--report", help="optimize: write the full report to this file and print a summary")
     args = parser.parse_args()
     try:
-        print(json.dumps((preview if args.command == "preview" else apply)(ROOT, args.draft, args.plan), ensure_ascii=False, indent=2))
+        if args.command == "optimize":
+            if not args.paths:
+                raise ValueError("optimize cần ít nhất một file hoặc thư mục trong assets/img")
+            result = optimize(ROOT, args.paths, args.dry_run)
+            if args.report:
+                write(args.report, result)
+                actions = {}
+                for item in result["images"]:
+                    actions[item["action"]] = actions.get(item["action"], 0) + 1
+                result = {"dry_run": result["dry_run"], "files": len(result["images"]), "actions": actions,
+                          "bytes_saved": result["bytes_saved"], "report": args.report}
+        else:
+            result = (preview if args.command == "preview" else apply)(ROOT, args.draft, args.plan)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, KeyError, OSError) as error:
         parser.exit(1, f"{error}\n")
 

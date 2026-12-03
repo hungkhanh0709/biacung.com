@@ -137,7 +137,7 @@ python3 script/book-images.py preview
 python3 script/book-images.py apply
 ```
 
-Python có Pillow (`python3` trên máy hiện tại). Helper dùng book.json nháp cho cả sách mới/thêm edition; apply chỉ tạo asset và cập nhật nháp/evidence, JSON chính thức lưu qua form. Trần 1680 × 2240, không upscale/crop; nén nhẹ một lượt, giữ nguồn nếu kết quả không nhẹ hơn/không đạt chất lượng. Không clone/backup/biến thể. Chỉ thử lại khi preview có vấn đề; không tinh chỉnh để đạt số KB tùy ý.
+Python có Pillow (`python3` trên máy hiện tại). Helper dùng book.json nháp cho cả sách mới/thêm edition; apply chỉ tạo asset và cập nhật nháp/evidence, JSON chính thức lưu qua form. Trần 1200 × 1600 (đủ cho ảnh bìa trang chi tiết; Cloudflare chỉ phục vụ width 480/1200), không upscale/crop; nén nhẹ một lượt, giữ nguồn nếu kết quả không nhẹ hơn/không đạt chất lượng. Không clone/backup/biến thể. Chỉ thử lại khi preview có vấn đề; không tinh chỉnh để đạt số KB tùy ý.
 
 ## evidence.json
 
