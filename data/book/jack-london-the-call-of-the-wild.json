@@ -9,7 +9,8 @@
   "series": [
     "Đông A Classics (bỏ túi)",
     "Đông A Classics (bìa vải)",
-    "Đông A Classic (hoa văn)"
+    "Đông A Classic (hoa văn)",
+    "Đông A Classics (2013)"
   ],
   "editions": [
     {
@@ -80,6 +81,40 @@
       "size_cm": "13,5 x 20,5",
       "weight_g": 200,
       "thumbnail": "/assets/img/books/jack-london-the-call-of-the-wild/2018-dong-a-bia-mem-90k-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "jack-london-the-call-of-the-wild-2013-dong-a-bia-mem-50k",
+      "title": "Tiếng Gọi Nơi Hoang Dã",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classics-2013"
+      ],
+      "caption": "",
+      "pub_year": 2013,
+      "pub_date": "2013-03-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Mạnh Chương",
+        "Nguyễn Công Ái",
+        "Vũ Tuấn Phương"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "50k",
+      "print_run": null,
+      "page_count": 260,
+      "copy_numbering": null,
+      "size_cm": "13,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jack-london-the-call-of-the-wild/dong-a-classics-2013-bia-mem-bia-truoc.jpg",
       "gellery_imgs": [],
       "detail": ""
     },

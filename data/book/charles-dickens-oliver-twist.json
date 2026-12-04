@@ -8,7 +8,8 @@
   "awards": [],
   "series": [
     "Đông A Classics (bỏ túi)",
-    "Đông A Classic (hoa văn)"
+    "Đông A Classic (hoa văn)",
+    "Đông A Classics (2013)"
   ],
   "editions": [
     {
@@ -39,6 +40,37 @@
       "size_cm": "13,5 x 20,5",
       "weight_g": 500,
       "thumbnail": "/assets/img/books/charles-dickens-oliver-twist/2021-dong-a-bia-mem-150k-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "charles-dickens-oliver-twist-2013-dong-a-bia-mem-13x20-115k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classics-2013"
+      ],
+      "caption": "",
+      "pub_year": 2013,
+      "pub_date": "2013-03-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Phan Ngọc"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "115k",
+      "print_run": null,
+      "page_count": 652,
+      "copy_numbering": null,
+      "size_cm": "13,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/charles-dickens-oliver-twist/dong-a-classics-2013-bia-mem-bia-truoc.jpg",
       "gellery_imgs": [],
       "detail": ""
     },
