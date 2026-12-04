@@ -32,7 +32,7 @@ Giữ nguyên quy tắc bắt buộc của [book-intake](../book-intake/SKILL.md
 
 1. `node script/book-queue.js import` khi raw .md thay đổi (giữ status cũ theo URL). Lấy danh sách: `node script/book-queue.js next <n>` hoặc `node script/book-queue.js next --pick "<chọn>"`.
 2. `data/_raw/` phải rỗng (chỉ `.gitkeep`) hoặc đang là đúng tựa dở; helper từ chối nếu raw có lượt khác.
-3. `GET /api/index-state` trả 200; nếu chưa chạy thì `npm run book-input-server` (nền). Origin trong log khác `http://127.0.0.1:3000` thì thêm `--origin <origin>` cho script trình duyệt. Thiếu `node_modules/playwright-core` thì `npm install`.
+3. `GET /api/index-state` trả 200; nếu chưa chạy thì `npm start` (nền). Origin trong log khác `http://127.0.0.1:3000` thì thêm `--origin <origin>` cho script trình duyệt. Thiếu `node_modules/playwright-core` thì `npm install`.
 
 ## Mỗi tựa
 

@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const publication = require('../assets/js/publication-date');
-const { resolveRequestPath } = require('./static-server');
+const { resolveRequestPath, getContentType } = require('./static-server');
 
 const rootDir = path.resolve(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
@@ -343,17 +343,9 @@ function saveSeriesReview(seriesReview, bookId) {
     return mergedSeries;
 }
 
-function getContentType(filePath) {
-    if (filePath.endsWith('.html')) return 'text/html; charset=utf-8';
-    if (filePath.endsWith('.js')) return 'application/javascript; charset=utf-8';
-    if (filePath.endsWith('.css')) return 'text/css; charset=utf-8';
-    if (filePath.endsWith('.json')) return 'application/json; charset=utf-8';
-    return 'application/octet-stream';
-}
-
 function serveStaticFile(requestUrl) {
     const pathname = new URL(requestUrl, 'http://127.0.0.1').pathname;
-    // Same URL rules as static-server, so /detail resolves to detail.html like on GitHub Pages.
+    // Same URL rules as GitHub Pages: /detail resolves to detail.html.
     const filePath = resolveRequestPath(rootDir, pathname);
 
     if (filePath) {

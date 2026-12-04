@@ -13,8 +13,9 @@
       "series_ids": [],
       "isbn": null,
       "caption": "Ấn Bản Giới Hạn",
-      "pub_year": 2026,
-      "pub_date": "2026-11-05",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
       "publisher": "NXB Lao Động",
       "issuers": [
         "Bách Việt"
@@ -35,7 +36,7 @@
       "copy_numbering": null,
       "size_cm": "16 x 24",
       "weight_g": null,
-      "thumbnail": "/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover.jpeg",
+      "thumbnail": "/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover-do.jpeg",
       "gellery_imgs": [],
       "detail": "- Giấy ruột Ford kem Kimari\n- Bìa Si BN-Baladek Masanti\n- Mạ bụng cao cấp\n- Có đánh số từng bản\n- Có đóng triện son BachvietBooks"
     }

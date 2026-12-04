@@ -76,7 +76,7 @@ function readDraft() {
 async function checkServer(origin, draft) {
     const get = async (url) => {
         const response = await fetch(`${origin}${url}`, { cache: 'no-store' }).catch(() => null);
-        if (!response?.ok) throw new Error(`Không gọi được ${origin}${url}; chạy \`npm run book-input-server\` và dùng --origin đúng log.`);
+        if (!response?.ok) throw new Error(`Không gọi được ${origin}${url}; chạy \`npm start\` và dùng --origin đúng log.`);
         return response.json();
     };
     await get('/api/index-state');

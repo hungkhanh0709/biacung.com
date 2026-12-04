@@ -1734,7 +1734,7 @@ async function persistGeneratedFiles(formData) {
         // The page may have been opened through a static server.
     }
     if (!apiReady) {
-        throw new Error(`Máy chủ tại ${getApiBaseUrl()} không có API lưu sách. Hãy mở form bằng URL do npm run book-input-server cung cấp; dữ liệu trong form vẫn được giữ nguyên.`);
+        throw new Error(`Máy chủ tại ${getApiBaseUrl()} không có API lưu sách. Hãy mở form bằng URL do npm start cung cấp; dữ liệu trong form vẫn được giữ nguyên.`);
     }
 
     await refreshExistingIndexState(true);

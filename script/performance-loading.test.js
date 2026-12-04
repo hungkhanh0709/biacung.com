@@ -196,3 +196,18 @@ test('generate-book-catalog bỏ trường nặng và giữ thứ tự book.json
     assert.deepEqual(JSON.parse(serializeBookCatalog(catalog)), catalog);
     fs.rmSync(rootDir, { recursive: true, force: true });
 });
+
+test('generate-site-stats đếm tác giả, sách và edition như trang about', () => {
+    const { buildSiteStats, serializeSiteStats } = require('./generate-site-stats');
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-stats-'));
+    fs.mkdirSync(path.join(rootDir, 'data/book'), { recursive: true });
+    fs.writeFileSync(path.join(rootDir, 'data/author.json'), JSON.stringify([{ id: 'x' }, { id: 'y' }]));
+    fs.writeFileSync(path.join(rootDir, 'data/book.json'), JSON.stringify([
+        { detail: 'data/book/a.json' }, { detail: 'data/book/b.json' }, { detail: 'data/book/missing.json' }
+    ]));
+    fs.writeFileSync(path.join(rootDir, 'data/book/a.json'), JSON.stringify({ id: 'a', editions: [{}, {}] }));
+    fs.writeFileSync(path.join(rootDir, 'data/book/b.json'), JSON.stringify({ id: 'b', editions: [{}] }));
+    const stats = buildSiteStats(rootDir);
+    assert.deepEqual(stats, { authors: 2, books: 2, editions: 3 });
+    assert.deepEqual(JSON.parse(serializeSiteStats(stats)), stats);
+});

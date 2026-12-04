@@ -13,8 +13,8 @@
       "isbn": "978-632-635-523-9",
       "series_ids": [],
       "caption": "",
-      "is_upcoming": true,
-      "pub_year": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-08",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông A"
@@ -47,7 +47,10 @@
       "weight_g": 1500,
       "thumbnail": "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg",
       "gellery_imgs": [
-        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-trong-ep-nhu.jpeg"
+        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-trong-ep-nhu.jpeg",
+        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-thuc-te-bia-truoc.jpeg",
+        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-thuc-te-gay-sach.jpeg",
+        "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-thuc-te-bia-truoc-can-canh.jpeg"
       ],
       "detail": "- Ấn bản đầy đủ gồm 168 truyện, với hơn 500 minh họa.\n- In 2 màu, có bìa áo.\n- Tặng kèm 1 postcard kích thước 14,8 x 20,5 cm, in trên giấy Ivory 350 gsm.\n- Minh họa còn có sự tham gia của một số họa sĩ khác."
     }
