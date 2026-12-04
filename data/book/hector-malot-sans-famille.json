@@ -10,7 +10,8 @@
     "Đông A Classic",
     "Đông A Classic (hoa văn)",
     "Đông A Classics (bỏ túi)",
-    "Chauchaubook"
+    "Chauchaubook",
+    "Đông A Classics (2013)"
   ],
   "editions": [
     {
@@ -141,6 +142,37 @@
       "size_cm": "16 x 24",
       "weight_g": 800,
       "thumbnail": "/assets/img/books/hector-malot-sans-famille/dong-a-2018-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
+      "id": "hector-malot-sans-famille-2013-dong-a-bia-mem-95k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classics-2013"
+      ],
+      "caption": "",
+      "pub_year": 2013,
+      "pub_date": "2013-03-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Huỳnh Lý"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "95k",
+      "print_run": null,
+      "page_count": 660,
+      "copy_numbering": null,
+      "size_cm": "13,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/hector-malot-sans-famille/dong-a-classics-2013-bia-mem-bia-truoc.jpg",
       "gellery_imgs": [],
       "detail": ""
     },

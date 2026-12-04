@@ -7,7 +7,8 @@
   ],
   "awards": [],
   "series": [
-    "Sách Decor Đông A"
+    "Sách Decor Đông A",
+    "Đông A Classics (2013)"
   ],
   "editions": [
     {
@@ -105,6 +106,37 @@
         "/assets/img/books/daniel-defoe-robinson-crusoe/dong-a-s100-gay-sach.jpg"
       ],
       "detail": "- Bìa bọc PU màu xanh đậm, hoa văn dập chìm; tên sách và họa tiết trên bìa ép nhũ vàng.\n- Gáy sách có gân nổi và hoa văn trang trí.\n- 07/2025 Đông A thông báo bảo dưỡng, dự kiến trả sách 05/2026.\n- Các lựa chọn bảo dưỡng: thay bìa PU bằng buckram miễn phí; thay bằng da bò Ý 1tr/cuốn hoặc da dê Pháp 3tr/cuốn.\n- Tùy chọn bổ sung hộp vỏ sò bọc vải: 500k/hộp."
+    },
+    {
+      "id": "daniel-defoe-robinson-crusoe-2013-dong-a-bia-mem-42k",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classics-2013"
+      ],
+      "caption": "",
+      "pub_year": 2013,
+      "pub_date": "2013-03-19",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Hoàng Thái Anh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "42k",
+      "print_run": null,
+      "page_count": 224,
+      "copy_numbering": null,
+      "size_cm": "13,5 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/daniel-defoe-robinson-crusoe/dong-a-classics-2013-bia-mem-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }

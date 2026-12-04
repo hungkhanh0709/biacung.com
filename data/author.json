@@ -589,7 +589,8 @@
     "id": "ocean-vuong",
     "name": "Ocean Vuong",
     "work_ids": [
-      "ocean-vuong-the-emperor-of-gladness"
+      "ocean-vuong-the-emperor-of-gladness",
+      "ocean-vuong-on-earth-were-briefly-gorgeous"
     ]
   },
   {
@@ -1933,6 +1934,111 @@
     "work_ids": [
       "son-nam-chuyen-sai-gon-xua",
       "son-nam-mot-coi-huong-rung"
+    ]
+  },
+  {
+    "id": "dang-thuy-tram",
+    "name": "Đặng Thùy Trâm",
+    "work_ids": [
+      "dang-thuy-tram-nhat-ky-dang-thuy-tram"
+    ]
+  },
+  {
+    "id": "tran-dan",
+    "name": "Trần Dần",
+    "work_ids": [
+      "tran-dan-tho"
+    ]
+  },
+  {
+    "id": "le-thanh-khoi",
+    "name": "Lê Thành Khôi",
+    "work_ids": [
+      "le-thanh-khoi-lich-su-viet-nam-tu-nguon-goc-den-giua-the-ky-xx"
+    ]
+  },
+  {
+    "id": "nguyen-van-huyen",
+    "name": "Nguyễn Văn Huyên",
+    "work_ids": [
+      "nguyen-van-huyen-la-civilisation-annamite"
+    ]
+  },
+  {
+    "id": "tran-quang-duc",
+    "name": "Trần Quang Đức",
+    "work_ids": [
+      "tran-quang-duc-ngan-nam-ao-mu"
+    ]
+  },
+  {
+    "id": "vladimir-nabokov",
+    "name": "Vladimir Nabokov",
+    "work_ids": [
+      "vladimir-nabokov-lolita"
+    ]
+  },
+  {
+    "id": "haruki-murakami",
+    "name": "Haruki Murakami",
+    "work_ids": [
+      "haruki-murakami-rung-na-uy"
+    ]
+  },
+  {
+    "id": "paulo-coelho",
+    "name": "Paulo Coelho",
+    "work_ids": [
+      "paulo-coelho-o-alquimista"
+    ]
+  },
+  {
+    "id": "luis-sepulveda",
+    "name": "Luis Sepúlveda",
+    "work_ids": [
+      "luis-sepulveda-historia-de-una-gaviota-y-del-gato-que-le-enseno-a-volar"
+    ]
+  },
+  {
+    "id": "friedrich-nietzsche",
+    "name": "Friedrich Nietzsche",
+    "work_ids": [
+      "friedrich-nietzsche-also-sprach-zarathustra"
+    ]
+  },
+  {
+    "id": "paramahansa-yogananda",
+    "name": "Paramahansa Yogananda",
+    "work_ids": [
+      "paramahansa-yogananda-autobiography-of-a-yogi"
+    ]
+  },
+  {
+    "id": "rosie-nguyen",
+    "name": "Rosie Nguyễn",
+    "work_ids": [
+      "rosie-nguyen-tuoi-tre-dang-gia-bao-nhieu"
+    ]
+  },
+  {
+    "id": "hae-min",
+    "name": "Hae Min",
+    "work_ids": [
+      "hae-min-buoc-cham-lai-giua-the-gian-voi-va"
+    ]
+  },
+  {
+    "id": "carl-sagan",
+    "name": "Carl Sagan",
+    "work_ids": [
+      "carl-sagan-cosmos"
+    ]
+  },
+  {
+    "id": "tim-marshall",
+    "name": "Tim Marshall",
+    "work_ids": [
+      "tim-marshall-prisoners-of-geography"
     ]
   }
 ]

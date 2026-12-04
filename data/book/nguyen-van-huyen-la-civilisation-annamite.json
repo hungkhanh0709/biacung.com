@@ -1,0 +1,45 @@
+{
+  "id": "nguyen-van-huyen-la-civilisation-annamite",
+  "title": "Văn minh Việt Nam",
+  "title_original": "La civilisation annamite",
+  "authors": [
+    "Nguyễn Văn Huyên"
+  ],
+  "awards": [],
+  "series": [
+    "Nhã Nam 20 Năm"
+  ],
+  "editions": [
+    {
+      "id": "nguyen-van-huyen-la-civilisation-annamite-2025-nha-nam-bia-cung-ao-om-359k",
+      "isbn": null,
+      "series_ids": [
+        "nha-nam-20-nam"
+      ],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2025,
+      "pub_date": "2025-11-11",
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [
+        "Đỗ Trọng Quang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "359k",
+      "print_run": 999,
+      "page_count": 324,
+      "copy_numbering": "001-999",
+      "size_cm": "15,5 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nguyen-van-huyen-la-civilisation-annamite/nha-nam-20-nam-bia-cung-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản đặc biệt kỷ niệm 20 năm thành lập Nhã Nam.\n- Sách bìa cứng, có bìa áo (jacket) phủ UV; tờ gác giấy mỹ thuật in màu; bọc màng co.\n- Nhũ vàng toàn bộ bụng sách.\n- Đóng triện, đánh số ấn bản từ 001-999.\n- Ruột in trên giấy định lượng BB70-100gsm."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "nha-nam-20-nam",
+  "name": "Nhã Nam 20 Năm",
+  "description": "",
+  "thumbnail": "/assets/img/series/nha-nam-20-nam.jpg",
+  "work_ids": [
+    "dang-thuy-tram-nhat-ky-dang-thuy-tram",
+    "nguyen-tuan-vang-bong-mot-thoi",
+    "tran-dan-tho",
+    "le-thanh-khoi-lich-su-viet-nam-tu-nguon-goc-den-giua-the-ky-xx",
+    "nguyen-van-huyen-la-civilisation-annamite",
+    "tran-quang-duc-ngan-nam-ao-mu",
+    "vladimir-nabokov-lolita",
+    "haruki-murakami-rung-na-uy",
+    "ocean-vuong-on-earth-were-briefly-gorgeous",
+    "antoine-de-saint-exupery-le-petit-prince",
+    "paulo-coelho-o-alquimista",
+    "jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima",
+    "luis-sepulveda-historia-de-una-gaviota-y-del-gato-que-le-enseno-a-volar",
+    "friedrich-nietzsche-also-sprach-zarathustra",
+    "fukuzawa-yukichi-gakumon-no-susume",
+    "paramahansa-yogananda-autobiography-of-a-yogi",
+    "rosie-nguyen-tuoi-tre-dang-gia-bao-nhieu",
+    "hae-min-buoc-cham-lai-giua-the-gian-voi-va",
+    "carl-sagan-cosmos",
+    "tim-marshall-prisoners-of-geography"
+  ]
+}
