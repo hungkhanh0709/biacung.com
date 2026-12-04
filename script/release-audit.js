@@ -5,6 +5,7 @@ const { buildSitemapXml, buildSitemapEntries } = require("./generate-sitemap");
 const { buildYearPage, getPublishedYears, isCollectedAwardYear } = require("./generate-award-pages");
 const { resolveRequestPath } = require("./static-server");
 const { buildBookCatalog, serializeBookCatalog, CATALOG_PATH: BOOK_CATALOG_PATH } = require("./generate-book-catalog");
+const { buildSiteStats, serializeSiteStats, STATS_PATH: SITE_STATS_PATH } = require("./generate-site-stats");
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
@@ -241,14 +242,21 @@ function auditStaticPages(rootDir, errors) {
   awardYears.forEach((year) => {
     const generated = readFileSafe(path.join(rootDir, "award", year, "index.html"));
     const expected = buildYearPage(awardTemplate, awardPayloads, year);
-    pushIfMissing(errors, generated === expected, `award/${year}/index.html is stale. Run npm run generate-award-pages.`);
+    pushIfMissing(errors, generated === expected, `award/${year}/index.html is stale. Run npm run build.`);
   });
 
   const catalog = readFileSafe(path.join(rootDir, BOOK_CATALOG_PATH));
   pushIfMissing(
     errors,
     catalog === serializeBookCatalog(buildBookCatalog(rootDir)),
-    `${BOOK_CATALOG_PATH} is stale. Run npm run generate-book-catalog.`
+    `${BOOK_CATALOG_PATH} is stale. Run npm run build.`
+  );
+
+  const siteStats = readFileSafe(path.join(rootDir, SITE_STATS_PATH));
+  pushIfMissing(
+    errors,
+    siteStats === serializeSiteStats(buildSiteStats(rootDir)),
+    `${SITE_STATS_PATH} is stale. Run npm run build.`
   );
 }
 
@@ -316,7 +324,7 @@ function auditLocalRoutes(rootDir, errors) {
 function auditSitemap(rootDir, errors) {
   const expected = buildSitemapXml(rootDir).trim();
   const current = readFileSafe(path.join(rootDir, "sitemap.xml")).trim();
-  pushIfMissing(errors, current === expected, "sitemap.xml is stale. Run `node script/generate-sitemap.js`.");
+  pushIfMissing(errors, current === expected, "sitemap.xml is stale. Run npm run build.");
 
   const entries = buildSitemapEntries(rootDir);
   pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/chauchaubook"), "sitemap.xml does not include Chauchaubook page");

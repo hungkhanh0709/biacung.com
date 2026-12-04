@@ -4,8 +4,9 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 
 ## Lệnh thường dùng
 - Kiểm thử: `npm test`
-- Trước khi phát hành: `npm run release:check`
-- Server form nhập sách: `npm run book-input-server`; xem site tĩnh: `npm run static-server`
+- Chạy site + form nhập sách (cùng một server): `npm start`
+- Tạo lại dữ liệu sinh tự động (sort index, trang award, sitemap, catalog, thống kê about): `npm run build`
+- Trước khi phát hành: `npm run release:check` (= `build` + audit)
 
 ## Skills dự án (`.claude/skills/`)
 - `/book-intake` — nhập trọn một tựa sách (chỉ chạy khi gọi thủ công).

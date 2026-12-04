@@ -24,10 +24,10 @@
 ## Vận hành sau refactor
 
 - Không chạy migration/backfill trên `data/book/*.json`. Code mới đọc được toàn bộ dữ liệu cũ ngay.
-- `npm run sort-book` chỉ tính lại metadata và thứ tự **index**, không sửa detail hay tự tạo `pub_date` cho edition cũ. Không cần chạy lệnh này trên dữ liệu thật chỉ để triển khai code; UI sort index khi đọc.
+- `node script/sort-book.js` (chạy sẵn trong `npm run build`) chỉ tính lại metadata và thứ tự **index**, không sửa detail hay tự tạo `pub_date` cho edition cũ. Không cần chạy lệnh này trên dữ liệu thật chỉ để triển khai code; UI sort index khi đọc.
 - Khi có nguồn chính xác của một tựa: giữ baseline, cập nhật `pub_date` đúng edition qua form/API, rà preview/ID/ảnh, đọc lại index rồi kiểm UI theo workflow cập nhật có phạm vi.
 - Đánh giá độ phủ theo mức dữ kiện có thật: năm, tháng/năm hoặc ngày đầy đủ; thiếu pub_date không phải lỗi nếu chỉ biết năm. Không suy độ chính xác từ giá trị ngày 01.
-- Kiểm chứng hồi quy: `npm test`, `npm run audit:release`. API integration chạy trong thư mục tạm với dữ liệu giả lập, không ghi vào kho sách thật.
+- Kiểm chứng hồi quy: `npm test`, `npm run release:check`. API integration chạy trong thư mục tạm với dữ liệu giả lập, không ghi vào kho sách thật.
 
 ## Kết quả triển khai ngày 08/11/2026
 

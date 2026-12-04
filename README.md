@@ -56,31 +56,17 @@ Image helpers (`script/book-images.py`) need Pillow in the project virtualenv:
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Use the project server so local development resolves the same extensionless URLs as GitHub Pages:
-
-Example:
+One server runs the whole site, the book input form and its save API, with the same extensionless URLs as GitHub Pages:
 
 ```bash
-npm run static-server
+npm start
 ```
 
-Then open:
-
-```text
-http://localhost:3000
-```
-
-The port can be changed with `PORT=5500 npm run static-server`. Physical `.html` files remain in place so previously shared legacy URLs continue to work.
+Then open the URL printed in the log (`http://127.0.0.1:3000`, or 3001+ if 3000 is busy; set `PORT=5500 npm start` for a fixed port). Physical `.html` files remain in place so previously shared legacy URLs continue to work.
 
 ### Nhập dữ liệu sách
 
-Chạy server nhập liệu (server này cung cấp cả trang và API lưu file):
-
-```bash
-npm run book-input-server
-```
-
-Mở URL được in trong log rồi thêm `/book-input.html` (ví dụ `http://127.0.0.1:3001/book-input.html` nếu cổng 3000 đã được static-server dùng). Form và API lưu file phải cùng origin. Kiểm tra `/api/index-state` trả JSON trước khi nhập; việc trang HTML mở được chưa đủ để xác nhận có thể lưu. Luồng chính là tải sách theo slug, nhập hoặc chỉnh dữ liệu, xem trước JSON và lưu vào workspace.
+Mở `/book-input.html` trên URL trong log của `npm start`. Form và API lưu file phải cùng origin. Kiểm tra `/api/index-state` trả JSON trước khi nhập; việc trang HTML mở được chưa đủ để xác nhận có thể lưu. Luồng chính là tải sách theo slug, nhập hoặc chỉnh dữ liệu, xem trước JSON và lưu vào workspace.
 
 Quy trình nhập trọn từ nội dung tự nhiên và ảnh: dùng `/book-intake`, xem
 [hướng dẫn](.claude/skills/book-intake/references/book-intake-workflow.md). Nháp nằm ở
@@ -95,13 +81,13 @@ xem từng ảnh và ghi review trước khi lưu; không kết luận raw trố
 
 ## Release workflow
 
-Before publishing updates, it is recommended to run:
+Generated files (sorted `data/book.json`, award year pages, `sitemap.xml`, `data/book-catalog.json`, `data/site-stats.json`) are rebuilt with:
 
 ```bash
-npm run release:check
+npm run build
 ```
 
-This helps confirm that:
+Before publishing updates, run `npm run release:check` (`build` + audit). The audit confirms that:
 
 - Important pages still contain required SEO metadata
 - Sitemap content is up to date

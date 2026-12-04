@@ -1,5 +1,6 @@
+// URL rules shared by the local server (book-input-server.js) and the release audit:
+// "/detail" serves detail.html and "/award/" serves award/index.html, like GitHub Pages.
 const fs = require("fs");
-const http = require("http");
 const path = require("path");
 
 const MIME_TYPES = {
@@ -19,6 +20,7 @@ const MIME_TYPES = {
   ".webp": "image/webp",
   ".xml": "application/xml; charset=utf-8"
 };
+
 
 function isFile(filePath) {
   try {
@@ -70,46 +72,8 @@ function resolveRequestPath(rootDir, pathname) {
   return candidates.find(isFile) || null;
 }
 
-function createServer(rootDir = process.cwd()) {
-  return http.createServer((request, response) => {
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      response.writeHead(405, { Allow: "GET, HEAD", "Content-Type": "text/plain; charset=utf-8" });
-      response.end("Method Not Allowed\n");
-      return;
-    }
-
-    const requestUrl = new URL(request.url, "http://localhost");
-    const filePath = resolveRequestPath(rootDir, requestUrl.pathname);
-    if (!filePath) {
-      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      response.end("Not Found\n");
-      return;
-    }
-
-    const contentType = MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
-    const headers = {
-      "Content-Length": fs.statSync(filePath).size,
-      "Content-Type": contentType
-    };
-    response.writeHead(200, headers);
-
-    if (request.method === "HEAD") {
-      response.end();
-      return;
-    }
-
-    fs.createReadStream(filePath).pipe(response);
-  });
+function getContentType(filePath) {
+  return MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
 }
 
-if (require.main === module) {
-  const port = Number.parseInt(process.env.PORT || process.argv[2] || "3000", 10);
-  const host = process.env.HOST || "127.0.0.1";
-  const server = createServer();
-
-  server.listen(port, host, () => {
-    console.log(`Bia Cung local server: http://${host}:${port}`);
-  });
-}
-
-module.exports = { createServer, resolveRequestPath };
+module.exports = { resolveRequestPath, getContentType };

@@ -214,7 +214,7 @@ function validate(root, book, { relations = false, images = false, allowExisting
         const summary = publication.getPublicationSummary(book);
         if (entries.length === 1 && (entries[0].last_pub_year !== summary.last_pub_year
             || (entries[0].last_pub_date || '') !== (summary.last_pub_date || '')
-            || publication.isUpcoming(entries[0]) !== publication.isUpcoming(summary))) bad('is_upcoming/last_pub_date/last_pub_year chưa khớp; chạy npm run sort-book.');
+            || publication.isUpcoming(entries[0]) !== publication.isUpcoming(summary))) bad('is_upcoming/last_pub_date/last_pub_year chưa khớp; chạy npm run build.');
         if (entries.length === 1 && !text(entries[0].search_text)) bad('Index thiếu search_text.');
         const authors = read(path.join(root, 'data/author.json'));
         const linkedAuthors = authors.filter((a) => a.work_ids?.includes(book.id));
@@ -240,7 +240,7 @@ function validate(root, book, { relations = false, images = false, allowExisting
         }
         for (const name of Array.isArray(book.series) ? book.series : []) if (!linkedSeriesNames.includes(key(name))) bad(`Series ${name} chưa gán vào edition.series_ids.`);
         const sortedIndex = publication.sortBookEntries(index);
-        if (index.some((entry, i) => sortedIndex[i] !== entry)) bad('Index chưa giảm dần theo năm/ngày; chạy npm run sort-book.');
+        if (index.some((entry, i) => sortedIndex[i] !== entry)) bad('Index chưa giảm dần theo năm/ngày; chạy npm run build.');
         homePosition = sortedIndex.findIndex((e) => e.detail === `data/book/${book.id}.json`) + 1;
     }
     return { errors, missing, warnings, duplicateCandidates: matches, homePosition, imageFiles: [...imageFiles].map((f) => path.relative(root, f)) };

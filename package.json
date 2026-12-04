@@ -4,14 +4,9 @@
   "version": "1.0.0",
   "scripts": {
     "test": "node --test script/*.test.js",
-    "sort-book": "node script/sort-book.js",
-    "generate-award-pages": "node script/generate-award-pages.js",
-    "generate-sitemap": "node script/generate-sitemap.js",
-    "generate-book-catalog": "node script/generate-book-catalog.js",
-    "audit:release": "node script/release-audit.js",
-    "release:check": "npm run generate-award-pages && npm run generate-sitemap && npm run generate-book-catalog && npm run audit:release",
-    "book-input-server": "node script/book-input-server.js",
-    "static-server": "node script/static-server.js"
+    "start": "node script/book-input-server.js",
+    "build": "node script/sort-book.js && node script/generate-award-pages.js && node script/generate-sitemap.js && node script/generate-book-catalog.js && node script/generate-site-stats.js",
+    "release:check": "npm run build && node script/release-audit.js"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2"
