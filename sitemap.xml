@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biacung.com/</loc>
-    <lastmod>2026-12-04T16:24:00Z</lastmod>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/about</loc>
@@ -520,11 +520,11 @@
   </url>
   <url>
     <loc>https://biacung.com/chauchaubook/works</loc>
-    <lastmod>2026-12-04T16:24:00Z</lastmod>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series</loc>
-    <lastmod>2026-12-04T16:24:00Z</lastmod>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=50-nam-fahasa</loc>
@@ -548,7 +548,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=moi-nha-van-mot-tac-pham</loc>
-    <lastmod>2026-12-04T16:24:00Z</lastmod>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=sach-tet-dong-a</loc>
@@ -564,7 +564,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=viet-nam-danh-tac-nha-nam</loc>
-    <lastmod>2026-12-03T15:56:00Z</lastmod>
+    <lastmod>2026-12-04T16:38:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=dong-a-classics-bo-tui</loc>
@@ -572,7 +572,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=dong-a-classics-bia-vai</loc>
-    <lastmod>2026-12-04T16:24:00Z</lastmod>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=dau-an-10-nam-omega</loc>
@@ -597,6 +597,10 @@
   <url>
     <loc>https://biacung.com/series?id=dong-a-classics-2013</loc>
     <lastmod>2026-12-04T16:24:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/series?id=nha-nam-20-nam</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=ho-anh-thai-sach-tet-dinh-mui-2027</loc>
@@ -748,7 +752,7 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=antoine-de-saint-exupery-le-petit-prince</loc>
-    <lastmod>2026-12-02T14:54:00Z</lastmod>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=jack-london-the-call-of-the-wild</loc>
@@ -780,7 +784,7 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=fukuzawa-yukichi-gakumon-no-susume</loc>
-    <lastmod>2026-12-01T15:30:00Z</lastmod>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=dale-carnegie-how-to-win-friends-and-influence-people</loc>
@@ -884,7 +888,7 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima</loc>
-    <lastmod>2026-12-03T15:41:00Z</lastmod>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=sabahattin-ali-kurk-mantolu-madonna</loc>
@@ -1125,6 +1129,74 @@
   <url>
     <loc>https://biacung.com/detail?id=dong-a-ho-chi-minh-tieu-su-bang-hinh</loc>
     <lastmod>2026-12-03T15:35:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=dang-thuy-tram-nhat-ky-dang-thuy-tram</loc>
+    <lastmod>2026-12-04T16:38:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=nguyen-tuan-vang-bong-mot-thoi</loc>
+    <lastmod>2026-12-04T16:38:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=tran-dan-tho</loc>
+    <lastmod>2026-12-04T16:38:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=le-thanh-khoi-lich-su-viet-nam-tu-nguon-goc-den-giua-the-ky-xx</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=nguyen-van-huyen-la-civilisation-annamite</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=tran-quang-duc-ngan-nam-ao-mu</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=vladimir-nabokov-lolita</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=haruki-murakami-rung-na-uy</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=ocean-vuong-on-earth-were-briefly-gorgeous</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=paulo-coelho-o-alquimista</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=luis-sepulveda-historia-de-una-gaviota-y-del-gato-que-le-enseno-a-volar</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=friedrich-nietzsche-also-sprach-zarathustra</loc>
+    <lastmod>2026-12-04T16:39:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=paramahansa-yogananda-autobiography-of-a-yogi</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=rosie-nguyen-tuoi-tre-dang-gia-bao-nhieu</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=hae-min-buoc-cham-lai-giua-the-gian-voi-va</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=carl-sagan-cosmos</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=tim-marshall-prisoners-of-geography</loc>
+    <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=van-moi-10-nam-2015-2025-dong-a</loc>
@@ -1648,10 +1720,6 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=nguyen-tuan-chua-dan</loc>
-    <lastmod>2026-10-28</lastmod>
-  </url>
-  <url>
-    <loc>https://biacung.com/detail?id=nguyen-tuan-vang-bong-mot-thoi</loc>
     <lastmod>2026-10-28</lastmod>
   </url>
   <url>

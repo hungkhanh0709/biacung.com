@@ -6,7 +6,9 @@
     "José Mauro De Vasconcelos"
   ],
   "awards": [],
-  "series": [],
+  "series": [
+    "Nhã Nam 20 Năm"
+  ],
   "editions": [
     {
       "id": "jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima-2026-nha-nam-bia-mem-125k",
@@ -36,6 +38,38 @@
       "gellery_imgs": [],
       "detail": "",
       "series_ids": []
+    },
+    {
+      "id": "jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima-2025-nha-nam-bia-cung-ao-om-299k",
+      "isbn": null,
+      "series_ids": [
+        "nha-nam-20-nam"
+      ],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2025,
+      "pub_date": "2025-11-11",
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [
+        "Nguyễn Bích Lan",
+        "Tô Yến Ly"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "299k",
+      "print_run": 999,
+      "page_count": 244,
+      "copy_numbering": "001-999",
+      "size_cm": "14 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima/nha-nam-20-nam-bia-cung-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản đặc biệt kỷ niệm 20 năm thành lập Nhã Nam.\n- Sách bìa cứng, có bìa áo (jacket) phủ UV; tờ gác giấy mỹ thuật in màu; bọc màng co.\n- Nhũ vàng toàn bộ bụng sách.\n- Đóng triện, đánh số ấn bản từ 001-999.\n- Ruột in trên giấy định lượng BB70-100gsm."
     },
     {
       "id": "jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima-2021-nha-nam-bia-da-nhan-tao-620k",

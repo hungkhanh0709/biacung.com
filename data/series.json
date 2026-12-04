@@ -74,5 +74,9 @@
   {
     "id": "dong-a-classics-2013",
     "detail": "data/series/dong-a-classics-2013.json"
+  },
+  {
+    "id": "nha-nam-20-nam",
+    "detail": "data/series/nha-nam-20-nam.json"
   }
 ]

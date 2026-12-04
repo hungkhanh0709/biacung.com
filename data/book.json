@@ -261,9 +261,9 @@
   },
   {
     "detail": "data/book/antoine-de-saint-exupery-le-petit-prince.json",
-    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb dan tri dong a vinh lac dong a classics bia vai ban chu a s100 s500 bia vai bia da bo bia da microfiber bia cung",
+    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb hoi nha van nxb dan tri dong a nha nam vinh lac trac phong dong a classics bia vai nha nam 20 nam an ban gioi han ban chu a s100 s500 bia vai bia cung ao om bia da bo bia da microfiber bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-02 14:54",
+    "updated_at": "2026-12-04 16:39",
     "last_pub_date": "2026-08-28"
   },
   {
@@ -317,9 +317,9 @@
   },
   {
     "detail": "data/book/fukuzawa-yukichi-gakumon-no-susume.json",
-    "search_text": "fukuzawa yukichi khuyen hoc nxb dan tri dong a ca lau la bia mem",
+    "search_text": "fukuzawa yukichi khuyen hoc nxb dan tri nxb the gioi dong a nha nam ca lau la pham huu loi nha nam 20 nam an ban gioi han bia mem bia cung ao om",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-01 15:30",
+    "updated_at": "2026-12-04 16:39",
     "last_pub_date": "2026-07-21"
   },
   {
@@ -492,8 +492,8 @@
   },
   {
     "detail": "data/book/jose-mauro-de-vasconcelos-meu-pe-de-laranja-lima.json",
-    "search_text": "jose mauro de vasconcelos meu pe de laranja lima cay cam ngot cua toi nxb hoi nha van nha nam nguyen bich lan to yen ly s555 an ban gioi han bia cung bia mem bia da nhan tao bia da pu",
-    "updated_at": "2026-12-03 15:41",
+    "search_text": "jose mauro de vasconcelos meu pe de laranja lima cay cam ngot cua toi nxb hoi nha van nha nam nguyen bich lan to yen ly nha nam 20 nam an ban gioi han s555 bia mem bia cung ao om bia da pu bia cung",
+    "updated_at": "2026-12-04 16:39",
     "last_pub_year": 2026
   },
   {
@@ -858,6 +858,125 @@
     "updated_at": "2026-12-03 15:35",
     "last_pub_year": 2025,
     "last_pub_date": "2025-12-01"
+  },
+  {
+    "detail": "data/book/dang-thuy-tram-nhat-ky-dang-thuy-tram.json",
+    "search_text": "dang thuy tram nhat ky dang thuy tram nxb hoi nha van nha nam nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:38"
+  },
+  {
+    "detail": "data/book/nguyen-tuan-vang-bong-mot-thoi.json",
+    "search_text": "nguyen tuan vang bong mot thoi nxb hoi nha van nha nam viet nam danh tac nha nam nha nam 20 nam an ban gioi han bia cung ao om bia cung",
+    "last_pub_year": 2025,
+    "updated_at": "2026-12-04 16:38",
+    "last_pub_date": "2025-11-11"
+  },
+  {
+    "detail": "data/book/tran-dan-tho.json",
+    "search_text": "tran dan tho nxb hoi nha van nha nam nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:38"
+  },
+  {
+    "detail": "data/book/le-thanh-khoi-lich-su-viet-nam-tu-nguon-goc-den-giua-the-ky-xx.json",
+    "search_text": "le thanh khoi lich su viet nam tu nguon goc den giua the ky xx nxb the gioi nha nam nguyen nghi nguyen thua hy nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/nguyen-van-huyen-la-civilisation-annamite.json",
+    "search_text": "nguyen van huyen la civilisation annamite van minh viet nam nxb hoi nha van nha nam do trong quang nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/tran-quang-duc-ngan-nam-ao-mu.json",
+    "search_text": "tran quang duc ngan nam ao mu nxb the gioi nha nam nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/vladimir-nabokov-lolita.json",
+    "search_text": "vladimir nabokov lolita nxb hoi nha van nha nam duong tuong nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/haruki-murakami-rung-na-uy.json",
+    "search_text": "haruki murakami rung na uy nxb hoi nha van nha nam trinh lu nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/ocean-vuong-on-earth-were-briefly-gorgeous.json",
+    "search_text": "ocean vuong on earth were briefly gorgeous mot thoang ta ruc ro o nhan gian nxb hoi nha van nha nam khanh nguyen nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/paulo-coelho-o-alquimista.json",
+    "search_text": "paulo coelho o alquimista nha gia kim nxb hoi nha van nha nam le chu cau nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/luis-sepulveda-historia-de-una-gaviota-y-del-gato-que-le-enseno-a-volar.json",
+    "search_text": "luis sepulveda historia de una gaviota y del gato que le enseno a volar chuyen con meo day hai au bay nxb hoi nha van nha nam phuong huyen nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/friedrich-nietzsche-also-sprach-zarathustra.json",
+    "search_text": "friedrich nietzsche also sprach zarathustra zarathustra da noi nhu the nxb dan tri nha nam tran xuan kiem nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:39"
+  },
+  {
+    "detail": "data/book/paramahansa-yogananda-autobiography-of-a-yogi.json",
+    "search_text": "paramahansa yogananda autobiography of a yogi tu truyen cua mot yogi nxb dan tri nha nam thien nga nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:40"
+  },
+  {
+    "detail": "data/book/rosie-nguyen-tuoi-tre-dang-gia-bao-nhieu.json",
+    "search_text": "rosie nguyen tuoi tre dang gia bao nhieu nxb hoi nha van nha nam nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:40"
+  },
+  {
+    "detail": "data/book/hae-min-buoc-cham-lai-giua-the-gian-voi-va.json",
+    "search_text": "hae min buoc cham lai giua the gian voi va nxb hoi nha van nha nam nguyen viet tu anh nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:40"
+  },
+  {
+    "detail": "data/book/carl-sagan-cosmos.json",
+    "search_text": "carl sagan cosmos vu tru nxb the gioi nha nam nguyen viet long nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:40"
+  },
+  {
+    "detail": "data/book/tim-marshall-prisoners-of-geography.json",
+    "search_text": "tim marshall prisoners of geography nhung tu nhan cua dia ly nxb hoi nha van nha nam phan linh lan nha nam 20 nam an ban gioi han bia cung ao om",
+    "last_pub_year": 2025,
+    "last_pub_date": "2025-11-11",
+    "updated_at": "2026-12-04 16:40"
   },
   {
     "detail": "data/book/van-moi-10-nam-2015-2025-dong-a.json",
@@ -1725,12 +1844,6 @@
   {
     "detail": "data/book/nguyen-tuan-chua-dan.json",
     "search_text": "nguyen tuan chua dan nxb hoi nha van nha nam viet nam danh tac nha nam an ban gioi han bia cung",
-    "last_pub_year": 2022,
-    "updated_at": "2026-10-28"
-  },
-  {
-    "detail": "data/book/nguyen-tuan-vang-bong-mot-thoi.json",
-    "search_text": "nguyen tuan vang bong mot thoi nxb hoi nha van nha nam viet nam danh tac nha nam an ban gioi han bia cung",
     "last_pub_year": 2022,
     "updated_at": "2026-10-28"
   },

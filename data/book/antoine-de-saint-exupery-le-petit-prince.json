@@ -7,7 +7,8 @@
   ],
   "awards": [],
   "series": [
-    "Đông A Classics (bìa vải)"
+    "Đông A Classics (bìa vải)",
+    "Nhã Nam 20 Năm"
   ],
   "editions": [
     {
@@ -44,6 +45,37 @@
         "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/dong-a-classics-bia-vai-cover-detail.jpg"
       ],
       "detail": "- Bìa cứng bọc vải trắng, điểm nhũ lấp lánh\n- Bụng sách nhũ vàng, tăng tính thẩm mỹ và góp phần bảo quản sách\n- Trang gác in họa tiết vintage, như lời mời bạn lật mở từng trang\n- Ruột sách in trên giấy Bãi Bằng định lượng 100 gsm"
+    },
+    {
+      "id": "antoine-de-saint-exupery-le-petit-prince-2025-nha-nam-bia-cung-ao-om-189k",
+      "isbn": null,
+      "series_ids": [
+        "nha-nam-20-nam"
+      ],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2025,
+      "pub_date": "2025-11-11",
+      "publisher": "NXB Hội Nhà Văn",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [
+        "Trác Phong"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "189k",
+      "print_run": 999,
+      "page_count": 104,
+      "copy_numbering": "001-999",
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/nha-nam-20-nam-bia-cung-bia-truoc.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản đặc biệt kỷ niệm 20 năm thành lập Nhã Nam.\n- Sách bìa cứng, có bìa áo (jacket) phủ UV; tờ gác giấy mỹ thuật in màu; bọc màng co.\n- Nhũ vàng toàn bộ bụng sách.\n- Đóng triện, đánh số ấn bản từ 001-999.\n- Ruột in trên giấy định lượng 140gsm."
     },
     {
       "id": "antoine-de-saint-exupery-le-petit-prince-2025-dong-a-bia-da-that",
