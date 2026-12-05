@@ -39,7 +39,7 @@
     {
       "id": "cloth",
       "label": "Bìa vải",
-      "summary": "Mộc, ấm tay, nhẹ; hợp tinh thần cổ tích và ép nhũ trang trí.",
+      "summary": "Mộc, ấm tay, nhẹ; hợp tinh thần cổ tích.",
       "example": {
         "label": "Truyện Kiều · S500",
         "book_id": "nguyen-du-truyen-kieu",
@@ -50,7 +50,7 @@
     {
       "id": "buckram",
       "label": "Bìa buckram",
-      "summary": "Vải tráng phủ cứng cáp, chống ẩm, bền màu; giữ nét ép nhũ sắc.",
+      "summary": "Vải tráng phủ cứng cáp, chống ẩm, bền màu.",
       "example": {
         "label": "Thần Khúc · S1200 buckram",
         "book_id": "dante-alighieri-la-divina-commedia",
@@ -72,7 +72,7 @@
     {
       "id": "other",
       "label": "Khác",
-      "summary": "Một chất liệu khác bạn mong muốn: nhung, da microfiber, giấy mỹ thuật…",
+      "summary": "Một chất liệu khác bạn mong muốn: nhung, da microfiber, giấy mỹ thuật,…",
       "allows_text": true
     }
   ]
