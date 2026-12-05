@@ -1,0 +1,26 @@
+# Vote API for biacung.com. Static pages stay on GitHub Pages; only /api/vote* runs here.
+name = "biacung-vote"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "biacung.com/api/vote*", zone_name = "biacung.com" }
+]
+
+[[d1_databases]]
+binding = "DB"
+# Shared site database: each feature adds its own tables through migrations/ (vote: 0001_vote.sql).
+database_name = "biacung"
+database_id = "19a75998-07e1-4f81-bca1-ca6f3274df8b"
+migrations_dir = "migrations"
+
+[vars]
+# Public Turnstile site key; leave empty to turn the bot check off.
+TURNSTILE_SITE_KEY = ""
+# Max votes from one network (hashed IP) per poll; mobile carriers share IPs, so keep it generous.
+MAX_VOTES_PER_IP = "30"
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never commit them):
+#   TURNSTILE_SECRET  Turnstile secret key, required when TURNSTILE_SITE_KEY is set
+#   IP_SALT           random string used to hash IPs

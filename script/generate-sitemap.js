@@ -46,6 +46,22 @@ function getBookEntries(rootDir) {
     .filter((entry) => entry.slug && entry.detail);
 }
 
+// Each poll in data/vote/<id>.json has a page at /vote/<id>/index.html.
+function getVoteEntries(rootDir) {
+  const voteDir = path.join(rootDir, "data", "vote");
+  let files = [];
+  try {
+    files = fs.readdirSync(voteDir).filter((file) => file.endsWith(".json")).sort();
+  } catch (error) {
+    return [];
+  }
+
+  return files
+    .map((file) => normalizeText(loadJson(path.join(voteDir, file), {})?.id))
+    .filter((id) => id && fs.existsSync(path.join(rootDir, "vote", id, "index.html")))
+    .map((id) => ({ loc: `${SITE_URL}/vote/${encodeURIComponent(id)}` }));
+}
+
 function getSeriesEntries(rootDir, bookEntries, fallbackDate) {
   const seriesIndex = loadJson(path.join(rootDir, "data", "series.json"), []);
   const bookUpdatedMap = new Map(bookEntries.map((entry) => [entry.slug, entry.updatedAt || fallbackDate]));
@@ -90,6 +106,7 @@ function buildSitemapEntries(rootDir) {
     ...awardYears.map((year) => ({ loc: `${SITE_URL}/award/${year}/`, lastmod: awardUpdatedAt })),
     { loc: `${SITE_URL}/chauchaubook` },
     { loc: `${SITE_URL}/chauchaubook/works`, lastmod: latestBookDate },
+    ...getVoteEntries(rootDir),
     { loc: `${SITE_URL}/series`, lastmod: latestSeriesDate },
     ...publicSeriesEntries.map((entry) => ({
       loc: `${SITE_URL}/series?id=${encodeURIComponent(entry.id)}`,

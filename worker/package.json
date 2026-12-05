@@ -1,0 +1,13 @@
+{
+  "name": "biacung-vote-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.js",
+    "db:migrate": "wrangler d1 migrations apply biacung --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

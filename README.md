@@ -20,6 +20,7 @@
 - `/chauchaubook/works`: Chauchaubook works collection (`chauchaubook/works/index.html`)
 - `/award/`: awards page (`award/index.html`)
 - `/award/<year>/`: generated award archive for a specific year, such as `/award/2025/`
+- `/vote/<poll>`: community poll page, such as `/vote/andersen-s500` (votes go to the Cloudflare Worker in `worker/`, see `worker/README.md`)
 
 ## Project structure
 
