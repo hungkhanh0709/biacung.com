@@ -37,7 +37,8 @@
   const liveNode = document.querySelector(".vote-live");
   const turnstileNode = document.querySelector("[data-vote-turnstile]");
   const shareButton = document.querySelector("[data-vote-share]");
-  const shareLabel = document.querySelector("[data-vote-share-label]");
+  const copyButton = document.querySelector("[data-vote-copy]");
+  const copyLabel = document.querySelector("[data-vote-copy-label]");
 
   const state = {
     poll: null,
@@ -583,25 +584,45 @@
 
   // ---------- Share ----------
 
+  // Share the canonical URL (with the trailing slash), not whatever address the visitor typed.
+  function getShareUrl() {
+    return document.querySelector('link[rel="canonical"]')?.href || window.location.href.split("#")[0];
+  }
+
+  // Phone share sheet: lists Zalo, Messenger and other installed apps.
   async function onShare() {
-    const shareData = {
-      title: document.title,
-      text: "Bình chọn chất liệu bìa cho S500 Truyện cổ Andersen",
-      url: window.location.href.split("#")[0]
-    };
     try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-        return;
-      }
-      await navigator.clipboard.writeText(shareData.url);
-      shareLabel.textContent = "Đã chép liên kết!";
-      window.setTimeout(() => {
-        shareLabel.textContent = "Rủ bạn cùng bình chọn";
-      }, 2500);
+      await navigator.share({
+        title: document.title,
+        text: "Bình chọn chất liệu bìa cho S500 Truyện cổ Andersen",
+        url: getShareUrl()
+      });
     } catch (error) {
       // User closed the share sheet: nothing to do.
     }
+  }
+
+  async function onCopy() {
+    const url = getShareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      copyLabel.textContent = "Đã chép!";
+    } catch (error) {
+      window.prompt("Chép liên kết này:", url);
+      return;
+    }
+    window.setTimeout(() => {
+      copyLabel.textContent = "Chép liên kết";
+    }, 2500);
+  }
+
+  function setupShare() {
+    // Desktop share menus rarely include Zalo, so the share sheet button is for touch devices only.
+    if (shareButton && navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      shareButton.hidden = false;
+      shareButton.addEventListener("click", onShare);
+    }
+    copyButton?.addEventListener("click", onCopy);
   }
 
   // ---------- Start ----------
@@ -613,7 +634,7 @@
 
     formNode.addEventListener("change", onOptionChange);
     formNode.addEventListener("submit", onSubmit);
-    shareButton?.addEventListener("click", onShare);
+    setupShare();
 
     try {
       const response = await fetch(POLL_URL, { cache: "no-cache" });
