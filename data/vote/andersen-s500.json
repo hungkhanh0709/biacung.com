@@ -1,0 +1,79 @@
+{
+  "id": "andersen-s500",
+  "status": "open",
+  "opens_at": "2026-12-05T00:00:00+07:00",
+  "closes_at": "2026-12-26T00:00:00+07:00",
+  "title": "Bìa nào cho S500 Truyện cổ Andersen?",
+  "question": "Bạn muốn bản S500 Truyện cổ Andersen được bọc bằng chất liệu gì?",
+  "book": {
+    "id": "hans-christian-andersen-truyen-co-andersen",
+    "edition_id": "hans-christian-andersen-truyen-co-andersen-dong-a-bia-cung-ao-om-1tr250k",
+    "title": "Truyện cổ Andersen",
+    "issuer": "Đông A",
+    "image": "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg"
+  },
+  "other_max_length": 80,
+  "options": [
+    {
+      "id": "goat-leather",
+      "label": "Bìa da dê",
+      "summary": "Da thật mỏng, mềm, vân hạt mịn; lên màu tươi và ôm gáy đẹp.",
+      "example": {
+        "label": "Ngụ Ngôn La Fontaine · Bản chữ A",
+        "book_id": "la-fontaine-the-fables-of-la-fontaine",
+        "edition_id": "la-fontaine-the-fables-of-la-fontaine-2025-dong-a-bia-da-that",
+        "image": "/assets/img/books/la-fontaine-the-fables-of-la-fontaine/dong-a-ban-chu-a-pacifique-cover.jpg"
+      }
+    },
+    {
+      "id": "cow-leather",
+      "label": "Bìa da bò",
+      "summary": "Da thật dày, chắc tay, vân rõ; càng dùng càng lên nước.",
+      "example": {
+        "label": "Hoàng Tử Bé · Bản chữ A",
+        "book_id": "antoine-de-saint-exupery-le-petit-prince",
+        "edition_id": "antoine-de-saint-exupery-le-petit-prince-2025-dong-a-bia-da-that",
+        "image": "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/dong-a-ban-chu-a-marine-cover.jpg"
+      }
+    },
+    {
+      "id": "cloth",
+      "label": "Bìa vải",
+      "summary": "Mộc, ấm tay, nhẹ; hợp tinh thần cổ tích và ép nhũ trang trí.",
+      "example": {
+        "label": "Truyện Kiều · S500",
+        "book_id": "nguyen-du-truyen-kieu",
+        "edition_id": "nguyen-du-truyen-kieu-2026-dong-a-bia-vai-2tr200k",
+        "image": "/assets/img/books/nguyen-du-truyen-kieu/dong-a-s500-book-and-box-angle.jpeg"
+      }
+    },
+    {
+      "id": "buckram",
+      "label": "Bìa buckram",
+      "summary": "Vải tráng phủ cứng cáp, chống ẩm, bền màu; giữ nét ép nhũ sắc.",
+      "example": {
+        "label": "Thần Khúc · S1200 buckram",
+        "book_id": "dante-alighieri-la-divina-commedia",
+        "edition_id": "dante-alighieri-la-divina-commedia-2022-dong-a-bia-buckram-2tr600k",
+        "image": "/assets/img/books/dante-alighieri-la-divina-commedia/dong-a-s1200-buckram-bia-truoc.jpg"
+      }
+    },
+    {
+      "id": "bonded-leather",
+      "label": "Bìa bonded leather",
+      "summary": "Da ép từ sợi da tái chế; bề mặt như da, giá mềm hơn da thật.",
+      "example": {
+        "label": "Bố Già · S500",
+        "book_id": "mario-puzo-the-godfather",
+        "edition_id": "mario-puzo-the-godfather-2024-dong-a-bia-da-nhan-tao",
+        "image": "/assets/img/books/mario-puzo-the-godfather/dong-a-2024-tri-an-cover-and-slipcase.webp"
+      }
+    },
+    {
+      "id": "other",
+      "label": "Khác",
+      "summary": "Một chất liệu khác bạn mong muốn: nhung, da microfiber, giấy mỹ thuật…",
+      "allows_text": true
+    }
+  ]
+}

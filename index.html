@@ -48,12 +48,13 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/tokens.css?v=20260719-1" />
-  <link rel="stylesheet" href="assets/css/home.css?v=20261201-2" />
+  <link rel="stylesheet" href="assets/css/home.css?v=20261205-1" />
   <script src="assets/js/page-loader.js?v=20261203-1" defer></script>
   <script src="assets/js/nav.js?v=20260914-1" defer></script>
   <script src="/assets/js/publication-date.js?v=20261118-4" defer></script>
   <script src="/assets/js/book-data.js?v=20261203-1" defer></script>
   <script src="assets/js/home.js?v=20261203-1" defer></script>
+  <script src="/assets/js/home-vote.js?v=20261205-1" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -196,6 +197,36 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Community poll teaser; remove this section when the poll is over. -->
+    <section class="section home-vote" id="home-vote" aria-labelledby="home-vote-title" data-home-vote="andersen-s500">
+      <div class="container">
+        <h2 class="section-heading" id="home-vote-title">Bình Chọn</h2>
+        <a class="home-vote-card" href="/vote/andersen-s500">
+          <span class="home-vote-media">
+            <img class="home-vote-cover"
+              data-home-vote-src="/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg"
+              alt="Truyện cổ Andersen, bản bìa cứng áo ôm của Đông A" width="1200" height="1200" />
+          </span>
+          <span class="home-vote-body">
+            <span class="home-vote-badge" data-home-vote-badge>
+              <span class="home-vote-dot" aria-hidden="true"></span>
+              <span data-home-vote-state>Đang mở bình chọn</span>
+            </span>
+            <span class="home-vote-title">Bìa nào cho S500 <em>Truyện cổ Andersen</em>?</span>
+            <span class="home-vote-text">
+              Bản phổ thông vừa ra mắt, với bản S500, anh chị em sưu tầm muốn “múc” bìa da dê, da bò, vải, buckram
+              hay bonded leather?
+            </span>
+            <span class="home-vote-top" data-home-vote-top hidden></span>
+            <span class="home-vote-footer">
+              <span class="button button-primary home-vote-cta" data-home-vote-cta>Bình chọn ngay</span>
+              <span class="home-vote-total" data-home-vote-total hidden></span>
+            </span>
+          </span>
+        </a>
       </div>
     </section>
 

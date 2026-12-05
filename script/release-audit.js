@@ -52,6 +52,7 @@ function auditStaticPages(rootDir, errors) {
     "award/index.html",
     "chauchaubook.html",
     "chauchaubook/works/index.html",
+    "vote/andersen-s500/index.html",
     ...awardYearPages
   ];
   const pageRules = [
@@ -94,6 +95,19 @@ function auditStaticPages(rootDir, errors) {
         'meta name="robots" content="index,follow,max-image-preview:large"',
         'type="application/ld+json"',
         'rel="canonical" href="https://biacung.com/chauchaubook/works"'
+      ]
+    },
+    {
+      file: "vote/andersen-s500/index.html",
+      checks: [
+        'meta name="description"',
+        'meta name="robots" content="index,follow,max-image-preview:large"',
+        'type="application/ld+json"',
+        'rel="canonical" href="https://biacung.com/vote/andersen-s500"',
+        'data-vote-poll="andersen-s500"',
+        '/assets/css/vote.css?v=',
+        '/assets/js/vote.js?v=',
+        'không phải bình chọn chính thức của Đông A'
       ]
     },
     {
