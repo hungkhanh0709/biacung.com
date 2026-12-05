@@ -44,9 +44,9 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=20260719-1" />
   <link rel="stylesheet" href="/assets/css/home.css?v=20261127-3" />
-  <link rel="stylesheet" href="/assets/css/vote.css?v=20261205-1" />
+  <link rel="stylesheet" href="/assets/css/vote.css?v=20261205-2" />
   <script src="/assets/js/nav.js?v=20260914-1" defer></script>
-  <script src="/assets/js/vote.js?v=20261205-2" defer></script>
+  <script src="/assets/js/vote.js?v=20261205-3" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -172,7 +172,7 @@
           </p>
 
           <div class="vote-hero-actions">
-            <a class="button button-primary vote-cta" href="#vote-form">Bình chọn ngay</a>
+            <a class="button button-primary vote-cta" href="#vote-form" data-vote-cta>Bình chọn ngay</a>
             <a class="button vote-ghost"
               href="/detail?id=hans-christian-andersen-truyen-co-andersen&amp;edition=hans-christian-andersen-truyen-co-andersen-dong-a-bia-cung-ao-om-1tr250k">Xem
               bản phổ thông</a>
@@ -220,7 +220,7 @@
         </noscript>
       </form>
 
-      <aside class="vote-results" aria-labelledby="vote-results-title">
+      <aside class="vote-results" id="vote-results" aria-labelledby="vote-results-title">
         <div class="vote-results-card">
           <div class="vote-results-head">
             <h2 class="vote-results-title" id="vote-results-title">Kết quả trực tiếp</h2>
