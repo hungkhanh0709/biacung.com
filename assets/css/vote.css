@@ -202,10 +202,25 @@
   }
 }
 
+/* Two equal-width buttons side by side; full-width and stacked on phones. */
 .vote-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+  max-inline-size: 32rem;
+}
+
+.vote-hero-actions > .button {
+  /* .button-primary in home.css sets a min width that would make the two columns uneven. */
+  min-inline-size: 0;
+  padding-inline: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 36rem) {
+  .vote-hero-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .vote-page .vote-cta {
@@ -698,14 +713,42 @@
   font-size: 0.82rem;
 }
 
+.vote-share-box {
+  display: grid;
+  gap: 0.6rem;
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.vote-share-title {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vote-share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.vote-share[hidden] {
+  display: none;
+}
+
 .vote-share {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   inline-size: 100%;
   min-block-size: 2.9rem;
-  margin-block-start: 1rem;
+  padding-inline: 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--vote-cream-soft);
@@ -718,6 +761,14 @@
 .vote-share:hover {
   border-color: var(--vote-copper);
   background: var(--vote-cream);
+}
+
+.vote-share--facebook {
+  text-decoration: none;
+}
+
+.vote-share--facebook svg {
+  color: #1877f2;
 }
 
 /* ---------- Notes ---------- */

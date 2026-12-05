@@ -59,7 +59,8 @@ function getVoteEntries(rootDir) {
   return files
     .map((file) => normalizeText(loadJson(path.join(voteDir, file), {})?.id))
     .filter((id) => id && fs.existsSync(path.join(rootDir, "vote", id, "index.html")))
-    .map((id) => ({ loc: `${SITE_URL}/vote/${encodeURIComponent(id)}` }));
+    // Folder pages: GitHub Pages redirects /vote/<id> to /vote/<id>/, so list the final URL.
+    .map((id) => ({ loc: `${SITE_URL}/vote/${encodeURIComponent(id)}/` }));
 }
 
 function getSeriesEntries(rootDir, bookEntries, fallbackDate) {
