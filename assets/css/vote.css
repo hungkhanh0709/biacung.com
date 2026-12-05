@@ -182,6 +182,14 @@
   background: #e58b7b;
 }
 
+.vote-live.is-closed .vote-live-dot {
+  background: var(--vote-sage);
+}
+
+.vote-live.is-closed .vote-live-dot::after {
+  display: none;
+}
+
 @keyframes vote-pulse {
   from {
     transform: scale(1);
@@ -235,7 +243,8 @@
   scroll-margin-block-start: 6rem;
 }
 
-.vote-form {
+.vote-form,
+.vote-results {
   scroll-margin-block-start: 6.5rem;
 }
 

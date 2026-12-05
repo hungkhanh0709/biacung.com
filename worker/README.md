@@ -1,64 +1,125 @@
-# Vote API (Cloudflare Worker + D1)
+# Bình chọn: Cloudflare Worker + D1
 
-Pages stay on GitHub Pages. Only `biacung.com/api/vote*` is handled by this Worker, which stores votes in the shared D1 database `biacung` (tables `votes` and `vote_tallies`; a new feature adds its own tables with a new file in `migrations/`).
+Trang vẫn nằm trên GitHub Pages. Worker `biacung-vote` chỉ xử lý `biacung.com/api/vote*`.
 
-| Path | What it does |
+## Thông tin hệ thống
+
+| Mục | Giá trị |
 |---|---|
-| `GET /api/vote/<poll>` | Live results: `{ status, total, counts, turnstile_site_key }` |
-| `POST /api/vote/<poll>` | One vote: `{ device_id, option_id, other_text?, turnstile_token? }` → `201`, or `409` if this device already voted |
+| D1 database | `biacung` (database chung của site, region APAC) |
+| `database_id` | `19a75998-07e1-4f81-bca1-ca6f3274df8b` |
+| Binding trong code | `env.DB` |
+| Worker | `biacung-vote` |
+| Route | `biacung.com/api/vote*` |
+| Vars (`wrangler.toml`) | `TURNSTILE_SITE_KEY` (đang trống = tắt), `MAX_VOTES_PER_IP` = `30` |
+| Secrets (không commit) | `IP_SALT` (đã đặt); `TURNSTILE_SECRET` chỉ cần khi bật Turnstile |
 
-Polls are defined in `data/vote/<poll>.json` (shared by the page and the Worker). The page is `vote/<poll>/index.html`.
+`database_id` không phải mật khẩu: muốn truy cập vẫn phải đăng nhập tài khoản Cloudflare.
 
-## Local development (no Cloudflare account needed)
+## Bảng trong database
+
+| Bảng | Nội dung |
+|---|---|
+| `votes` | Mỗi phiếu một dòng: `poll_id`, `device_id`, `option_id`, `other_text`, `ip_hash`, `created_at`. Khóa chính `(poll_id, device_id)` |
+| `vote_tallies` | Tổng theo lựa chọn: `poll_id`, `option_id`, `count` |
+
+Wrangler tự tạo thêm bảng `d1_migrations` để nhớ migration nào đã chạy.
+
+## Lệnh thường dùng
+
+**Luôn `cd worker` trước.** Chạy `npx wrangler deploy` ở thư mục gốc, wrangler sẽ tưởng đây là site tĩnh mới và tạo nhầm một Worker khác.
 
 ```bash
-npm start          # site on http://127.0.0.1:3000
-npm run vote:dev   # API on http://localhost:8787, data in worker/dev/local-votes.sqlite
+cd worker
+npx wrangler login        # khi chưa đăng nhập
+npx wrangler d1 list
 ```
 
-Open http://127.0.0.1:3000/vote/andersen-s500. On localhost the page calls port 8787.
-Delete `worker/dev/local-votes.sqlite` to start over. Tests: `npm test` (`script/vote-worker.test.js`).
-
-## First deploy
-
-Run from `worker/`, logged in to the Cloudflare account that owns `biacung.com`:
+Kết quả hiện tại (hoặc mở `https://biacung.com/api/vote/andersen-s500`):
 
 ```bash
+npx wrangler d1 execute biacung --remote --command \
+  "SELECT option_id, count FROM vote_tallies WHERE poll_id='andersen-s500' ORDER BY count DESC"
+```
+
+Câu trả lời "Khác":
+
+```bash
+npx wrangler d1 execute biacung --remote --command \
+  "SELECT other_text, COUNT(*) AS n FROM votes WHERE poll_id='andersen-s500' AND option_id='other' GROUP BY other_text ORDER BY n DESC"
+```
+
+Phiếu theo ngày (`created_at` là giờ UTC, giờ Việt Nam = UTC+7):
+
+```bash
+npx wrangler d1 execute biacung --remote --command \
+  "SELECT substr(datetime(created_at,'+7 hours'),1,10) AS day, option_id, COUNT(*) AS n FROM votes WHERE poll_id='andersen-s500' GROUP BY day, option_id"
+```
+
+Sao lưu toàn bộ database (file có `device_id`, `ip_hash`: lưu ngoài repo, vì repo public):
+
+```bash
+npx wrangler d1 export biacung --remote --output ~/biacung-backup.sql
+```
+
+## Chạy thử local (không đụng dữ liệu thật)
+
+```bash
+npm start          # site: http://127.0.0.1:3000
+npm run vote:dev   # API: http://localhost:8787, dữ liệu ở worker/dev/local-votes.sqlite
+```
+
+Reset: xóa `worker/dev/local-votes.sqlite` rồi chạy lại `vote:dev`, và xóa các key `biacung.vote.*` trong `localStorage` của trình duyệt. Test: `npm test`.
+
+## API
+
+| Request | Kết quả |
+|---|---|
+| `GET /api/vote/<poll>` | `{ poll_id, status, total, counts, updated_at, turnstile_site_key }` |
+| `POST /api/vote/<poll>` | Body `{ device_id, option_id, other_text?, turnstile_token? }` → `201`, hoặc `409` nếu thiết bị đã vote |
+
+## Đóng hoặc đổi poll
+
+Sửa `closes_at` (hoặc `"status": "closed"`) trong `data/vote/<poll>.json`, push site **và** chạy `npx wrangler deploy`, vì Worker đóng gói JSON lúc deploy. Nếu `closes_at` đã deploy sẵn thì đến hạn poll tự đóng.
+
+`andersen-s500` đóng sau ngày 25/12/2026. Muốn gỡ khỏi trang chủ: xóa section `#home-vote`, thẻ `home-vote.js` trong `index.html` và khối "community poll teaser" cuối `assets/css/home.css`.
+
+## Thêm poll mới (dùng chung database và Worker)
+
+Không cần database hay bảng mới: các poll phân biệt bằng `poll_id`.
+
+1. Tạo `data/vote/<poll>.json` (copy từ `andersen-s500.json`).
+2. Import file đó vào `worker/src/polls.js` và thêm vào `POLLS`.
+3. Tạo `vote/<poll>/index.html`, sửa `data-vote-poll`, nội dung, meta và ảnh. Màu trong `assets/css/vote.css` đang theo bản Andersen.
+4. Trang chủ: sửa nội dung section `#home-vote` và `data-home-vote`.
+5. Thêm trang vào `script/release-audit.js`. Sitemap tự nhận khi chạy `npm run build`.
+6. `npm test`, `npm run release:check`, rồi `cd worker && npx wrangler deploy` **trước** khi push site.
+
+## Thêm tính năng khác dùng database `biacung`
+
+1. Tạo `worker/migrations/0002_<ten>.sql`, đặt tên bảng có tiền tố theo tính năng. Không sửa file migration đã chạy.
+2. `npx wrangler d1 migrations apply biacung --remote`.
+3. API mới: gộp vào Worker này (thêm route) hoặc tạo Worker riêng khai báo cùng `database_id`.
+
+## Dựng lại từ đầu
+
+```bash
+cd worker
 npm install
 npx wrangler login
-npx wrangler d1 create biacung               # shared site DB; copy database_id into wrangler.toml
+npx wrangler d1 create biacung               # chép database_id vào wrangler.toml
 npx wrangler d1 migrations apply biacung --remote
-openssl rand -hex 32 | npx wrangler secret put IP_SALT
 npx wrangler deploy
-curl https://biacung.com/api/vote/andersen-s500   # should return JSON with total 0
+openssl rand -hex 32 | npx wrangler secret put IP_SALT
+curl https://biacung.com/api/vote/andersen-s500
 ```
 
-Deploy the Worker before pushing the page, otherwise the page shows "đang thử kết nối lại".
-
-### Optional: Turnstile bot check
+## Turnstile (tùy chọn, khi có phiếu bất thường)
 
 1. Cloudflare dashboard → Turnstile → Add widget, hostname `biacung.com`, mode Managed.
-2. Put the site key in `wrangler.toml` → `TURNSTILE_SITE_KEY`.
-3. `npx wrangler secret put TURNSTILE_SECRET` (the secret key), then `npx wrangler deploy`.
+2. Điền site key vào `TURNSTILE_SITE_KEY` trong `wrangler.toml`.
+3. `npx wrangler secret put TURNSTILE_SECRET`, rồi `npx wrangler deploy`.
 
-The page loads Turnstile only when the API returns a site key.
+## Hạn mức gói Free
 
-## Running a poll
-
-- **Close a poll**: set `"status": "closed"` (or a `closes_at` time) in `data/vote/<poll>.json`, then push the site **and** run `npx wrangler deploy` (the Worker bundles the JSON at deploy time). Setting `closes_at` before the first deploy avoids this step.
-- **Read "Khác" answers**:
-  ```bash
-  npx wrangler d1 execute biacung --remote --command \
-    "SELECT other_text, COUNT(*) AS n FROM votes WHERE poll_id='andersen-s500' AND option_id='other' GROUP BY other_text ORDER BY n DESC"
-  ```
-- **Results by day**:
-  ```bash
-  npx wrangler d1 execute biacung --remote --command \
-    "SELECT substr(created_at,1,10) AS day, option_id, COUNT(*) AS n FROM votes WHERE poll_id='andersen-s500' GROUP BY day, option_id"
-  ```
-
-## Free plan budget
-
-Workers Free: 100,000 requests/day. D1 Free: 100,000 rows written and 5 million rows read per day.
-One vote writes about 4 rows; reading results reads one row per option (from `vote_tallies`), never the whole `votes` table.
-The page refreshes results every 10 seconds only while the tab is visible.
+Workers: 100.000 request/ngày. D1: 100.000 dòng ghi và 5 triệu dòng đọc/ngày, 500 MB mỗi database; hạn mức đọc/ghi tính chung cả tài khoản. Một phiếu ghi khoảng 4 dòng. Trang chỉ tự cập nhật 30 giây một lần khi tab đang mở.

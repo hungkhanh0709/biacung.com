@@ -11,7 +11,7 @@
   // On localhost the API runs separately (npm run vote:dev); on biacung.com it shares the origin.
   const API_URL = `${isLocalHost ? `http://${window.location.hostname}:8787` : ""}/api/vote/${encodeURIComponent(pollId)}`;
   const POLL_URL = `/data/vote/${encodeURIComponent(pollId)}.json`;
-  const REFRESH_MS = 10000;
+  const REFRESH_MS = 30000;
   const MAX_BACKOFF_MS = 60000;
   const DEVICE_KEY = "biacung.vote.device";
   const CHOICE_KEY = `biacung.vote.${pollId}`;
@@ -32,6 +32,7 @@
   const totalNodes = document.querySelectorAll("[data-vote-total]");
   const updatedNode = document.querySelector("[data-vote-updated]");
   const deadlineNode = document.querySelector("[data-vote-deadline]");
+  const ctaNode = document.querySelector("[data-vote-cta]");
   const deadlineSepNode = document.querySelector("[data-vote-deadline-sep]");
   const liveNode = document.querySelector(".vote-live");
   const turnstileNode = document.querySelector("[data-vote-turnstile]");
@@ -248,6 +249,20 @@
   }
 
   // After voting (or when the poll is closed) the form shows the choice and cannot be changed.
+  // Hero button: "Bình chọn ngay" while this device can still vote, otherwise jump to the results.
+  function updateCta() {
+    if (!ctaNode) {
+      return;
+    }
+    const canVote = state.results?.status !== "closed" && !state.myChoice;
+    ctaNode.textContent = canVote ? "Bình chọn ngay" : "Xem kết quả";
+    ctaNode.setAttribute("href", canVote ? "#vote-form" : "#vote-results");
+  }
+
+  function isClosed() {
+    return state.results?.status === "closed";
+  }
+
   function lockForm(choiceId, message, tone) {
     state.myChoice = choiceId;
     formNode.classList.add("is-locked");
@@ -271,6 +286,7 @@
     if (message) {
       setStatus(message, tone);
     }
+    updateCta();
     if (state.results) {
       renderResults(state.results);
     }
@@ -350,8 +366,10 @@
     totalNodes.forEach((node) => {
       node.textContent = formatNumber(total);
     });
-    updatedNode.textContent = `cập nhật ${formatTime(new Date())}`;
+    const closed = results.status === "closed";
+    updatedNode.textContent = closed ? "đã đóng bình chọn" : `cập nhật ${formatTime(new Date())}`;
     liveNode?.classList.remove("is-offline");
+    liveNode?.classList.toggle("is-closed", closed);
 
     const deadline = formatDeadline(state.poll.closes_at);
     const showDeadline = results.status === "open" && Boolean(deadline);
@@ -364,7 +382,7 @@
     } else if (results.status === "upcoming") {
       resultsFootNode.textContent = "Bình chọn chưa mở.";
     } else {
-      resultsFootNode.textContent = "Tự cập nhật mỗi 10 giây khi trang đang mở.";
+      resultsFootNode.textContent = `Tự động cập nhật kết quả sau mỗi ${REFRESH_MS / 1000} giây.`;
     }
   }
 
@@ -404,6 +422,12 @@
       state.results = results;
       renderResults(results);
       applyPollStatus(results.status);
+      updateCta();
+      // Results are final once the poll is closed, so stop asking the server.
+      if (isClosed()) {
+        window.clearTimeout(state.refreshTimer);
+        return;
+      }
       setupTurnstile(results.turnstile_site_key);
     } catch (error) {
       state.failures += 1;
@@ -417,7 +441,7 @@
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
+    if (!document.hidden && !isClosed()) {
       window.clearTimeout(state.refreshTimer);
       refresh();
     }
