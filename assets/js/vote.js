@@ -11,7 +11,7 @@
   // On localhost the API runs separately (npm run vote:dev); on biacung.com it shares the origin.
   const API_URL = `${isLocalHost ? `http://${window.location.hostname}:8787` : ""}/api/vote/${encodeURIComponent(pollId)}`;
   const POLL_URL = `/data/vote/${encodeURIComponent(pollId)}.json`;
-  const REFRESH_MS = 10000;
+  const REFRESH_MS = 30000;
   const MAX_BACKOFF_MS = 60000;
   const DEVICE_KEY = "biacung.vote.device";
   const CHOICE_KEY = `biacung.vote.${pollId}`;
@@ -364,7 +364,7 @@
     } else if (results.status === "upcoming") {
       resultsFootNode.textContent = "Bình chọn chưa mở.";
     } else {
-      resultsFootNode.textContent = "Tự cập nhật mỗi 10 giây khi trang đang mở.";
+      resultsFootNode.textContent = `Tự cập nhật mỗi ${REFRESH_MS / 1000} giây khi trang đang mở.`;
     }
   }
 
