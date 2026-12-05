@@ -364,7 +364,7 @@
     } else if (results.status === "upcoming") {
       resultsFootNode.textContent = "Bình chọn chưa mở.";
     } else {
-      resultsFootNode.textContent = `Tự cập nhật mỗi ${REFRESH_MS / 1000} giây khi trang đang mở.`;
+      resultsFootNode.textContent = `Tự động cập nhật kết quả sau mỗi ${REFRESH_MS / 1000} giây.`;
     }
   }
 
