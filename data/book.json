@@ -1,5 +1,26 @@
 [
   {
+    "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
+    "search_text": "mark twain nhung cuoc phieu luu cua huck finn nxb van hoc dong a dang thu luong thi than dong a classics bo tui dong a classics 2013 dong a classic hoa van bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-06 05:18",
+    "is_upcoming": true
+  },
+  {
+    "detail": "data/book/jack-london-white-fang.json",
+    "search_text": "jack london white fang nanh trang nxb van hoc dong a nguyen minh bao hung trung dung bao hung dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-06 05:18",
+    "is_upcoming": true
+  },
+  {
+    "detail": "data/book/robert-louis-stevenson-treasure-island.json",
+    "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a nguyen minh dang khanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-06 05:18",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
     "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
     "is_upcoming": true,
@@ -198,9 +219,9 @@
   },
   {
     "detail": "data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json",
-    "search_text": "fyodor dostoevsky toi ac va trung phat toi ac va hinh phat nxb van hoc huy hoang dong a nhat phi cao xuan hao fritz eichenberg ban chu a s100 s500 bia cung bia da bo y bia da pu",
+    "search_text": "fyodor dostoevsky toi ac va trung phat toi ac va hinh phat nxb van hoc nxb ha noi huy hoang dong a nha nam nhat phi cao xuan hao ly quoc sinh fritz eichenberg ban chu a s300 s100 s500 bia cung bia da bo y bia da pu",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-14",
+    "updated_at": "2026-12-06 04:50",
     "last_pub_date": "2026-11-03"
   },
   {
@@ -283,7 +304,7 @@
   {
     "detail": "data/book/mario-puzo-the-godfather.json",
     "search_text": "mario puzo the godfather bo gia bo gia ky niem 55 nam nxb dan tri nxb van hoc nxb hoi nha van dong a nguyen minh ngoc thu lang ngoc thu lan art werger 50 nam fahasa s500 an ban gioi han ban chu a an ban dat truoc s100 bia mem bia vai bia cung ao om bia cung bia da de anh bia da de phap bia buckram bia bonded leather bia da de bia da pu bia da bo y",
-    "updated_at": "2026-12-03 15:43",
+    "updated_at": "2026-12-06 05:05",
     "last_pub_year": 2026,
     "last_pub_date": "2026-08-19"
   },
@@ -297,14 +318,14 @@
   {
     "detail": "data/book/nguyen-dinh-chieu-luc-van-tien.json",
     "search_text": "nguyen dinh chieu luc van tien nxb van hoc dong a nguyen thach giang nguyen cong hoan 50 nam fahasa s500 an ban gioi han bia vai bia cung bia cung ao om",
-    "updated_at": "2026-12-02 16:35",
+    "updated_at": "2026-12-06 05:04",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
   {
     "detail": "data/book/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered.json",
     "search_text": "nikolai alekseyevich ostrovsky how the steel was tempered thep da toi the day nxb van hoc dong a tri viet thep moi huy van 50 nam fahasa chauchaubook s500 an ban gioi han bia ve tay boi chau chau book bia vai bia cung bia mem",
-    "updated_at": "2026-12-03 15:47",
+    "updated_at": "2026-12-06 05:02",
     "last_pub_year": 2026,
     "last_pub_date": "2026-07-26"
   },
@@ -1375,9 +1396,9 @@
   },
   {
     "detail": "data/book/fyodor-dostoevsky-anh-em-nha-karamazov.json",
-    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc dong a pham manh hung sach decor dong a dong a classic s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh bia cung",
+    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc nxb ha noi dong a nha nam pham manh hung sach decor dong a dong a classic s300 s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh bia cung",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-02 17:24"
+    "updated_at": "2026-12-06 04:50"
   },
   {
     "detail": "data/book/bjrnstjerne-bjrnson-bi-mat-cua-synnve-chuyen-tinh-chang-arne-cau-trai-vui-ve-cua-bjrnstjerne-bjrnson.json",
@@ -1433,13 +1454,6 @@
     "search_text": "jules verne vingt mille lieues sous les mers hai van dam duoi bien nxb van hoc dong a do ca son le anh dong a classic hoa van dong a classics bo tui dong a classics 2013 bia mem",
     "last_pub_year": 2023,
     "updated_at": "2026-12-04 16:22",
-    "last_pub_date": "2023-06-29"
-  },
-  {
-    "detail": "data/book/robert-louis-stevenson-treasure-island.json",
-    "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a dang khanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
-    "last_pub_year": 2023,
-    "updated_at": "2026-12-04 16:21",
     "last_pub_date": "2023-06-29"
   },
   {
@@ -1776,6 +1790,13 @@
     "last_pub_date": "2022-02-14"
   },
   {
+    "detail": "data/book/fyodor-dostoevsky-lu-nguoi-quy-am.json",
+    "search_text": "fyodor dostoevsky lu nguoi quy am nxb ha noi nha nam nguyen ngoc minh s300 bia da pu",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-01-10",
+    "updated_at": "2026-12-06 04:50"
+  },
+  {
     "detail": "data/book/ho-anh-thai-sach-tet-nham-dan-2022.json",
     "search_text": "ho anh thai tuyen chon sach tet nham dan 2022 nxb van hoc dong a sach tet dong a an ban gioi han bia cung bia mem",
     "last_pub_year": 2022,
@@ -1948,13 +1969,6 @@
     "search_text": "nguyen van khoa than thoai hy lap nxb van hoc dong a bia cung",
     "last_pub_year": 2022,
     "updated_at": "2026-12-02 17:24"
-  },
-  {
-    "detail": "data/book/jack-london-white-fang.json",
-    "search_text": "jack london white fang nanh trang nxb van hoc dong a bao hung trung dung bao hung dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
-    "last_pub_year": 2021,
-    "updated_at": "2026-12-04 16:22",
-    "last_pub_date": "2021-12-07"
   },
   {
     "detail": "data/book/charles-dickens-oliver-twist.json",
@@ -2576,13 +2590,6 @@
     "search_text": "nhieu tac gia ho anh thai tuyen chon van moi 2013 2014 nxb hoi nha van dong a van moi dong a bia mem",
     "last_pub_year": 2014,
     "updated_at": "2026-12-02 17:09"
-  },
-  {
-    "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
-    "search_text": "mark twain nhung cuoc phieu luu cua huck finn nxb van hoc dong a luong thi than dong a classics bo tui dong a classics 2013 bia mem",
-    "last_pub_year": 2013,
-    "updated_at": "2026-12-04 16:22",
-    "last_pub_date": "2013-03-19"
   },
   {
     "detail": "data/book/iar-larri-cuoc-phieu-luu-ki-la-cua-karik-va-valia.json",

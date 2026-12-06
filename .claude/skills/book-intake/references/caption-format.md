@@ -9,8 +9,9 @@
 - Format ưu tiên vật liệu cụ thể. Quy cách phụ ghi trong `detail`.
 - Format chưa rõ hoặc cần keyword mới thì hỏi người dùng; keyword đã chốt bổ sung tại đây.
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
+- **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 555 phiên bản**, 269 Caption trống và không có Format trống. `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 06/12/2026 ghi nhận **414 tựa / 687 phiên bản**, 373 Caption trống và không có Format trống. `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -26,7 +27,7 @@ Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 55
 | S895 | 6 | Dùng chung cho các bản từng ghi S896; giữ số lượng in thực tế trong `print_run` và `detail`. Thương nhớ mười hai, Bỉ vỏ: 896 bản, gồm 6 bản tặng và 890 bản phát hành. |
 | S1200 | 5 | Thường dùng cho Đông A |
 | S111 | 2 | — |
-| S300 | 1 | — |
+| S300 | 4 | Dùng cho bản giới hạn in 300 bản. Ba tựa Dostoevsky của Nhã Nam (Lũ người quỷ ám, Anh em nhà Karamazov, Tội ác và hình phạt, in 300 bản, 2022) dùng nhãn này theo xác nhận của người dùng 06/12/2026. |
 | S555 | 1 | — |
 | S1000 | 1 | — |
 | N333 | 1 | Thường dùng cho Nhã Nam |
@@ -36,7 +37,7 @@ Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 55
 | H666 | 4 | Thường dùng cho Đông Tây |
 | H999 | 1 | Thường dùng cho Đông Tây |
 | Z555 | 0 | `Z` nghĩa là Zalo Group. |
-| Ấn Bản Giới Hạn | 108 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
+| Ấn Bản Giới Hạn | 133 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
 | Ấn Bản Đặt Trước | 2 | Số lượng ấn bản được chốt theo đăng ký đặt trước của bạn đọc. Giữ số lượng thực tế trong `print_run` và `detail`. |
 | Bìa Vẽ Tay Bởi Châu Châu Book | 14 | Chỉ dùng cho Chauchaubook |
 
@@ -56,13 +57,13 @@ Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 55
 
 | Format | Editions | Memo |
 | --- | ---: | --- |
-| Bìa cứng | 159 | — |
-| Bìa mềm | 154 | — |
-| Bìa cứng áo ôm | 33 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
-| Bìa mềm áo ôm | 3 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
+| Bìa cứng | 150 | — |
+| Bìa mềm | 217 | — |
+| Bìa cứng áo ôm | 92 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
+| Bìa mềm áo ôm | 6 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |
-| Boxset, bìa cứng | 8 | — |
-| Boxset, bìa mềm | 2 | — |
+| Boxset, bìa cứng | 11 | — |
+| Boxset, bìa mềm | 12 | — |
 | Bìa vải | 22 | Chưa rõ loại vải. |
 | Bìa buckram | 26 | Gồm Heritage Library Buckram. |
 | Chauchaubook | 14 | — |
@@ -76,7 +77,7 @@ Thống kê từ `data/book/*.json` ngày 30/11/2026 ghi nhận **343 tựa / 55
 | Bìa da dê Anh | 10 | — |
 | Bìa da bê Ý | 1 | — |
 | Bìa da nhân tạo | 2 | Dùng khi chưa rõ loại da. |
-| Bìa da PU | 20 | Gồm 17 edition Đông A và 3 Nhã Nam |
+| Bìa da PU | 23 | Gồm 17 edition Đông A và 6 Nhã Nam |
 | Bìa da microfiber | 22 | Gồm 22 edition Đông A |
 | Bìa bonded leather | 18 | — |
 | Bìa Si BN-Baladek Masanti | 2 | — |

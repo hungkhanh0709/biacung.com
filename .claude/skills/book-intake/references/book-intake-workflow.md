@@ -90,6 +90,8 @@ console.log(`sorted ${file}`);
 ' <series-id>
 ```
 
+**Bước bắt buộc:** chạy đoạn lệnh này ngay sau khi lưu mỗi khi edition sắp phát hành có `series_ids`, kể cả lượt chỉ gán series cho edition đã lưu. Không hoãn và không coi là tùy chọn; chỉ báo "chưa làm" khi lệnh thực sự không chạy được, kèm lỗi thực tế.
+
 Đây là ngoại lệ của quy tắc chỉ ghi qua form: chỉ đổi thứ tự `work_ids`, không thêm/xóa ID hay sửa field khác. Xem `git diff` của file series để xác nhận. Tựa đã phát hành không cần dời lại.
 
 ### Giá bìa

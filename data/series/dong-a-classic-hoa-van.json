@@ -4,6 +4,9 @@
   "description": "Đây là những tác phẩm có sức sống trường tồn qua thời gian với sự yêu thích và công nhận của đông đảo độc giả trên khắp thế giới.",
   "thumbnail": "/assets/img/series/dong-a-classic-hoa-van.webp",
   "work_ids": [
+    "jack-london-white-fang",
+    "robert-louis-stevenson-treasure-island",
+    "mark-twain-the-adventures-of-huckleberry-finn",
     "mark-twain-the-adventures-of-tom-sawyer",
     "johann-david-wyss-der-schweizerische-robinson",
     "frances-hodgson-burnett-the-secret-garden",
@@ -19,7 +22,6 @@
     "charles-dickens-oliver-twist",
     "harriet-beecher-stowe-uncle-toms-cabin",
     "frances-hodgson-burnett-a-little-princess",
-    "jack-london-white-fang",
     "jules-verne-vingt-mille-lieues-sous-les-mers",
     "lazar-lagin-ong-gia-khottabych",
     "ernest-seton-thompson-wild-animals-i-have-known",
@@ -28,7 +30,6 @@
     "gavriil-troyepolsky-con-bim-trang-tai-den",
     "jack-london-the-call-of-the-wild",
     "e-nesbit-the-railway-children",
-    "robert-louis-stevenson-treasure-island",
     "henryk-sienkiewicz-w-pustyni-i-w-puszczy"
   ]
 }

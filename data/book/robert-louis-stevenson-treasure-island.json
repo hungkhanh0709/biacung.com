@@ -13,6 +13,36 @@
   ],
   "editions": [
     {
+      "id": "robert-louis-stevenson-treasure-island-2026-dong-a",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classic-hoa-van"
+      ],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nguyễn Minh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/robert-louis-stevenson-treasure-island/2026-dong-a-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
       "id": "robert-louis-stevenson-treasure-island-2023-dong-a-bia-mem-100k",
       "isbn": null,
       "series_ids": [
