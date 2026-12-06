@@ -198,9 +198,9 @@
   },
   {
     "detail": "data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json",
-    "search_text": "fyodor dostoevsky toi ac va trung phat toi ac va hinh phat nxb van hoc huy hoang dong a nhat phi cao xuan hao fritz eichenberg ban chu a s100 s500 bia cung bia da bo y bia da pu",
+    "search_text": "fyodor dostoevsky toi ac va trung phat toi ac va hinh phat nxb van hoc nxb ha noi huy hoang dong a nha nam nhat phi cao xuan hao ly quoc sinh fritz eichenberg ban chu a s300 s100 s500 bia cung bia da bo y bia da pu",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-14",
+    "updated_at": "2026-12-06 04:50",
     "last_pub_date": "2026-11-03"
   },
   {
@@ -1375,9 +1375,9 @@
   },
   {
     "detail": "data/book/fyodor-dostoevsky-anh-em-nha-karamazov.json",
-    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc dong a pham manh hung sach decor dong a dong a classic s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh bia cung",
+    "search_text": "fyodor dostoevsky anh em nha karamazov nxb van hoc nxb ha noi dong a nha nam pham manh hung sach decor dong a dong a classic s300 s100 bia giay phu van da bia da pu bia bonded leather bia da bo bia da de phap bia da de anh bia cung",
     "last_pub_year": 2024,
-    "updated_at": "2026-12-02 17:24"
+    "updated_at": "2026-12-06 04:50"
   },
   {
     "detail": "data/book/bjrnstjerne-bjrnson-bi-mat-cua-synnve-chuyen-tinh-chang-arne-cau-trai-vui-ve-cua-bjrnstjerne-bjrnson.json",
@@ -1774,6 +1774,13 @@
     "updated_at": "2026-12-03 15:35",
     "last_pub_year": 2022,
     "last_pub_date": "2022-02-14"
+  },
+  {
+    "detail": "data/book/fyodor-dostoevsky-lu-nguoi-quy-am.json",
+    "search_text": "fyodor dostoevsky lu nguoi quy am nxb ha noi nha nam nguyen ngoc minh s300 bia da pu",
+    "last_pub_year": 2022,
+    "last_pub_date": "2022-01-10",
+    "updated_at": "2026-12-06 04:50"
   },
   {
     "detail": "data/book/ho-anh-thai-sach-tet-nham-dan-2022.json",
