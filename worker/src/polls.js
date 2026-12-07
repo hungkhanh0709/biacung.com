@@ -1,7 +1,8 @@
 // Poll definitions live in data/vote/*.json so the page and the API share one list of options.
 import andersenS500 from "../../data/vote/andersen-s500.json" with { type: "json" };
+import chauchaubook from "../../data/vote/chauchaubook.json" with { type: "json" };
 
-const POLLS = new Map([[andersenS500.id, andersenS500]]);
+const POLLS = new Map([andersenS500, chauchaubook].map((poll) => [poll.id, poll]));
 
 export function getPoll(pollId) {
   return POLLS.get(pollId) || null;

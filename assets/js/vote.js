@@ -20,6 +20,8 @@
   const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   const CHECK_ICON =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ZOOM_ICON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
   const formNode = document.querySelector("[data-vote-options]")?.closest("form");
   const optionsNode = document.querySelector("[data-vote-options]");
@@ -52,7 +54,8 @@
     turnstileToken: "",
     turnstileWidgetId: null,
     turnstileLoading: null,
-    resultRows: new Map()
+    resultRows: new Map(),
+    resultsExpanded: false
   };
 
   // ---------- Small helpers ----------
@@ -162,6 +165,32 @@
     return state.poll?.options.find((option) => option.id === optionId) || null;
   }
 
+  // "cover" polls vote on the books themselves: portrait cards, a zoom button and thumbnails in the results.
+  function isCoverLayout() {
+    return state.poll?.option_layout === "cover";
+  }
+
+  function getOptionImage(option) {
+    return option.image || option.example?.image || "";
+  }
+
+  function getOptionLink(option) {
+    if (option.book_id) {
+      return getDetailUrl(option);
+    }
+    return option.example?.book_id ? getDetailUrl(option.example) : "";
+  }
+
+  // Fisher-Yates shuffle, so no cover gets an advantage from always being shown first.
+  function shuffle(items) {
+    const list = items.slice();
+    for (let index = list.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [list[index], list[swap]] = [list[swap], list[index]];
+    }
+    return list;
+  }
+
   function setStatus(message, tone = "") {
     statusNode.textContent = message;
     statusNode.classList.toggle("is-success", tone === "success");
@@ -182,13 +211,17 @@
 
     const media = document.createElement("span");
     media.className = "vote-option-media";
-    if (option.example?.image) {
+    const imageSrc = getOptionImage(option);
+    if (imageSrc) {
       const image = document.createElement("img");
       // The example title is already in the card text, so the picture is decorative for screen readers.
       image.alt = "";
       image.loading = "lazy";
       image.decoding = "async";
-      setImage(image, option.example.image, "card");
+      if (option.image_position) {
+        image.style.objectPosition = option.image_position;
+      }
+      setImage(image, imageSrc, "card");
       media.appendChild(image);
     } else {
       media.classList.add("vote-option-media--other");
@@ -200,6 +233,17 @@
     check.className = "vote-option-check";
     check.innerHTML = CHECK_ICON;
     media.appendChild(check);
+
+    // A button inside the label does not toggle the radio, so zooming never casts a choice by accident.
+    if (isCoverLayout() && imageSrc) {
+      const zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "vote-option-zoom";
+      zoom.dataset.voteZoom = option.id;
+      zoom.innerHTML = ZOOM_ICON;
+      zoom.setAttribute("aria-label", `Xem ảnh lớn bìa ${option.label}`);
+      media.appendChild(zoom);
+    }
 
     const body = document.createElement("span");
     body.className = "vote-option-body";
@@ -214,7 +258,18 @@
 
     body.append(label, summary);
 
-    if (option.example?.book_id) {
+    if (isCoverLayout() && option.book_id) {
+      const more = document.createElement("span");
+      more.className = "vote-option-example";
+      const link = document.createElement("a");
+      link.href = getOptionLink(option);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Xem chi tiết ↗";
+      link.setAttribute("aria-label", `Xem chi tiết bìa ${option.label} (mở tab mới)`);
+      more.appendChild(link);
+      body.appendChild(more);
+    } else if (option.example?.book_id) {
       const example = document.createElement("span");
       example.className = "vote-option-example";
       const link = document.createElement("a");
@@ -231,8 +286,12 @@
   }
 
   function renderOptions() {
-    optionsNode.replaceChildren(...state.poll.options.map(buildOptionCard));
-    otherInput.maxLength = state.poll.other_max_length || 80;
+    const options = state.poll.shuffle_options ? shuffle(state.poll.options) : state.poll.options;
+    optionsNode.classList.toggle("vote-options--covers", isCoverLayout());
+    optionsNode.replaceChildren(...options.map(buildOptionCard));
+    if (otherInput) {
+      otherInput.maxLength = state.poll.other_max_length || 80;
+    }
   }
 
   function onOptionChange(event) {
@@ -241,9 +300,11 @@
     }
     state.selected = event.target.value;
     const option = getOption(state.selected);
-    otherNode.hidden = !option?.allows_text;
+    if (otherNode) {
+      otherNode.hidden = !option?.allows_text;
+    }
     if (option?.allows_text) {
-      otherInput.focus({ preventScroll: true });
+      otherInput?.focus({ preventScroll: true });
     }
     submitButton.disabled = state.submitting;
     setStatus("");
@@ -268,7 +329,9 @@
     state.myChoice = choiceId;
     formNode.classList.add("is-locked");
     submitButton.disabled = true;
-    otherNode.hidden = true;
+    if (otherNode) {
+      otherNode.hidden = true;
+    }
     turnstileNode.hidden = true;
 
     optionsNode.querySelectorAll("input[name='vote-option']").forEach((input) => {
@@ -313,7 +376,56 @@
       last: null
     };
     row.track.setAttribute("role", "presentation");
+
+    const imageSrc = getOptionImage(option);
+    if (isCoverLayout() && imageSrc) {
+      const main = document.createElement("div");
+      main.className = "vote-result-main";
+      main.append(...item.childNodes);
+      const thumb = document.createElement("img");
+      thumb.className = "vote-result-thumb";
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      if (option.image_position) {
+        thumb.style.objectPosition = option.image_position;
+      }
+      setImage(thumb, imageSrc, "card");
+      item.classList.add("vote-result--thumb");
+      item.append(thumb, main);
+    }
     return row;
+  }
+
+  // Long lists (results_limit) show the top rows plus the visitor's own choice, with a toggle for the rest.
+  function getMoreButton() {
+    let button = resultsNode.parentElement.querySelector("[data-vote-results-more]");
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "vote-results-more";
+      button.dataset.voteResultsMore = "";
+      button.addEventListener("click", () => {
+        state.resultsExpanded = !state.resultsExpanded;
+        if (state.results) {
+          renderResults(state.results);
+        }
+      });
+      resultsNode.after(button);
+    }
+    return button;
+  }
+
+  function getResultOrder(counts) {
+    const options = state.poll.options;
+    if (state.poll.results_sort !== "count") {
+      return options;
+    }
+    // Most votes first; ties keep the order of the JSON file.
+    return options
+      .map((option, index) => ({ option, index, count: Number(counts[option.id]) || 0 }))
+      .sort((a, b) => b.count - a.count || a.index - b.index)
+      .map((item) => item.option);
   }
 
   function setTag(row, className, text, visible) {
@@ -339,6 +451,25 @@
     if (!state.resultRows.size) {
       state.poll.options.forEach((option) => state.resultRows.set(option.id, buildResultRow(option)));
       resultsNode.replaceChildren(...Array.from(state.resultRows.values(), (row) => row.item));
+    }
+
+    const ordered = getResultOrder(counts);
+    const limit = Number(state.poll.results_limit) || 0;
+    const canCollapse = limit > 0 && ordered.length > limit;
+    const orderChanged = ordered.some((option, index) => resultsNode.children[index] !== state.resultRows.get(option.id).item);
+    if (orderChanged) {
+      resultsNode.append(...ordered.map((option) => state.resultRows.get(option.id).item));
+    }
+
+    ordered.forEach((option, rank) => {
+      const row = state.resultRows.get(option.id);
+      row.item.hidden = canCollapse && !state.resultsExpanded && rank >= limit && option.id !== state.myChoice;
+    });
+
+    if (canCollapse) {
+      const moreButton = getMoreButton();
+      moreButton.textContent = state.resultsExpanded ? "Thu gọn" : `Xem toàn bộ (${formatNumber(ordered.length)})`;
+      moreButton.setAttribute("aria-expanded", String(state.resultsExpanded));
     }
 
     state.poll.options.forEach((option) => {
@@ -524,7 +655,7 @@
       return;
     }
     if (!state.selected) {
-      setStatus("Bạn chọn một chất liệu trước đã nhé.", "error");
+      setStatus(state.poll?.choose_message || "Bạn chọn một lựa chọn trước đã nhé.", "error");
       return;
     }
 
@@ -548,7 +679,7 @@
         body: JSON.stringify({
           device_id: getDeviceId(),
           option_id: state.selected,
-          other_text: getOption(state.selected)?.allows_text ? otherInput.value : "",
+          other_text: getOption(state.selected)?.allows_text ? otherInput?.value || "" : "",
           turnstile_token: token
         })
       });
@@ -594,7 +725,7 @@
     try {
       await navigator.share({
         title: document.title,
-        text: "Bình chọn chất liệu bìa cho S500 Truyện cổ Andersen",
+        text: state.poll?.share_text || document.title,
         url: getShareUrl()
       });
     } catch (error) {
@@ -625,6 +756,178 @@
     copyButton?.addEventListener("click", onCopy);
   }
 
+  // ---------- Lightbox: large cover plus the edition gallery (cover polls only) ----------
+
+  const bookRequests = new Map();
+  const lightbox = { node: null, images: [], index: 0, option: null, touchX: null };
+
+  function fetchBook(bookId) {
+    if (!bookRequests.has(bookId)) {
+      const request = fetch(`/data/book/${encodeURIComponent(bookId)}.json`, { cache: "no-cache" })
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null);
+      bookRequests.set(bookId, request);
+    }
+    return bookRequests.get(bookId);
+  }
+
+  // Cover first, then the gallery of the same edition (back cover, endpapers, details...).
+  async function getGalleryImages(option) {
+    const images = [getOptionImage(option)];
+    if (option.book_id) {
+      const book = await fetchBook(option.book_id);
+      const edition = book?.editions?.find((item) => item.id === option.edition_id);
+      if (edition) {
+        images.push(edition.thumbnail, ...(Array.isArray(edition.gellery_imgs) ? edition.gellery_imgs : []));
+      }
+    }
+    return Array.from(new Set(images.filter((src) => typeof src === "string" && src.startsWith("/assets/img/"))));
+  }
+
+  function buildLightbox() {
+    const node = document.createElement("dialog");
+    node.className = "vote-lightbox";
+    node.setAttribute("aria-labelledby", "vote-lightbox-title");
+    node.innerHTML =
+      '<div class="vote-lightbox-inner">' +
+      '<button class="vote-lightbox-close" type="button" aria-label="Đóng" data-lightbox-close>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+      '<div class="vote-lightbox-stage">' +
+      '<img class="vote-lightbox-image" alt="" data-lightbox-image />' +
+      '<button class="vote-lightbox-nav vote-lightbox-nav--prev" type="button" aria-label="Ảnh trước" data-lightbox-prev>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button class="vote-lightbox-nav vote-lightbox-nav--next" type="button" aria-label="Ảnh sau" data-lightbox-next>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      "</div>" +
+      '<div class="vote-lightbox-bar">' +
+      '<div class="vote-lightbox-text"><h2 class="vote-lightbox-title" id="vote-lightbox-title" data-lightbox-title></h2>' +
+      '<p class="vote-lightbox-meta"><span data-lightbox-author></span><span class="vote-lightbox-counter" data-lightbox-counter></span></p></div>' +
+      '<div class="vote-lightbox-actions">' +
+      '<a class="vote-lightbox-link" target="_blank" rel="noopener" data-lightbox-link>Xem chi tiết ↗</a>' +
+      '<button class="button button-primary vote-lightbox-choose" type="button" data-lightbox-choose>Chọn bìa này</button>' +
+      "</div></div></div>";
+
+    const image = node.querySelector("[data-lightbox-image]");
+    image.addEventListener("error", () => {
+      // The resized copy failed: fall back to the original file once.
+      const raw = image.dataset.raw;
+      if (raw && image.getAttribute("src") !== raw) {
+        image.src = raw;
+      }
+    });
+
+    node.querySelector("[data-lightbox-close]").addEventListener("click", () => node.close());
+    node.querySelector("[data-lightbox-prev]").addEventListener("click", () => showLightboxImage(lightbox.index - 1));
+    node.querySelector("[data-lightbox-next]").addEventListener("click", () => showLightboxImage(lightbox.index + 1));
+    node.querySelector("[data-lightbox-choose]").addEventListener("click", () => {
+      chooseOption(lightbox.option?.id);
+      node.close();
+    });
+    // A click on the dark backdrop lands on the dialog itself.
+    node.addEventListener("click", (event) => {
+      if (event.target === node) {
+        node.close();
+      }
+    });
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        showLightboxImage(lightbox.index - 1);
+      } else if (event.key === "ArrowRight") {
+        showLightboxImage(lightbox.index + 1);
+      }
+    });
+    node.addEventListener("touchstart", (event) => {
+      lightbox.touchX = event.touches[0]?.clientX ?? null;
+    }, { passive: true });
+    node.addEventListener("touchend", (event) => {
+      const endX = event.changedTouches[0]?.clientX;
+      if (lightbox.touchX !== null && typeof endX === "number" && Math.abs(endX - lightbox.touchX) > 45) {
+        showLightboxImage(lightbox.index + (endX < lightbox.touchX ? 1 : -1));
+      }
+      lightbox.touchX = null;
+    }, { passive: true });
+    node.addEventListener("close", () => {
+      document.documentElement.classList.remove("vote-lightbox-open");
+    });
+
+    document.body.appendChild(node);
+    return node;
+  }
+
+  function showLightboxImage(index) {
+    const total = lightbox.images.length;
+    if (!total) {
+      return;
+    }
+    lightbox.index = (index + total) % total;
+    const src = lightbox.images[lightbox.index];
+    const image = lightbox.node.querySelector("[data-lightbox-image]");
+    image.dataset.raw = src;
+    image.src = getImageUrl(src, "cover");
+    image.alt = `${lightbox.option.label}, ảnh ${lightbox.index + 1} trên ${total}`;
+    lightbox.node.querySelector("[data-lightbox-counter]").textContent = total > 1 ? `${lightbox.index + 1} / ${total}` : "";
+    lightbox.node.querySelectorAll("[data-lightbox-prev], [data-lightbox-next]").forEach((button) => {
+      button.hidden = total < 2;
+    });
+    // Warm up the next picture so swiping feels instant.
+    if (total > 1) {
+      new Image().src = getImageUrl(lightbox.images[(lightbox.index + 1) % total], "cover");
+    }
+  }
+
+  async function openLightbox(optionId) {
+    const option = getOption(optionId);
+    if (!option) {
+      return;
+    }
+    lightbox.node = lightbox.node || buildLightbox();
+    lightbox.option = option;
+    lightbox.images = [getOptionImage(option)];
+
+    const node = lightbox.node;
+    node.querySelector("[data-lightbox-title]").textContent = option.label;
+    node.querySelector("[data-lightbox-author]").textContent = option.summary || "";
+    const link = node.querySelector("[data-lightbox-link]");
+    link.href = getOptionLink(option) || "#";
+    link.hidden = !getOptionLink(option);
+    const chooseButton = node.querySelector("[data-lightbox-choose]");
+    chooseButton.hidden = formNode.classList.contains("is-locked");
+    chooseButton.textContent = state.selected === option.id ? "Đã chọn bìa này" : "Chọn bìa này";
+
+    showLightboxImage(0);
+    if (!node.open) {
+      document.documentElement.classList.add("vote-lightbox-open");
+      node.showModal();
+    }
+
+    const images = await getGalleryImages(option);
+    // Still showing the same book: add the gallery without jumping away from the current picture.
+    if (lightbox.option === option && node.open && images.length > lightbox.images.length) {
+      lightbox.images = images;
+      showLightboxImage(lightbox.index);
+    }
+  }
+
+  function chooseOption(optionId) {
+    const input = Array.from(optionsNode.querySelectorAll("input[name='vote-option']")).find((item) => item.value === optionId);
+    if (!input || input.disabled) {
+      return;
+    }
+    input.checked = true;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    input.closest(".vote-option")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function onOptionsClick(event) {
+    const zoom = event.target.closest("[data-vote-zoom]");
+    if (!zoom) {
+      return;
+    }
+    // Keep the label from treating the click as a choice.
+    event.preventDefault();
+    openLightbox(zoom.dataset.voteZoom);
+  }
+
   // ---------- Start ----------
 
   async function init() {
@@ -634,6 +937,7 @@
 
     formNode.addEventListener("change", onOptionChange);
     formNode.addEventListener("submit", onSubmit);
+    optionsNode.addEventListener("click", onOptionsClick);
     setupShare();
 
     try {
@@ -645,6 +949,7 @@
       return;
     }
 
+    formNode.classList.toggle("vote-form--covers", isCoverLayout());
     renderOptions();
     const savedChoice = readSavedChoice();
     if (savedChoice && getOption(savedChoice)) {

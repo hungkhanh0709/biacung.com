@@ -1,24 +1,14 @@
-// Home page poll teaser: shows the live total and the top 3 options, links to /vote/<poll>.
-// Results are fetched once per page view (no polling) to keep API usage low.
+// Home page poll teasers: each [data-home-vote] card shows the live total and the top 3 options
+// and links to /vote/<poll>. Results are fetched once per page view (no polling) to keep API usage low.
 (function () {
-  const sectionNode = document.querySelector("[data-home-vote]");
-  if (!sectionNode) {
+  const cardNodes = document.querySelectorAll("[data-home-vote]");
+  if (!cardNodes.length) {
     return;
   }
 
-  const pollId = sectionNode.dataset.homeVote;
   const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-  const API_URL = `${isLocalHost ? `http://${window.location.hostname}:8787` : ""}/api/vote/${encodeURIComponent(pollId)}`;
-  const POLL_URL = `/data/vote/${encodeURIComponent(pollId)}.json`;
-  const CHOICE_KEY = `biacung.vote.${pollId}`;
+  const API_BASE = `${isLocalHost ? `http://${window.location.hostname}:8787` : ""}/api/vote/`;
   const TOP_COUNT = 3;
-
-  const imageNode = sectionNode.querySelector("[data-home-vote-src]");
-  const badgeNode = sectionNode.querySelector("[data-home-vote-badge]");
-  const stateNode = sectionNode.querySelector("[data-home-vote-state]");
-  const topNode = sectionNode.querySelector("[data-home-vote-top]");
-  const ctaNode = sectionNode.querySelector("[data-home-vote-cta]");
-  const totalNode = sectionNode.querySelector("[data-home-vote-total]");
 
   function formatNumber(value) {
     return Number(value || 0).toLocaleString("vi-VN");
@@ -37,15 +27,15 @@
     return `${pick("day")}/${pick("month")}`;
   }
 
-  function readSavedChoice() {
+  function readSavedChoice(pollId) {
     try {
-      return JSON.parse(window.localStorage.getItem(CHOICE_KEY) || "null")?.option_id || null;
+      return JSON.parse(window.localStorage.getItem(`biacung.vote.${pollId}`) || "null")?.option_id || null;
     } catch (error) {
       return null;
     }
   }
 
-  function mountImage() {
+  function mountImage(imageNode) {
     if (!imageNode) {
       return;
     }
@@ -76,10 +66,16 @@
     return row;
   }
 
-  function render(poll, results) {
+  function render(cardNode, poll, results) {
+    const badgeNode = cardNode.querySelector("[data-home-vote-badge]");
+    const stateNode = cardNode.querySelector("[data-home-vote-state]");
+    const topNode = cardNode.querySelector("[data-home-vote-top]");
+    const ctaNode = cardNode.querySelector("[data-home-vote-cta]");
+    const totalNode = cardNode.querySelector("[data-home-vote-total]");
+
     const total = Number(results.total) || 0;
     const counts = results.counts || {};
-    const savedChoice = readSavedChoice();
+    const savedChoice = readSavedChoice(poll.id);
     const savedOption = poll.options.find((option) => option.id === savedChoice);
 
     if (results.status === "closed") {
@@ -107,23 +103,26 @@
     }
   }
 
-  async function load() {
+  async function load(cardNode) {
+    const pollId = encodeURIComponent(cardNode.dataset.homeVote);
     try {
       const [poll, results] = await Promise.all([
-        fetch(POLL_URL, { cache: "no-cache" }).then((response) => response.json()),
-        fetch(API_URL, { cache: "no-store" }).then((response) => {
+        fetch(`/data/vote/${pollId}.json`, { cache: "no-cache" }).then((response) => response.json()),
+        fetch(`${API_BASE}${pollId}`, { cache: "no-store" }).then((response) => {
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
           }
           return response.json();
         })
       ]);
-      render(poll, results);
+      render(cardNode, poll, results);
     } catch (error) {
       // API not reachable: keep the static teaser, it still links to the poll page.
     }
   }
 
-  mountImage();
-  load();
+  cardNodes.forEach((cardNode) => {
+    mountImage(cardNode.querySelector("[data-home-vote-src]"));
+    load(cardNode);
+  });
 })();

@@ -82,7 +82,14 @@ Reset: xóa `worker/dev/local-votes.sqlite` rồi chạy lại `vote:dev`, và x
 
 Sửa `closes_at` (hoặc `"status": "closed"`) trong `data/vote/<poll>.json`, push site **và** chạy `npx wrangler deploy`, vì Worker đóng gói JSON lúc deploy. Nếu `closes_at` đã deploy sẵn thì đến hạn poll tự đóng.
 
-`andersen-s500` đóng sau ngày 25/12/2026. Muốn gỡ khỏi trang chủ: xóa section `#home-vote`, thẻ `home-vote.js` trong `index.html` và khối "community poll teaser" cuối `assets/css/home.css`.
+Các poll hiện có:
+
+| Poll | Trang | Mở đến hết |
+|---|---|---|
+| `andersen-s500` | `/vote/andersen-s500/` | 25/12/2026 |
+| `chauchaubook` | `/vote/chauchaubook/` | 20/01/2027 |
+
+Trang chủ có một thẻ `<a data-home-vote="<poll>">` cho mỗi poll trong `.home-vote-list` (section `#home-vote`). Poll nào hết hạn thì xóa thẻ của poll đó; khi không còn thẻ nào thì xóa cả section, thẻ `home-vote.js` trong `index.html` và khối "community poll teaser" cuối `assets/css/home.css`.
 
 ## Thêm poll mới (dùng chung database và Worker)
 
@@ -90,10 +97,23 @@ Không cần database hay bảng mới: các poll phân biệt bằng `poll_id`.
 
 1. Tạo `data/vote/<poll>.json` (copy từ `andersen-s500.json`).
 2. Import file đó vào `worker/src/polls.js` và thêm vào `POLLS`.
-3. Tạo `vote/<poll>/index.html`, sửa `data-vote-poll`, nội dung, meta và ảnh. Màu trong `assets/css/vote.css` đang theo bản Andersen.
-4. Trang chủ: sửa nội dung section `#home-vote` và `data-home-vote`.
+3. Tạo `vote/<poll>/index.html`, sửa `data-vote-poll`, nội dung, meta và ảnh. Màu mặc định trong `assets/css/vote.css` theo bản Andersen; poll khác thêm class theme trên `<body>` (ví dụ `vote-page--chauchaubook` đổi lại các biến `--vote-*`).
+4. Trang chủ: thêm một thẻ `data-home-vote="<poll>"` vào `.home-vote-list`.
 5. Thêm trang vào `script/release-audit.js`. Sitemap tự nhận khi chạy `npm run build`.
 6. `npm test`, `npm run release:check`, rồi `cd worker && npx wrangler deploy` **trước** khi push site.
+
+### Trường tùy chọn trong `data/vote/<poll>.json`
+
+| Trường | Tác dụng |
+|---|---|
+| `choose_message` | Câu nhắc khi bấm gửi mà chưa chọn |
+| `share_text` | Nội dung khi chia sẻ qua Zalo/Messenger trên điện thoại |
+| `option_layout: "cover"` | Thẻ ảnh dọc 3:4, nút kính lúp mở ảnh lớn kèm gallery của edition (đọc từ `data/book/<book_id>.json`), bảng kết quả có ảnh nhỏ |
+| `shuffle_options` | Xáo thứ tự lựa chọn mỗi lần mở trang |
+| `results_sort: "count"` | Bảng kết quả xếp theo số phiếu |
+| `results_limit` | Chỉ hiện N dòng đầu (cộng lựa chọn của người xem), có nút "Xem toàn bộ" |
+
+Lựa chọn dạng `cover` dùng `image`, `book_id`, `edition_id`, tùy chọn `image_position` (CSS `object-position`, cho ảnh ngang). Lựa chọn dạng cũ dùng `example`, `allows_text` cho "Khác".
 
 ## Thêm tính năng khác dùng database `biacung`
 

@@ -1,0 +1,145 @@
+{
+  "id": "chauchaubook",
+  "status": "open",
+  "opens_at": "2026-12-07T00:00:00+07:00",
+  "closes_at": "2027-01-21T00:00:00+07:00",
+  "title": "Bìa vẽ tay nào của Chauchaubook bạn thích nhất?",
+  "question": "Trong các bìa Chauchaubook vẽ tay năm 2026, bạn thích bìa nào nhất?",
+  "option_layout": "cover",
+  "shuffle_options": true,
+  "results_sort": "count",
+  "results_limit": 5,
+  "choose_message": "Bạn chọn một bìa trước đã nhé.",
+  "share_text": "Bình chọn bìa vẽ tay Chauchaubook được yêu thích nhất năm 2026",
+  "options": [
+    {
+      "id": "truyen-kieu",
+      "label": "Truyện Kiều",
+      "summary": "Nguyễn Du",
+      "image": "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-cover.jpg",
+      "book_id": "nguyen-du-truyen-kieu",
+      "edition_id": "nguyen-du-truyen-kieu-2026-nha-nam-chauchaubook",
+      "image_position": "64% 50%"
+    },
+    {
+      "id": "my-cousin-rachel",
+      "label": "My Cousin Rachel",
+      "summary": "Daphne du Maurier",
+      "image": "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover.jpg",
+      "book_id": "daphne-du-maurier-my-cousin-rachel",
+      "edition_id": "daphne-du-maurier-my-cousin-rachel-2026-virago-chauchaubook"
+    },
+    {
+      "id": "khong-gia-dinh",
+      "label": "Không Gia Đình",
+      "summary": "Hector Malot",
+      "image": "/assets/img/books/hector-malot-sans-famille/chauchaubook-cover.jpg",
+      "book_id": "hector-malot-sans-famille",
+      "edition_id": "hector-malot-sans-famille-2026-huy-hoang-chauchaubook"
+    },
+    {
+      "id": "babel-thap-xanh",
+      "label": "Babel · bản tháp xanh",
+      "summary": "R. F. Kuang",
+      "image": "/assets/img/books/rf-kuang-babel/chauchaubook-cover.jpg",
+      "book_id": "rf-kuang-babel",
+      "edition_id": "rf-kuang-babel-2026-rainbow-chauchaubook"
+    },
+    {
+      "id": "babel-pho-nang",
+      "label": "Babel · bản phố nắng",
+      "summary": "R. F. Kuang",
+      "image": "/assets/img/books/rf-kuang-babel/chauchaubook-cover-2.jpg",
+      "book_id": "rf-kuang-babel",
+      "edition_id": "rf-kuang-babel-2026-rainbow-chauchaubook-2"
+    },
+    {
+      "id": "hannibal",
+      "label": "Hannibal",
+      "summary": "Thomas Harris",
+      "image": "/assets/img/books/thomas-harris-hannibal/chauchaubook-cover.jpg",
+      "book_id": "thomas-harris-hannibal",
+      "edition_id": "thomas-harris-hannibal-2026-nha-nam-chauchaubook"
+    },
+    {
+      "id": "namiya",
+      "label": "Điều Kỳ Diệu Của Tiệm Tạp Hóa Namiya",
+      "summary": "Keigo Higashino",
+      "image": "/assets/img/books/keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya/chauchaubook-cover.jpg",
+      "book_id": "keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya",
+      "edition_id": "keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya-2026-nha-nam-chauchaubook"
+    },
+    {
+      "id": "anna-karenina",
+      "label": "Anna Karenina",
+      "summary": "Lev Tolstoy",
+      "image": "/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg",
+      "book_id": "lev-tolstoy-anna-karenina",
+      "edition_id": "lev-tolstoy-anna-karenina-2026-nha-nam-chauchaubook"
+    },
+    {
+      "id": "bat-tre-dong-xanh",
+      "label": "Bắt Trẻ Đồng Xanh",
+      "summary": "J. D. Salinger",
+      "image": "/assets/img/books/j-d-salinger-the-catcher-in-the-rye/chauchaubook-cover.jpg",
+      "book_id": "j-d-salinger-the-catcher-in-the-rye",
+      "edition_id": "j-d-salinger-the-catcher-in-the-rye-2026-nha-nam-chauchaubook"
+    },
+    {
+      "id": "giet-con-chim-nhai",
+      "label": "Giết Con Chim Nhại",
+      "summary": "Harper Lee",
+      "image": "/assets/img/books/harper-lee-to-kill-a-mockingbird/chauchaubook-cover.jpg",
+      "book_id": "harper-lee-to-kill-a-mockingbird",
+      "edition_id": "harper-lee-to-kill-a-mockingbird-2026-nha-nam-chauchaubook"
+    },
+    {
+      "id": "harry-potter-chiec-coc-lua",
+      "label": "Harry Potter và Chiếc Cốc Lửa",
+      "summary": "J. K. Rowling",
+      "image": "/assets/img/books/jk-rowling-harry-potter-and-the-goblet-of-fire/chauchaubook-cover.jpg",
+      "book_id": "jk-rowling-harry-potter-and-the-goblet-of-fire",
+      "edition_id": "jk-rowling-harry-potter-and-the-goblet-of-fire-2026-chauchaubook"
+    },
+    {
+      "id": "harry-potter-azkaban",
+      "label": "Harry Potter và Tên Tù Nhân Ngục Azkaban",
+      "summary": "J. K. Rowling",
+      "image": "/assets/img/books/jk-rowling-harry-potter-and-the-prisoner-of-azkaban/chauchaubook-cover.jpg",
+      "book_id": "jk-rowling-harry-potter-and-the-prisoner-of-azkaban",
+      "edition_id": "jk-rowling-harry-potter-and-the-prisoner-of-azkaban-2026-chauchaubook"
+    },
+    {
+      "id": "khu-vuon-ngon-tu",
+      "label": "Khu Vườn Ngôn Từ",
+      "summary": "Shinkai Makoto",
+      "image": "/assets/img/books/shinkai-makoto-khu-vuon-ngon-tu/chauchaubook-cover.jpg",
+      "book_id": "shinkai-makoto-khu-vuon-ngon-tu",
+      "edition_id": "shinkai-makoto-khu-vuon-ngon-tu-2026-ipm-chauchaubook"
+    },
+    {
+      "id": "mua-do",
+      "label": "Mưa Đỏ",
+      "summary": "Chu Lai",
+      "image": "/assets/img/books/chu-lai-mua-do/chauchaubook-cover.jpg",
+      "book_id": "chu-lai-mua-do",
+      "edition_id": "chu-lai-mua-do-2026-cty-tri-thuc-van-hoa-sach-vn-chauchaubook"
+    },
+    {
+      "id": "ove",
+      "label": "Người Đàn Ông Mang Tên Ove",
+      "summary": "Fredrik Backman",
+      "image": "/assets/img/books/fredrik-backman-en-man-som-heter-ove/chauchaubook-cover.jpg",
+      "book_id": "fredrik-backman-en-man-som-heter-ove",
+      "edition_id": "fredrik-backman-en-man-som-heter-ove-2026-chauchaubook"
+    },
+    {
+      "id": "thep-da-toi-the-day",
+      "label": "Thép Đã Tôi Thế Đấy",
+      "summary": "Nikolai Ostrovsky",
+      "image": "/assets/img/books/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered/chauchaubook-cover.jpg",
+      "book_id": "nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered",
+      "edition_id": "nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered-2026-chauchaubook"
+    }
+  ]
+}
