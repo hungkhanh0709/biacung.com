@@ -13,6 +13,8 @@
     "image": "/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg"
   },
   "other_max_length": 80,
+  "choose_message": "Bạn chọn một chất liệu trước đã nhé.",
+  "share_text": "Bình chọn chất liệu bìa cho S500 Truyện cổ Andersen",
   "options": [
     {
       "id": "goat-leather",

@@ -134,3 +134,53 @@ test('poll Andersen S500: ảnh ví dụ và edition tham chiếu đều tồn t
         assert.ok(book.editions.some((edition) => edition.id === ref.edition_id), `missing edition ${ref.edition_id}`);
     });
 });
+
+test('poll Chauchaubook: đủ 16 bìa vẽ tay 2026, ảnh và edition Chauchaubook đều tồn tại', () => {
+    const poll = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/vote/chauchaubook.json'), 'utf8'));
+    const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/series/chauchaubook.json'), 'utf8'));
+    assert.equal(poll.id, 'chauchaubook');
+    assert.equal(poll.option_layout, 'cover');
+    assert.equal(new Set(poll.options.map((option) => option.id)).size, poll.options.length);
+
+    // Every Chauchaubook edition in the series is a choice, and nothing else.
+    const expected = series.work_ids.flatMap((bookId) => {
+        const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/book', `${bookId}.json`), 'utf8'));
+        return book.editions.filter((edition) => (edition.series_ids || []).includes('chauchaubook')).map((edition) => edition.id);
+    });
+    assert.equal(poll.options.length, 16);
+    assert.deepEqual(poll.options.map((option) => option.edition_id).sort(), expected.sort());
+
+    poll.options.forEach((option) => {
+        assert.ok(!option.allows_text, `${option.id} must not take free text`);
+        assert.ok(fs.existsSync(path.join(ROOT, option.image)), `missing image ${option.image}`);
+        const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/book', `${option.book_id}.json`), 'utf8'));
+        const edition = book.editions.find((item) => item.id === option.edition_id);
+        assert.ok(edition, `missing edition ${option.edition_id}`);
+        assert.equal(edition.thumbnail, option.image, `${option.id} should use the edition thumbnail`);
+    });
+});
+
+test('poll Chauchaubook: mở bình chọn đến hết 20/01/2027 (giờ Việt Nam)', async () => {
+    const { getPoll, getPollStatus } = await import('../worker/src/polls.js');
+    const poll = getPoll('chauchaubook');
+    assert.ok(poll);
+    assert.equal(getPollStatus(poll, new Date('2027-01-20T23:59:59+07:00')), 'open');
+    assert.equal(getPollStatus(poll, new Date('2027-01-21T00:00:00+07:00')), 'closed');
+});
+
+test('vote API: poll Chauchaubook nhận phiếu, không lưu ghi chú và tách khỏi poll Andersen', async () => {
+    const { call } = await setup();
+    const request = (body) => new Request('https://biacung.com/api/vote/chauchaubook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7', Origin: 'https://biacung.com' },
+        body: JSON.stringify(body)
+    });
+    const vote = await call(request({ device_id: DEVICE_A, option_id: 'anna-karenina', other_text: 'x' }));
+    assert.equal(vote.status, 201);
+    assert.equal(vote.body.results.counts['anna-karenina'], 1);
+    assert.equal(Object.keys(vote.body.results.counts).length, 16);
+    assert.equal((await call(request({ device_id: DEVICE_B, option_id: 'goat-leather' }))).status, 400);
+
+    // The same device can still vote in the other poll.
+    assert.equal((await call(voteRequest({ device_id: DEVICE_A, option_id: 'cloth' }))).status, 201);
+});

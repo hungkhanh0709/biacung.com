@@ -1346,6 +1346,23 @@ input:focus-visible {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
+/* Several open polls: cards stack with a gap. */
+.home-vote-list {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-block-start: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.home-vote-list .home-vote-card {
+  margin-block-start: 0;
+}
+
+/* Book covers (portrait) instead of a square photo. */
+.home-vote-media--portrait {
+  inline-size: min(100%, 15rem);
+  aspect-ratio: 3 / 4;
+}
+
 .home-vote-card:hover .home-vote-media {
   transform: translateY(-0.3rem) rotate(-1deg);
   box-shadow: var(--shadow-card);
@@ -1530,6 +1547,10 @@ input:focus-visible {
   .home-vote-media {
     inline-size: min(100%, 12rem);
     border-width: 12px;
+  }
+
+  .home-vote-media--portrait {
+    inline-size: min(100%, 10rem);
   }
 
   .home-vote-body {

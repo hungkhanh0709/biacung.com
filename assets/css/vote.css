@@ -882,3 +882,617 @@
     transition: none;
   }
 }
+
+/* ---------- Cover polls (option_layout "cover"): portrait cards, zoom, lightbox ---------- */
+
+.vote-options--covers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vote-options--covers .vote-option-media {
+  aspect-ratio: 3 / 4;
+}
+
+.vote-options--covers .vote-option-body {
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem 0.95rem;
+}
+
+.vote-options--covers .vote-option-label {
+  font-size: 1.02rem;
+}
+
+.vote-options--covers .vote-option-summary {
+  color: var(--color-muted);
+  font-size: 0.84rem;
+}
+
+.vote-options--covers .vote-option-example {
+  padding-block-start: 0.4rem;
+}
+
+.vote-options--covers .vote-option--skeleton {
+  min-block-size: 0;
+  aspect-ratio: 3 / 4.9;
+}
+
+.vote-option-zoom {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-end: 0.6rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.3rem;
+  block-size: 2.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  color: var(--vote-teal);
+  box-shadow: 0 0.2rem 0.7rem rgb(0 0 0 / 22%);
+  cursor: zoom-in;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.vote-option-zoom svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+.vote-option-zoom:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.vote-option-zoom:focus-visible {
+  outline: 0.18rem solid var(--vote-copper);
+  outline-offset: 0.15rem;
+}
+
+/* After voting people keep browsing the artwork, so dim the other covers only a little. */
+.vote-form--covers.is-locked .vote-option:not(:has(input:checked)) {
+  opacity: 0.8;
+  filter: none;
+}
+
+/* Many cards: keep the submit button in reach while scrolling through them. */
+.vote-form--covers:not(.is-locked) .vote-submit {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  margin-inline: -0.75rem;
+  padding: 1.6rem 0.75rem calc(0.9rem + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, var(--vote-cream-soft) 1.4rem);
+}
+
+.vote-results-list .vote-result[hidden] {
+  display: none;
+}
+
+.vote-result--thumb {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.vote-result-thumb {
+  inline-size: 2.4rem;
+  block-size: 3.2rem;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  background: var(--vote-cream);
+  box-shadow: 0 0.15rem 0.45rem rgb(0 0 0 / 14%);
+}
+
+.vote-results-more {
+  inline-size: 100%;
+  min-block-size: 2.6rem;
+  margin-block-start: 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--vote-teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vote-results-more:hover {
+  border-color: var(--vote-copper);
+  color: var(--vote-copper-dark);
+}
+
+.vote-lightbox-open {
+  overflow: hidden;
+}
+
+.vote-lightbox {
+  inline-size: min(100vw - 2rem, 58rem);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #1c2217;
+  color: #f0f3ea;
+  overflow: hidden;
+}
+
+.vote-lightbox::backdrop {
+  background: rgb(18 22 14 / 80%);
+  backdrop-filter: blur(4px);
+}
+
+.vote-lightbox-inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.vote-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: min(calc(100dvh - 10rem), 48rem);
+  overflow: hidden;
+  background: #12160e;
+}
+
+/* Flex (not grid) so the 100% limits resolve against the stage's fixed height. */
+.vote-lightbox-image {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+}
+
+.vote-lightbox-close,
+.vote-lightbox-nav {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 88%);
+  color: #20212a;
+  box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 30%);
+  cursor: pointer;
+}
+
+.vote-lightbox-close svg,
+.vote-lightbox-nav svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+
+.vote-lightbox-close:hover,
+.vote-lightbox-nav:hover {
+  background: #fff;
+}
+
+.vote-lightbox-close:focus-visible,
+.vote-lightbox-nav:focus-visible {
+  outline: 0.18rem solid var(--vote-gold);
+  outline-offset: 0.15rem;
+}
+
+.vote-lightbox-close {
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+}
+
+.vote-lightbox-nav {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.vote-lightbox-nav--prev {
+  inset-inline-start: 0.75rem;
+}
+
+.vote-lightbox-nav--next {
+  inset-inline-end: 0.75rem;
+}
+
+.vote-lightbox-nav[hidden],
+.vote-lightbox-link[hidden],
+.vote-lightbox-choose[hidden] {
+  display: none;
+}
+
+.vote-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem 1.15rem;
+}
+
+.vote-lightbox-title {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.vote-lightbox-meta {
+  margin: 0.2rem 0 0;
+  color: #b9c79f;
+  font-size: 0.9rem;
+}
+
+.vote-lightbox-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-lightbox-counter:not(:empty)::before {
+  content: "·";
+  margin-inline: 0.5rem;
+}
+
+.vote-lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.vote-lightbox-link {
+  color: #d5dcc7;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.vote-page .vote-lightbox-choose {
+  min-inline-size: 0;
+  border-color: var(--vote-copper);
+  background: var(--vote-copper);
+  color: #fff;
+}
+
+.vote-page .vote-lightbox-choose:hover {
+  background: var(--vote-copper-dark);
+}
+
+@media (min-width: 40rem) and (max-width: 62rem) {
+  .vote-options--covers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62.01rem) {
+  /* Expanded results can be taller than the screen: scroll inside the sticky column. */
+  .vote-page--chauchaubook .vote-results {
+    max-block-size: calc(100vh - 7.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 36rem) {
+  .vote-options--covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .vote-options--covers .vote-option {
+    flex-direction: column;
+  }
+
+  .vote-options--covers .vote-option-media {
+    flex: none;
+    aspect-ratio: 3 / 4;
+  }
+
+  .vote-options--covers .vote-option-check {
+    inset-block-start: 0.5rem;
+    inset-inline-start: auto;
+    inset-inline-end: 0.5rem;
+  }
+
+  .vote-options--covers .vote-option-mine {
+    inset-block-start: 0.5rem;
+    inset-block-end: auto;
+    inset-inline-start: 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .vote-options--covers .vote-option-zoom {
+    inset-block-end: 0.45rem;
+    inset-inline-end: 0.45rem;
+  }
+
+  .vote-options--covers .vote-option-body {
+    padding: 0.65rem 0.7rem 0.75rem;
+  }
+
+  .vote-options--covers .vote-option-label {
+    font-size: 0.95rem;
+  }
+
+  .vote-options--covers .vote-option--skeleton {
+    min-block-size: 0;
+  }
+
+  .vote-lightbox {
+    inline-size: 100vw;
+    max-block-size: 100dvh;
+    block-size: 100dvh;
+    border-radius: 0;
+  }
+
+  .vote-lightbox-inner {
+    block-size: 100%;
+  }
+
+  .vote-lightbox-stage {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .vote-lightbox-nav {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+  }
+
+  .vote-lightbox-actions {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Theme: Chauchaubook (moss green, from /chauchaubook) ---------- */
+
+.vote-page--chauchaubook {
+  --vote-teal-deep: #283220;
+  --vote-teal: #354129;
+  --vote-teal-soft: #5b6b47;
+  --vote-sage: #a1b283;
+  --vote-copper: #6f4fc8;
+  --vote-copper-dark: #4b27aa;
+  --vote-gold: #e3e9d6;
+  --vote-cream: #f0f3ea;
+  --vote-cream-soft: #f7f8f1;
+  --vote-live: #2f9e6a;
+  --vote-moss-text: #4f5e3f;
+}
+
+.vote-page--chauchaubook .vote-hero {
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgb(111 79 200 / 11%), transparent 24rem),
+    radial-gradient(circle at 88% 78%, rgb(255 255 255 / 55%), transparent 22rem),
+    linear-gradient(135deg, #f0f3ea, #d5dcc7);
+  border-block-end: 1px solid rgb(79 94 63 / 14%);
+}
+
+.vote-page--chauchaubook .vote-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/img/core/pattern.png");
+  background-size: 23rem;
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+.vote-page--chauchaubook .vote-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.vote-page--chauchaubook .vote-eyebrow {
+  color: var(--vote-copper-dark);
+}
+
+.vote-page--chauchaubook .vote-title {
+  color: var(--color-ink);
+}
+
+.vote-page--chauchaubook .vote-title em {
+  color: var(--vote-copper-dark);
+}
+
+.vote-page--chauchaubook .vote-lede {
+  color: #3d4434;
+}
+
+.vote-page--chauchaubook .vote-facts > div {
+  border-color: rgb(79 94 63 / 18%);
+  background: rgb(255 255 255 / 55%);
+}
+
+.vote-page--chauchaubook .vote-facts dt,
+.vote-page--chauchaubook .vote-live [data-vote-updated],
+.vote-page--chauchaubook .vote-hero-media figcaption {
+  color: var(--vote-moss-text);
+}
+
+.vote-page--chauchaubook .vote-live {
+  background: rgb(53 65 41 / 9%);
+}
+
+.vote-page--chauchaubook .vote-ghost {
+  border-color: var(--vote-teal);
+  color: var(--vote-teal);
+}
+
+.vote-page--chauchaubook .vote-ghost:hover {
+  border-color: var(--vote-teal);
+  background: var(--vote-teal);
+  color: #fff;
+}
+
+.vote-page--chauchaubook .vote-result-track {
+  background: #e6eadc;
+}
+
+.vote-page--chauchaubook .vote-result.is-lead .vote-result-fill {
+  background: linear-gradient(90deg, var(--vote-copper-dark), #a18acb);
+}
+
+.vote-page--chauchaubook .vote-result-tag--lead {
+  background: rgb(111 79 200 / 12%);
+  color: var(--vote-copper-dark);
+}
+
+.vote-page--chauchaubook .vote-option--skeleton {
+  background: linear-gradient(100deg, #e9eddf 30%, #f4f6ee 50%, #e9eddf 70%) 0 0 / 200% 100%;
+}
+
+/* Hero: three covers fanned out instead of one square photo. */
+.vote-hero-fan {
+  display: grid;
+  place-items: center;
+}
+
+.vote-hero-fan-stack {
+  position: relative;
+  inline-size: min(100%, 27rem);
+  aspect-ratio: 1 / 0.8;
+}
+
+.vote-hero-fan .vote-hero-fan-stack img {
+  position: absolute;
+  inset-block-start: 9%;
+  inline-size: 47%;
+  block-size: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 0.4rem solid #fff;
+  border-radius: 0.6rem;
+  outline: 0;
+  background: var(--vote-cream);
+  box-shadow: 0 1.4rem 2.8rem rgb(53 65 41 / 28%);
+  transition: transform 300ms ease;
+}
+
+.vote-hero-fan .vote-hero-fan-stack img:nth-child(1) {
+  inset-inline-start: 0;
+  transform: rotate(-8deg);
+}
+
+.vote-hero-fan .vote-hero-fan-stack img:nth-child(2) {
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-start: 24%;
+  inline-size: 52%;
+}
+
+.vote-hero-fan .vote-hero-fan-stack img:nth-child(3) {
+  inset-inline-end: 0;
+  transform: rotate(8deg);
+}
+
+.vote-hero-fan:hover .vote-hero-fan-stack img:nth-child(1) {
+  transform: rotate(-11deg) translateX(-0.4rem);
+}
+
+.vote-hero-fan:hover .vote-hero-fan-stack img:nth-child(3) {
+  transform: rotate(11deg) translateX(0.4rem);
+}
+
+/* About block: who Chauchaubook is, for visitors new to the name. */
+.vote-about {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(79 94 63 / 14%);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f0f3ea, #e3e9d6);
+}
+
+.vote-about-media {
+  margin: 0;
+}
+
+.vote-about-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1200 / 555;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1rem 2rem rgb(53 65 41 / 16%);
+}
+
+.vote-about-title {
+  margin-block: 0.6rem 0.75rem;
+  color: var(--vote-teal);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vote-about-copy p {
+  margin-block-end: 1rem;
+  color: #3d4434;
+  line-height: 1.7;
+}
+
+.vote-about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+
+.vote-about-actions a:not(.button) {
+  color: var(--vote-copper-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.vote-page .vote-about .button-primary {
+  border-color: var(--vote-teal);
+  background: var(--vote-teal);
+}
+
+.vote-page .vote-about .button-primary:hover {
+  background: var(--vote-teal-deep);
+}
+
+@media (max-width: 62rem) {
+  .vote-hero-fan-stack {
+    inline-size: min(100%, 22rem);
+  }
+
+  .vote-page--chauchaubook .vote-hero-media {
+    max-inline-size: none;
+  }
+
+  .vote-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .vote-hero-fan-stack {
+    inline-size: min(100%, 17rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-option-zoom,
+  .vote-hero-fan .vote-hero-fan-stack img {
+    transition: none;
+  }
+}
