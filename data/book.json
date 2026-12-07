@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/gustave-flaubert-madame-bovary.json",
+    "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-07 13:15",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
     "search_text": "mark twain nhung cuoc phieu luu cua huck finn nxb van hoc dong a dang thu luong thi than dong a classics bo tui dong a classics 2013 dong a classic hoa van bia mem",
     "last_pub_year": "",
@@ -47,14 +54,6 @@
     "is_upcoming": true,
     "last_pub_year": "",
     "updated_at": "2026-12-02 12:24"
-  },
-  {
-    "detail": "data/book/gustave-flaubert-madame-bovary.json",
-    "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
-    "last_pub_year": 2026,
-    "updated_at": "2026-12-01 14:52",
-    "last_pub_date": "2026-11-23",
-    "is_upcoming": true
   },
   {
     "detail": "data/book/grazia-deledda-canne-al-vento.json",
@@ -125,6 +124,13 @@
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-03",
     "updated_at": "2026-12-03 13:09"
+  },
+  {
+    "detail": "data/book/nguyen-du-truyen-kieu.json",
+    "search_text": "nguyen du truyen kieu truyen thuy kieu nxb the gioi nxb van hoc nha nam dong a nguyen thach giang to ngoc van tran van can nguyen gia tri le van de luu van sin nguyen do cung nguyen van ty dang xuan hoa bui ky tran trong kim 50 nam fahasa chauchaubook bia ve tay boi chau chau book s500 an ban gioi han s100 ban chu a bia vai bia cung bia cung ao om bia son mai",
+    "updated_at": "2026-12-07 13:47",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-12-01"
   },
   {
     "detail": "data/book/rabindranath-tagore-muoi-tap-tho.json",
@@ -307,13 +313,6 @@
     "updated_at": "2026-12-06 05:05",
     "last_pub_year": 2026,
     "last_pub_date": "2026-08-19"
-  },
-  {
-    "detail": "data/book/nguyen-du-truyen-kieu.json",
-    "search_text": "nguyen du truyen kieu nxb van hoc dong a nguyen thach giang dang xuan hoa 50 nam fahasa s500 an ban gioi han s100 ban chu a bia vai bia cung bia son mai bia cung ao om",
-    "updated_at": "2026-12-03 14:26",
-    "last_pub_year": 2026,
-    "last_pub_date": "2026-07-26"
   },
   {
     "detail": "data/book/nguyen-dinh-chieu-luc-van-tien.json",
@@ -858,6 +857,12 @@
     "search_text": "john steinbeck the grapes of wrath chum nho thinh no nxb van hoc tao dan pham van bia mem",
     "last_pub_year": 2026,
     "updated_at": "2026-11-18"
+  },
+  {
+    "detail": "data/book/daphne-du-maurier-my-cousin-rachel.json",
+    "search_text": "daphne du maurier my cousin rachel virago chauchaubook bia ve tay boi chau chau book",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-07 13:55"
   },
   {
     "detail": "data/book/george-bernard-shaw-pygmalion.json",

@@ -2041,5 +2041,12 @@
     "work_ids": [
       "tim-marshall-prisoners-of-geography"
     ]
+  },
+  {
+    "id": "daphne-du-maurier",
+    "name": "Daphne Du Maurier",
+    "work_ids": [
+      "daphne-du-maurier-my-cousin-rachel"
+    ]
   }
 ]

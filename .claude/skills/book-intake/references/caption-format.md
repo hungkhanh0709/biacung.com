@@ -11,7 +11,7 @@
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 - **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 06/12/2026 ghi nhận **414 tựa / 687 phiên bản**, 373 Caption trống và không có Format trống. `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 07/12/2026 ghi nhận **415 tựa / 693 phiên bản**, 376 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -37,9 +37,9 @@ Thống kê từ `data/book/*.json` ngày 06/12/2026 ghi nhận **414 tựa / 68
 | H666 | 4 | Thường dùng cho Đông Tây |
 | H999 | 1 | Thường dùng cho Đông Tây |
 | Z555 | 0 | `Z` nghĩa là Zalo Group. |
-| Ấn Bản Giới Hạn | 133 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
+| Ấn Bản Giới Hạn | 134 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
 | Ấn Bản Đặt Trước | 2 | Số lượng ấn bản được chốt theo đăng ký đặt trước của bạn đọc. Giữ số lượng thực tế trong `print_run` và `detail`. |
-| Bìa Vẽ Tay Bởi Châu Châu Book | 14 | Chỉ dùng cho Chauchaubook |
+| Bìa Vẽ Tay Bởi Châu Châu Book | 16 | Chỉ dùng cho Chauchaubook |
 
 ## Format
 
@@ -59,14 +59,14 @@ Thống kê từ `data/book/*.json` ngày 06/12/2026 ghi nhận **414 tựa / 68
 | --- | ---: | --- |
 | Bìa cứng | 150 | — |
 | Bìa mềm | 217 | — |
-| Bìa cứng áo ôm | 92 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
+| Bìa cứng áo ôm | 93 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 6 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |
 | Boxset, bìa cứng | 11 | — |
 | Boxset, bìa mềm | 12 | — |
 | Bìa vải | 22 | Chưa rõ loại vải. |
 | Bìa buckram | 26 | Gồm Heritage Library Buckram. |
-| Chauchaubook | 14 | — |
+| Chauchaubook | 16 | — |
 | Bìa da thật | 1 | Dùng khi chưa rõ loại da. |
 | Bìa da bò | 24 | Chưa rõ xuất xứ hoặc dòng da. |
 | Bìa da bò Ý | 25 | — |
