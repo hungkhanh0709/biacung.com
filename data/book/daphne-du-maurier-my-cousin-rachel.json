@@ -1,0 +1,49 @@
+{
+  "id": "daphne-du-maurier-my-cousin-rachel",
+  "title": "My Cousin Rachel",
+  "title_original": "My Cousin Rachel",
+  "authors": [
+    "Daphne Du Maurier"
+  ],
+  "awards": [],
+  "series": [
+    "Chauchaubook"
+  ],
+  "editions": [
+    {
+      "id": "daphne-du-maurier-my-cousin-rachel-2026-virago-chauchaubook",
+      "isbn": null,
+      "series_ids": [
+        "chauchaubook"
+      ],
+      "caption": "Bìa Vẽ Tay Bởi Châu Châu Book",
+      "pub_year": 2026,
+      "publisher": "",
+      "issuers": [
+        "Virago"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Chauchaubook"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": 352,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-back-cover.jpg",
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover-standing.jpg",
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover-angle.jpg",
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-endpaper.jpg",
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-interior-illustration.jpg",
+        "/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover-detail.jpg"
+      ],
+      "detail": "- Tác phẩm bìa sách do Châu Châu Book vẽ tay trên chất liệu canvas bằng màu acrylic."
+    }
+  ]
+}

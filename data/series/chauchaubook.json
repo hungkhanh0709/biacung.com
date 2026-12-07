@@ -4,6 +4,8 @@
   "description": "Nơi trưng bày những bìa sách được Chauchaubook thực hiện thủ công — mỗi bìa sách là một tác phẩm nghệ thuật.",
   "thumbnail": "/assets/img/books/rf-kuang-babel/chauchaubook-cover.jpg",
   "work_ids": [
+    "nguyen-du-truyen-kieu",
+    "daphne-du-maurier-my-cousin-rachel",
     "hector-malot-sans-famille",
     "rf-kuang-babel",
     "thomas-harris-hannibal",

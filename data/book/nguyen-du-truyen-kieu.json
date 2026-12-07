@@ -7,9 +7,64 @@
   ],
   "awards": [],
   "series": [
-    "50 Năm Fahasa"
+    "50 Năm Fahasa",
+    "Chauchaubook"
   ],
   "editions": [
+    {
+      "id": "nguyen-du-truyen-kieu-2026-nha-nam-chauchaubook",
+      "title": "Truyện Thúy Kiều",
+      "isbn": null,
+      "series_ids": [
+        "chauchaubook"
+      ],
+      "caption": "Bìa Vẽ Tay Bởi Châu Châu Book",
+      "pub_year": 2026,
+      "pub_date": "2026-12-01",
+      "publisher": "NXB Thế Giới",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [
+        "Tô Ngọc Vân",
+        "Trần Văn Cẩn",
+        "Nguyễn Gia Trí",
+        "Lê Văn Đệ",
+        "Lưu Văn Sìn",
+        "Nguyễn Đỗ Cung",
+        "Nguyễn Văn Tỵ"
+      ],
+      "proofreaders": [
+        "Bùi Kỷ",
+        "Trần Trọng Kim"
+      ],
+      "format": [
+        "Chauchaubook"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-before-custom.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-cover-angle.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-cover-angle-2.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-back-cover.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-back-cover-2.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-endpaper.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-endpaper-art.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-endpaper-2.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-endpaper-art-2.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-endpaper-3.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-interior-illustration.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-interior-illustration-2.jpg"
+      ],
+      "detail": "- Tác phẩm bìa sách do Châu Châu Book vẽ tay trên chất liệu canvas bằng màu acrylic."
+    },
     {
       "id": "nguyen-du-truyen-kieu-2026-dong-a-bia-vai-2tr200k",
       "series_ids": [
@@ -88,6 +143,49 @@
         "/assets/img/books/nguyen-du-truyen-kieu/dong-a-pho-thong-van-ban-chu-giai.jpeg"
       ],
       "detail": "- Bản phổ thông, ấn hành nhân kỷ niệm 50 năm thành lập FAHASA.\n- Mỗi trang chia thành hai phần gồm văn bản chính và phần khảo đính, chú giải của nhà nghiên cứu Nguyễn Thạch Giang, thuận tiện tra cứu từ cổ, điển tích và điển cố ngay khi đọc.\n- Ruột in bốn màu trên giấy Ford định lượng 150 gsm.\n- Gồm 16 tranh minh họa của họa sĩ Đặng Xuân Hòa.\n- Số lượng phát hành: 1.000 bản."
+    },
+    {
+      "id": "nguyen-du-truyen-kieu-2025-nha-nam-bia-cung-ao-om",
+      "title": "Truyện Thúy Kiều",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2025,
+      "pub_date": "2025-07-30",
+      "publisher": "NXB Thế Giới",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [
+        "Tô Ngọc Vân",
+        "Trần Văn Cẩn",
+        "Nguyễn Gia Trí",
+        "Lê Văn Đệ",
+        "Lưu Văn Sìn",
+        "Nguyễn Đỗ Cung",
+        "Nguyễn Văn Tỵ"
+      ],
+      "proofreaders": [
+        "Bùi Kỷ",
+        "Trần Trọng Kim"
+      ],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "210k",
+      "print_run": 260,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nguyen-du-truyen-kieu/2025-nha-nam-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/nguyen-du-truyen-kieu/2025-nha-nam-hardcover-and-jacket.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/2025-nha-nam-interior-illustrations.jpg",
+        "/assets/img/books/nguyen-du-truyen-kieu/2025-nha-nam-endpaper-and-bookmark.jpg"
+      ],
+      "detail": "- Ấn bản “Truyện Kiều” do Bùi Kỷ và Trần Trọng Kim hiệu đính, khảo dị; Vĩnh Hưng Long thư quán in lần đầu năm 1925.\n- Chú giải điển cố, từ nguyên.\n- Bản kỷ niệm 250 năm ngày sinh Nguyễn Du.\n- In giới hạn 260 cuốn, bìa cứng kèm bìa áo.\n- Bổ sung 11 bức tranh màu in trên giấy dó, lấy từ Tập văn họa kỷ niệm Nguyễn Du do Hội Quảng Tri – Huế xuất bản năm 1942.\n- Ruột in trên giấy BB 100gsm.\n- Bìa áo: giấy C180 cán mờ, gấp mép, phủ UV.\n- Bìa cứng: giấy C180 cán mờ bồi carton.\n- Tờ gác: giấy Offset 140.\n- Tặng kèm bookmark giấy C350gsm cán mờ."
     },
     {
       "id": "nguyen-du-truyen-kieu-2025-dong-a-bia-cung-11tr",

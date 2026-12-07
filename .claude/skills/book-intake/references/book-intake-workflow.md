@@ -70,9 +70,9 @@ NXB, dịch giả, họa sĩ, hiệu đính có thể đề xuất theo căn c�
 
 ### Thứ tự work_ids trong series
 
-Trang series hiển thị đúng theo thứ tự `work_ids`, còn form chỉ nối tựa mới vào cuối. Quy tắc: tựa **sắp phát hành** đứng đầu (có edition thuộc series đó mang `is_upcoming: true`); trong mỗi nhóm giữ nguyên thứ tự tương đối. Không đổi code sort của trang hay form/server cho việc này.
+Trang series hiển thị đúng theo thứ tự `work_ids`, còn form chỉ nối tựa mới vào cuối. Quy tắc thứ tự: (1) tựa **sắp phát hành** đứng đầu (có edition thuộc series đó mang `is_upcoming: true`); (2) tiếp theo là **tựa mới thêm vào series** trong lượt này; (3) các tựa còn lại. Trong mỗi nhóm giữ nguyên thứ tự tương đối. Tựa đã có sẵn trong series, chỉ thêm edition, thì không phải tựa mới và không dời. Không đổi code sort của trang hay form/server cho việc này.
 
-Sau khi lưu và đọc lại, nếu lượt nhập thêm tựa vào series hoặc đặt `is_upcoming`, chạy cho từng series ID liên quan:
+Sau khi lưu và đọc lại, nếu lượt nhập thêm tựa vào series hoặc đặt `is_upcoming`, chạy cho từng series ID liên quan. Sau series ID, liệt kê bookId của tựa mới thêm vào series đó (không có thì bỏ trống):
 
 ```bash
 node -e '
@@ -82,15 +82,17 @@ const series = Array.isArray(data) ? data[0] : data;
 const upcoming = (work) => fs.existsSync(`data/book/${work}.json`)
   && JSON.parse(fs.readFileSync(`data/book/${work}.json`, "utf8")).editions
     .some((e) => e.is_upcoming === true && (e.series_ids || []).includes(id));
-const sorted = [...series.work_ids.filter(upcoming), ...series.work_ids.filter((w) => !upcoming(w))];
+const added = process.argv.slice(2);
+const rank = (work) => upcoming(work) ? 0 : added.includes(work) ? 1 : 2;
+const sorted = [...series.work_ids].sort((a, b) => rank(a) - rank(b));
 if (JSON.stringify(sorted) === JSON.stringify(series.work_ids)) process.exit(0);
 series.work_ids = sorted;
 fs.writeFileSync(file, JSON.stringify(data, null, 2) + (raw.endsWith("\n") ? "\n" : ""));
 console.log(`sorted ${file}`);
-' <series-id>
+' <series-id> [bookId-mới...]
 ```
 
-**Bước bắt buộc:** chạy đoạn lệnh này ngay sau khi lưu mỗi khi edition sắp phát hành có `series_ids`, kể cả lượt chỉ gán series cho edition đã lưu. Không hoãn và không coi là tùy chọn; chỉ báo "chưa làm" khi lệnh thực sự không chạy được, kèm lỗi thực tế.
+**Bước bắt buộc:** chạy đoạn lệnh này ngay sau khi lưu mỗi khi có tựa mới được thêm vào series hoặc edition sắp phát hành có `series_ids`, kể cả lượt chỉ gán series cho edition đã lưu. Không hoãn và không coi là tùy chọn; chỉ báo "chưa làm" khi lệnh thực sự không chạy được, kèm lỗi thực tế.
 
 Đây là ngoại lệ của quy tắc chỉ ghi qua form: chỉ đổi thứ tự `work_ids`, không thêm/xóa ID hay sửa field khác. Xem `git diff` của file series để xác nhận. Tựa đã phát hành không cần dời lại.
 

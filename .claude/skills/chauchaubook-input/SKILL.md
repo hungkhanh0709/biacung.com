@@ -124,6 +124,8 @@ Trong cùng một nhóm, ưu tiên ảnh toàn cảnh trước ảnh cận cản
 - Không tự suy đoán ISBN, ngày/năm, nhà xuất bản, đơn vị phát hành, dịch giả, giá hoặc thông số khác.
 - Khi được yêu cầu cập nhật thời điểm thực hiện, dùng `pub_date` theo [quy ước ngày](../book-intake/references/book-intake-workflow.md#ngày-phát-hành), không lấy ngày phát hành sách thương mại làm ngày thực hiện bìa vẽ tay. Chỉ xử lý ảnh/metadata thì giữ nguyên `pub_date`/`pub_year`, kể cả edition cũ thiếu key. Lưu thay đổi ngày qua form/API để đồng bộ index; sắp edition theo quy tắc giữ nguyên vị trí khi thiếu ngày trong workflow, không fallback từ năm để đổi thứ tự.
 
+Tựa mới được thêm vào series Chauchaubook phải đứng đầu `work_ids`: làm theo [thứ tự work_ids](../book-intake/references/book-intake-workflow.md#thứ-tự-work_ids-trong-series) sau khi lưu.
+
 ### 7. Kiểm tra đến khi hoàn thành
 
 Trước khi kết thúc, xác nhận:
