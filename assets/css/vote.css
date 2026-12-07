@@ -1404,72 +1404,6 @@
   transform: rotate(11deg) translateX(0.4rem);
 }
 
-/* About block: who Chauchaubook is, for visitors new to the name. */
-.vote-about {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid rgb(79 94 63 / 14%);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #f0f3ea, #e3e9d6);
-}
-
-.vote-about-media {
-  margin: 0;
-}
-
-.vote-about-media img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 1200 / 555;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  box-shadow: 0 1rem 2rem rgb(53 65 41 / 16%);
-}
-
-.vote-about-title {
-  margin-block: 0.6rem 0.75rem;
-  color: var(--vote-teal);
-  font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.vote-about-copy p {
-  margin-block-end: 1rem;
-  color: #3d4434;
-  line-height: 1.7;
-}
-
-.vote-about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  align-items: center;
-}
-
-.vote-about-actions a:not(.button) {
-  color: var(--vote-copper-dark);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.vote-page .vote-about .button-primary {
-  border-color: var(--vote-teal);
-  background: var(--vote-teal);
-}
-
-.vote-page .vote-about .button-primary:hover {
-  background: var(--vote-teal-deep);
-}
-
 @media (max-width: 62rem) {
   .vote-hero-fan-stack {
     inline-size: min(100%, 22rem);
@@ -1477,10 +1411,6 @@
 
   .vote-page--chauchaubook .vote-hero-media {
     max-inline-size: none;
-  }
-
-  .vote-about {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
