@@ -35,7 +35,9 @@
       "size_cm": "16 x 24",
       "weight_g": 600,
       "thumbnail": "/assets/img/books/gustave-flaubert-madame-bovary/thumbnail.jpeg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/gustave-flaubert-madame-bovary/dong-a-bia-mem-chup-thuc-te.jpg"
+      ],
       "detail": ""
     }
   ]

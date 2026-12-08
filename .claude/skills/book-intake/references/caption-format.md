@@ -11,7 +11,7 @@
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 - **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 07/12/2026 ghi nhận **415 tựa / 693 phiên bản**, 376 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 08/12/2026 ghi nhận **415 tựa / 693 phiên bản**, 376 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -58,9 +58,9 @@ Thống kê từ `data/book/*.json` ngày 07/12/2026 ghi nhận **415 tựa / 69
 | Format | Editions | Memo |
 | --- | ---: | --- |
 | Bìa cứng | 150 | — |
-| Bìa mềm | 217 | — |
+| Bìa mềm | 216 | — |
 | Bìa cứng áo ôm | 93 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
-| Bìa mềm áo ôm | 6 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
+| Bìa mềm áo ôm | 7 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |
 | Boxset, bìa cứng | 11 | — |
 | Boxset, bìa mềm | 12 | — |

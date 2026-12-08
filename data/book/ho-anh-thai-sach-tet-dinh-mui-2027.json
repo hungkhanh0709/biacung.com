@@ -12,12 +12,12 @@
   "editions": [
     {
       "id": "ho-anh-thai-sach-tet-dinh-mui-2027-dong-a-bia-mem-439k",
-      "isbn": null,
+      "isbn": "978-632-00-7880-6",
       "series_ids": [],
       "caption": "",
       "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-25",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -26,17 +26,19 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa mềm"
+        "Bìa mềm áo ôm"
       ],
       "cover_price": "439k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 296,
       "copy_numbering": null,
-      "size_cm": "",
-      "weight_g": null,
+      "size_cm": "16,5 x 24",
+      "weight_g": 800,
       "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-mem-cover.jpg",
-      "gellery_imgs": [],
-      "detail": "- Hồ Anh Thái tuyển."
+      "gellery_imgs": [
+        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-mem-postcard.jpg"
+      ],
+      "detail": "- Hồ Anh Thái tuyển.\n- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bìa mềm, có bìa áo.\n- In màu toàn bộ.\n- Mỗi cuốn được đánh số thứ tự riêng.\n- Tặng kèm 01 postcard thiết kế đồng bộ."
     },
     {
       "id": "ho-anh-thai-sach-tet-dinh-mui-2027-dong-a-bia-cung",
