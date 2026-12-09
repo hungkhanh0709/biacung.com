@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
+    "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
+    "is_upcoming": true,
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-09 11:53"
+  },
+  {
     "detail": "data/book/gustave-flaubert-madame-bovary.json",
     "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
     "last_pub_year": "",
@@ -41,13 +48,6 @@
     "last_pub_year": "",
     "updated_at": "2026-12-06 05:18",
     "is_upcoming": true
-  },
-  {
-    "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
-    "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
-    "is_upcoming": true,
-    "last_pub_year": 2026,
-    "updated_at": "2026-12-05 06:09"
   },
   {
     "detail": "data/book/dan-brown-angels-demons.json",
