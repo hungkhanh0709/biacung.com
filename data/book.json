@@ -1,10 +1,32 @@
 [
   {
+    "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
+    "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
+    "is_upcoming": true,
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-09 11:53"
+  },
+  {
     "detail": "data/book/gustave-flaubert-madame-bovary.json",
     "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
     "last_pub_year": "",
-    "updated_at": "2026-12-07 13:15",
+    "updated_at": "2026-12-08 12:36",
     "is_upcoming": true
+  },
+  {
+    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
+    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-08 12:33"
+  },
+  {
+    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
+    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia mem ao om bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-08 12:31",
+    "is_upcoming": true,
+    "last_pub_date": "2026-12-25"
   },
   {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
@@ -28,32 +50,11 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
-    "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
-    "is_upcoming": true,
-    "last_pub_year": 2026,
-    "updated_at": "2026-12-05 06:09"
-  },
-  {
-    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
-    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia mem bia cung",
-    "last_pub_year": "",
-    "updated_at": "2026-12-04 15:54",
-    "is_upcoming": true
-  },
-  {
     "detail": "data/book/dan-brown-angels-demons.json",
     "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia cung bia si bn baladek masanti",
     "last_pub_year": "",
     "updated_at": "2026-12-04 15:36",
     "is_upcoming": true
-  },
-  {
-    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
-    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-02 12:24"
   },
   {
     "detail": "data/book/grazia-deledda-canne-al-vento.json",
@@ -143,7 +144,7 @@
     "detail": "data/book/jane-austen-pride-and-prejudice.json",
     "search_text": "jane austen pride and prejudice kieu hanh va dinh kien nxb van hoc dong a thanh loan sach decor dong a s100 bia mem bia giay phu van da bia cung ao om bia da pu",
     "last_pub_year": 2026,
-    "updated_at": "2026-11-28 05:03",
+    "updated_at": "2026-12-08 14:03",
     "last_pub_date": "2026-11-27"
   },
   {
