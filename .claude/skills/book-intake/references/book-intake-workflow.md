@@ -39,11 +39,15 @@ Schema sống: `data/template/book-detail.json`; không chép giá trị minh h�
 | caption / format | Theo keyword/Memo [bảng tham chiếu](caption-format.md). Format là mảng chuỗi (chưa rõ `[]`), nhập các nhãn cách nhau bằng `;`; reader chấp nhận chuỗi cũ. Sửa Format giữ ID edition cũ. Không dùng vocab. Format chưa rõ thì hỏi trước khi lưu. |
 | awards / series | Chưa rõ `[]`; giữ nhãn đã có. Tái dùng tên/ID series, gán đúng edition. |
 | isbn, print_run, page_count, copy_numbering, weight_g | Chưa rõ `null`; ISBN riêng từng edition. |
-| size_cm, detail, text optional | Chưa rõ `""`; khổ phụ kiện không phải khổ sách. Detail là danh sách phẳng, mỗi dòng không rỗng bắt đầu `- `; không heading/đoạn mở đầu/kết riêng. |
+| size_cm, detail, text optional | Chưa rõ `""`; khổ phụ kiện không phải khổ sách. Detail là danh sách phẳng, mỗi dòng không rỗng bắt đầu `- `; không heading/đoạn mở đầu/kết riêng. Nội dung detail theo [quy cách ấn phẩm](#quy-cách-ấn-phẩm-detail). |
 | Mảng khác / edition.title | Chưa rõ `[]`. Chỉ dùng edition.title khi tựa thực sự khác; không ghép chất liệu/màu/chữ ký/hộp vào tựa. Không có tựa riêng thì để trống form và bỏ key. |
 | thumbnail / gellery_imgs | Local `/assets/img/books/<bookId>/<basename>`; giữ chính tả gellery_imgs, không lặp thumbnail trong gallery. Một ảnh thì chỉ thumbnail, gallery `[]`. |
 
 Thiếu optional sau tra cứu có mục tiêu thì dùng default và báo ngắn; không nghiên cứu để lấp mọi ô. Thêm thông tin/ảnh phải hợp nhất dữ liệu cũ; không xóa tên người, chuyển vai trò hoặc làm rỗng mảng do nguồn mới không nhắc lại.
+
+### Quy cách ấn phẩm (detail)
+
+`detail` (mục **Quy cách ấn phẩm**) chỉ lấy từ nguồn người dùng gửi hoặc nguồn uy tín tìm được: tin phát hành, chữ in trên ảnh (bìa, tai sách, trang bản quyền, banner thông số), trang đơn vị phát hành/NXB, nhà sách chính thức. Không tự diễn giải từ hình: màu bìa, chất liệu, dây đánh dấu, mạ cạnh, quà tặng/phụ kiện, hộp… chỉ thấy trong ảnh hoặc mockup thì không ghi, kể cả khi nhìn khá rõ. Ảnh vẫn dùng để nhận diện edition và đọc chữ; quan sát hình chỉ ghi trong `evidence.image_reviews`, không đưa vào `detail` và không ghi `detail` vào `extracted_fields` khi chỉ dựa trên hình. Thiếu nguồn thì để `detail` ngắn hoặc `""`, báo người dùng phần chưa xác nhận nếu đáng chú ý.
 
 Khi dịch hoặc trích lọc vào `detail`, viết trực tiếp quy cách ấn bản bằng tiếng Việt, không dẫn lời về ảnh minh họa hoặc tự diễn giải. Nếu nguồn ghép từng mẫu bìa với một loại hộp trong ví dụ, giữ đúng mối liên hệ đó và không suy thành danh sách lựa chọn đầy đủ của từng bản.
 

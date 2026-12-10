@@ -436,7 +436,8 @@
     "id": "r-f-kuang",
     "name": "R. F. Kuang",
     "work_ids": [
-      "r-f-kuang-yellowface"
+      "r-f-kuang-yellowface",
+      "r-f-kuang-katabasis"
     ]
   },
   {
@@ -2047,6 +2048,13 @@
     "name": "Daphne Du Maurier",
     "work_ids": [
       "daphne-du-maurier-my-cousin-rachel"
+    ]
+  },
+  {
+    "id": "hermann-hesse",
+    "name": "Hermann Hesse",
+    "work_ids": [
+      "hermann-hesse-der-steppenwolf"
     ]
   }
 ]
