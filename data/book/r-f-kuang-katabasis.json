@@ -1,0 +1,44 @@
+{
+  "id": "r-f-kuang-katabasis",
+  "title": "Katabasis - Cuộc Giải Cứu Linh Hồn",
+  "title_original": "Katabasis",
+  "authors": [
+    "R. F. Kuang"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "r-f-kuang-katabasis-rainbow-bia-cung-ao-om-530k",
+      "isbn": "978-632-03-2306-7",
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Lao Động",
+      "issuers": [
+        "Rainbow"
+      ],
+      "translators": [
+        "Lam Vũ"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "530k",
+      "print_run": null,
+      "page_count": 624,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-ao-boc.jpg"
+      ],
+      "detail": "- Bìa cứng có áo bọc, đựng trong hộp."
+    }
+  ]
+}

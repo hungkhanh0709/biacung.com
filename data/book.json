@@ -1,5 +1,19 @@
 [
   {
+    "detail": "data/book/hermann-hesse-der-steppenwolf.json",
+    "search_text": "hermann hesse der steppenwolf soi thao nguyen nxb van hoc nha nam le chu cau an ban gioi han bia cung ao om nobel van chuong",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-10 15:19"
+  },
+  {
+    "detail": "data/book/r-f-kuang-katabasis.json",
+    "search_text": "r f kuang katabasis katabasis cuoc giai cuu linh hon nxb lao dong rainbow lam vu bia cung ao om",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-10 15:11"
+  },
+  {
     "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
     "search_text": "kawabata yasunari truyen ngan trong long ban tay nxb van hoc nha nam uyen thiem an ban gioi han bia cung ao om nobel van chuong",
     "is_upcoming": true,
