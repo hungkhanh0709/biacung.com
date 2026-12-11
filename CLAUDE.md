@@ -20,6 +20,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 ## Quy tắc chung
 - Trả lời người dùng bằng tiếng Việt.
 - Không commit/push/deploy khi chưa được yêu cầu.
+- Khi được yêu cầu commit thì luôn push ngay lên remote (cùng nhánh hiện tại), không cần hỏi lại.
 - Comment trong source code (`.js`, `.html`, `.css`, `.py`...) viết bằng tiếng Anh đơn giản, dễ hiểu. Chỉ áp dụng cho code mới hoặc đang sửa; không tự dịch comment cũ đã commit. Thông báo cho người dùng, tên test và tài liệu skill (`.md`) giữ tiếng Việt như hiện có.
 
 ## Nhập sách
