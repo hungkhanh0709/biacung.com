@@ -1,5 +1,20 @@
 [
   {
+    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
+    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-11 11:34"
+  },
+  {
+    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
+    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia mem ao om bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-11 11:30",
+    "is_upcoming": true,
+    "last_pub_date": "2026-12-25"
+  },
+  {
     "detail": "data/book/hermann-hesse-der-steppenwolf.json",
     "search_text": "hermann hesse der steppenwolf soi thao nguyen nxb van hoc nha nam le chu cau an ban gioi han bia cung ao om nobel van chuong",
     "is_upcoming": true,
@@ -33,14 +48,6 @@
     "is_upcoming": true,
     "last_pub_year": "",
     "updated_at": "2026-12-08 12:33"
-  },
-  {
-    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
-    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia mem ao om bia cung",
-    "last_pub_year": 2026,
-    "updated_at": "2026-12-08 12:31",
-    "is_upcoming": true,
-    "last_pub_date": "2026-12-25"
   },
   {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
@@ -83,13 +90,6 @@
     "last_pub_year": "",
     "updated_at": "2026-11-28 08:53",
     "is_upcoming": true
-  },
-  {
-    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
-    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-11-26 13:12"
   },
   {
     "detail": "data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json",

@@ -106,10 +106,9 @@
       "isbn": null,
       "series_ids": [],
       "caption": "",
-      "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
-      "publisher": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-07",
+      "publisher": "NXB Văn Học",
       "issuers": [
         "Đông Tây"
       ],
@@ -122,15 +121,17 @@
       "format": [
         "Bìa mềm"
       ],
-      "cover_price": "",
+      "cover_price": "250k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 384,
       "copy_numbering": null,
-      "size_cm": "",
+      "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-mem.jpeg",
-      "gellery_imgs": [],
-      "detail": ""
+      "gellery_imgs": [
+        "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-mem-phat-hanh.jpeg"
+      ],
+      "detail": "- Bản phổ thông, bìa mềm."
     },
     {
       "id": "fyodor-dostoevsky-ghi-chep-tu-nha-chet-2026-nha-nam-bia-cung-250k",
