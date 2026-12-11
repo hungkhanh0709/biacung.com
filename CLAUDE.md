@@ -8,6 +8,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - Tạo lại dữ liệu sinh tự động (sort index, trang award, sitemap, catalog, thống kê about): `npm run build`
 - Trước khi phát hành: `npm run release:check` (= `build` + audit)
 - API bình chọn local (trang `/vote/<poll>`): `npm run vote:dev`; Worker + D1 và cách deploy ở `worker/README.md`
+- Ảnh xem trước khi chia sẻ link `/detail`, `/series?id=` (og:image theo sách/series): Worker `biacung-og` (`worker/src/og.js`), deploy `cd worker && npm run deploy:og`, xem `worker/README.md`
 
 ## Skills dự án (`.claude/skills/`)
 - `/book-intake` — nhập trọn một tựa sách (chỉ chạy khi gọi thủ công).
@@ -19,6 +20,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 ## Quy tắc chung
 - Trả lời người dùng bằng tiếng Việt.
 - Không commit/push/deploy khi chưa được yêu cầu.
+- Khi được yêu cầu commit thì luôn push ngay lên remote (cùng nhánh hiện tại), không cần hỏi lại.
 - Comment trong source code (`.js`, `.html`, `.css`, `.py`...) viết bằng tiếng Anh đơn giản, dễ hiểu. Chỉ áp dụng cho code mới hoặc đang sửa; không tự dịch comment cũ đã commit. Thông báo cho người dùng, tên test và tài liệu skill (`.md`) giữ tiếng Việt như hiện có.
 
 ## Nhập sách
