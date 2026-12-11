@@ -15,3 +15,7 @@ node_modules/
 worker/dev/*.sqlite
 worker/.wrangler/
 worker/node_modules/
+
+# Facebook fanpage: secrets and local post drafts
+.env
+data/_fb-post/
