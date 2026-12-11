@@ -1,6 +1,7 @@
 # Bình chọn: Cloudflare Worker + D1
 
 Trang vẫn nằm trên GitHub Pages. Worker `biacung-vote` chỉ xử lý `biacung.com/api/vote*`.
+Worker `biacung-og` (ảnh xem trước khi chia sẻ link sách/series) có mục riêng ở cuối file.
 
 ## Thông tin hệ thống
 
@@ -143,3 +144,31 @@ curl https://biacung.com/api/vote/andersen-s500
 ## Hạn mức gói Free
 
 Workers: 100.000 request/ngày. D1: 100.000 dòng ghi và 5 triệu dòng đọc/ngày, 500 MB mỗi database; hạn mức đọc/ghi tính chung cả tài khoản. Một phiếu ghi khoảng 4 dòng. Trang chỉ tự cập nhật 30 giây một lần khi tab đang mở.
+
+## Ảnh xem trước link sách và series: Worker `biacung-og`
+
+Facebook, Zalo, Messenger không chạy JavaScript nên chỉ thấy meta chung trong `detail.html`/`series.html` (logo Bìa Cứng). Worker `biacung-og` lấy trang và JSON tương ứng từ GitHub Pages rồi thay `<title>`, `description`, `og:*`, `twitter:*`, `canonical`, `og:url`:
+
+- `/detail?id=<book>&edition=<edition>`: dữ liệu `data/book/<id>.json`, ảnh là `thumbnail` của edition.
+- `/series?id=<series>`: dữ liệu `data/series/<id>.json`, ảnh là `thumbnail` của series. Trang `/series` (danh sách) giữ meta tĩnh.
+
+| Mục | Giá trị |
+|---|---|
+| Code | `worker/src/og.js` (logic tiêu đề/mô tả/ảnh theo `updateSeoMetadata` trong `assets/js/detail.js` và `updateSeriesDetailSeo` trong `assets/js/series.js`) |
+| Cấu hình | `worker/wrangler.og.toml` |
+| Route | `biacung.com/detail*`, `biacung.com/series*` |
+| Test | `script/og-worker.test.js` (chạy trong `npm test`) |
+
+Sách/series không tồn tại, id sai, lỗi mạng hoặc Worker lỗi: trả nguyên trang gốc như trước. JSON được cache ở edge 10 phút, nên sách/series mới push có thể cần vài phút mới có ảnh xem trước.
+
+Deploy (chỉ cần lại khi sửa `og.js` hoặc route; thêm/sửa sách, series không cần deploy):
+
+```bash
+cd worker
+npm run deploy:og
+curl -s -A facebookexternalhit/1.1 "https://biacung.com/detail?id=gustave-flaubert-madame-bovary" | grep og:image
+```
+
+Facebook lưu cache phần xem trước: link đã chia sẻ trước khi có Worker (hoặc trước khi sửa ảnh bìa) cần quét lại ở [Sharing Debugger](https://developers.facebook.com/tools/debug/) → **Scrape Again**. Bình luận/bài đã đăng giữ ảnh chụp khung xem trước lúc đăng: quét lại không đổi được, phải sửa bình luận (xóa rồi dán lại link).
+
+Gỡ: Cloudflare dashboard → Workers & Pages → `biacung-og` → xóa route (hoặc `npx wrangler delete -c wrangler.og.toml`).

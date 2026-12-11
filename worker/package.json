@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "node dev/server.js",
     "db:migrate": "wrangler d1 migrations apply biacung --remote",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "deploy:og": "wrangler deploy -c wrangler.og.toml"
   },
   "devDependencies": {
     "wrangler": "^4"

@@ -1,0 +1,11 @@
+# Social preview Worker for biacung.com: adds book/series-specific og:/twitter: meta tags to /detail and /series.
+# Static pages stay on GitHub Pages. Deploy with `npm run deploy:og` from this folder.
+name = "biacung-og"
+main = "src/og.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "biacung.com/detail*", zone_name = "biacung.com" },
+  { pattern = "biacung.com/series*", zone_name = "biacung.com" }
+]
