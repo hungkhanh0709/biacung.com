@@ -376,6 +376,37 @@
       "detail": "- Bản tri ân: quà tặng kèm khi mua combo bốn ấn bản giới hạn Luật im lặng, Ông trùm cuối cùng, Đất máu Sicily và Cha con Giáo hoàng; không bán lẻ.\n- Chỉ thực hiện theo số lượng đăng ký trước ngày 25/01/2024.\n- Bìa bọc da nhân tạo bonded leather màu xanh rêu đậm, nhập từ Mỹ; ép vân nổi và ép nhũ vàng họa tiết đồng nhất ở hai mặt.\n- Ruột in trên giấy GI76-BB định lượng 70 gsm.\n- Cạnh sách mạ nhũ vàng; đóng dấu đỏ Đông A và có Ex libris.\n- Có hộp carton in hình và thông tin bìa trước, bìa sau của sách."
     },
     {
+      "id": "mario-puzo-the-godfather-2023-dong-a-bia-mem-250k",
+      "isbn": "978-604-394-961-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "pub_date": "2023-10-14",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Ngọc Thứ Lang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "250k",
+      "print_run": null,
+      "page_count": 652,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 650,
+      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/2023-dong-a-bia-mem-250k-cover.jpeg",
+      "gellery_imgs": [
+        "/assets/img/books/mario-puzo-the-godfather/2023-dong-a-bia-mem-250k-cung-bo-5-cuon.jpg"
+      ],
+      "detail": ""
+    },
+    {
       "id": "mario-puzo-the-godfather-2021-dong-a-bia-da-that",
       "isbn": null,
       "series_ids": [],
@@ -509,6 +540,37 @@
         "/assets/img/books/mario-puzo-the-godfather/dong-a-2019-s100-book-and-gilt-edges.jpg"
       ],
       "detail": "- Bản S100 giới hạn 100 cuốn, phát hành năm 2019; mỗi cuốn được đánh số riêng.\n- Bản dịch của Ngọc Thứ Lang (Nguyễn Ngọc Tú).\n- Bìa da nhân tạo, gia công thủ công và ép nhũ vàng; kèm hộp đựng.\n- Bìa trước trang trí khung hoa văn dập chìm, tên The Godfather/Bố Già, hai khẩu súng bắt chéo và hoa hồng; gáy có gân nổi.\n- 11/2026 Đông A thông báo bảo dưỡng, dự kiến trả sách 09/2027.\n- Các lựa chọn bảo dưỡng: thay bìa PU bằng buckram miễn phí; thay bằng da bò Ý 2tr/cuốn hoặc da dê Pháp 3tr500k/cuốn.\n- Tùy chọn thay hộp vỏ sò bọc vải: 800k/hộp."
+    },
+    {
+      "id": "mario-puzo-the-godfather-2019-dong-a-bia-mem-ao-om",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2019,
+      "pub_date": "2019-09-27",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Ngọc Thứ Lang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm áo ôm"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": 570,
+      "copy_numbering": null,
+      "size_cm": "18.5 x 26.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mario-puzo-the-godfather/2019-dong-a-bia-mem-ao-om-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/mario-puzo-the-godfather/2019-dong-a-bia-mem-ao-om-canh-ban-bia-den.jpg"
+      ],
+      "detail": "- Ấn bản kỷ niệm 50 năm xuất bản lần đầu.\n- Có phần phụ bản in màu tranh của 12 họa sĩ đương đại hàng đầu Việt Nam."
     }
   ]
 }
