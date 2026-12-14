@@ -1,17 +1,24 @@
 [
   {
+    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
+    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-14 15:14"
+  },
+  {
+    "detail": "data/book/kim-dung-thien-long-bat-bo.json",
+    "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-14 12:05",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
     "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
     "is_upcoming": true,
     "last_pub_year": "",
     "updated_at": "2026-12-13 05:53"
-  },
-  {
-    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
-    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-11 11:34"
   },
   {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
@@ -96,13 +103,6 @@
     "search_text": "do am son thanh cat tu han y chi chinh phuc the gioi nxb dan tri dong a tran hoai thu bia mem",
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:06",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/kim-dung-thien-long-bat-bo.json",
-    "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
-    "last_pub_year": "",
-    "updated_at": "2026-11-18 16:03",
     "is_upcoming": true
   },
   {
