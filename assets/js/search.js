@@ -22,6 +22,7 @@ const keyword = sanitizeQueryParam(decodeSharedQuery(params.get("q")));
 
 const page = document.querySelector(".search-page");
 const headerInput = document.querySelector("#site-search");
+const summaryNode = document.querySelector("[data-search-summary]");
 const emptyNode = document.querySelector("[data-search-empty]");
 const resultsNode = document.querySelector("[data-search-results]");
 const actionsNode = document.querySelector("[data-search-actions]");
@@ -233,6 +234,14 @@ function setPageState(state) {
 function updateEmptyState(copy) {
   if (emptyNode) {
     emptyNode.textContent = copy;
+  }
+}
+
+// An empty copy hides the line, so it takes no space.
+function updateSummary(copy) {
+  if (summaryNode) {
+    summaryNode.textContent = copy;
+    summaryNode.hidden = !copy;
   }
 }
 
@@ -456,6 +465,7 @@ async function renderResults() {
     : "Tất cả kết quả | Bìa Cứng";
   setPageState("loading");
   renderLoadingSkeletons();
+  updateSummary(hasKeyword ? "Đang tìm phiên bản sách phù hợp..." : "");
   updateEmptyState(
     hasKeyword
       ? preset?.loadingCopy || `Đang tra cứu dữ liệu cho “${keyword}”.`
@@ -476,6 +486,7 @@ async function renderResults() {
     if (!results.length) {
       resultsNode?.replaceChildren();
       setPageState("empty");
+      updateSummary("");
       updateEmptyState(
         hasKeyword
           ? preset?.emptyCopy ||
@@ -486,10 +497,13 @@ async function renderResults() {
     }
 
     setResults(results);
+    // Without a keyword there is no search condition, and each result is a book instead of an edition.
+    updateSummary(hasKeyword ? `Tìm thấy ${results.length} phiên bản sách phù hợp điều kiện tìm kiếm` : "");
     setPageState("results");
   } catch (error) {
     resultsNode?.replaceChildren();
     setPageState("error");
+    updateSummary("");
     updateEmptyState("Không thể tải dữ liệu tìm kiếm lúc này. Vui lòng thử lại sau.");
   } finally {
     window.BiaCungPageLoader?.hide();
