@@ -36,7 +36,9 @@
       "size_cm": "17 x 22.5",
       "weight_g": null,
       "thumbnail": "/assets/img/books/thach-lam-ha-noi-bam-sau-pho-phuong/nha-nam-viet-nam-danh-tac-artbook-cover-display.jpg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/thach-lam-ha-noi-bam-sau-pho-phuong/nha-nam-bia-cung-ao-om-236k-chup-thuc-te.jpg"
+      ],
       "detail": "- Được thực hiện theo quy cách của một cuốn artbook, bổ sung thêm 13 bức tranh lụa mới hoàn toàn."
     },
     {

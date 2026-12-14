@@ -4,7 +4,21 @@
     "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
     "is_upcoming": true,
     "last_pub_year": "",
-    "updated_at": "2026-12-11 11:34"
+    "updated_at": "2026-12-14 15:14"
+  },
+  {
+    "detail": "data/book/kim-dung-thien-long-bat-bo.json",
+    "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
+    "last_pub_year": "",
+    "updated_at": "2026-12-14 12:05",
+    "is_upcoming": true
+  },
+  {
+    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
+    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-13 05:53"
   },
   {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
@@ -41,13 +55,6 @@
     "last_pub_year": "",
     "updated_at": "2026-12-08 12:36",
     "is_upcoming": true
-  },
-  {
-    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
-    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-08 12:33"
   },
   {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
@@ -96,13 +103,6 @@
     "search_text": "do am son thanh cat tu han y chi chinh phuc the gioi nxb dan tri dong a tran hoai thu bia mem",
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:06",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/kim-dung-thien-long-bat-bo.json",
-    "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
-    "last_pub_year": "",
-    "updated_at": "2026-11-18 16:03",
     "is_upcoming": true
   },
   {
@@ -443,8 +443,8 @@
   },
   {
     "detail": "data/book/nguyen-dinh-dang-ky-thuat-ve-son-dau.json",
-    "search_text": "nguyen dinh dang ky thuat ve son dau nxb dan tri dong a bia mem",
-    "updated_at": "2026-12-03 15:45",
+    "search_text": "nguyen dinh dang ky thuat ve son dau nxb dan tri dong a bia mem bia buckram bia mem ao om",
+    "updated_at": "2026-12-13 05:56",
     "last_pub_year": 2026,
     "last_pub_date": "2026-03-26"
   },
@@ -509,8 +509,8 @@
   },
   {
     "detail": "data/book/thach-lam-ha-noi-bam-sau-pho-phuong.json",
-    "search_text": "thach lam ha noi bam sau pho phuong nxb ha noi nxb hoi nha van nha nam viet nam danh tac nha nam viet nam danh tac artbook nha nam an ban gioi han bia cung bia cung ao om",
-    "updated_at": "2026-12-01 17:39",
+    "search_text": "thach lam ha noi bam sau pho phuong nxb ha noi nxb hoi nha van nha nam viet nam danh tac nha nam viet nam danh tac artbook nha nam an ban gioi han bia cung ao om bia cung",
+    "updated_at": "2026-12-13 10:00",
     "last_pub_year": 2026
   },
   {

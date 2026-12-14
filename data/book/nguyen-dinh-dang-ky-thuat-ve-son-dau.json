@@ -34,6 +34,59 @@
       "gellery_imgs": [],
       "detail": "",
       "series_ids": []
+    },
+    {
+      "id": "nguyen-dinh-dang-ky-thuat-ve-son-dau-2023-dong-a-bia-buckram-650k",
+      "isbn": "978-604-304-647-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2023,
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa buckram"
+      ],
+      "cover_price": "650k",
+      "print_run": null,
+      "page_count": 460,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": 900,
+      "thumbnail": "/assets/img/books/nguyen-dinh-dang-ky-thuat-ve-son-dau/dong-a-bia-buckram-650k-cover.webp",
+      "gellery_imgs": [],
+      "detail": "- Bìa cứng bọc bằng buckram, có bìa áo.\n- In màu toàn bộ."
+    },
+    {
+      "id": "nguyen-dinh-dang-ky-thuat-ve-son-dau-2018-dong-a-bia-mem-ao-om-235k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2018,
+      "pub_date": "2018-08-13",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm áo ôm"
+      ],
+      "cover_price": "235k",
+      "print_run": 2000,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nguyen-dinh-dang-ky-thuat-ve-son-dau/dong-a-bia-mem-ao-om-235k-front-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
     }
   ]
 }
