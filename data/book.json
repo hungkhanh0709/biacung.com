@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/james-clavell-shogun.json",
+    "search_text": "james clavell shogun shogun tuong quan nxb van hoc rubik books phi mai hai stark an ban gioi han boxset bia cung",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-15 14:29"
+  },
+  {
     "detail": "data/book/kim-dung-thien-long-bat-bo.json",
     "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
     "last_pub_year": "",
