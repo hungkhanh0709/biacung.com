@@ -67,9 +67,9 @@ Thống kê từ `data/book/*.json` ngày 14/12/2026 ghi nhận **417 tựa / 69
 | Bìa vải | 22 | Chưa rõ loại vải. |
 | Bìa buckram | 27 | Gồm Heritage Library Buckram. |
 | Chauchaubook | 16 | — |
-| Bìa da thật | 1 | Dùng khi chưa rõ loại da. |
+| Bìa da thật | 0 | Dùng khi chưa rõ loại da. |
 | Bìa da bò | 24 | Chưa rõ xuất xứ hoặc dòng da. |
-| Bìa da bò Ý | 25 | — |
+| Bìa da bò Ý | 26 | — |
 | Bìa da bò Mỹ | 1 | — |
 | Bìa da bò Vachetta | 1 | — |
 | Bìa da dê | 2 | Chưa rõ xuất xứ. |

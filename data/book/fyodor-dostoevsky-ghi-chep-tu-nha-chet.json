@@ -13,10 +13,9 @@
       "isbn": null,
       "series_ids": [],
       "caption": "Ấn Bản Giới Hạn",
-      "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
-      "publisher": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-15",
+      "publisher": "NXB Văn Học",
       "issuers": [
         "Đông Tây"
       ],
@@ -27,27 +26,29 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa da thật"
+        "Bìa da bò Ý"
       ],
-      "cover_price": "",
+      "cover_price": "5tr500k",
       "print_run": 24,
-      "page_count": null,
+      "page_count": 384,
       "copy_numbering": "01–24",
-      "size_cm": "",
+      "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-da-that.jpeg",
-      "gellery_imgs": [],
-      "detail": "- Da nhập khẩu từ Italia, thực hiện thủ công bởi nghệ nhân.\n- Ruột in trên giấy HC 100 gsm; mạ nhũ cạnh sách.\n- Đóng triện logo Đông Tây, đánh số 01–24.\n- Giới hạn, không tái bản."
+      "gellery_imgs": [
+        "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-da-that-gay-sach.jpeg",
+        "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-da-that-bia-truoc-chi-tiet.jpeg"
+      ],
+      "detail": "- Bìa da bò nhập khẩu từ Italia, thực hiện thủ công bởi nghệ nhân.\n- Ruột in trên giấy HC 100 gsm; tờ gác thiết kế riêng; mạ nhũ 3 cạnh sách.\n- Kèm hộp đựng riêng và bookmark.\n- Đóng triện logo Đông Tây, đánh số 01–24.\n- Giới hạn, không tái bản."
     },
     {
       "id": "fyodor-dostoevsky-ghi-chep-tu-nha-chet-dong-tay-bia-cung",
       "isbn": null,
       "series_ids": [],
       "caption": "Ấn Bản Giới Hạn",
-      "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
-      "publisher": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-15",
+      "publisher": "NXB Văn Học",
       "issuers": [
         "Đông Tây"
       ],
@@ -60,15 +61,18 @@
       "format": [
         "Bìa giấy mỹ thuật"
       ],
-      "cover_price": "",
+      "cover_price": "650k",
       "print_run": 76,
-      "page_count": null,
+      "page_count": 384,
       "copy_numbering": "01–76",
-      "size_cm": "",
+      "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-giay-my-thuat.jpeg",
-      "gellery_imgs": [],
-      "detail": "- Bìa giấy mỹ thuật.\n- Ruột in trên giấy HC 100 gsm.\n- Đóng triện logo Đông Tây, đánh số 01–76.\n- Giới hạn, không tái bản."
+      "gellery_imgs": [
+        "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-da-that-gay-sach.jpeg",
+        "/assets/img/books/fyodor-dostoevsky-ghi-chep-tu-nha-chet/dong-tay-bia-da-that-bia-truoc-chi-tiet.jpeg"
+      ],
+      "detail": "- Bìa ép kim trên giấy mỹ thuật Sirio Color của Fedrigoni (Ý), nhuộm màu từ trong bột giấy.\n- Ruột in trên giấy HC 100 gsm; tờ gác thiết kế riêng.\n- Kèm hộp và bookmark.\n- Đóng triện logo Đông Tây, đánh số 01–76; con số 76 gợi nhắc dấu mốc 76 năm ngày sinh dịch giả Đoàn Tử Huyến (1950–2020).\n- Giới hạn, không tái bản."
     },
     {
       "id": "fyodor-dostoevsky-ghi-chep-tu-nha-chet-2026-dong-tay-bia-cung-ao-om-250k",
