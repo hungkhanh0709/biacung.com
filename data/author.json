@@ -2056,5 +2056,12 @@
     "work_ids": [
       "hermann-hesse-der-steppenwolf"
     ]
+  },
+  {
+    "id": "james-clavell",
+    "name": "James Clavell",
+    "work_ids": [
+      "james-clavell-shogun"
+    ]
   }
 ]

@@ -1,16 +1,23 @@
 [
   {
-    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
-    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia da that bia giay my thuat bia cung ao om bia mem bia cung",
+    "detail": "data/book/dan-brown-angels-demons.json",
+    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
+    "last_pub_year": "",
+    "updated_at": "2026-12-16 12:42",
+    "is_upcoming": true
+  },
+  {
+    "detail": "data/book/james-clavell-shogun.json",
+    "search_text": "james clavell shogun shogun tuong quan nxb van hoc rubik books phi mai hai stark an ban gioi han boxset bia cung",
     "is_upcoming": true,
     "last_pub_year": "",
-    "updated_at": "2026-12-14 15:14"
+    "updated_at": "2026-12-15 14:29"
   },
   {
     "detail": "data/book/kim-dung-thien-long-bat-bo.json",
     "search_text": "kim dung thien long bat bo nxb dan tri dong a nguyen duy chinh dinh diep bia mem",
     "last_pub_year": "",
-    "updated_at": "2026-12-14 12:05",
+    "updated_at": "2026-12-15 13:30",
     "is_upcoming": true
   },
   {
@@ -78,13 +85,6 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/dan-brown-angels-demons.json",
-    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia cung bia si bn baladek masanti",
-    "last_pub_year": "",
-    "updated_at": "2026-12-04 15:36",
-    "is_upcoming": true
-  },
-  {
     "detail": "data/book/grazia-deledda-canne-al-vento.json",
     "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
     "last_pub_year": "",
@@ -104,6 +104,13 @@
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:06",
     "is_upcoming": true
+  },
+  {
+    "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
+    "search_text": "fyodor dostoevsky ghi chep tu nha chet dia nguc tran gian nxb van hoc nxb ha noi nxb hoi nha van dong tay nha nam doan tu huyen pham xuan nguyen le duc man dao quoc minh an ban gioi han h365 bia giay my thuat bia da bo y bia cung ao om bia mem bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-15 12:16",
+    "last_pub_date": "2026-12-15"
   },
   {
     "detail": "data/book/hans-christian-andersen-truyen-co-andersen.json",
@@ -325,7 +332,7 @@
   {
     "detail": "data/book/mario-puzo-the-godfather.json",
     "search_text": "mario puzo the godfather bo gia bo gia ky niem 55 nam nxb dan tri nxb van hoc nxb hoi nha van dong a nguyen minh ngoc thu lang ngoc thu lan art werger 50 nam fahasa s500 an ban gioi han ban chu a an ban dat truoc s100 bia mem bia vai bia cung ao om bia cung bia da de anh bia da de phap bia buckram bia bonded leather bia da de bia da pu bia da bo y bia mem ao om",
-    "updated_at": "2026-12-14 15:52",
+    "updated_at": "2026-12-15 11:59",
     "last_pub_year": 2026,
     "last_pub_date": "2026-08-19"
   },

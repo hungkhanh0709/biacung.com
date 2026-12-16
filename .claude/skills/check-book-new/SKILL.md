@@ -1,54 +1,87 @@
 ---
 name: check-book-new
-description: "Điểm tin sách mới trong ngày từ danh sách fanpage công ty phát hành qua Chrome MCP, bỏ bài marketing và lưu bảng booknew_yyyymmdd.md. Dùng khi gọi /check-book-new hoặc yêu cầu kiểm tra tin sách mới trên các fanpage đã lưu; không dùng cho bước nhập sách vào website."
+description: "Điểm tin sách mới từ danh sách fanpage công ty phát hành qua Apify (server apify-fb, actor facebook-posts-scraper): lấy bài từ mốc lần kiểm tra trước, bỏ bài marketing, lưu lịch sử liên kết theo ngày/tháng trong booknew/. Dùng khi gọi /check-book-new hoặc yêu cầu kiểm tra tin sách mới trên các fanpage đã lưu; không dùng cho bước nhập sách vào website."
 ---
 
 # Check Book New
 
-Lướt fanpage cuối ngày như người dùng: giữ chế độ xem mặc định, đọc một lượng nhỏ bài gần đây, ghi lại tựa sách có tin phát hành đáng chú ý.
+Điểm tin phát hành sách từ fanpage. Apify lấy bài; `script/book-news.js` lo mốc thời gian, chống trùng, lịch sử, chi phí và báo cáo. Claude chỉ đọc bản tóm tắt ngắn rồi chọn tin.
 
-## Đầu vào và phạm vi
+## Tham số
 
-- Mỗi lần chạy, đọc [fanpages.yaml](fanpages.yaml) cạnh skill. Đây là nguồn danh sách duy nhất; duyệt tuần tự từ trên xuống, giữ nguyên thứ tự cả trong báo cáo. Người dùng có thể thêm, xóa hoặc đổi thứ tự các mục `name` và `url`.
-- Mặc định xem bài đăng **hôm nay**, theo múi giờ `Asia/Ho_Chi_Minh`. Xác định ngày thực tế khi chạy, không lấy ngày trong ví dụ hoặc ngày tạo skill. Nếu người dùng chỉ định ngày/khoảng ngày thì dùng phạm vi đó.
-- Mục đích là ghi chú tin phát hành, không kiểm tra sách đã tồn tại trong dữ liệu website và không tự nhập sách. Một tựa đã có trên website vẫn có thể có tin tái bản hoặc edition mới.
+- `/check-book-new`: các trang có `Tự động` = `có` trong [fanpages.md](fanpages.md) (nguồn danh sách duy nhất, giữ thứ tự trong báo cáo).
+- `/check-book-new <tên trang>[, <tên trang>…]`: chỉ các trang được nêu, kể cả trang `không`.
+- `/check-book-new all`: mọi trang.
+- Người dùng chỉ định ngày: thêm `--since YYYY-MM-DD` vào `plan`. Mốc đã lưu không bị lùi lại.
+- Mục đích là ghi chú tin phát hành; không kiểm tra hay nhập sách vào website. Tựa đã có trên website vẫn có thể có tin tái bản/edition mới.
 
-## Duyệt bằng Chrome MCP
+## Quy trình
 
-1. Tìm công cụ Chrome MCP và dùng `list_pages` kiểm tra kết nối. Tận dụng phiên đăng nhập sẵn có; mở một tab để kiểm tra và dùng lại tab đó lần lượt cho các URL trong danh sách. Giữ các tab khác của người dùng.
-2. Giữ tab/bộ lọc/thứ tự bài mặc định của fanpage; không chuyển sang chế độ mới nhất hoặc tìm kiếm. Lấy snapshot mới để đọc và tương tác. Mở “Xem thêm” khi cần hiểu tin phát hành; mở link bài hoặc hover thời gian khi cần xác định ngày và permalink.
-3. Đến vùng bài đăng thường, đọc rồi cuộn từng đoạn với khoảng nghỉ để bài tiếp theo tải xong. Không dùng số lượt cuộn cố định làm tiêu chí hoàn tất: ảnh bìa, phần Featured, bài ghim và bài dài có thể chiếm nhiều màn hình trước khi tới các bài buổi sáng. Tiếp tục vừa phải cho đến khi gặp vài bài ngoài ngày cần xem liên tiếp và không còn bài trong ngày đang hiện xen kẽ; không đào xa hơn vào lịch sử. Bài ghim và thứ tự mặc định có thể không theo thời gian: không dừng chỉ vì một bài cũ, và không tính bài ghim cũ thành tin hôm nay. Nếu tải chậm, nghỉ 5–10 giây rồi đọc lại phần hiện tại; nếu vài lượt liên tiếp không có bài mới tải thêm, ghi “Kiểm tra chưa đủ” và chuyển trang, không cuộn/reload liên tục. Nghỉ giữa các fanpage, duyệt tuần tự, không mở nhiều trang để quét song song. Các khoảng nghỉ chỉ để duyệt vừa phải và chờ tải, không bảo đảm tránh được hạn chế tài khoản.
-4. Đối chiếu thời gian từng bài theo múi giờ trên. Với nhãn tương đối như “2 giờ”, dùng thời điểm kiểm tra; gần ranh giới ngày thì mở thông tin thời gian nếu có. Không xác định được ngày thì ghi chú chưa xác minh, không tự gán vào hôm nay. Ngày phát hành trong nội dung có thể ở tương lai; ngày bài đăng mới quyết định bài có thuộc phạm vi kiểm tra hay không.
-5. Chỉ lấy nội dung đang hiển thị và link công khai cần cho ghi chú; có thể xem ảnh đính kèm nếu thông tin phát hành nằm trên ảnh. Không lấy cookie/token hay gọi API nội bộ. Không like, bình luận, chia sẻ, theo dõi, nhắn tin hoặc đặt hàng.
-6. Gặp lỗi một trang thì ghi trạng thái và tiếp tục trang kế tiếp nếu phiên vẫn dùng được. Gặp CAPTCHA, checkpoint hoặc thông báo chặn/tốc độ thì dừng duyệt, ghi rõ các trang còn lại chưa kiểm tra; không tự vượt chặn hay lặp truy cập. Lỗi kết nối/profile Chrome thì báo đúng lỗi đó, không gọi là Facebook chặn, không tự tắt trình duyệt của người dùng.
+1. **Plan:** `node script/book-news.js plan [tên trang, … | all] [--since YYYY-MM-DD]`
+   - In mỗi lô hai dòng: tên trang và input JSON cho actor.
+   - Mốc mỗi trang = lần kiểm tra trước lùi 10 phút (không cắt cứng 00:00, nên không sót bài tối hôm trước). Trang chưa có mốc bắt đầu từ 00:00 hôm nay; lùi tối đa 7 ngày.
+   - In “Bỏ qua…” khi mọi trang vừa kiểm tra dưới 60 phút: báo người dùng và dừng. Chỉ dùng `--force` khi người dùng yêu cầu.
+   - Báo lỗi “Còn kết quả ingest chưa record”: chạy `record` cho kết quả đó trước.
+2. **Chạy actor** cho từng lô: `mcp__apify-fb__apify--facebook-posts-scraper` với đúng input JSON, thêm `waitSecs: 45`. Chưa xong thì gọi `get-actor-run` (`waitSecs: 45`). Lấy URL `output.dataset` (có `signature`).
+   - Không gọi `get-dataset-items` để đọc bài (tốn token). Không bật `captionText`, không tự đổi `resultsLimit` hay ngày, không chạy actor chỉ để kiểm tra thử.
+3. **Ingest:** `node script/book-news.js ingest <lô> '<URL output.dataset>'`
+   - Script tự tải dataset và in mỗi bài mới một dòng: `pN dd/mm hh:mm <đoạn đầu>`. Dòng `↻` cho biết bài nhắc đến tựa đã ghi nhận (kèm ngày ghi nhận).
+   - `không có bài mới` = actor trả `no_items` trong khoảng mốc. `LỖI` = không có dữ liệu.
+   - “Còn lô chưa chạy” (`fN`, trang chạm giới hạn bài): chạy lô đó theo bước 2–3. Lô bổ sung chỉ lấy phần bài cũ hơn còn thiếu.
+4. **Đọc thêm khi cần:** `node script/book-news.js show p3 p7` in toàn văn và URL ảnh. Với bài chỉ có ảnh mà ngữ cảnh gợi ý tin phát hành, tải ảnh vào scratchpad rồi xem.
+5. **Record** (luôn chạy, kể cả khi không có tựa nào, để lưu mốc):
 
-## Nhận diện sách mới
+   ```bash
+   node script/book-news.js record <<'EOF'
+   {"items": [{"post": "p3", "title": "Thiên thần và ác quỷ", "tag": "bản đặc biệt, đặt trước", "note": "500 bản đánh số; pre-order 15:00 17/12"}],
+    "notes": ["Nhã Nam công bố mua bản quyền … chưa có thông tin phát hành."],
+    "pages": {"Nhã Nam": {"status": "partial", "note": "lý do"}}}
+   EOF
+   ```
 
-Chọn bài có **tựa sách nhận diện được** và **nội dung thông báo phát hành/mở bán**. Đây là đánh giá theo ngữ cảnh, không phải phép khớp từ khóa cứng.
+   - `post` lấy trang, permalink và giờ đăng từ bản tóm tắt. `title` là tựa tiếng Việt như bài đăng. `tag` ngắn: `đặt trước`, `tái bản`, `bản đặc biệt`, `sắp phát hành`…; `note` ghi chi tiết đáng giữ (dịch giả, số bản, ngày mở bán).
+   - Tựa được nhận diện theo Cty + tựa + `edition`. Chỉ điền `edition` khi bài nêu rõ một edition khác hẳn của tựa đã ghi nhận (ví dụ bìa da so với bìa mềm). Tin tiếp theo của cùng edition thì để trống để liên kết với lần đầu.
+   - `pages` chỉ để ghi đè trạng thái: `partial` (đọc chưa đủ) hoặc `error`, kèm `note`.
+   - Script tự làm: đánh `↻` cho tựa đã ghi nhận ở ngày trước (tin tiếp theo, không tính là sách mới), gộp trùng trong ngày, chỉ đẩy mốc cho trang đọc đủ, cộng chi phí tháng, render báo cáo.
 
-- Dấu hiệu người dùng quan tâm: tên sách, tác giả, dịch giả; các cụm “mời các bạn đón đọc”, “thông tin phát hành”, “chính thức phát hành”, “tái xuất”, “đặt trước”. Các cách diễn đạt tương đương như “sắp ra mắt”, “mở bán”, “tái bản” cũng phù hợp nếu có tin phát hành cụ thể.
-- Tính cả sách mới, tái bản/tái xuất, bản dịch/edition mới và mở đặt trước. Khi hữu ích, thêm nhãn ngắn `(đặt trước)`, `(tái bản)` hoặc `(bản đặc biệt)` sau tựa.
-- Không bắt buộc phải có đủ tác giả và dịch giả; không đoán thông tin còn thiếu. Từ khóa xuất hiện trong một bài quảng bá lại sách cũ chưa đủ để kết luận có tin mới.
-- Bỏ bài trích dẫn, review, giới thiệu lại sách cũ, khuyến mãi, minigame, chúc mừng hoặc sự kiện nếu không kèm thông báo phát hành cụ thể. Teaser chưa lộ tựa thì không đặt tên thay; nếu đáng chú ý, ghi một dòng ngắn dưới bảng.
-- Bài có nhiều tựa thì lấy các tựa có thông báo phát hành. Gộp trùng cùng tựa/edition trong một công ty trong ngày; giữ riêng edition khác nếu bài nêu rõ khác biệt.
+## Nhận diện tin phát hành
 
-## Báo cáo
+Chọn bài có **tựa sách nhận diện được** và **nội dung thông báo phát hành/mở bán**. Đây là đánh giá theo ngữ cảnh, không phải phép khớp từ khóa.
 
-- Lưu ở **repo root**: `booknew_yyyymmdd.md`, với ngày kiểm tra theo phạm vi yêu cầu. Nếu là khoảng nhiều ngày, dùng ngày cuối khoảng cho tên file và ghi rõ khoảng trong nội dung.
-- Chỉ dùng **hai cột**: `Cty sách` và `Sách mới`. Mỗi fanpage một dòng, đủ danh sách và đúng thứ tự. Tựa sách là link đến bài Facebook nguồn khi lấy được permalink; nhiều tựa cách nhau bằng `<br>`. Nếu chưa lấy được permalink thì giữ tựa đã xác minh và ghi chú thiếu link, không bịa URL.
-- Ghi `-` nếu đã xem nhưng không thấy tin phù hợp trong phần bài đã đọc. Ghi `Chưa kiểm tra — ...` hoặc `Kiểm tra chưa đủ — ...` nếu lỗi/chặn/không xác minh được ngày; không dùng `-` cho các trường hợp này. Nếu đã thấy tựa nhưng kiểm tra chưa đủ, giữ tựa và thêm trạng thái vào cùng ô.
-- Đầu file ghi ngày, giờ kiểm tra và phạm vi: “Các bài đọc được trên feed mặc định; không bảo đảm bao quát mọi bài trong ngày.” Ghi thêm giới hạn cụ thể nếu có, không khẳng định đã xem toàn bộ.
-- Chạy lại cùng ngày: đọc báo cáo cũ, hợp nhất các tựa đã xác minh, bỏ trùng và cập nhật giờ/trạng thái; không xóa phát hiện trước chỉ vì lần này feed không hiện bài đó. Phân biệt kết quả đã đọc trước đó và lỗi ở lượt hiện tại nếu cần. Không tạo thêm file trạng thái riêng.
+- Dấu hiệu: tên sách, tác giả, dịch giả; “mời các bạn đón đọc”, “thông tin phát hành”, “chính thức phát hành”, “tái xuất”, “đặt trước”, “sắp ra mắt”, “mở bán”, “tái bản” kèm tin cụ thể.
+- Tính cả sách mới, tái bản/tái xuất, bản dịch/edition mới, mở đặt trước, công bố chi tiết hoặc lịch pre-order của tựa đã teaser (script tự gắn ↻).
+- Bỏ bài trích dẫn, review, giới thiệu lại sách cũ, khuyến mãi, dọn kho, hội sách, minigame, livestream, sự kiện nếu không kèm thông báo phát hành cụ thể. Từ khóa trong bài quảng bá lại sách cũ chưa đủ để kết luận có tin mới.
+- Không đoán thông tin thiếu. Teaser chưa lộ tựa hoặc tin bản quyền chưa có lịch phát hành thì ghi vào `notes`, không đặt tên thay.
+- Bài nhiều tựa: mỗi tựa có thông báo phát hành một item (cùng `post`).
 
-Ví dụ hình thức bảng (không phải kết quả kiểm tra thực tế):
+## Lưu trữ (`booknew/`)
 
-```markdown
-| Cty sách | Sách mới |
+| File | Nội dung |
 | --- | --- |
-| Đông A | - |
-| Đông Tây | - |
-| Tao Đàn | - |
-| Huy Hoàng | [Hai Số Phận](permalink-bai-dang) |
-```
+| `booknew/YYYY-MM/log.json` | Dữ liệu gốc theo ngày phát hiện: lượt chạy, trạng thái trang, tựa, ghi chú. Chỉ ghi qua `record`. |
+| `booknew/YYYY-MM/YYYY-MM-DD.md` | Báo cáo ngày, 2 cột `Cty sách` / `Sách mới`. Bài đăng trước ngày đó có ghi “đăng dd/mm hh:mm”. |
+| `booknew/YYYY-MM/README.md` | Mục lục tháng: mỗi tựa một dòng, ngày ghi nhận đầu tiên và link các ngày có tin tiếp theo. |
+| `booknew/state.json` | Mốc từng trang, id bài gần nhất để chống trùng, chi phí Apify theo tháng. |
+| `booknew/.cache/pending.json` | Kết quả ingest chưa record. |
 
-Cuối lượt, trả link file báo cáo, số tựa ghi nhận và các trang chưa kiểm tra được nếu có. Chỉ tạo báo cáo khi thực sự chạy kiểm tra; không tạo bảng toàn dấu `-` khi chỉ đang xây/sửa skill.
+- Cả thư mục `booknew/` bị gitignore (lịch sử cục bộ, không đưa lên site); không commit.
+- Danh sách tựa đã ghi nhận được dựng lại từ mọi `log.json` mỗi lần chạy, không có file riêng phải đồng bộ.
+- Không đọc `log.json`/`state.json` vào context trừ khi sửa lỗi. Xem mốc và chi phí: `node script/book-news.js status`. Render lại sau khi đổi định dạng: `node script/book-news.js render [YYYY-MM]`.
+- Báo cáo trong ngày được hợp nhất qua nhiều lượt; lỗi ở lượt sau không xóa kết quả lượt trước.
+
+## Chi phí và chạy nhiều lần trong ngày
+
+- Giá gói FREE (`PRICE` trong script): $0.005/bài + $0.002/bài khi lọc ngày + $0.001/lượt chạy. Ngân sách `MONTHLY_BUDGET_USD` = $5; `plan` cảnh báo khi vượt 80%.
+- Nhờ mốc, mỗi lượt chỉ trả tiền cho bài đăng sau lần kiểm tra trước (cộng phần chồng lấn 10 phút). Chạy 1 hay 3 lần mỗi ngày thì tổng số bài gần như bằng nhau, chỉ thêm $0.001 mỗi lượt. Lượt cách lượt trước dưới 60 phút bị bỏ qua.
+- Các trang có mốc lệch nhau quá 30 phút được tách thành lô riêng để không trả tiền cho bài thừa.
+
+## Lỗi và phương án dự phòng
+
+- `apify-fb` không có tool hoặc trả 401: báo người dùng kiểm tra token (`headers.Authorization: Bearer …` của `apify-fb` trong `~/.claude.json`) rồi reconnect bằng `/mcp`. Không đọc hoặc in token.
+- Actor lỗi hoặc hết credit: báo đúng lỗi. Vẫn `record` các trang đã đọc; trang lỗi giữ trạng thái chưa kiểm tra và không đẩy mốc.
+- Chỉ dùng Chrome MCP khi người dùng đồng ý. Duyệt feed mặc định từng trang, nghỉ giữa các trang; gặp CAPTCHA hoặc chặn thì dừng. Ghi bằng `record` với `"run": {"at": "<ISO>", "source": "chrome", "note": "<giới hạn>"}`, `pages` đầy đủ, item dùng `page` + `url` thay cho `post`. Lượt Chrome không đẩy mốc.
+- Không like, bình luận, chia sẻ, theo dõi, nhắn tin; không lấy cookie/token hay gọi API nội bộ của Facebook.
+
+## Kết thúc lượt
+
+Báo lại theo output của `record`: link file ngày, số sách mới (không tính ↻), các tin tiếp theo, trang chưa kiểm tra (nếu có), chi phí lượt và tháng.
