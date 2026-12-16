@@ -1,0 +1,47 @@
+{
+  "page": [
+    {
+      "date": "2026-12-16",
+      "followers": 66,
+      "likes": 66
+    }
+  ],
+  "posts": {
+    "102600301143505_1484662507205496": {
+      "id": "henryk-sienkiewicz-ogniem-i-mieczem",
+      "kind": "book",
+      "title": "Bằng lửa và gươm",
+      "published": "2026-12-11 22:22",
+      "weekday": "T6",
+      "hour": 22,
+      "age_days": 4,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "post_media_view": 11,
+      "post_total_media_view_unique": 2,
+      "post_clicks": 2,
+      "permalink": "https://www.facebook.com/1484662600538820/posts/1484662507205496",
+      "interactions": 0,
+      "fetched_at": "2026-12-16T13:45:15.757Z"
+    },
+    "102600301143505_1490123446659402": {
+      "id": "roundup-2026-12",
+      "kind": "roundup",
+      "title": "roundup-2026-12",
+      "published": "2026-12-16 20:39",
+      "weekday": "T4",
+      "hour": 20,
+      "age_days": 0,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "post_media_view": 0,
+      "post_total_media_view_unique": 0,
+      "post_clicks": 0,
+      "permalink": "https://www.facebook.com/1484662600538820/posts/1490123446659402",
+      "interactions": 0,
+      "fetched_at": "2026-12-16T13:45:15.757Z"
+    }
+  }
+}

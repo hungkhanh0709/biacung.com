@@ -27,6 +27,8 @@ FB_APP_SECRET=<App Secret>
 FB_USER_TOKEN=<token ở bước 2>
 ```
 
+Khi làm lại token (thêm quyền, token bị vô hiệu), dán token mới vào `FB_PAGE_TOKEN` hoặc `FB_USER_TOKEN` đều được: `setup` tự nhận ra token USER và đổi thành Page token không hết hạn. Nếu `check` báo `token_type: USER` thì chạy `setup`.
+
 Quản lý nhiều page thì thêm `FB_PAGE_ID=<id page Bìa Cứng>`. Nếu không thêm, `setup` sẽ liệt kê các page để chọn.
 
 Chạy:
@@ -37,6 +39,15 @@ node script/fb-post.js check
 ```
 
 `setup` kiểm tra đủ quyền, đổi token ngắn hạn thành token dài hạn, lấy Page token (không hết hạn), ghi `FB_PAGE_ID` và `FB_PAGE_TOKEN` vào `.env`, rồi xóa `FB_USER_TOKEN`. `check` in tên, link page, quyền của token và `ok: true` khi đủ quyền.
+
+## Tùy chọn: lượt xem cho `stats` (`read_insights`)
+
+Lệnh `stats` vẫn chạy với các quyền ở trên (reaction, bình luận, chia sẻ, số người theo dõi). Muốn có thêm lượt xem và lượt bấm của từng bài:
+
+1. Vào app → **Use cases** → *Manage everything on your Page* → **Customize**, thêm quyền `read_insights`.
+2. Làm lại bước 2 (tick thêm `read_insights`) và bước 3 (`setup`). `check` sẽ báo `insights: có lượt xem`.
+
+Meta thỉnh thoảng đổi tên các chỉ số insights. Nếu `stats` vẫn báo không lấy được lượt xem dù đã có quyền, xem tên chỉ số mới trong tài liệu Graph API rồi cập nhật `POST_INSIGHT_METRICS` trong `script/fb-post.js`.
 
 ## Khi token bị vô hiệu
 
