@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/dan-brown-angels-demons.json",
+    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
+    "last_pub_year": "",
+    "updated_at": "2026-12-16 12:42",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/james-clavell-shogun.json",
     "search_text": "james clavell shogun shogun tuong quan nxb van hoc rubik books phi mai hai stark an ban gioi han boxset bia cung",
     "is_upcoming": true,
@@ -75,13 +82,6 @@
     "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a nguyen minh dang khanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
     "last_pub_year": "",
     "updated_at": "2026-12-06 05:18",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/dan-brown-angels-demons.json",
-    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia cung bia si bn baladek masanti",
-    "last_pub_year": "",
-    "updated_at": "2026-12-04 15:36",
     "is_upcoming": true
   },
   {
