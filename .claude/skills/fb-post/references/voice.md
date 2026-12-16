@@ -1,6 +1,6 @@
 # Định hướng kênh Bìa Cứng
 
-Đọc file này trước khi viết bất kỳ bài nào cho fanpage. Script `fb-post.js` kiểm tra tự động một phần các quy tắc dưới đây (`problems` chặn đăng, `warnings` để người dùng cân nhắc); phần còn lại do Claude tự giữ.
+Đọc file này trước khi viết bất kỳ bài nào cho fanpage. Script `fb-post.js` kiểm tra tự động một phần các quy tắc dưới đây (`problems` chặn đăng, `warnings` Claude tự sửa trước khi đăng); phần còn lại do Claude tự giữ.
 
 ## Hai nguyên tắc bất biến
 

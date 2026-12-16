@@ -1,6 +1,6 @@
 ---
 name: fb-post
-description: "Soạn và đăng bài lên fanpage Bìa Cứng qua Meta Graph API: tin phát hành từng tựa (lấy từ data/book), bài tổng hợp lịch phát hành tháng/tuần, bài tự do (kiến thức sưu tầm, so sánh ấn bản, giải thưởng, bình chọn); Claude viết theo định hướng kênh, người dùng duyệt rồi mới đăng (có thể hẹn giờ); link biacung.com ở bình luận đầu tiên; rà soát số liệu thật hằng tuần. Dùng khi gọi /fb-post [bookId | từ khóa | moi [n] | thang [YYYY-MM] | tuan | note <chủ đề>]."
+description: "Soạn và đăng bài lên fanpage Bìa Cứng qua Meta Graph API: tin phát hành từng tựa (lấy từ data/book), bài tổng hợp lịch phát hành tháng/tuần, bài tự do (kiến thức sưu tầm, so sánh ấn bản, giải thưởng, bình chọn); người dùng chỉ ra lệnh đăng ngay hoặc hẹn giờ, Claude chịu trách nhiệm nội dung, tự kiểm tra rồi đăng; link biacung.com ở bình luận đầu tiên; rà soát số liệu thật hằng tuần. Dùng khi gọi /fb-post [bookId | từ khóa | moi [n] | thang [YYYY-MM] | tuan | note <chủ đề>] [ngay | giờ hẹn]."
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,24 @@ disable-model-invocation: true
 **Đọc [voice.md](references/voice.md) trước khi viết.** Hai nguyên tắc bất biến:
 1. Chân thật, chân thành: chỉ nói điều có căn cứ.
 2. Bìa Cứng là cầu nối thông tin giữa đơn vị phát hành và bạn đọc, không bán sách, không có sách để pass, không tham gia giao dịch.
+
+## Phân vai (người dùng chốt 16/12/2026)
+
+- **Người dùng** quyết định *đăng hay không và khi nào*: gọi lệnh kèm `ngay` hoặc giờ hẹn. Lệnh có thời điểm chính là sự đồng ý đăng, không hỏi duyệt lại.
+- **Claude** chịu trách nhiệm *nội dung*: chọn edition, viết, chọn ảnh, tự kiểm tra theo voice.md và `preview`, rồi đăng. Sau khi đăng, báo toàn văn kèm link để người dùng theo dõi.
+- Lệnh không có thời điểm: soạn nháp, hiện toàn văn và hỏi đúng một câu: đăng ngay hay hẹn giờ nào.
+
+## Cách dùng nhanh
+
+| Gõ | Kết quả |
+| --- | --- |
+| `/fb-post moi` | Danh sách tựa mới chưa có bài, kèm gợi ý lịch đăng |
+| `/fb-post shogun ngay` | Viết và đăng ngay bài về Shōgun |
+| `/fb-post shogun 20:00` · `mai 12:00` · `T6 20:00` · `2026-12-20 20:00` | Viết và hẹn giờ đăng (giờ Việt Nam) |
+| `/fb-post thang ngay` | Bài lịch phát hành tháng hiện tại |
+| `/fb-post note thuật ngữ S100 mai 20:00` | Bài tự do (kiến thức, so sánh, giải thưởng, bình chọn) |
+| `/fb-post tuan` | Số liệu tuần + kế hoạch 7 ngày; trả lời `ok` để Claude soạn và hẹn giờ cả kế hoạch |
+| `/fb-post shogun` | Chỉ soạn nháp để xem trước, chưa đăng |
 
 Mỗi bài là một nháp `data/_fb-post/<id>.md` (gitignore), có ba loại:
 
@@ -49,11 +67,11 @@ Lệnh chạy từ repo root bằng `node script/fb-post.js`. Cấu hình token 
 
 - `/fb-post <bookId>`: một tựa. Có thể kèm STT/tên edition hoặc `tất cả edition`.
 - `/fb-post <từ khóa>`: tìm trong `data/book.json` (`search_text`). Nhiều kết quả thì hỏi người dùng chọn.
-- `/fb-post moi [n]`: chạy `pending [n]` (mặc định 10), liệt kê các tựa có edition sắp phát hành hoặc phát hành trong 45 ngày gần đây mà chưa đăng riêng. Hiện danh sách gọn để người dùng chọn; không tự đăng hàng loạt.
+- `/fb-post moi [n]`: chạy `pending [n]` (mặc định 10), liệt kê các tựa có edition sắp phát hành hoặc phát hành trong 45 ngày gần đây mà chưa đăng riêng. Hiện danh sách gọn kèm gợi ý lịch (xem voice.md, mục Nhịp đăng). Chỉ đăng những bài người dùng chọn kèm thời điểm.
 - `/fb-post thang [YYYY-MM]`: bài lịch phát hành tháng (mặc định tháng hiện tại). Với tháng hiện tại, danh sách gồm cả các edition sắp phát hành chưa có ngày.
 - `/fb-post tuan`: lượt rà soát hằng tuần (xem bên dưới). Muốn đăng bài điểm tin tuần thì dùng `roundup week`.
 - `/fb-post note <chủ đề>`: bài tự do, ví dụ `note thuật ngữ S100`, `note so sánh Bằng lửa và gươm`, `note Nobel 2026`.
-- Có thể kèm giờ hẹn, ví dụ `20:00` hoặc `2026-12-12 08:00` (giờ Việt Nam).
+- Thời điểm: `ngay`, hoặc giờ hẹn như `20:00`, `2026-12-12 08:00`, hay cách nói tự nhiên (`mai 12:00`, `T6 20:00`). Claude quy đổi sang `YYYY-MM-DD HH:mm` giờ Việt Nam; giờ hẹn phải cách hiện tại ít nhất 10 phút và không quá 30 ngày.
 
 ## Quy trình
 
@@ -75,16 +93,18 @@ Lệnh chạy từ repo root bằng `node script/fb-post.js`. Cấu hình token 
 4. `node script/fb-post.js preview <id> [--at "..."]`:
    - `problems` phải rỗng. Script chặn: thiếu nội dung, thiếu ảnh (trừ `note`), thiếu dòng cuối, từ ngữ mua bán/pass, hối thúc mua, xin tương tác kiểu mồi, link trong thân bài.
    - `warnings` (từ cường điệu, hashtag, bài dài, bài khác đăng cách dưới 3 giờ) thì sửa hoặc nêu rõ cho người dùng.
-5. **Trình bày cho người dùng duyệt:** toàn văn bài đăng, bình luận link, danh sách ảnh và giờ đăng.
-   - Nếu `preview` báo bài sát giờ bài khác, đề xuất giờ hẹn khác.
-   - Hỏi rõ: “Đăng bài này lên fanpage <tên page> <ngay / lúc ...>?”
-   - Người dùng sửa thì cập nhật nháp, chạy lại `preview` và hỏi lại.
-6. Chỉ sau khi người dùng đồng ý rõ ràng trong lượt đó mới chạy `node script/fb-post.js publish <id> [--at "YYYY-MM-DD HH:mm"]`.
+5. **Lệnh có thời điểm:** sau khi `problems` rỗng và Claude đã tự sửa `warnings` về nội dung, đăng luôn, không hỏi duyệt lại.
+   - Giờ người dùng chọn sát bài khác dưới 3 giờ: vẫn đăng đúng giờ đã chọn và nhắc lại trong báo cáo.
+   - **Dừng lại hỏi** chỉ khi: tựa/bài đã từng đăng (cần `--force`); dữ liệu có vẻ sai hoặc thiếu đến mức bài không đủ thông tin; buộc phải đoán dữ kiện để viết; lỗi token/API.
+
+   **Lệnh không có thời điểm:** hiện toàn văn bài, bình luận link, danh sách ảnh; hỏi “Đăng ngay hay hẹn giờ nào?”. Người dùng sửa nội dung thì cập nhật nháp, chạy lại `preview`.
+6. Đăng: `node script/fb-post.js publish <id> [--at "YYYY-MM-DD HH:mm"]`.
    - Muốn kiểm tra trước khi gửi thì dùng `--dry-run` (không gọi API).
    - Không dùng `--force` để đăng lại nếu người dùng chưa yêu cầu.
    - Script chặn cả khi tựa đã từng đăng dưới id edition khác (id đổi khi cập nhật giá/năm), hoặc id roundup/note đã đăng; `pending` đánh dấu `posted_before`. Gặp trường hợp này thì nêu ngày và link bài cũ, hỏi người dùng có phải tin mới không trước khi dùng `--force`.
    - Bài roundup không tính là đã đăng riêng cho từng tựa.
-7. Báo kết quả: `post_id`, `permalink` (bài hẹn giờ có thể chưa có link), giờ hẹn và bình luận.
+7. Báo kết quả: toàn văn bài đã đăng, `permalink` (bài hẹn giờ có thể chưa có link), giờ đăng/hẹn và bình luận link.
+   - Người dùng muốn gỡ hoặc sửa bài đã lên: hướng dẫn làm trên Facebook (skill không xóa/sửa bài qua API).
    - Đăng ngay thì bình luận link được thêm luôn (`comment_id`).
    - Bài hẹn giờ giữ `comment_pending` và được bình luận khi chạy `comments` sau giờ đăng (lần gọi `/fb-post` kế tiếp tự chạy).
    - Có `comment_error` thì báo lỗi; bài vẫn đã đăng, chạy lại `comments` sau khi sửa quyền.
@@ -116,7 +136,8 @@ Lệnh chạy từ repo root bằng `node script/fb-post.js`. Cấu hình token 
 3. Đề xuất kế hoạch 7 ngày tới (3–5 bài) dạng bảng: Ngày | Giờ | Loại | Nội dung | Vì sao.
    - Nguồn: `pending`, đầu tháng thì `roundup`, ý tưởng `note` trong voice.md, dịp giải thưởng.
    - Khung giờ dựa trên số liệu nếu đủ.
-   - Mỗi bài trong kế hoạch vẫn đi qua quy trình nháp → duyệt → đăng ở trên; không đăng cả loạt chỉ với một lần đồng ý.
+   - Người dùng trả lời `ok` (hoặc sửa vài dòng rồi `ok`) là kích hoạt cả kế hoạch: Claude soạn từng bài theo quy trình trên và hẹn giờ đúng bảng. Bài nào gặp trường hợp “dừng lại hỏi” thì bỏ qua bài đó, hẹn các bài còn lại và báo riêng.
+   - Báo lại danh sách bài đã hẹn: giờ, tựa, toàn văn từng bài.
 4. Nhắc commit `data/fb-post-stats.json` cùng log. Không tự commit.
 
 ## Giới hạn
