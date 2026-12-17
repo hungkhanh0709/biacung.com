@@ -407,6 +407,13 @@
     "last_pub_date": "2026-06-03"
   },
   {
+    "detail": "data/book/franz-kafka-tuyen-tap-tac-pham-frank-kafka.json",
+    "search_text": "franz kafka tuyen tap tac pham frank kafka nxb van hoc dong tay an ban gioi han bia da that bia vai bia cung ao om",
+    "updated_at": "2026-12-17 15:01",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-06-01"
+  },
+  {
     "detail": "data/book/lucy-maud-montgomery-anne-of-green-gables.json",
     "search_text": "lucy maud montgomery anne of green gables anne toc do nxb hoi nha van nha nam 50 nam fahasa an ban gioi han boxset bia mem bia cung",
     "updated_at": "2026-12-03 15:43",
@@ -734,12 +741,6 @@
     "detail": "data/book/george-rr-martin-fire-blood.json",
     "search_text": "lua va mau fire blood george rr martin goodreads choice award nxb phu nu bach viet the gioi than thoai bia cung",
     "updated_at": "2026-12-03 15:38",
-    "last_pub_year": 2026
-  },
-  {
-    "detail": "data/book/franz-kafka-tuyen-tap-tac-pham-frank-kafka.json",
-    "search_text": "tuyen tap tac pham frank kafka franz kafka nxb van hoc dong tay bia vai",
-    "updated_at": "2026-11-26 12:48",
     "last_pub_year": 2026
   },
   {
