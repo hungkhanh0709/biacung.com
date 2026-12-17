@@ -14,6 +14,7 @@ Cột `Tự động`: `có` = duyệt mỗi lần chạy; `không` = chủ kênh
 | Omega Plus Books | https://www.facebook.com/OmegaPlusBooks | có |
 | Nhã Nam | https://www.facebook.com/nhanampublishing | có |
 | Phúc Minh | https://www.facebook.com/phucminhbooks | có |
+| 1980 Novel | https://www.facebook.com/1980novel.vn | có |
 | VIVA Books | https://www.facebook.com/VivaBooks.vn | không |
 | AZ Vietnam | https://www.facebook.com/azvietnam.vn | không |
 | ZNZ | https://www.facebook.com/znzpub | có |

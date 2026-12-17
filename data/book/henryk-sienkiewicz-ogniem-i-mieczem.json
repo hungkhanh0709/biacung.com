@@ -13,9 +13,8 @@
       "isbn": null,
       "series_ids": [],
       "caption": "",
-      "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-15",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"

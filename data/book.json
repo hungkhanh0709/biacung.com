@@ -21,13 +21,6 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
-    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-13 05:53"
-  },
-  {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
     "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia mem ao om bia cung",
     "last_pub_year": 2026,
@@ -104,6 +97,13 @@
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:06",
     "is_upcoming": true
+  },
+  {
+    "detail": "data/book/henryk-sienkiewicz-ogniem-i-mieczem.json",
+    "search_text": "henryk sienkiewicz ogniem i mieczem bang lua va guom nxb dan tri dong a nguyen huu dung bia mem",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-17 15:06",
+    "last_pub_date": "2026-12-15"
   },
   {
     "detail": "data/book/fyodor-dostoevsky-ghi-chep-tu-nha-chet.json",
