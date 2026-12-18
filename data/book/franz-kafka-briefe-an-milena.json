@@ -1,0 +1,43 @@
+{
+  "id": "franz-kafka-briefe-an-milena",
+  "title": "Thư gửi Milena",
+  "title_original": "Briefe an Milena",
+  "authors": [
+    "Franz Kafka"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "franz-kafka-briefe-an-milena-2026-1980-books-bia-mem-239k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-16",
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "1980 Books"
+      ],
+      "translators": [
+        "Khánh Trang"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "239k",
+      "print_run": null,
+      "page_count": 396,
+      "copy_numbering": null,
+      "size_cm": "14 x 20.5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/franz-kafka-briefe-an-milena/1980-books-bia-mem-cover.jpeg",
+      "gellery_imgs": [
+        "/assets/img/books/franz-kafka-briefe-an-milena/1980-books-bia-mem-bookmark.jpeg"
+      ],
+      "detail": ""
+    }
+  ]
+}

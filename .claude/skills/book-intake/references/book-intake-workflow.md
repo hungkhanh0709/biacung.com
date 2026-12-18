@@ -64,6 +64,7 @@ NXB, dịch giả, họa sĩ, hiệu đính có thể đề xuất theo căn c�
 ### Ngày phát hành
 
 - Khi người dùng xác nhận ngày đầy đủ là ngày phát hành của edition, giữ chính xác ngày đó; không tự giảm xuống tháng chỉ vì nguồn khác chỉ ghi tháng hoặc ngày xuất hiện ở đầu tin.
+- Tin phát hành người dùng gửi có ghi ngày (kể cả dòng ngày ngay dưới tiêu đề "Thông báo sách mới") thì dùng ngày đó làm `pub_date` của edition; không coi là ngày đăng tin, không nghi ngờ hay tìm nguồn khác để xác nhận. Chỉ hỏi lại khi tin ghi rõ đó là ngày mở đặt trước hoặc có mâu thuẫn thực tế.
 
 - Edition đã công bố nhưng chưa phát hành: chọn **Sắp phát hành** trong form (`is_upcoming: true`); chưa có lịch thì để `pub_year`/`pub_date` null, không đặt ngày tương lai giả. Chỉ thiếu ngày/năm không có nghĩa là sắp phát hành. Khi đã phát hành, bỏ trạng thái này và nhập ngày/năm có nguồn; giữ ID hiện có nếu chỉ đổi trạng thái/ngày chưa biết.
 - Thứ tự field trong JSON: khi có `is_upcoming`, đặt ngay trước `pub_year`; form và cơ chế lưu tự giữ thứ tự này khi gộp edition đã có.

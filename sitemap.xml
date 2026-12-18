@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biacung.com/</loc>
-    <lastmod>2026-12-17T15:06:00Z</lastmod>
+    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/about</loc>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://biacung.com/chauchaubook/works</loc>
-    <lastmod>2026-12-17T15:06:00Z</lastmod>
+    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/vote/andersen-s500/</loc>
@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series</loc>
-    <lastmod>2026-12-17T15:06:00Z</lastmod>
+    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=50-nam-fahasa</loc>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=moi-nha-van-mot-tac-pham</loc>
-    <lastmod>2026-12-17T15:06:00Z</lastmod>
+    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=sach-tet-dong-a</loc>
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=dan-brown-angels-demons</loc>
-    <lastmod>2026-12-16T12:42:00Z</lastmod>
+    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=james-clavell-shogun</loc>
@@ -663,6 +663,10 @@
   <url>
     <loc>https://biacung.com/detail?id=do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi</loc>
     <lastmod>2026-11-18T16:06:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=franz-kafka-briefe-an-milena</loc>
+    <lastmod>2026-12-17T15:37:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=henryk-sienkiewicz-ogniem-i-mieczem</loc>
