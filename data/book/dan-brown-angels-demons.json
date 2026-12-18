@@ -37,7 +37,10 @@
       "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover-do.jpeg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-thong-so.jpeg",
+        "/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-trang-long-trien-son.jpeg"
+      ],
       "detail": "- Giấy ruột Ford kem Kimari\n- Bìa Si BN-Baladek Masanti\n- Mạ bụng cao cấp\n- Có đánh số từng bản\n- Có đóng triện son BachvietBooks"
     }
   ]

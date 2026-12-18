@@ -9,11 +9,39 @@
   "series": [],
   "editions": [
     {
+      "id": "franz-kafka-tuyen-tap-tac-pham-frank-kafka-2026-dong-tay-bia-da-that-6tr",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2026,
+      "pub_date": "2026-06-01",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa da thật"
+      ],
+      "cover_price": "6tr",
+      "print_run": 24,
+      "page_count": 808,
+      "copy_numbering": "001-024",
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/franz-kafka-tuyen-tap-tac-pham-frank-kafka/dong-tay-bia-da-that-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bìa da thật nhập khẩu, chế tác thủ công bởi nghệ nhân\n- Mạ bụng sách\n- Giấy ngoại nhập Ford kem, định lượng 80\n- Có hộp bảo vệ\n- Đóng triện logo Đông Tây\n- Đánh số từ 1 đến 24\n- Không tái bản"
+    },
+    {
       "id": "franz-kafka-tuyen-tap-tac-pham-frank-kafka-2026-dong-tay-bia-vai-2tr5",
       "isbn": null,
       "series_ids": [],
       "caption": "",
       "pub_year": 2026,
+      "pub_date": "2026-06-01",
       "publisher": "NXB Văn Học",
       "issuers": [
         "Đông Tây"
@@ -27,12 +55,39 @@
       "cover_price": "2tr5",
       "print_run": 108,
       "page_count": 808,
-      "copy_numbering": null,
+      "copy_numbering": "001-108",
       "size_cm": "16 x 24",
       "weight_g": null,
-      "thumbnail": "/assets/img/books/franz-kafka-tuyen-tap-tac-pham-frank-kafka/dong-tay-bia-vai-cover.jpg",
+      "thumbnail": "/assets/img/books/franz-kafka-tuyen-tap-tac-pham-frank-kafka/dong-tay-bia-vai-dac-biet-cover.jpg",
       "gellery_imgs": [],
-      "detail": "- Ấn bản sử dụng bìa vải, được chế tác thủ công và sử dụng bởi nghệ nhân. \n- Sách có mạ bụng, sử dụng giấy ngoại nhập Ford kem, định lượng 80. \n- Có hộp bảo vệ. \n- Triện logo Đông Tây; đánh số từ 1 đến 108."
+      "detail": "- Bìa vải, chế tác thủ công bởi nghệ nhân\n- Có hộp bảo vệ riêng\n- Mạ bụng sách\n- Giấy Ford kem ngoại nhập định lượng 80\n- Đóng triện logo Đông Tây\n- Đánh số từ 1 đến 108"
+    },
+    {
+      "id": "franz-kafka-tuyen-tap-tac-pham-frank-kafka-2026-dong-tay-bia-cung-ao-om-589k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "pub_year": 2026,
+      "pub_date": "2026-06-01",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "589k",
+      "print_run": 100,
+      "page_count": 808,
+      "copy_numbering": "001-100",
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/franz-kafka-tuyen-tap-tac-pham-frank-kafka/dong-tay-bia-cung-ao-om-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bìa áo\n- Giấy bãi bằng 70/76\n- Đóng triện logo Đông Tây\n- Đánh số từ 1 đến 100"
     }
   ]
 }
