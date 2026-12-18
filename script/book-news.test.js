@@ -52,6 +52,40 @@ test('plan: bỏ qua khi mọi trang vừa kiểm tra dưới 60 phút, --force 
     assert.equal(forced.batches[0].input.resultsLimit, 8);
 });
 
+test('plan: hoãn trang ít bài khi dự kiến chưa tới 1 bài mới, tối đa 24 giờ; gọi tên/--force/--since thì không hoãn', () => {
+    const quiet = { posts: 7, days: 14 }; // 0.5 bài/ngày
+    const busy = { posts: 140, days: 14 }; // 10 bài/ngày
+    const state = { pages: {
+        'facebook.com/dongabook': { checked_until: '2026-12-16T07:40:00Z', rate: quiet }, // 4 giờ trước: 0,08 bài
+        'facebook.com/nhanampublishing': { checked_until: '2026-12-16T07:40:00Z', rate: busy },
+        'facebook.com/rubikbooks': { checked_until: '2026-12-15T09:40:00Z', rate: { posts: 1, days: 14 } } // 26 giờ trước
+    } };
+    const sel = news.selectPages(pages, []);
+    const plan = news.planBatches(sel, state, NOW, { defer: true });
+    assert.deepEqual(plan.deferred.map((p) => p.name), ['Đông A']);
+    assert.deepEqual(plan.batches.flatMap((b) => b.pages.map((p) => p.name)).sort(), ['Nhã Nam', 'Rubik Book']);
+    assert.equal(news.planBatches(sel, state, NOW).deferred.length, 0);
+    assert.equal(news.planBatches(sel, state, NOW, { defer: true, force: true }).deferred.length, 0);
+    assert.equal(news.planBatches(sel, state, NOW, { defer: true, since: '2026-12-15' }).deferred.length, 0);
+    // Trang chưa có số liệu tốc độ đăng thì luôn chạy.
+    assert.equal(news.isDeferred({ checked_until: '2026-12-16T11:00:00Z' }, NOW), false);
+    assert.equal(news.isDeferred({ checked_until: '2026-12-16T11:00:00Z', rate: { posts: 0, days: 0.5 } }, NOW), false);
+});
+
+test('plan: mọi trang đều hoãn thì bỏ qua lượt chạy', () => {
+    const st = { checked_until: '2026-12-16T09:40:00Z', rate: { posts: 1, days: 14 } };
+    const state = { pages: { 'facebook.com/dongabook': st, 'facebook.com/nhanampublishing': st, 'facebook.com/rubikbooks': st } };
+    const plan = news.planBatches(news.selectPages(pages, []), state, NOW, { defer: true });
+    assert.equal(plan.skip, true);
+    assert.equal(plan.deferred.length, 3);
+});
+
+test('tốc độ đăng bài: cộng dồn rồi giữ khoảng 14 ngày gần nhất', () => {
+    assert.deepEqual(news.updateRate(null, 3, 0.5), { posts: 3, days: 0.5 });
+    assert.deepEqual(news.updateRate({ posts: 28, days: 14 }, 7, 1), { posts: 32.667, days: 14 });
+    assert.deepEqual(news.updateRate({ posts: 1, days: 1 }, 2, 0), { posts: 1, days: 1 });
+});
+
 function batchFor(names, from, limit) {
     const sel = pages.filter((p) => names.includes(p.name));
     return {
@@ -78,7 +112,10 @@ test('ingest: no_items là không có bài mới; bỏ bài trước mốc và b
     assert.equal(out.statuses['Rubik Book'].status, 'empty');
     assert.equal(out.statuses['Đông A'].status, 'ok');
     assert.equal(out.statuses['Nhã Nam'].status, 'capped');
-    assert.equal(out.charged, 3);
+    // Apify bills every row, including the no_items row of an empty page.
+    assert.equal(out.charged, 4);
+    assert.equal(out.statuses['Rubik Book'].seen, 0);
+    assert.equal(out.statuses['Nhã Nam'].seen, 2);
     assert.deepEqual(out.posts.map((p) => [p.ref, p.id]), [['p1', '1'], ['p2', '3']]);
     assert.equal(out.posts[1].image, 'img');
     assert.equal(out.followups.length, 1);

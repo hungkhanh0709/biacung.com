@@ -4,6 +4,7 @@
 // digests the dataset, keeps per-page checkpoints and writes the history in booknew/.
 //
 // Usage: node script/book-news.js plan [all | name, name...] [--since YYYY-MM-DD] [--force]
+//        (default page list defers quiet pages; naming pages, --since or --force checks all of them)
 //        | ingest <batchId> <signed dataset url>
 //        | show <p1> [p2...]
 //        | record [--date YYYY-MM-DD] < decisions.json
@@ -33,8 +34,15 @@ const POSTS_PER_DAY = 15; // busiest page (Nhã Nam) posts ~14 a day
 const LIMIT_MIN = 8;
 const LIMIT_MAX = 45;
 const RECENT_IDS = 40;
+// Every page in a run is billed at least one row: an empty page returns a "no_items" row
+// charged like a post. So a quiet page is deferred while fewer than one new post is
+// expected since its checkpoint, but never longer than QUIET_MAX_MS.
+const QUIET_MAX_MS = 24 * HOUR;
+const RATE_WINDOW_DAYS = 14; // posting rate is measured over about this many recent days
+const RATE_MIN_DAYS = 1; // trust a rate only after this much observed time
 const DIGEST_CHARS = 220;
-// Apify pay-per-event prices for the FREE tier, USD.
+// Apify pay-per-event prices for the FREE tier, USD. Every dataset row is billed as a
+// post plus the date filter, including the "no_items" row of an empty page.
 const PRICE = { post: 0.005, dateFilter: 0.002, start: 0.001 };
 const MONTHLY_BUDGET_USD = 5;
 const DATASET_FIELDS = 'postId,inputUrl,time,url,text,media,error,errorDescription';
@@ -100,8 +108,29 @@ function selectPages(pages, args) {
 
 // ---------- plan ----------
 
+// Posts a page is expected to have published since its checkpoint, or null when unknown.
+function expectedPosts(st, now) {
+    if (!st || !st.checked_until || !st.rate || !(st.rate.days >= RATE_MIN_DAYS)) return null;
+    return (st.rate.posts / st.rate.days) * ((now - Date.parse(st.checked_until)) / DAY);
+}
+
+// Quiet pages that can wait for a later run without losing posts (the checkpoint keeps them).
+function isDeferred(st, now) {
+    const expected = expectedPosts(st, now);
+    return expected !== null && expected < 1 && now - Date.parse(st.checked_until) < QUIET_MAX_MS;
+}
+
 // Build actor inputs: one batch per group of pages with close checkpoints.
+// opts.defer: leave out quiet pages (only for the default automatic page list).
 function planBatches(pages, state, now, opts = {}) {
+    const deferred = [];
+    if (opts.defer && !opts.force && !opts.since) {
+        pages = pages.filter((page) => {
+            if (!isDeferred(state.pages[page.key], now)) return true;
+            deferred.push(page);
+            return false;
+        });
+    }
     const rows = pages.map((page) => {
         const st = state.pages[page.key];
         let from = opts.since ? startOfVnDay(opts.since)
@@ -112,8 +141,8 @@ function planBatches(pages, state, now, opts = {}) {
         const recent = !opts.since && st && st.checked_until && now - Date.parse(st.checked_until) < MIN_INTERVAL_MS;
         return { page, from, clamped, recent: Boolean(recent) };
     });
-    if (!opts.force && rows.length && rows.every((r) => r.recent)) {
-        return { skip: true, rows, batches: [] };
+    if (!opts.force && rows.every((r) => r.recent)) {
+        return { skip: true, rows, deferred, batches: [] };
     }
     rows.sort((a, b) => a.from - b.from);
     const batches = [];
@@ -125,6 +154,7 @@ function planBatches(pages, state, now, opts = {}) {
     return {
         skip: false,
         rows,
+        deferred,
         batches: batches.map((b, i) => {
             const limit = clamp(Math.ceil(((now - b.from) / DAY) * POSTS_PER_DAY), LIMIT_MIN, LIMIT_MAX);
             return {
@@ -167,9 +197,10 @@ function digestBatch(batch, items, ctx) {
         const list = byPage.get(page.key);
         const real = list.filter((i) => i.time && !i.error);
         const errors = list.filter((i) => i.error);
-        charged += real.length;
+        charged += list.length; // no_items rows are billed too
+        const counted = real.filter((i) => Date.parse(i.time) >= Date.parse(page.from)).length;
         if (!real.length) {
-            if (errors.some((e) => e.error === 'no_items')) statuses[page.name] = { status: 'empty' };
+            if (errors.some((e) => e.error === 'no_items')) statuses[page.name] = { status: 'empty', seen: 0 };
             else statuses[page.name] = { status: 'error', note: errors.length ? oneLine(errors[0].errorDescription || errors[0].error) : 'Apify không trả dữ liệu' };
             continue;
         }
@@ -198,9 +229,9 @@ function digestBatch(batch, items, ctx) {
                     resultsLimit: batch.input.resultsLimit
                 }
             });
-            statuses[page.name] = { status: 'capped', note: `chạm giới hạn ${batch.input.resultsLimit} bài, cần chạy lô ${id}`, posts: fresh };
+            statuses[page.name] = { status: 'capped', note: `chạm giới hạn ${batch.input.resultsLimit} bài, cần chạy lô ${id}`, posts: fresh, seen: counted };
         } else {
-            statuses[page.name] = { status: 'ok', posts: fresh };
+            statuses[page.name] = { status: 'ok', posts: fresh, seen: counted };
         }
     }
     return { statuses, posts, followups, charged };
@@ -372,6 +403,23 @@ function renderFiles(month) {
 
 // ---------- state ----------
 
+// Window start of a page in this run (its first, non follow-up batch).
+function pendingFrom(pending, key) {
+    const batch = pending.batches.find((b) => !b.parent && b.pages.some((p) => p.key === key));
+    return batch ? batch.pages.find((p) => p.key === key).from : null;
+}
+
+// Add one observation to a page's posting rate, keeping roughly the last RATE_WINDOW_DAYS.
+function updateRate(prev, posts, days) {
+    if (!(days > 0)) return prev;
+    let sum = { posts: (prev ? prev.posts : 0) + posts, days: (prev ? prev.days : 0) + days };
+    if (sum.days > RATE_WINDOW_DAYS) {
+        const k = RATE_WINDOW_DAYS / sum.days;
+        sum = { posts: sum.posts * k, days: RATE_WINDOW_DAYS };
+    }
+    return { posts: round(sum.posts), days: round(sum.days) };
+}
+
 function loadState() {
     const state = readJson(STATE_FILE, {});
     return { pages: state.pages || {}, usage: state.usage || {} };
@@ -391,10 +439,17 @@ function cmdPlan(args, now = Date.now()) {
     const fanpages = parseFanpages(fs.readFileSync(FANPAGES, 'utf8'));
     const pages = selectPages(fanpages, names);
     const state = loadState();
-    const plan = planBatches(pages, state, now, { force, since });
+    const plan = planBatches(pages, state, now, { force, since, defer: !names.length });
+    const deferNote = plan.deferred.length
+        ? `Hoãn (trang ít bài, chưa tới 1 bài mới dự kiến; kiểm tra chậm nhất ${QUIET_MAX_MS / HOUR}h sau mốc): ${plan.deferred.map((p) => p.name).join(', ')}`
+        : '';
     if (plan.skip) {
-        const last = Math.max(...plan.rows.map((r) => Date.parse(state.pages[r.page.key].checked_until)));
-        console.log(`Bỏ qua: mọi trang đã kiểm tra lúc ${vnTime(last)} (dưới ${MIN_INTERVAL_MS / 60e3} phút). Dùng --force nếu vẫn muốn chạy.`);
+        const last = plan.rows.length ? Math.max(...plan.rows.map((r) => Date.parse(state.pages[r.page.key].checked_until))) : 0;
+        console.log([
+            last ? `Bỏ qua: mọi trang đã kiểm tra lúc ${vnTime(last)} (dưới ${MIN_INTERVAL_MS / 60e3} phút). Dùng --force nếu vẫn muốn chạy.`
+                : 'Bỏ qua: mọi trang đều đang hoãn. Dùng --force nếu vẫn muốn chạy.',
+            deferNote
+        ].filter(Boolean).join('\n'));
         return;
     }
     writeJson(PENDING_FILE, { created_at: new Date(now).toISOString(), batches: plan.batches, posts: [], statuses: {}, runs: [], refSeq: 0, followSeq: 0 });
@@ -405,7 +460,8 @@ function cmdPlan(args, now = Date.now()) {
     const lines = plan.batches.map((b) => `${b.id} (${b.pages.map((p) => p.name).join(', ')})\n${JSON.stringify(b.input)}`);
     const clamped = plan.rows.filter((r) => r.clamped).map((r) => r.page.name);
     if (clamped.length) lines.push(`Chỉ lùi tối đa ${MAX_WINDOW_MS / DAY} ngày cho: ${clamped.join(', ')}`);
-    lines.push(`Trần chi phí ≈${usd(cost(maxPosts, plan.batches.length))} (thực tế chỉ tính bài mới); tháng ${month}: ${usd(spent)}/${usd(MONTHLY_BUDGET_USD)}`);
+    if (deferNote) lines.push(deferNote);
+    lines.push(`Trần chi phí ≈${usd(cost(maxPosts, plan.batches.length))} (thực tế tính bài mới, trang trống vẫn tính 1 dòng); tháng ${month}: ${usd(spent)}/${usd(MONTHLY_BUDGET_USD)}`);
     console.log(lines.join('\n'));
     if (spent > MONTHLY_BUDGET_USD * 0.8) console.log(`Cảnh báo: đã dùng ${usd(spent)}/${usd(MONTHLY_BUDGET_USD)} tháng ${month}.`);
 }
@@ -433,7 +489,10 @@ async function cmdIngest(batchId, url) {
     for (const [name, st] of Object.entries(result.statuses)) {
         // A follow-up batch completes a capped page instead of replacing its earlier count.
         const prev = pending.statuses[name];
-        if (batch.parent && prev && st.status !== 'error') st.posts = (prev.posts || 0) + (st.posts || 0);
+        if (batch.parent && prev && st.status !== 'error') {
+            st.posts = (prev.posts || 0) + (st.posts || 0);
+            st.seen = (prev.seen || 0) + (st.seen || 0);
+        }
         pending.statuses[name] = st;
     }
     pending.posts.push(...result.posts);
@@ -520,7 +579,10 @@ function cmdRecord(input, opts = {}, now = Date.now()) {
             // A capped page keeps its old checkpoint but remembers the posts already read.
             const until = done && (!prev.checked_until || pending.created_at > prev.checked_until) ? pending.created_at : prev.checked_until;
             if (!until && !ids.length) continue;
+            const from = pendingFrom(pending, page.key);
+            const rate = done && from ? updateRate(prev.rate, st.seen || 0, (Date.parse(pending.created_at) - Date.parse(from)) / DAY) : prev.rate;
             state.pages[page.key] = { name, checked_until: until || null, recent_ids: [...new Set([...(prev.recent_ids || []), ...ids])].slice(-RECENT_IDS) };
+            if (rate) state.pages[page.key].rate = rate;
         }
     }
     if (run && run.source === 'apify' && run.posts != null) {
@@ -548,7 +610,8 @@ function cmdStatus(now = Date.now()) {
     const fanpages = parseFanpages(fs.readFileSync(FANPAGES, 'utf8'));
     const rows = fanpages.map((p) => {
         const st = state.pages[p.key];
-        return `${p.auto ? ' ' : '-'} ${p.name}: ${st && st.checked_until ? `${vnStamp(Date.parse(st.checked_until))} (${Math.round((now - Date.parse(st.checked_until)) / HOUR)}h trước)` : 'chưa có mốc'}`;
+        const rate = st && st.rate && st.rate.days >= RATE_MIN_DAYS ? `, ~${(st.rate.posts / st.rate.days).toFixed(1)} bài/ngày${isDeferred(st, now) ? ', đang hoãn' : ''}` : '';
+        return `${p.auto ? ' ' : '-'} ${p.name}: ${st && st.checked_until ? `${vnStamp(Date.parse(st.checked_until))} (${Math.round((now - Date.parse(st.checked_until)) / HOUR)}h trước${rate})` : 'chưa có mốc'}`;
     });
     const month = vnDate(now).slice(0, 7);
     const u = state.usage[month];
@@ -579,5 +642,5 @@ if (require.main === module) {
 
 module.exports = {
     parseFanpages, selectPages, planBatches, digestBatch, buildRegistry, knownTitlesIn, applyRecord,
-    renderDay, renderMonth, slug, normUrl, vnDate, apifyDate, cost, OVERLAP_MS
+    renderDay, renderMonth, slug, normUrl, vnDate, apifyDate, cost, updateRate, isDeferred, OVERLAP_MS
 };

@@ -20,7 +20,8 @@ description: "Điểm tin sách mới từ danh sách fanpage công ty phát hà
 1. **Plan:** `node script/book-news.js plan [tên trang, … | all] [--since YYYY-MM-DD]`
    - In mỗi lô hai dòng: tên trang và input JSON cho actor.
    - Mốc mỗi trang = lần kiểm tra trước lùi 10 phút (không cắt cứng 00:00, nên không sót bài tối hôm trước). Trang chưa có mốc bắt đầu từ 00:00 hôm nay; lùi tối đa 7 ngày.
-   - In “Bỏ qua…” khi mọi trang vừa kiểm tra dưới 60 phút: báo người dùng và dừng. Chỉ dùng `--force` khi người dùng yêu cầu.
+   - In “Hoãn…” cho trang ít bài: với danh sách mặc định, trang chưa tới 1 bài mới dự kiến từ mốc (theo tốc độ đăng đo được ~14 ngày gần nhất) được để lượt sau, chậm nhất 24 giờ sau mốc vẫn kiểm tra. Gọi tên trang, `all`, `--since` hoặc `--force` thì không hoãn.
+   - In “Bỏ qua…” khi mọi trang vừa kiểm tra dưới 60 phút hoặc đều đang hoãn: báo người dùng và dừng. Chỉ dùng `--force` khi người dùng yêu cầu.
    - Báo lỗi “Còn kết quả ingest chưa record”: chạy `record` cho kết quả đó trước.
 2. **Chạy actor** cho từng lô: `mcp__apify-fb__apify--facebook-posts-scraper` với đúng input JSON, thêm `waitSecs: 45`. Chưa xong thì gọi `get-actor-run` (`waitSecs: 45`). Lấy URL `output.dataset` (có `signature`).
    - Không gọi `get-dataset-items` để đọc bài (tốn token). Không bật `captionText`, không tự đổi `resultsLimit` hay ngày, không chạy actor chỉ để kiểm tra thử.
@@ -71,8 +72,9 @@ Chọn bài có **tựa sách nhận diện được** và **nội dung thông b
 
 ## Chi phí và chạy nhiều lần trong ngày
 
-- Giá gói FREE (`PRICE` trong script): $0.005/bài + $0.002/bài khi lọc ngày + $0.001/lượt chạy. Ngân sách `MONTHLY_BUDGET_USD` = $5; `plan` cảnh báo khi vượt 80%.
-- Nhờ mốc, mỗi lượt chỉ trả tiền cho bài đăng sau lần kiểm tra trước (cộng phần chồng lấn 10 phút). Chạy 1 hay 3 lần mỗi ngày thì tổng số bài gần như bằng nhau, chỉ thêm $0.001 mỗi lượt. Lượt cách lượt trước dưới 60 phút bị bỏ qua.
+- Giá gói FREE (`PRICE` trong script): $0.005/bài + $0.002/bài khi lọc ngày + $0.001/lượt chạy. Apify tính tiền mọi dòng trong dataset: trang không có bài mới vẫn trả một dòng `no_items` và bị tính như 1 bài ($0.007), script đã tính vào chi phí. Ngân sách `MONTHLY_BUDGET_USD` = $5; `plan` cảnh báo khi vượt 80%.
+- `onlyPostsNewerThan` (theo mốc) là cách rẻ nhất: bỏ lọc ngày thì actor trả đủ `resultsLimit` bài mỗi trang kể cả bài cũ, tốn hơn với trang ít bài. `resultsLimit` không ảnh hưởng chi phí khi đã lọc ngày (chỉ tính bài trong khoảng mốc), chỉ là trần an toàn.
+- Nhờ mốc, mỗi lượt chỉ trả tiền cho bài đăng sau lần kiểm tra trước (cộng phần chồng lấn 10 phút). Chi phí thêm khi chạy nhiều lần trong ngày là $0.001 mỗi lượt và $0.007 cho mỗi trang trống; việc hoãn trang ít bài cắt phần trang trống này. Lượt cách lượt trước dưới 60 phút bị bỏ qua. `status` in tốc độ đăng từng trang và trang đang hoãn.
 - Các trang có mốc lệch nhau quá 30 phút được tách thành lô riêng để không trả tiền cho bài thừa.
 
 ## Lỗi và phương án dự phòng
