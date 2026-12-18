@@ -19,6 +19,3 @@ worker/node_modules/
 # Facebook fanpage: secrets and local post drafts
 .env
 data/_fb-post/
-
-# check-book-new: local news history (not published on the site)
-booknew/
