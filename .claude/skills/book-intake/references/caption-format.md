@@ -11,7 +11,7 @@
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 - **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 17/12/2026 ghi nhận **418 tựa / 702 phiên bản**, 381 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 19/12/2026 ghi nhận **420 tựa / 704 phiên bản**, 382 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -30,7 +30,7 @@ Thống kê từ `data/book/*.json` ngày 17/12/2026 ghi nhận **418 tựa / 70
 | S300 | 4 | Dùng cho bản giới hạn in 300 bản. Ba tựa Dostoevsky của Nhã Nam (Lũ người quỷ ám, Anh em nhà Karamazov, Tội ác và hình phạt, in 300 bản, 2022) dùng nhãn này theo xác nhận của người dùng 06/12/2026. |
 | S555 | 1 | — |
 | S1000 | 1 | — |
-| N333 | 1 | Thường dùng cho Nhã Nam |
+| N333 | 2 | Thường dùng cho Nhã Nam |
 | H100 | 0 | Thường dùng cho Đông Tây |
 | H200 | 0 | Thường dùng cho Đông Tây |
 | H365 | 7 | Thường dùng cho Đông Tây |
@@ -57,7 +57,7 @@ Thống kê từ `data/book/*.json` ngày 17/12/2026 ghi nhận **418 tựa / 70
 
 | Format | Editions | Memo |
 | --- | ---: | --- |
-| Bìa cứng | 150 | — |
+| Bìa cứng | 151 | — |
 | Bìa mềm | 218 | — |
 | Bìa cứng áo ôm | 96 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 9 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |

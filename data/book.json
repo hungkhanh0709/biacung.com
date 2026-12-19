@@ -1,5 +1,26 @@
 [
   {
+    "detail": "data/book/vi-kim-ngoc-nhat-ky-vi-kim-ngoc.json",
+    "search_text": "vi kim ngoc nhat ky vi kim ngoc nxb thong tan nha nam n333 bia cung",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-19 06:31"
+  },
+  {
+    "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
+    "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
+    "last_pub_year": "",
+    "updated_at": "2026-12-19 06:24",
+    "is_upcoming": true
+  },
+  {
+    "detail": "data/book/grazia-deledda-canne-al-vento.json",
+    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
+    "last_pub_year": "",
+    "updated_at": "2026-12-19 06:24",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/dan-brown-angels-demons.json",
     "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
     "last_pub_year": "",
@@ -68,20 +89,6 @@
     "search_text": "robert louis stevenson treasure island dao giau vang nxb van hoc dong a nguyen minh dang khanh dong a classics bo tui dong a classic hoa van dong a classics 2013 bia mem",
     "last_pub_year": "",
     "updated_at": "2026-12-06 05:18",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/grazia-deledda-canne-al-vento.json",
-    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
-    "last_pub_year": "",
-    "updated_at": "2026-11-28 08:54",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
-    "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
-    "last_pub_year": "",
-    "updated_at": "2026-11-28 08:53",
     "is_upcoming": true
   },
   {
