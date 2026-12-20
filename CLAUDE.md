@@ -16,7 +16,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - `/book-queue [list] [n | chọn tựa]` — nhập 1-n tựa từ checklist (theo thứ tự hoặc STT/khoảng/handle/từ khóa) qua queue JSON (`script/book-queue.js`).
 - Điểm tin sách mới từ fanpage (`/check-book-news`) đã tách sang repo `../news.biacung.com`.
 - `/award-data-collector`, `/chauchaubook-input`.
-- `/fb-post [bookId | từ khóa | moi [n]]` — soạn bài sách mới cho fanpage (Claude viết memo, người dùng duyệt) rồi đăng qua Meta Graph API, link biacung.com ở bình luận đầu tiên (`script/fb-post.js`; token trong `.env`, hướng dẫn ở `.claude/skills/fb-post/references/setup.md`). Log bài đã đăng: `data/fb-post-log.json`.
+- Đăng sách mới lên fanpage (`/fb-post`) đã tách sang repo `../news.biacung.com`, đổi tên thành `/biacung-fb-post`; skill đó chỉ đọc `data/book` và ảnh của repo này.
 
 ## Quy tắc chung
 - Trả lời người dùng bằng tiếng Việt.

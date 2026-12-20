@@ -1,0 +1,41 @@
+{
+  "id": "vi-kim-ngoc-nhat-ky-vi-kim-ngoc",
+  "title": "Nhật Ký Vi Kim Ngọc",
+  "title_original": "",
+  "authors": [
+    "Vi Kim Ngọc"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "vi-kim-ngoc-nhat-ky-vi-kim-ngoc-nha-nam-bia-cung",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "N333",
+      "is_upcoming": true,
+      "pub_year": null,
+      "publisher": "NXB Thông Tấn",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "",
+      "print_run": 333,
+      "page_count": 509,
+      "copy_numbering": "1 đến 333",
+      "size_cm": "17 x 25",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/vi-kim-ngoc-nhat-ky-vi-kim-ngoc/nha-nam-gioi-han-n333-bia.jpeg",
+      "gellery_imgs": [
+        "/assets/img/books/vi-kim-ngoc-nhat-ky-vi-kim-ngoc/nha-nam-gioi-han-n333-bung-sach.jpeg"
+      ],
+      "detail": "- Bìa cứng carton nhập ngoại\n- Ruột in giấy ngà định lượng 100 gsm\n- Bụng sách mạ nhũ vàng, đánh số từ 1 đến 333\n- Đóng triện Nhã Nam, có chữ ký các con tác giả"
+    }
+  ]
+}
