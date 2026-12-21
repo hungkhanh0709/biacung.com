@@ -13,8 +13,8 @@
       "isbn": null,
       "series_ids": [],
       "caption": "N333",
-      "is_upcoming": true,
-      "pub_year": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-21",
       "publisher": "NXB Thông Tấn",
       "issuers": [
         "Nhã Nam"

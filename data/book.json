@@ -7,13 +7,6 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/vi-kim-ngoc-nhat-ky-vi-kim-ngoc.json",
-    "search_text": "vi kim ngoc nhat ky vi kim ngoc nxb thong tan nha nam n333 bia cung",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-19 06:31"
-  },
-  {
     "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
     "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
     "last_pub_year": "",
@@ -97,6 +90,13 @@
     "last_pub_year": "",
     "updated_at": "2026-11-18 16:06",
     "is_upcoming": true
+  },
+  {
+    "detail": "data/book/vi-kim-ngoc-nhat-ky-vi-kim-ngoc.json",
+    "search_text": "vi kim ngoc nhat ky vi kim ngoc nxb thong tan nha nam n333 bia cung",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-21 11:58",
+    "last_pub_date": "2026-12-21"
   },
   {
     "detail": "data/book/kawabata-yasunari-truyen-ngan-trong-long-ban-tay.json",
