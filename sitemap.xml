@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biacung.com/</loc>
-    <lastmod>2026-12-19T06:31:00Z</lastmod>
+    <lastmod>2026-12-21T11:58:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/about</loc>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://biacung.com/chauchaubook/works</loc>
-    <lastmod>2026-12-19T06:31:00Z</lastmod>
+    <lastmod>2026-12-21T11:58:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/vote/andersen-s500/</loc>
@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series</loc>
-    <lastmod>2026-12-19T06:31:00Z</lastmod>
+    <lastmod>2026-12-21T11:58:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=50-nam-fahasa</loc>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=moi-nha-van-mot-tac-pham</loc>
-    <lastmod>2026-12-19T06:31:00Z</lastmod>
+    <lastmod>2026-12-21T11:58:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=sach-tet-dong-a</loc>
@@ -609,8 +609,8 @@
     <lastmod>2026-12-04T16:40:00Z</lastmod>
   </url>
   <url>
-    <loc>https://biacung.com/detail?id=vi-kim-ngoc-nhat-ky-vi-kim-ngoc</loc>
-    <lastmod>2026-12-19T06:31:00Z</lastmod>
+    <loc>https://biacung.com/detail?id=dan-brown-angels-demons</loc>
+    <lastmod>2026-12-19T08:35:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=giosue-carducci-tung-ca-man-da</loc>
@@ -619,10 +619,6 @@
   <url>
     <loc>https://biacung.com/detail?id=grazia-deledda-canne-al-vento</loc>
     <lastmod>2026-12-19T06:24:00Z</lastmod>
-  </url>
-  <url>
-    <loc>https://biacung.com/detail?id=dan-brown-angels-demons</loc>
-    <lastmod>2026-12-17T15:49:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=james-clavell-shogun</loc>
@@ -663,6 +659,10 @@
   <url>
     <loc>https://biacung.com/detail?id=do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi</loc>
     <lastmod>2026-11-18T16:06:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://biacung.com/detail?id=vi-kim-ngoc-nhat-ky-vi-kim-ngoc</loc>
+    <lastmod>2026-12-21T11:58:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=kawabata-yasunari-truyen-ngan-trong-long-ban-tay</loc>
