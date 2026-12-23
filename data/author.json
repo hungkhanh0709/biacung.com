@@ -2071,5 +2071,12 @@
     "work_ids": [
       "vi-kim-ngoc-nhat-ky-vi-kim-ngoc"
     ]
+  },
+  {
+    "id": "alfred-adler",
+    "name": "Alfred Adler",
+    "work_ids": [
+      "alfred-adler-what-life-should-mean-to-you"
+    ]
   }
 ]

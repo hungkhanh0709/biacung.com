@@ -57,13 +57,6 @@
     "updated_at": "2026-12-10 15:11"
   },
   {
-    "detail": "data/book/gustave-flaubert-madame-bovary.json",
-    "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
-    "last_pub_year": "",
-    "updated_at": "2026-12-08 12:36",
-    "is_upcoming": true
-  },
-  {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",
     "search_text": "mark twain nhung cuoc phieu luu cua huck finn nxb van hoc dong a dang thu luong thi than dong a classics bo tui dong a classics 2013 dong a classic hoa van bia mem",
     "last_pub_year": "",
@@ -87,9 +80,16 @@
   {
     "detail": "data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json",
     "search_text": "do am son thanh cat tu han y chi chinh phuc the gioi nxb dan tri dong a tran hoai thu bia mem",
-    "last_pub_year": "",
-    "updated_at": "2026-11-18 16:06",
-    "is_upcoming": true
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-23 15:10",
+    "last_pub_date": "2026-12-23"
+  },
+  {
+    "detail": "data/book/gustave-flaubert-madame-bovary.json",
+    "search_text": "gustave flaubert madame bovary ba bovary nxb van hoc dong a mai vu minh khoa bia mem",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-23 15:09",
+    "last_pub_date": "2026-12-23"
   },
   {
     "detail": "data/book/vi-kim-ngoc-nhat-ky-vi-kim-ngoc.json",
@@ -279,6 +279,13 @@
     "last_pub_year": 2026,
     "updated_at": "2026-12-04 16:22",
     "last_pub_date": "2026-11-01"
+  },
+  {
+    "detail": "data/book/alfred-adler-what-life-should-mean-to-you.json",
+    "search_text": "alfred adler what life should mean to you cuoc doi nay nen co y nghia nxb dan tri nha nam pham viem phuong an ban gioi han bia cung",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-10-17",
+    "updated_at": "2026-12-23 16:20"
   },
   {
     "detail": "data/book/masashi-kishimoto-naruto.json",
