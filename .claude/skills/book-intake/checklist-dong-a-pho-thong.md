@@ -14,12 +14,12 @@
 
 | STT | Sách | Phát hành | Giá | Hình | Memo |
 | --- | --- | --- | ---: | :---: | --- |
-| 1 | [Bà Bovary](../../../data/book/gustave-flaubert-madame-bovary.json) | Sắp phát hành | 180k | - |  |
-| 2 | [Truyện cổ Andersen](../../../data/book/hans-christian-andersen-truyen-co-andersen.json) | Sắp phát hành | 1tr250k |  |  |
-| 3 | [Bằng lửa và gươm](../../../data/book/henryk-sienkiewicz-ogniem-i-mieczem.json) | Sắp phát hành | 390k |  |  |
-| 4 | [Sách Tết Đinh Mùi 2027](../../../data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json) | Sắp phát hành | 439k | - |  |
-| 5 | [Thành Cát Tư Hãn – Ý chí chinh phục thế giới](../../../data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json) | Sắp phát hành | - | - |  |
-| 6 | [Thiên Long Bát Bộ](../../../data/book/kim-dung-thien-long-bat-bo.json) | Sắp phát hành | - |  |  |
+| 1 | [Truyện cổ Andersen](../../../data/book/hans-christian-andersen-truyen-co-andersen.json) | Sắp phát hành | 1tr250k |  |  |
+| 2 | [Bằng lửa và gươm](../../../data/book/henryk-sienkiewicz-ogniem-i-mieczem.json) | Sắp phát hành | 390k |  |  |
+| 3 | [Sách Tết Đinh Mùi 2027](../../../data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json) | Sắp phát hành | 439k | - |  |
+| 4 | [Thiên Long Bát Bộ](../../../data/book/kim-dung-thien-long-bat-bo.json) | Sắp phát hành | - |  |  |
+| 5 | [Bà Bovary](../../../data/book/gustave-flaubert-madame-bovary.json) | 23/12/2026 | 180k |  |  |
+| 6 | [Thành Cát Tư Hãn – Ý chí chinh phục thế giới](../../../data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json) | 23/12/2026 | 250k | - |  |
 | 7 | [Kiêu hãnh và định kiến](../../../data/book/jane-austen-pride-and-prejudice.json) | 27/11/2026 | 150k |  |  |
 | 8 | [Thầy lang](../../../data/book/tadeusz-doega-mostowicz-znachor.json) | 16/11/2026 | 150k |  |  |
 | 9 | [Con ngựa trên bãi biển](../../../data/book/y-nhi-con-ngua-tren-bai-bien.json) | 13/10/2026 | 170k | - |  |
