@@ -20,6 +20,7 @@
 - `/chauchaubook/works`: Chauchaubook works collection (`chauchaubook/works/index.html`)
 - `/award/`: awards page (`award/index.html`)
 - `/award/<year>/`: generated award archive for a specific year, such as `/award/2025/`
+- `/kim-dung/`: scroll story of the Kim Dung universe (`kim-dung/index.html`, art from `script/kim-dung-art/render.js`, cards from `script/kim-dung-data.js`)
 - `/vote/<poll>`: community poll page, such as `/vote/andersen-s500` or `/vote/chauchaubook` (votes go to the Cloudflare Worker in `worker/`, see `worker/README.md`)
 
 ## Project structure

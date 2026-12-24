@@ -108,6 +108,7 @@ function buildSitemapEntries(rootDir) {
     { loc: `${SITE_URL}/chauchaubook` },
     { loc: `${SITE_URL}/chauchaubook/works`, lastmod: latestBookDate },
     ...getVoteEntries(rootDir),
+    { loc: `${SITE_URL}/kim-dung/` },
     { loc: `${SITE_URL}/series`, lastmod: latestSeriesDate },
     ...publicSeriesEntries.map((entry) => ({
       loc: `${SITE_URL}/series?id=${encodeURIComponent(entry.id)}`,
