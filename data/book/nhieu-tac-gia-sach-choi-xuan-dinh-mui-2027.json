@@ -1,0 +1,70 @@
+{
+  "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027",
+  "title": "Sách chơi xuân Đinh Mùi 2027",
+  "title_original": "",
+  "authors": [
+    "Nhiều Tác Giả"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-nam-bia-mem-450k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": 2027,
+      "pub_date": "2027-01-25",
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "450k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027/nha-nam-bia-mem-cover.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027/nha-nam-bia-mem-ruot-sach.jpg"
+      ],
+      "detail": "- Nhã tập I (雅集).\n- Bản thường, bìa mềm.\n- Giấy in nhập khẩu 80 g/m²."
+    },
+    {
+      "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-nam-bia-cung-750k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "is_upcoming": true,
+      "pub_year": 2027,
+      "pub_date": "2027-01-25",
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "750k",
+      "print_run": 365,
+      "page_count": null,
+      "copy_numbering": "001-365",
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027/nha-nam-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Nhã tập I (雅集).\n- Bản đặc biệt, bìa cứng carton nhập ngoại.\n- Giấy mỹ thuật 100 g/m².\n- Bụng sách mạ nhũ vàng.\n- Đóng triện Nhã Nam.\n- Phát hành giới hạn 365 bản, đánh số từ 1 đến 365."
+    }
+  ]
+}

@@ -1,5 +1,28 @@
 [
   {
+    "detail": "data/book/r-f-kuang-katabasis.json",
+    "search_text": "r f kuang katabasis katabasis cuoc giai cuu linh hon nxb lao dong rainbow lam vu an ban gioi han bia cung ao om",
+    "is_upcoming": true,
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-24 12:53",
+    "last_pub_date": "2026-12-01"
+  },
+  {
+    "detail": "data/book/ocean-vuong-time-is-a-mother.json",
+    "search_text": "ocean vuong time is a mother thoi gian la mot nguoi me nxb ha noi nha nam linh vu bia mem",
+    "is_upcoming": true,
+    "last_pub_year": "",
+    "updated_at": "2026-12-24 12:47"
+  },
+  {
+    "detail": "data/book/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027.json",
+    "search_text": "nhieu tac gia sach choi xuan dinh mui 2027 nxb ha noi nha nam an ban gioi han bia mem bia cung",
+    "is_upcoming": true,
+    "last_pub_year": 2027,
+    "last_pub_date": "2027-01-25",
+    "updated_at": "2026-12-24 12:35"
+  },
+  {
     "detail": "data/book/dan-brown-angels-demons.json",
     "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
     "last_pub_year": "",
@@ -48,13 +71,6 @@
     "is_upcoming": true,
     "last_pub_year": "",
     "updated_at": "2026-12-10 15:19"
-  },
-  {
-    "detail": "data/book/r-f-kuang-katabasis.json",
-    "search_text": "r f kuang katabasis katabasis cuoc giai cuu linh hon nxb lao dong rainbow lam vu bia cung ao om",
-    "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-10 15:11"
   },
   {
     "detail": "data/book/mark-twain-the-adventures-of-huckleberry-finn.json",

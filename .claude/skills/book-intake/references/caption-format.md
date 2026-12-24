@@ -11,7 +11,7 @@
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 - **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 23/12/2026 ghi nhận **421 tựa / 705 phiên bản**, 382 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 24/12/2026 ghi nhận **423 tựa / 708 phiên bản**, 383 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -37,7 +37,7 @@ Thống kê từ `data/book/*.json` ngày 23/12/2026 ghi nhận **421 tựa / 70
 | H666 | 4 | Thường dùng cho Đông Tây |
 | H999 | 1 | Thường dùng cho Đông Tây |
 | Z555 | 0 | `Z` nghĩa là Zalo Group. |
-| Ấn Bản Giới Hạn | 139 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
+| Ấn Bản Giới Hạn | 141 | Bản giới hạn được nguồn hoặc người dùng xác nhận, có thể không có mã S. Số lượng in chưa rõ: `print_run: null`. |
 | Ấn Bản Đặt Trước | 2 | Số lượng ấn bản được chốt theo đăng ký đặt trước của bạn đọc. Giữ số lượng thực tế trong `print_run` và `detail`. |
 | Bìa Vẽ Tay Bởi Châu Châu Book | 16 | Chỉ dùng cho Chauchaubook |
 
@@ -57,8 +57,8 @@ Thống kê từ `data/book/*.json` ngày 23/12/2026 ghi nhận **421 tựa / 70
 
 | Format | Editions | Memo |
 | --- | ---: | --- |
-| Bìa cứng | 152 | — |
-| Bìa mềm | 218 | — |
+| Bìa cứng | 153 | — |
+| Bìa mềm | 220 | — |
 | Bìa cứng áo ôm | 96 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 9 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |

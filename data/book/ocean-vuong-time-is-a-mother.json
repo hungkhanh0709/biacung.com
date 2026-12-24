@@ -1,0 +1,42 @@
+{
+  "id": "ocean-vuong-time-is-a-mother",
+  "title": "Thời gian là một người mẹ",
+  "title_original": "Time Is a Mother",
+  "authors": [
+    "Ocean Vuong"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "ocean-vuong-time-is-a-mother-nha-nam-bia-mem",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [
+        "Linh Vũ"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/ocean-vuong-time-is-a-mother/nha-nam-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản Nhã Nam Signed Edition (nhãn trên bìa)."
+    }
+  ]
+}

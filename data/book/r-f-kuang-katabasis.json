@@ -12,10 +12,10 @@
       "id": "r-f-kuang-katabasis-rainbow-bia-cung-ao-om-530k",
       "isbn": "978-632-03-2306-7",
       "series_ids": [],
-      "caption": "",
+      "caption": "Ấn Bản Giới Hạn",
       "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-01",
       "publisher": "NXB Lao Động",
       "issuers": [
         "Rainbow"
@@ -29,16 +29,17 @@
         "Bìa cứng áo ôm"
       ],
       "cover_price": "530k",
-      "print_run": null,
+      "print_run": 300,
       "page_count": 624,
-      "copy_numbering": null,
+      "copy_numbering": "001-300",
       "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-cover.jpg",
       "gellery_imgs": [
-        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-ao-boc.jpg"
+        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-ao-boc.jpg",
+        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-goc-chup-nghieng.jpg"
       ],
-      "detail": "- Bìa cứng có áo bọc, đựng trong hộp."
+      "detail": "- Bìa cứng có áo bọc, đựng trong hộp.\n- Phát hành giới hạn 300 bản, đánh số từ 1 đến 300."
     }
   ]
 }
