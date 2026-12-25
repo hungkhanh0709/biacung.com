@@ -18,7 +18,7 @@ Người đọc trang: người Việt **chưa từng đọc** bộ truyện, t�
 5. **Chân dung theo diện mạo phổ biến nhất**, và tay cầm đúng thứ ghi ở dòng binh khí. Lời kể vẫn giữ giới hạn lộ truyện (xem `references/portraits.md`).
 6. **Lời Việt tự nhiên, rõ nghĩa.** Không chơi chữ tối nghĩa ("cầm quyền" thay cho "cầm kiếm"). Không giọng máy, không sáo (xem `references/copy.md`).
 7. **Không commit, push, deploy khi chưa được yêu cầu**; khi được bảo commit thì push luôn; deploy là yêu cầu riêng.
-8. **Chữ trôi theo ngón tay, không ghim.** Cuộn chỉ chọn màn; đổi tranh, chân dung, trục thời gian chạy theo thời gian. Dừng ở đâu cũng là một trạng thái rõ, không có gì mờ dở. Chữ không bao giờ đè HUD hay thanh menu (xem `references/motion.md`).
+8. **Chữ trôi theo ngón tay, không ghim.** Cuộn chỉ chọn màn; đổi tranh, chân dung, trục thời gian chạy theo thời gian. Dừng ở đâu cũng là một trạng thái rõ, không có gì mờ dở. Hình nào hiện cũng phải được nhìn rõ (ít nhất 1,2s) trước khi lùi, ở cả hai chiều cuộn, kể cả khi vuốt có đà; ảnh chụp lúc dừng không bắt được lỗi này, phải đo theo thời gian. Chữ không bao giờ đè HUD hay thanh menu (xem `references/motion.md`).
 9. **Không hộp, không đồ chơi giao diện.** Mọi thứ đứng trên giấy: chữ có vệt giấy mờ phía sau, hình đứng trên giấy. Không dùng thẻ có nền, viền, bo góc, bóng đổ, kể cả ở bàn nhân vật (người dùng đã chê thẻ trắng là "lạc quẻ"). Icon vẽ bằng SVG cùng nét, không dùng ký tự ← → hay emoji. Đỏ son chỉ cho chữ Hán, tên truyện, dấu "đang ở đây" và trạng thái hover, focus.
 
 ## Quy trình
