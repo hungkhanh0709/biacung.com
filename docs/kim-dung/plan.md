@@ -219,3 +219,41 @@ Người dùng không muốn phải nhắc từng lỗi nhỏ. Sau mỗi đợt 
 - Kiểm toàn trang (`qa_page.mjs`): không ảnh hỏng, không lỗi console, mọi màn có dòng tên bộ; ở 390×844 và 375×667 không màn nào tràn quá 25px. `npm test` 123/123.
 - Người dùng đã chốt: giữ hai chi tiết ở mục Lộc đỉnh ký phần Nhập môn; câu đối có thêm dòng nghĩa tiếng Việt (đại ý).
 - Chưa commit.
+
+### 9.z Phát hành và đóng gói quy trình (25/12/2026)
+
+- Đã merge vào `main` (PR #125), GitHub Pages đã build, trang thật chạy bản `?v=20261225-34`.
+- Quy trình, luật lời, luật chân dung, cách kiểm và nhật ký feedback đã gom thành skill `.claude/skills/story-scroll-page/`, dùng cho Tam Quốc diễn nghĩa, Tây Du ký.
+
+## 10. Độ mượt trên điện thoại và bàn nhân vật (25/12/2026)
+
+Nhánh `feature/home-on-truyen`. Bản trên mạng vẫn là `?v=20261225-34`; bản trong máy là `?v=20261225-35`.
+
+### Góp ý
+
+- Người duyệt xem trên điện thoại: "cuộn nhanh xuống nó tràn qua nhanh quá", "đi giật cục", "nó kì kì sao á". Người dùng yêu cầu "confirm kỹ, fix triệt để", giữ triết lý của hai skill ui-ux-pro-max và impeccable.
+- Người dùng chê bàn nhân vật Thiên Long (thẻ trắng có viền): "nhìn lạc quẻ chưa đẹp".
+
+### Đã làm
+
+- **Đổi mô hình chuyển động** (chi tiết, lý do, thời lượng: skill `story-scroll-page`, `references/motion.md`): chữ trôi theo ngón tay, không ghim; cuộn chỉ chọn chương; đổi tranh, chân dung, trục năm chạy theo thời gian; vuốt nhanh thì sân khấu chờ 90ms rồi hoà một lần; chỉ máy quay bám cuộn (τ = 140ms, chỉ `transform`); kích thước đo bằng `100svh`, `100lvh`; ảnh `decode()` trước khi hiện.
+- **Lỗi bố cục tự rà ra sau khi đổi mô hình, đã sửa:** chữ đè dòng năm của HUD; chữ đè chân dung đậm (giờ chân dung lùi còn 0,26 khi chữ tới); dải giấy cắt đôi cây gậy Cái Bang; chương Hồ Phỉ mất dải giấy; chương thứ tự xếp lại trục quá sớm (vạch riêng 50%); chương bản đồ: HUD biến mất, cung đè chữ (đuôi 55svh, `--rise`).
+- **Quay từng lần đổi cảnh bằng impeccable `motion-capture`:** hình tắt `visibility` bằng hẹn giờ JS biến mất giữa lúc mờ; vào 0,7s ra 0,4s làm sân khấu chớp nhạt (tổng độ mờ 0,79). Sửa: hoà chéo cùng 0,75s, `visibility` tắt bằng transition trễ của CSS.
+- **Bàn nhân vật làm lại thành cuộn tranh ngang** (mẫu ở `workflow.md` của skill, mục Bàn nhân vật phụ): bỏ thẻ, hình lớn đứng trên giấy, tên Hán dọc màu son, hàng chạy tới mép màn và mờ hai đầu, dừng theo từng khung trọn, mũi tên SVG, vạch đỏ son chỉ phần đang xem, câu cho trình đọc màn hình, trao focus khi một nút hết người. Mẫu HTML ở `build_page.py` (`roster_html`, `ARROW`).
+- Dọn mã: bỏ `ramp`, bỏ lớp `.tall` trên `<html>` (không CSS nào dùng); ẩn hàng nút bàn nhân vật khi không có JS.
+- Bộ kiểm: `qa_page.mjs` chụp ở các chỗ người đọc thật sự dừng, 4 khổ; `qa_motion.mjs` (mới) đo vuốt, vị trí dừng, kéo chậm, có `--reduced`; `qa_sheet.py --motion` ghép dải khung hình.
+- Tài liệu: skill `story-scroll-page` (luật 9 "không hộp", `motion.md`, `workflow.md`, `qa.md`, `feedback-log.md`); `page-kit.md` của skill `ink-wash-art` ở repo `../paint.biacung.com` (chưa commit ở repo đó).
+- Đường dẫn đã đổi theo hai lần chuyển của người dùng: thẻ tri thức ở `../knowledge.biacung.com/kim-dung/`, script vẽ ở `../paint.biacung.com`.
+
+### Số đo (390×844, CPU chậm 4 lần)
+
+- Vuốt nhanh, vuốt chậm, vuốt ngược (6 lượt): không khung nào quá 20ms (lớn nhất 16,8ms), 0 khung dài, 1,6–3,4 lần ghi DOM mỗi khung.
+- Dừng ở 60 vị trí: 0 chỗ còn hình hiện dở.
+- Kéo chậm: chữ bị ghim 0%, đi theo tay 93%, không có chữ 7%; trang dài 55,8 màn.
+- Bản giảm chuyển động: 0 ghi DOM khi cuộn, 0/60 trạng thái dở, đi theo tay 97%.
+- Tờ ảnh 4 khổ (375×667, 390×844, 1366×650, 1440×900) và tờ chân dung đã rà hết; `npm test` 123/123.
+
+### Còn lại
+
+- Ảnh xem trước `assets/img/kim-dung/og.jpg` còn chữ "VŨ TRỤ KIM DUNG" cũ (xem mục báo cáo cuối phiên).
+- Bài đăng group Facebook: nháp và ảnh ở `.cache/kim-dung-fb/` (gitignore).

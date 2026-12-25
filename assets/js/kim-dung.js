@@ -1,16 +1,17 @@
 /* Kim Dung scroll story.
-   One painted stage stays fixed while the chapters scroll over it.
-   Scroll position becomes "story time": an integer means a chapter has settled,
-   x.5 means its words start to leave. Everything on screen is drawn from that one number. */
+   One painted stage stays fixed while the chapters' words scroll over it like any page.
+   The scroll picks the chapter; the change of painting, portrait and timeline then plays
+   in time, so the stage is always at rest in one clear state (see "how the live story moves"). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-  const ramp = (x, a, b) => smooth((x - a) / (b - a));
   const lerp = (a, b, k) => a + (b - a) * k;
   const root = document.documentElement;
   const live = root.classList.contains("live");
+  // Reduced motion: states still change (painting, year, order), but nothing travels or glides.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const IMG = "/assets/img/kim-dung/";
 
   /* ---------- data */
@@ -53,28 +54,55 @@
   const chaps = $$("main [data-stop]");
   const after = $(".after");
 
-  /* ---------- character decks: swipe sideways, or use the arrows and the count */
+  /* ---------- character decks: swipe sideways like a handscroll, or use the arrows. The red mark
+     on the track is the part of the row in view; a hidden line tells screen readers who is shown. */
   $$(".deck").forEach((deck) => {
     const list = $(".roster", deck), nav = $(".deck-nav", deck), count = $(".count", deck);
+    const prev = $(".prev", nav), next = $(".next", nav), mark = $(".track i", nav);
     const cards = $$(".card", list);
     nav.hidden = false;
-    const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : list.clientWidth;
-    const at = () => Math.round(list.scrollLeft / step());
-    const sync = () => {
-      const k = Math.min(cards.length - 1, Math.max(0, at()));
-      count.textContent = `${k + 1} / ${cards.length}`;
-      $(".prev", nav).disabled = list.scrollLeft <= 2;
-      $(".next", nav).disabled = list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;
+    // Sizes change only with the window: s is one figure plus its gap, vis how many whole figures
+    // fit between the faded ends of the row.
+    let s = 1, vis = 1, said = "", endPad = "";
+    const measure = () => {
+      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      s = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : list.clientWidth;
+      const gap = s - cards[0].offsetWidth;
+      vis = Math.max(1, Math.floor((list.clientWidth - 2 * pad + gap) / s));
+      // End padding wide enough for the last view to stop flush at the start, like every other view.
+      const end = `${Math.max(pad, list.clientWidth - pad - vis * s + gap).toFixed(0)}px`;
+      if (end !== endPad) list.style.setProperty("--end", endPad = end);
+      mark.style.setProperty("--w", (list.clientWidth / list.scrollWidth).toFixed(4));
     };
-    const move = (d) => list.scrollBy({ left: d * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    $(".prev", nav).addEventListener("click", () => move(-1));
-    $(".next", nav).addEventListener("click", () => move(1));
-    let queued = false;
-    list.addEventListener("scroll", () => {
+    // On each scroll frame: read the position, then write only a transform and the buttons.
+    const sync = () => {
+      const left = list.scrollLeft, full = list.scrollWidth, width = list.clientWidth;
+      mark.style.setProperty("--x", (left / full).toFixed(4));
+      const atStart = left <= 2, atEnd = left >= full - width - 2;
+      // A focused arrow that runs out of figures hands the keyboard focus to the other one first.
+      if (atStart && !atEnd && document.activeElement === prev) next.focus();
+      if (atEnd && !atStart && document.activeElement === next) prev.focus();
+      prev.disabled = atStart;
+      next.disabled = atEnd;
+      const n = cards.length, k = Math.min(n - 1, Math.max(0, Math.round(left / s)));
+      const j = Math.min(n - 1, k + vis - 1);
+      const text = j > k ? `Người ${k + 1} đến ${j + 1}, trong số ${n}` : `Người ${k + 1}, trong số ${n}`;
+      if (text !== said) count.textContent = said = text;
+    };
+    // An arrow turns a whole view: four new faces on a wide screen, one on a phone.
+    const move = (d) => list.scrollBy({ left: d * vis * s, behavior: reduce.matches ? "auto" : "smooth" });
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    let queued = false, resized = false;
+    const later = () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; sync(); });
-    }, { passive: true });
+      requestAnimationFrame(() => { queued = false; if (resized) { resized = false; measure(); } sync(); });
+    };
+    list.addEventListener("scroll", later, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(() => { resized = true; later(); }).observe(list);
+    else addEventListener("resize", () => { resized = true; later(); });
+    measure();
     sync();
   });
 
@@ -105,8 +133,9 @@
   // Jump to a chapter and hand focus to its heading.
   function go(id, smoothScroll = true) {
     const el = document.getElementById(id); if (!el) return;
-    const top = el.getBoundingClientRect().top + scrollY + (live && el.matches("[data-stop]") ? settleOffset(el) : 0);
-    scrollTo({ top, behavior: smoothScroll && live ? "smooth" : "auto" });
+    // In the live story a chapter is read from its first words, just under the menu bar.
+    const top = live && el.matches("[data-stop]") ? readingTop(el) : el.getBoundingClientRect().top + scrollY;
+    scrollTo({ top, behavior: smoothScroll && live && !reduce.matches ? "smooth" : "auto" });
     history.replaceState(null, "", `#${id}`);
     const h = $("h1, h2", el); if (h) h.focus({ preventScroll: true });
   }
@@ -137,8 +166,7 @@
   }
   toTop.addEventListener("click", (e) => {
     e.preventDefault();
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
     history.replaceState(null, "", location.pathname);
     $("h1").focus({ preventScroll: true });
   });
@@ -147,45 +175,90 @@
 
   if (!live) return;
 
-  /* ---------- measure */
-  let vw = 0, vh = 0, tall = false, marks = [], afterTop = 0;
-  function settleOffset(el) {
-    // Land where the chapter has just settled: its words fully in, not yet leaving.
-    const hold = Math.max(1, el.offsetHeight - vh);
-    return hold * 0.6;
+  /* ---------- how the live story moves
+     The words scroll with the finger like any page; nothing is pinned. The stage behind them
+     (painting, portrait, sword, rail) changes when a chapter reaches the reading line, and
+     plays that change in time, so a fast fling and a slow drag end in the same calm state.
+     Only the slow camera push follows the scroll itself, and it follows softly. */
+  const LINE = 0.55, LINE_BACK = 0.6; // a chapter starts when its top passes 55% of the screen (60% on the way back)
+  // A chapter's second beat starts when its beat words pass a line (and ends below a lower one):
+  // a figure on plain paper steps back as soon as the words are well into view; the order chapter
+  // re-sorts its timeline when its second paragraph reaches the middle, where it is being read.
+  const BEAT_FIGURE = [0.78, 0.86], BEAT_ORDER = [0.5, 0.56];
+  const ease = (x) => 1 - (1 - clamp(x)) ** 4;
+  const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4; };
+
+  /* ---------- per-chapter values */
+  const C = chaps.map((c) => {
+    const d = c.dataset, copy = c.firstElementChild;
+    const paras = copy ? [...copy.querySelectorAll(":scope > p:not(.book)")] : [];
+    return {
+      el: c, id: c.id, copy,
+      scene: d.scene, weapon: d.weapon,
+      year: d.year === "sheath" ? null : +d.year,
+      to: d.to ? +d.to : null,
+      yearText: d.yearText || "",
+      when: d.when || "", novel: d.novel || "",
+      mode: d.mode || "",
+      threads: d.threads === "all" ? Object.keys(THREADS) : (d.threads || "").split(/\s+/).filter(Boolean),
+      labels: d.labels || "",
+      hero: d.hero || "", han: d.han || "",
+      dim: d.dim ? +d.dim : 1,
+      // A second beat. On a character or a weapon it comes with the first words: the figure steps
+      // back for them where they share its space (phone layout). On the order chapter, the second paragraph.
+      beatEl: d.hero || d.weapon ? copy : d.mode === "order" ? paras[1] || null : null,
+      beatAt: d.mode === "order" ? BEAT_ORDER : BEAT_FIGURE,
+    };
+  });
+  // Chapters that share a painting keep one slow camera move across them.
+  const runStart = C.map((c, i) => i);
+  C.forEach((c, i) => { if (i && C[i - 1].scene === c.scene) runStart[i] = runStart[i - 1]; });
+
+  /* ---------- measure, against a steady screen height */
+  // innerHeight grows and shrinks while a phone's address bar slides away; 100svh does not.
+  // Positions are read against it, so nothing jumps when the bar moves.
+  function probe(h) {
+    const d = document.createElement("div");
+    d.style.cssText = `position:fixed;left:0;top:0;width:0;height:${h};visibility:hidden;pointer-events:none`;
+    document.body.append(d);
+    return d;
   }
+  const svhProbe = probe("100svh"), lvhProbe = probe("100lvh");
+  const bar = $(".bar");
+  let vw = 0, vh = 0, big = 0, tall = false, marks = [], afterTop = 0, hudH = 0;
   function measure() {
-    vw = root.clientWidth; vh = innerHeight;
+    vw = root.clientWidth;
+    vh = svhProbe.offsetHeight || innerHeight;
+    big = Math.max(vh, lvhProbe.offsetHeight || innerHeight);
     tall = vw / vh < 0.8;
-    marks = chaps.map((c) => ({ top: c.getBoundingClientRect().top + scrollY, hold: Math.max(1, c.offsetHeight - vh) }));
-    afterTop = after.getBoundingClientRect().top + scrollY;
-    fitCopy();
+    const y0 = scrollY, top = (el) => el.getBoundingClientRect().top + y0;
+    marks = C.map((c) => ({ top: top(c.el), words: top(c.copy || c.el), beat: c.beatEl ? top(c.beatEl) : null }));
+    afterTop = top(after);
+    hudH = document.getElementById("hud").offsetHeight;
   }
-  // On short screens a long chapter can run into the timeline. Let its words
-  // scroll up a little further before they stick, so the last line clears it.
-  function fitCopy() {
-    const floor = vh - $("#hud").offsetHeight - 12;
-    for (const c of chaps) {
-      const copy = c.firstElementChild, last = copy && copy.lastElementChild;
-      if (!last) continue;
-      copy.style.top = "";
-      const over = last.getBoundingClientRect().bottom - copy.getBoundingClientRect().top - floor;
-      if (over > 0) copy.style.top = `${-Math.ceil(over)}px`;
-    }
-  }
-  function storyTime(y) {
-    let i = 0;
-    while (i < marks.length - 1 && y >= marks[i + 1].top) i++;
-    const m = marks[i], inside = y - m.top;
-    if (inside < 0) return 0;
-    if (inside <= m.hold) return i + 0.5 * clamp(inside / m.hold);
-    return i + 0.5 + 0.5 * clamp((inside - m.hold) / vh);
+  // Where a chapter is read from: its first words just under the menu bar.
+  function readingTop(el) {
+    const k = chaps.indexOf(el);
+    if (k <= 0 || !marks[k]) return 0;
+    return Math.max(0, marks[k].words - bar.offsetHeight - 16);
   }
 
   /* ---------- stage: one painting per scene, three layers each */
   const stage = $("#stage"), labels = $(".labels", stage);
   // Peak names sit above the paper wash behind the words, so they live outside the stage.
   document.body.append(labels);
+  // Show or hide a stage piece. It stays rendered while it fades out, then is set aside.
+  function setOn(el, on, fadeOut) {
+    clearTimeout(el._off);
+    if (on) {
+      if (!el.classList.contains("on")) getComputedStyle(el).opacity; // start the fade from where it is
+      el.classList.add("vis", "on");
+      return;
+    }
+    if (!el.classList.contains("vis")) return;
+    el.classList.remove("on");
+    el._off = setTimeout(() => el.classList.remove("vis"), fadeOut);
+  }
   const scenes = {};
   function scene(id) {
     if (!id || id === "none") return null;
@@ -196,31 +269,32 @@
     art.className = "art";
     el.append(art);
     stage.append(el);
-    return (scenes[id] = { id, el, art, layers: [], loaded: "" });
+    return (scenes[id] = { id, el, art, layers: [], loaded: "", ready: Promise.resolve() });
   }
   function loadScene(s) {
     const shape = tall ? "p" : "l";
     if (!s || s.loaded === shape) return;
     s.loaded = shape;
     s.art.replaceChildren();
-    s.layers = ["bg", "mid", "fg"].map((k, n) => {
+    s.layers = ["bg", "mid", "fg"].map((k) => {
       const img = new Image();
       img.decoding = "async"; img.alt = "";
-      if (n) img.loading = "lazy";
       img.src = `${IMG}${s.id}-${k}-${shape}.webp`;
       s.art.append(img);
       return img;
     });
+    // Decode before the painting is shown, so it fades in whole instead of arriving in pieces.
+    s.ready = Promise.all(s.layers.map((img) => img.decode().catch(() => {})));
     layoutScene(s);
   }
   function layoutScene(s) {
     const [w, h] = tall ? [900, 1900] : [1800, 1160];
-    const k = Math.max(vw / w, (vh * 1.06) / h);
+    // Cover the tallest the screen can get (address bar hidden), so the painting never rescales.
+    const k = Math.max(vw / w, (big * 1.06) / h);
     s.w = w * k; s.h = h * k;
     // On wide screens the art is cropped at the sides: slide it toward the subject.
     s.shift = tall ? 0 : clamp((0.5 - (FOCUS[s.id] || 0.5)) * s.w, (vw - s.w) / 2, (s.w - vw) / 2);
-    Object.assign(s.art.style, { position: "absolute", left: "50%", bottom: "0", width: `${s.w}px`, height: `${s.h}px`, marginLeft: `${s.shift - s.w / 2}px` });
-    s.layers.forEach((img) => Object.assign(img.style, { position: "absolute", inset: "0", width: "100%", height: "100%" }));
+    Object.assign(s.art.style, { width: `${s.w}px`, height: `${s.h}px`, marginLeft: `${s.shift - s.w / 2}px` });
   }
 
   // A character: a standing portrait on plain paper, with the name in large pale Han characters behind it.
@@ -247,7 +321,7 @@
     }
     el.append(img);
     stage.append(el);
-    return (figs[c.hero] = { el, img });
+    return (figs[c.hero] = { el, img, ready: img.decode().catch(() => {}) });
   }
 
   // A weapon drawn on its own, for chapters about an object rather than a place.
@@ -267,21 +341,22 @@
   // Hoa Son: a compass of the five names, in the open part of the painting (wide screens only).
   const five = document.createElement("div");
   five.className = "five";
-  const fiveEls = FIVE.map(([area, han, vi]) => {
+  FIVE.forEach(([area, han, vi], k) => {
     const d = document.createElement("div");
     d.className = `pt ${area}`;
+    d.style.setProperty("--k", k);
     d.innerHTML = '<span class="h" lang="zh-Hant"></span><span class="v"></span>';
     d.firstChild.textContent = han; d.lastChild.textContent = vi;
-    five.append(d); return d;
+    five.append(d);
   });
   labels.append(five);
 
   /* ---------- the sword timeline */
-  const hud = $("#hud"), hudIn = $(".hud-in", hud), rail = $(".rail", hud), svg = $(".rail-svg", hud), sword = $(".sword", hud);
+  const hud = $("#hud"), rail = $(".rail", hud), svg = $(".rail-svg", hud), sword = $(".sword", hud);
   const whenEl = $(".when", hud), yrEl = $(".yr", hud), nvEl = $(".nv", hud);
   const NS = "http://www.w3.org/2000/svg";
   const BY = Object.fromEntries(NOVELS.map((n) => [n.id, n]));
-  let railW = 0, railH = 0, axisY = 0, pad = 0, ticks = [], threadEls = [], swordW = 0, broken = null, plain = null;
+  let railW = 0, railH = 0, railTop = 0, axisY = 0, pad = 0, ticks = [], threadEls = [], swordW = 0, broken = null, plain = null;
   const A0 = -500, A1 = -440, B0 = 1060, B1 = 1800; // two segments of a broken axis
   function xOfYear(y) {
     const span = railW - 2 * pad;
@@ -301,7 +376,7 @@
     parent?.append(e); return e;
   }
   function drawRail() {
-    railW = rail.clientWidth; railH = rail.clientHeight;
+    railW = rail.clientWidth; railH = rail.clientHeight; railTop = rail.offsetTop;
     pad = Math.max(20, Math.min(56, vw * 0.05));
     axisY = 40;
     svg.setAttribute("viewBox", `0 0 ${railW} ${railH}`);
@@ -340,194 +415,198 @@
     });
   }
 
-  /* ---------- per-chapter values */
-  const C = chaps.map((c) => {
-    const d = c.dataset;
-    return {
-      el: c, id: c.id,
-      scene: d.scene, weapon: d.weapon,
-      year: d.year === "sheath" ? null : +d.year,
-      to: d.to ? +d.to : null,
-      yearText: d.yearText || "",
-      when: d.when || "", novel: d.novel || "",
-      mode: d.mode || "",
-      threads: d.threads === "all" ? Object.keys(THREADS) : (d.threads || "").split(/\s+/).filter(Boolean),
-      labels: d.labels || "",
-      hero: d.hero || "", han: d.han || "",
-      dim: d.dim ? +d.dim : 1,
-      more: c.querySelector(".more"),
+  // Small tweens for the timeline. Each runs only while it moves, and a new target starts
+  // from where it is now, so a fling through many chapters just keeps it chasing.
+  function tween(st, to, ms, draw, curve = ease) {
+    if (st.to === to && (st.raf || st.v === to)) return;
+    st.from = st.v; st.to = to; st.t0 = performance.now(); st.ms = ms;
+    if (ms <= 0) { cancelAnimationFrame(st.raf); st.raf = 0; st.v = to; draw(); return; }
+    if (st.raf) return;
+    const step = (now) => {
+      const k = curve((now - st.t0) / st.ms);
+      st.v = lerp(st.from, st.to, k);
+      draw();
+      st.raf = k < 1 ? requestAnimationFrame(step) : 0;
     };
-  });
-  // Year the sword points at for a chapter, at its local progress (0 arrive .. 1 leave).
-  function yearAt(i, f) {
-    const c = C[i]; if (!c) return null;
-    if (c.year === null) return null;
-    if (c.to !== null) return lerp(c.year, c.to, ramp(f, 0.15, 0.85));
-    return c.year;
+    st.raf = requestAnimationFrame(step);
   }
-  // Chapters that share a painting keep one slow camera move across them.
-  const runStart = C.map((c, i) => i);
-  C.forEach((c, i) => { if (i && C[i - 1].scene === c.scene) runStart[i] = runStart[i - 1]; });
-  function endYear(i) { const c = C[i]; return c ? (c.to ?? c.year) : null; }
+  // Written order -> story order, played once the order chapter's second paragraph comes up.
+  const ord = { v: 1, to: 1, raf: 0 };
+  function drawOrder() {
+    const o = ord.v;
+    plain.style.opacity = o.toFixed(3);
+    broken.style.opacity = (1 - o).toFixed(3);
+    // The names fade before the ticks bunch up, so they never sit on top of each other.
+    const ho = smooth((o - 0.55) / 0.45).toFixed(3);
+    ticks.forEach((tk) => {
+      tk.g.setAttribute("transform", `translate(${lerp(tk.xs, tk.xw, o).toFixed(1)} ${axisY})`);
+      tk.han.style.opacity = ho;
+    });
+    svg.classList.toggle("written", o > 0.05);
+  }
+  // The map chapter: the arcs rise into the band under the words.
+  const map = { v: 0, to: 0, raf: 0 };
+  function drawMap() {
+    const lift = lerp(18, Math.min(vh * 0.13, 110), map.v);
+    drawThreads(lift);
+    whenEl.style.opacity = (1 - map.v).toFixed(3);
+    // The paper behind the timeline grows with the arcs, so words fade out before they reach them.
+    hud.style.setProperty("--rise", `${Math.max(0, lift - railTop - axisY + 8).toFixed(1)}px`);
+  }
+  // The sword: its tip glides to the year of the chapter. Sheathed at the very start.
+  const sw = { a: null, b: null, ax: 0, x: 0, y: null, k: 1, t0: 0, ms: 0, raf: 0 };
+  const sheathX = () => Math.min(64, swordW * 0.2);
+  function placeSword() { sword.style.transform = `translate3d(${(sw.x - swordW).toFixed(1)}px,0,0)`; }
+  function swordTo(year, ms) {
+    if (sw.b === year && (sw.raf || sw.k === 1)) return;
+    sw.a = sw.y; sw.ax = sw.x; sw.b = year; sw.t0 = performance.now(); sw.ms = ms; sw.k = 0;
+    if (!sw.raf) sw.raf = requestAnimationFrame(stepSword);
+  }
+  function stepSword(now) {
+    sw.k = sw.ms > 0 ? ease((now - sw.t0) / sw.ms) : 1;
+    if (sw.a !== null && sw.b !== null) {
+      // Year to year: move along the axis, so the readout counts the years as it goes.
+      sw.y = lerp(sw.a, sw.b, sw.k);
+      sw.x = xOfYear(sw.y);
+    } else {
+      sw.y = sw.b;
+      sw.x = lerp(sw.ax, sw.b === null ? sheathX() : xOfYear(sw.b), sw.k);
+    }
+    placeSword();
+    readout();
+    sw.raf = sw.k < 1 ? requestAnimationFrame(stepSword) : 0;
+  }
+  function readout() {
+    const c = C[at.i]; if (!c) return;
+    const written = c.mode === "order" && ord.to === 1;
+    let label;
+    if (c.mode === "map") label = "480 TCN – 1780";
+    else if (written) label = "1955 – 1970";
+    else if (sw.y === null) label = "";
+    else label = c.yearText && Math.abs(sw.y - (c.to ?? c.year)) < 1 ? c.yearText : yearText(Math.round(sw.y));
+    if (yrEl.textContent !== label) yrEl.textContent = label;
+    const nv = written ? "Năm Kim Dung viết" : [c.novel, c.when].filter(Boolean).join(" · ");
+    if (nvEl.textContent !== nv) nvEl.textContent = nv;
+  }
+  const seenThreads = new Set();
+  function hudTo(i, beat, instant) {
+    const c = C[i];
+    instant = instant || reduce.matches;
+    const end = c.year === null ? null : (c.to ?? c.year);
+    // Crossing the empty centuries takes longer than moving to the next book.
+    swordTo(end, instant ? 0 : c.to !== null ? 1800 : 900);
+    tween(ord, c.mode === "order" ? (beat ? 0 : 1) : (i === 0 ? 1 : 0), instant ? 0 : 1400, drawOrder, easeInOut);
+    tween(map, c.mode === "map" ? 1 : 0, instant ? 0 : 900, drawMap);
+    // Threads: the chapter's own in cinnabar, ones already met stay faint; the map lights them all.
+    c.threads.forEach((id) => seenThreads.add(id));
+    const lit = new Set(c.threads);
+    threadEls.forEach(({ id, p }) => {
+      p.classList.toggle("on", c.mode === "map" || lit.has(id));
+      p.classList.toggle("seen", c.mode !== "map" && !lit.has(id) && seenThreads.has(id));
+    });
+    // Ticks of the books in this chapter glow.
+    const here = new Set();
+    if (c.novel && end !== null) NOVELS.forEach((nv) => { if (Math.abs(nv.y - end) < 4) here.add(nv.id); });
+    if (c.mode !== "map") c.threads.forEach((id) => THREADS[id].path.forEach((p) => here.add(p)));
+    ticks.forEach((tk) => tk.dot.classList.toggle("on", here.has(tk.n.id)));
+    readout();
+  }
 
-  /* ---------- frame */
-  let lastI = -1, lastHash = "", hashTimer = 0, seenThreads = new Set();
-  function frame() {
+  /* ---------- the stage for a chapter */
+  let wantScene = null;
+  function showScene(c, i) {
+    const s = scene(c.scene);
+    wantScene = s;
+    const apply = () => {
+      if (wantScene !== s) return;
+      if (s) {
+        if (!s.el.classList.contains("on")) { cam.s = s; cam.snap = true; }
+        cam.run = runStart[i];
+        s.el.style.setProperty("--o", c.dim);
+      }
+      Object.values(scenes).forEach((x) => setOn(x.el, x === s, 800));
+      request();
+    };
+    if (!s || s.el.classList.contains("on")) return apply();
+    loadScene(s);
+    // Wait for the painting to be decoded, but not for long.
+    Promise.race([s.ready, new Promise((r) => setTimeout(r, 600))]).then(apply);
+  }
+  function stageTo(i, beat) {
+    const c = C[i];
+    showScene(c, i);
+    const F = fig(c);
+    Object.values(figs).forEach((x) => setOn(x.el, x === F, 800));
+    if (F) F.el.classList.toggle("back", beat);
+    const wId = c.weapon && !c.hero ? c.weapon : null;
+    if (wId) weapon(wId);
+    Object.entries(weapons).forEach(([id, img]) => {
+      img.classList.toggle("on", id === wId);
+      img.classList.toggle("back", id === wId && beat);
+    });
+    five.classList.toggle("on", c.labels === "peaks");
+  }
+
+  /* ---------- the slow camera: the one thing that follows the scroll itself */
+  // Through the chapters that share a painting it pushes in a little and the layers part by depth.
+  // It eases toward the scroll position, so uneven touch scrolling still looks smooth.
+  const cam = { s: null, run: 0, z: 1.03, m: 0, f: 0, snap: true, last: 0 };
+  function follow(y, now) {
+    const s = cam.s;
+    if (!s || s.layers.length < 3 || !marks[cam.run]) return;
+    const k = reduce.matches ? 0 : clamp((y + vh * LINE - marks[cam.run].top) / vh, -0.5, 5) / 1.85; // chapters since it came in
+    const tz = 1 + 0.03 * clamp(k + 1, 0, 2.5), tm = clamp(k, -1, 2.5) * -10, tf = clamp(k, -1, 2.5) * -24;
+    const dt = cam.last ? Math.min(64, now - cam.last) : 16;
+    cam.last = now;
+    const a = cam.snap || reduce.matches ? 1 : 1 - Math.exp(-dt / 140);
+    cam.snap = false;
+    cam.z += (tz - cam.z) * a; cam.m += (tm - cam.m) * a; cam.f += (tf - cam.f) * a;
+    s.art.style.transform = `scale(${cam.z.toFixed(4)})`;
+    s.layers[1].style.transform = `translate3d(0,${cam.m.toFixed(1)}px,0)`;
+    s.layers[2].style.transform = `translate3d(0,${cam.f.toFixed(1)}px,0)`;
+    if (Math.abs(tz - cam.z) > 1e-4 || Math.abs(tf - cam.f) > 0.05) request(); // keep easing after the finger stops
+    else cam.last = 0;
+  }
+
+  /* ---------- state: which chapter is on the reading line, and its beat */
+  let at = { i: -1, beat: false, done: false };
+  let ticking = false, stageT = 0, lastHash = "", hashTimer = 0, scrolled = false, jump = false;
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  function prefetch(i) {
+    // The chapter before, this one and the next; two ahead only after the first scroll (light first load).
+    for (let k = i - 1; k <= i + (scrolled ? 2 : 1); k++) { const x = C[k]; if (x) { loadScene(scene(x.scene)); fig(x); if (x.weapon && !x.hero) weapon(x.weapon); } }
+  }
+  function update(now = performance.now()) {
     ticking = false;
     const y = scrollY;
-    const t = storyTime(y);
-    const i = Math.min(C.length - 1, Math.floor(t));
-    const f = t - i; // 0..0.5 settling, 0.5..1 leaving
-    const c = C[i], n = C[i + 1];
-    const leave = ramp(f, 0.55, 0.98);
-
-    // Done: the plain sections arrive, the stage and sword step away.
-    const done = y + vh * 0.5 > afterTop;
+    let i = Math.max(0, at.i);
+    while (i < marks.length - 1 && y + vh * LINE >= marks[i + 1].top) i++;
+    while (i > 0 && y + vh * LINE_BACK < marks[i].top) i--;
+    const b = marks[i].beat, [on, off] = C[i].beatAt;
+    const beat = b !== null && y + vh * (at.i === i && at.beat ? off : on) >= b;
+    // The story is done once the plain page below reaches the timeline (a little lower on the way back).
+    const done = y + vh - hudH + (at.done ? 40 : 0) > afterTop;
+    if (!scrolled && y > 0) { scrolled = true; prefetch(i); }
+    if (i !== at.i || beat !== at.beat || done !== at.done) setState(i, beat, done);
+    follow(y, now);
+  }
+  function setState(i, beat, done) {
+    const first = at.i < 0 || jump, moved = i !== at.i;
+    jump = false;
+    at = { i, beat, done };
     root.classList.toggle("done", done);
     syncTop();
-
-    // Words: fade in while settling, fade out while leaving.
-    C.forEach((x, k) => {
-      const copy = x.el.firstElementChild;
-      let o = 0;
-      // Character screens show the name fast, so the first beat (portrait and name) is clear.
-      const inEnd = x.hero ? 0.1 : 0.2;
-      if (k === i) o = i === 0 ? 1 - ramp(f, 0.6, 0.95) : ramp(f, 0, inEnd) * (1 - ramp(f, 0.6, 0.95));
-      if (k === i + 1) o = 0;
-      copy.style.opacity = o.toFixed(3);
-      copy.style.transform = k === i ? `translateY(${(-24 * ramp(f, 0.6, 0.95) + 18 * (1 - ramp(f, 0, x.hero ? 0.1 : 0.2)) * (i > 0)).toFixed(1)}px)` : "";
-    });
-
-    // Scenes: hold the current one, crossfade into the next one while leaving.
-    const cur = scene(c.scene), nxt = n ? scene(n.scene) : null;
-    // Fetch one chapter ahead at once, two ahead only after the reader starts scrolling (keeps the first load light).
-    const ahead = y > 0 ? C[i + 2] : null;
-    [C[i - 1], c, n, ahead].forEach((x) => x && loadScene(scene(x.scene)));
-    Object.values(scenes).forEach((s) => {
-      let o = 0;
-      if (s === cur) o = s === nxt ? lerp(c.dim, n.dim, leave) : (1 - leave) * c.dim;
-      if (s === nxt && s !== cur) o = leave * n.dim;
-      s.el.style.opacity = o.toFixed(3);
-      s.el.style.visibility = o > 0.001 ? "visible" : "hidden";
-      if (o > 0.001 && s.layers.length) {
-        // Slow camera: push in through the chapter; layers move at different depths.
-        const k = s === cur ? t - runStart[i] : t - (i + 1);
-        const zoom = 1 + 0.03 * clamp(k + 1, 0, 2.5);
-        s.zoom = zoom;
-        s.art.style.transform = `scale(${zoom.toFixed(4)})`;
-        s.art.style.transformOrigin = "50% 100%";
-        s.layers[1].style.transform = `translateY(${(clamp(k, -1, 2.5) * -10).toFixed(1)}px)`;
-        s.layers[2].style.transform = `translateY(${(clamp(k, -1, 2.5) * -24).toFixed(1)}px)`;
-      }
-    });
-    stage.style.opacity = done ? 0 : 1;
-
-    // Characters: the portrait holds while the name settles, then steps back on phones so the story can be read.
-    [C[i - 1], c, n, ahead].forEach((x) => fig(x));
-    const curF = fig(c), nxtF = fig(n);
-    Object.values(figs).forEach((F) => {
-      let o = 0, rise = 0;
-      if (F === curF) { o = 1 - leave; rise = -leave * 16; }
-      if (F === nxtF) { o = leave; rise = (1 - leave) * 24; }
-      F.el.style.visibility = o > 0.001 ? "visible" : "hidden";
-      if (o <= 0.001) return;
-      const back = F === curF && tall ? ramp(f, 0.2, 0.34) : 0;
-      F.el.style.opacity = o.toFixed(3);
-      F.img.style.opacity = (1 - 0.74 * back).toFixed(3);
-      F.img.style.transform = `translate3d(0,${(rise + back * 18).toFixed(1)}px,0) scale(${(1 - 0.04 * back).toFixed(4)})`;
-    });
-    // On character screens the story text comes in a second beat, after the name.
-    if (c.more) c.more.style.opacity = ramp(f, 0.2, 0.32).toFixed(3);
-    // The paper wash behind the words would veil the portrait, so it only comes with the story text.
-    if (c.hero) c.el.firstElementChild.style.setProperty("--wash", ramp(f, 0.18, 0.3).toFixed(3));
-    if (n?.more) n.more.style.opacity = "0";
-
-    // Weapon chapters.
-    Object.entries(weapons).forEach(([id, img]) => { img.style.opacity = 0; });
-    if (c.weapon && !c.hero) {
-      const w = weapon(c.weapon);
-      const o = ramp(f, 0, 0.3) * (1 - leave);
-      w.style.opacity = o.toFixed(3);
-      w.style.transform = `translateY(${((1 - ramp(f, 0, 0.35)) * 40 - leave * 30).toFixed(1)}px) rotate(${(-8 + 6 * f).toFixed(2)}deg)`;
-    }
-    if (n?.weapon && !n.hero && !c.weapon) {
-      const w = weapon(n.weapon);
-      w.style.opacity = (leave * 0.6).toFixed(3);
-      w.style.transform = `translateY(${(40 * (1 - leave)).toFixed(1)}px) rotate(-8deg)`;
-    }
-
-    // Hoa Son names appear one by one once the chapter settles, in the order the text gives them.
-    const showFive = c.labels === "peaks";
-    five.classList.toggle("on", showFive && f < 0.75);
-    fiveEls.forEach((p, k) => p.classList.toggle("on", showFive && f > 0.06 + k * 0.05 && f < 0.75));
-
-    // The sword: its tip sits on the year in the story.
-    let yr = yearAt(i, f), next = n ? (n.year ?? null) : null;
-    let tipX;
-    if (yr === null) {
-      // Sheathed at the start: the tip waits just inside the left edge, then draws out.
-      const from = Math.min(64, swordW * 0.2);
-      const to = next !== null ? xOfYear(next) : pad;
-      tipX = lerp(from, to, ramp(f, 0.55, 1));
-      yr = next !== null && f > 0.55 ? next : null;
-    } else {
-      const ey = endYear(i);
-      tipX = xOfYear(yr);
-      if (next !== null && next !== ey) {
-        const k = leave;
-        tipX = lerp(xOfYear(yr), xOfYear(next), k);
-        yr = lerp(yr, next, k);
-      }
-    }
-    sword.style.transform = `translate3d(${(tipX - swordW).toFixed(1)}px,0,0)`;
-
-    // Written order -> story order, only in the first chapter after the opening.
-    const order = c.mode === "order" ? 1 - ramp(f, 0.08, 0.5) : (i === 0 ? 1 : 0);
-    const mapMode = c.mode === "map" ? ramp(f, 0, 0.3) : (n?.mode === "map" ? leave * 0.999 : 0);
-    plain.style.opacity = order.toFixed(3);
-    broken.style.opacity = (1 - order).toFixed(3);
-    ticks.forEach((tk) => {
-      const x = lerp(tk.xs, tk.xw, order);
-      tk.g.setAttribute("transform", `translate(${x.toFixed(1)} ${axisY})`);
-      tk.han.style.opacity = order.toFixed(3);
-    });
-
-    // Threads: the chapter's own threads in cinnabar, ones already met stay faint.
-    const lit = new Set(c.threads);
-    if (f > 0.1) c.threads.forEach((id) => seenThreads.add(id));
-    // Arcs grow in the map chapter but stay in the band under the words, so both can be read together.
-    const lift = lerp(18, Math.min(vh * 0.13, 110), mapMode);
-    drawThreads(lift);
-    threadEls.forEach(({ id, p }) => {
-      const on = lit.has(id) && f > 0.06 && order < 0.05;
-      p.classList.toggle("on", on && c.mode !== "map");
-      p.classList.toggle("seen", !on && seenThreads.has(id) && order < 0.05);
-      if (c.mode === "map") { p.classList.add("on"); p.classList.remove("seen"); }
-    });
-    // Ticks of books in the current chapter glow.
-    const here = new Set();
-    if (c.novel && c.year !== null) NOVELS.forEach((nv) => { if (Math.abs(nv.y - (yr ?? 1e9)) < 4) here.add(nv.id); });
-    c.threads.forEach((id) => { if (c.mode !== "map") THREADS[id].path.forEach((p) => here.add(p)); });
-    ticks.forEach((tk) => tk.dot.classList.toggle("on", here.has(tk.n.id)));
-
-    // The timeline stays at the bottom: rising to mid screen covered the words of the map chapter.
-    hudIn.style.transform = "";
-    // The arcs rise into the readout's place, so the readout steps aside.
-    whenEl.style.opacity = (1 - mapMode).toFixed(3);
-
-    // Readout.
-    let label = c.yearText && Math.abs((yr ?? 0) - (c.year ?? 0)) < 1 ? c.yearText : (yr === null ? "" : yearText(Math.round(yr)));
-    if (c.mode === "order" && order > 0.5) label = "1955 – 1970";
-    if (c.mode === "map") label = "480 TCN – 1780";
-    yrEl.textContent = label;
-    nvEl.textContent = c.mode === "order" && order > 0.5 ? "Năm Kim Dung viết" : [c.novel, c.when].filter(Boolean).join(" · ");
-
+    if (moved) prefetch(i);
+    // The sword and the rail answer at once: they show where the reader is.
+    hudTo(i, beat, first);
+    // The stage waits for the reader to slow down: a fling through five chapters fades once,
+    // into the chapter where it stops.
+    clearTimeout(stageT);
+    if (first || !moved) stageTo(i, beat);
+    else stageT = setTimeout(() => stageTo(at.i, at.beat), 90);
+    if (moved) $$("a", tocList).forEach((a) => a.setAttribute("aria-current", a.hash === `#${C[i].id}` ? "true" : "false"));
     // Address bar follows the chapter, quietly.
-    if (i !== lastI) {
-      lastI = i;
-      $$("a", tocList).forEach((a) => a.setAttribute("aria-current", a.hash === `#${c.id}` ? "true" : "false"));
-    }
-    const hash = done ? "" : (i === 0 && f < 0.5 ? "" : `#${c.id}`);
+    const hash = done || i === 0 ? "" : `#${C[i].id}`;
     if (hash !== lastHash) {
       lastHash = hash;
       clearTimeout(hashTimer);
@@ -535,29 +614,46 @@
     }
   }
 
-  let ticking = false;
-  function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  function resize() {
+  /* ---------- size changes */
+  let lastW = 0, lastH = 0, rT = 0, mT = 0;
+  function relayout(force) {
     const wasTall = tall;
     measure();
-    Object.values(scenes).forEach((s) => { if (wasTall !== tall) s.loaded = ""; loadScene(s); layoutScene(s); });
-    drawRail(); request();
+    if (force || vw !== lastW || vh !== lastH) {
+      lastW = vw; lastH = vh;
+      Object.values(scenes).forEach((s) => { if (wasTall !== tall) s.loaded = ""; loadScene(s); layoutScene(s); });
+      drawRail();
+      // Put the timeline back where the story is, without animating.
+      drawOrder(); drawMap();
+      sw.x = sw.b === null ? sheathX() : xOfYear(sw.y ?? sw.b);
+      placeSword();
+      if (at.i >= 0) hudTo(at.i, at.beat, true);
+      cam.snap = true;
+    }
+    request();
   }
+  // Words above may reflow (fonts, a wider screen): read the positions again, once per frame at most.
+  function remeasure() { cancelAnimationFrame(mT); mT = requestAnimationFrame(() => { measure(); request(); }); }
 
   measure();
+  lastW = vw; lastH = vh;
   drawRail();
+  drawOrder(); drawMap();
+  sw.x = sheathX(); placeSword();
   // Preload the opening painting right away; the rest load around the reader.
   loadScene(scene("hoa-son"));
-  frame();
+  update();
   addEventListener("scroll", request, { passive: true });
-  let rT = 0;
-  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(resize, 120); });
-  addEventListener("load", resize);
-  if (document.fonts) document.fonts.ready.then(resize);
+  // Only a real change of width or of the small screen height lays the stage out again;
+  // the address bar sliding in and out changes neither.
+  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => relayout(false), 150); });
+  addEventListener("load", () => relayout(true));
+  if (document.fonts) document.fonts.ready.then(() => relayout(true));
+  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe($("main"));
 
-  // Deep link: land on the chapter, settled.
+  // Deep link: land on the chapter, ready to read, without playing the way there.
   if (location.hash.length > 1) {
     const id = decodeURIComponent(location.hash.slice(1));
-    requestAnimationFrame(() => go(id, false));
+    requestAnimationFrame(() => { jump = true; go(id, false); });
   }
 })();
