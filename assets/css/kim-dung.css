@@ -303,12 +303,14 @@ ul.roster:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: -2
 /* Phones and tablets: the words share the stage's space. On a painting they travel on the paper
    wash (above). On plain paper, where the stage is one figure (a portrait, a weapon), a band
    would cut the figure in two: the figure stands alone first, then steps back to a pale ghost
-   when the words come up, and each line reads over it in a soft halo of paper. */
+   when the words come up, and each line reads over it in a soft halo of paper. The script times
+   the step back: never before the figure has been seen whole for a moment. */
 @media (max-width: 899px) {
   .live .chap[data-scene="none"] .copy::before { display: none; }
   .live .chap[data-scene="none"] .copy > * { text-shadow: 0 0 .5em var(--paper), 0 0 1em var(--paper), 0 0 1.6em var(--paper); }
   .live .hero .more { margin-top: .5rem; }
-  .live .fig.on.back .portrait { opacity: .26; transform: translate3d(0, 18px, 0) scale(.96); }
+  /* Not tied to .on: a pale figure that leaves fades out from pale, it does not brighten first. */
+  .live .fig.back .portrait { opacity: .26; transform: translate3d(0, 18px, 0) scale(.96); }
   .live .weapon.on.back { opacity: .26; }
 }
 /* Reduced motion: the story still changes state (painting, portrait, weapon, year) with a short
@@ -316,7 +318,7 @@ ul.roster:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: -2
 @media (prefers-reduced-motion: reduce) {
   .sc, .fig { transition: opacity .3s var(--out), visibility 0s linear .3s; }
   .sc.on, .fig.on { transition: opacity .3s var(--out), visibility 0s; }
-  .fig .portrait, .fig.on .portrait, .live .fig.on.back .portrait { transform: none; transition: opacity .3s var(--out); }
+  .fig .portrait, .fig.on .portrait, .live .fig.back .portrait { transform: none; transition: opacity .3s var(--out); }
   .weapon, .weapon.on { transform: rotate(-4deg); transition: opacity .3s var(--out); }
   .five .pt, .five.on .pt { translate: 0 0; transition: opacity .3s var(--out); }
   #hud { transition: opacity .3s var(--out); }
