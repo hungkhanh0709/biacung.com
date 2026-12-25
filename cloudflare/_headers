@@ -1,0 +1,20 @@
+# Response headers for the biacung-site Worker (Cloudflare static assets).
+# Copied to the root of dist/ by script/build-site.js.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Images keep their file names, so they can stay cached for a week.
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
+# Not every CSS/JS reference has a ?v= tag yet, so keep this short.
+/assets/css/*
+  Cache-Control: public, max-age=3600
+/assets/js/*
+  Cache-Control: public, max-age=3600
+
+# Book data changes with each new title.
+/data/*
+  Cache-Control: public, max-age=300

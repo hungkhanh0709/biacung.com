@@ -95,7 +95,7 @@ function auditStaticPages(rootDir, errors) {
         'meta name="description"',
         'meta name="robots" content="index,follow,max-image-preview:large"',
         'type="application/ld+json"',
-        'rel="canonical" href="https://biacung.com/chauchaubook/works"'
+        'rel="canonical" href="https://biacung.com/chauchaubook/works/"'
       ]
     },
     {
@@ -359,7 +359,7 @@ function auditSitemap(rootDir, errors) {
   pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/award/"), "sitemap.xml does not include award page");
   pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/award/2025/"), "sitemap.xml does not include award year 2025");
   pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/award/2026/"), "sitemap.xml does not include award year 2026");
-  pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/chauchaubook/works"), "sitemap.xml does not include Chauchaubook works page");
+  pushIfMissing(errors, entries.some((entry) => entry.loc === "https://biacung.com/chauchaubook/works/"), "sitemap.xml does not include Chauchaubook works page");
   pushIfMissing(errors, !entries.some((entry) => entry.loc === "https://biacung.com/series?id=chauchaubook"), "sitemap.xml includes duplicate Chauchaubook series page");
   pushIfMissing(errors, entries.some((entry) => entry.loc.includes("/detail?id=")), "sitemap.xml does not include book detail URLs");
   pushIfMissing(errors, entries.some((entry) => entry.loc.includes("/series?id=")), "sitemap.xml does not include series detail URLs");
