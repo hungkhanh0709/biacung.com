@@ -281,5 +281,5 @@ Người duyệt gửi video quay màn hình điện thoại (`bug-ux.mp4`, 20 g
 - Vuốt nhanh, vuốt vừa, kéo chậm vào phòng: hình rõ trọn 0,98–1,0s rồi mới lùi; kéo chậm vẫn lùi đúng chỗ chữ tới.
 - Vuốt ngược lên từ chữ về chương trước: độ rõ cao nhất 0,26 (trước 0,97), không bật sáng.
 - `qa_motion.mjs` chạy lại đủ (390×844, CPU chậm 4 lần): 6 cú vuốt không khung nào quá 20ms, 0 khung dài; dừng 60 vị trí 0 chỗ dở; kéo chậm đi theo tay 93%, không chữ 7%, 55,8 màn; mục mới "phòng nhân vật" (A Thanh, Kiều Phong, Cái Bang, Trần Gia Lạc): rõ trọn 967–983ms, vuốt ngược độ rõ cao nhất 0,26. Bản giảm chuyển động như cũ. `npm test` 123/123.
-- Phép đo đưa vào `qa_motion.mjs` (mục 4, `report.figures`); phim kiểm tạm ở `.cache/kim-dung-qa/figure_film.mjs` (gitignore).
+- Phép đo đưa vào `qa_motion.mjs` (mục 4, `report.figures`).
 

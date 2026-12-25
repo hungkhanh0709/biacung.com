@@ -19,5 +19,5 @@ worker/node_modules/
 # Local secrets
 .env
 
-# Kim Dung art: raw paintings from the local image model
+# Local scratch: QA shots, drafts (Facebook post), temp files
 .cache/
