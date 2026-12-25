@@ -1,164 +1,164 @@
+/* About page: the picture stays beside the words (on phones: above them),
+   each paragraph reads as one beat, then the three counts. Same words as before. */
+
 .about-main {
-  padding-block: var(--space-block-gap);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
 }
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(18rem, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1.25rem, 3vw, 2rem);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
 }
 
-.about-visual,
-.about-copy-panel {
-  align-self: stretch;
-  block-size: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-soft);
-  box-sizing: border-box;
-}
-
+/* The bear on its bike, on a cloth plate that stays in view while the words scroll. */
 .about-visual {
-  overflow: hidden;
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 1.5rem);
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  min-block-size: 100%;
-  background: var(--color-surface);
+  block-size: min(calc(100svh - var(--header-height) - 3rem), 40rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: var(--cloth);
+  box-shadow: var(--shadow-panel);
 }
 
+/* The line drawing is stamped in foil on the cloth, like the footer logo. */
 .about-visual img {
-  inline-size: min(100%, 36rem);
+  inline-size: auto;
   block-size: auto;
   max-inline-size: 100%;
-  max-block-size: min(100%, 42rem);
+  max-block-size: 100%;
   object-fit: contain;
-  object-position: center;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 .about-copy-panel {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  align-content: start;
 }
 
+/* "Giới thiệu": the page's name, said quietly above the title. */
 .about-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-block-end: 0.8rem;
-  color: var(--color-primary-dark);
-  font-family: var(--font-heading);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.about-eyebrow::before {
-  content: "";
-  inline-size: 2rem;
-  block-size: 0.15rem;
-  border-radius: 999rem;
-  background: currentColor;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .about-title {
-  margin-block-end: 1rem;
-  color: var(--color-primary-dark);
+  margin: 0.25rem 0 0;
+  color: var(--ink);
   font-family: var(--font-heading);
-  font-size: clamp(1.9rem, 3vw, 3rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: var(--text-display);
+  font-variation-settings: "opsz" 72;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
+/* Each paragraph is a beat: large reading type, with room to breathe. */
 .about-copy {
-  color: var(--color-ink);
-  font-size: 1.05rem;
-  line-height: 1.75;
-}
-
-.about-copy p {
-  margin-block-end: 0.9rem;
-}
-
-.about-copy p:last-child {
-  margin-block-end: 0;
-}
-
-.about-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin-block: 1.5rem 1.25rem;
 }
 
-.about-stat {
-  padding: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.about-stat .label {
-  display: block;
-  margin-block-end: 0.3rem;
-  color: var(--color-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.about-stat .value {
-  color: var(--color-primary-dark);
+/* Block, not grid or flex: the links and <em> must stay inside the line. */
+.about-copy p {
+  margin: 0;
+  padding-block: clamp(1.5rem, 9svh, 5rem);
+  max-inline-size: 34rem;
+  color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  font-variation-settings: "opsz" 24;
+  line-height: 1.55;
 }
 
-.about-stat .value.skeleton-inline {
-  inline-size: 3.25rem;
-  block-size: 1.35rem;
+.about-copy p + p {
+  border-block-start: 1px solid var(--rule);
+}
+
+.about-copy em {
+  font-style: italic;
 }
 
 .about-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--color-primary-dark);
-  font-family: var(--font-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--violet-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .about-link:hover {
-  text-decoration: underline;
+  color: var(--ink);
 }
 
-.about-page .footer {
-  margin-block-start: var(--space-block-gap);
+/* The three counts, set like a table row: large numerals over small labels. */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: 1rem;
+  border-block: 1px solid var(--ink);
 }
 
-@media (max-width: 62rem) {
+.about-stat {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 0.5rem 1.25rem 0;
+}
+
+.about-stat + .about-stat {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--rule);
+}
+
+.about-stat .value {
+  min-inline-size: 3ch;
+  min-block-size: 1em;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-variation-settings: "opsz" 72;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.about-stat .label {
+  color: var(--ink-soft);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@media (max-width: 56.24rem) {
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
   }
 
   .about-visual {
-    min-block-size: 18rem;
+    position: static;
+    block-size: auto;
+    max-block-size: 42svh;
+    padding: 1.25rem;
   }
 
   .about-visual img {
-    max-block-size: 24rem;
+    max-block-size: calc(42svh - 2.5rem);
+  }
+
+  .about-copy p {
+    padding-block: 1.25rem;
+    font-size: 1.1875rem;
   }
 }
 
-@media (max-width: 44rem) {
-  .about-stats {
-    grid-template-columns: 1fr;
+@media (max-width: 24rem) {
+  .about-stat + .about-stat {
+    padding-inline-start: 0.6rem;
   }
 }
