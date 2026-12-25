@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:," />
+  <title>Wireframe · Nâng cấp biacung.com</title>
+  <style>
+    /* Low-fidelity wireframe. Grayscale on purpose: colors and type are chosen in a later step. */
+    :root {
+      --ink: #1f1f1f;
+      --mid: #666;
+      --soft: #8f8f8f;
+      --line: #c9c9c9;
+      --fill: #e6e6e6;
+      --fill2: #f2f2f2;
+      --bg: #f7f7f7;
+      --note: #1f5fd6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+    body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    a { color: var(--note); }
+    code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--fill2); padding: 1px 4px; border-radius: 3px; }
+
+    /* Document chrome */
+    .toc { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px; background: rgb(247 247 247 / 96%); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+    .toc a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; font-size: 13px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+    .toc a:hover, .toc a:focus-visible { border-color: var(--note); color: var(--note); }
+    .doc { max-width: 1320px; margin: 0 auto; padding: 28px 20px 96px; }
+    .intro h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+    .intro p { margin: 4px 0; max-width: 76ch; color: #333; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 16px 0 0; padding: 12px 14px; font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    .legend > span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend .ph { width: 34px; min-height: 22px; }
+
+    /* One page entry */
+    .pg { margin-top: 36px; padding: 40px 0 8px; border-top: 1px solid var(--line); }
+    .pg-head h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+    .pg-head .num { margin-right: 10px; color: var(--note); font-variant-numeric: tabular-nums; }
+    .pg-head p { margin: 8px 0 0; max-width: 84ch; color: #333; }
+    .mode { display: inline-block; margin-right: 8px; padding: 1px 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 4px; vertical-align: 2px; }
+    .frames { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+    .frame { margin: 0; min-width: 0; }
+    .frame > figcaption { margin-bottom: 6px; font-size: 12px; color: var(--mid); }
+    .screen { position: relative; overflow: hidden; font-size: 12px; line-height: 1.45; background: #fff; border: 2px solid var(--ink); border-radius: 22px; }
+    .frame.m .screen { width: 340px; max-width: 100%; }
+    .scroller { overflow-x: auto; }
+    .frame.d .screen { min-width: 780px; font-size: 11.5px; border-radius: 10px; }
+    .demo { height: 640px; overflow-y: auto; overscroll-behavior: contain; }
+    .frame.d .demo { height: 560px; }
+    .stack { display: grid; gap: 18px; min-width: 0; }
+    .notes { grid-column: 1 / -1; margin: 4px 0 0; padding-left: 22px; font-size: 14px; columns: 2 340px; column-gap: 36px; }
+    .notes li { break-inside: avoid; margin: 0 0 8px; padding-left: 2px; }
+    .notes li::marker { color: var(--note); font-weight: 700; }
+    .only-note { max-width: 760px; margin-top: 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    @media (max-width: 1020px) { .frames { grid-template-columns: 1fr; } }
+
+    /* Wireframe atoms */
+    .hd { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; white-space: nowrap; background: #fff; border-bottom: 1px solid var(--line); }
+    .logo { padding: 2px 6px; font-size: 11px; font-weight: 800; letter-spacing: .05em; border: 1.5px solid var(--ink); border-radius: 4px; }
+    .hd nav { display: flex; gap: 18px; margin-left: 18px; }
+    .hd nav span.on { font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+    .sp { flex: 1; }
+    .ic { display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; font-size: 11px; border: 1px solid var(--line); border-radius: 6px; }
+    .ic.on { border-color: var(--ink); font-weight: 700; }
+    .sec { padding: 14px 12px; }
+    .sec + .sec { border-top: 1px dashed var(--line); }
+    .frame.d .sec { padding: 16px 24px; }
+    .ph { position: relative; display: grid; place-items: center; min-height: 56px; padding: 6px; font-size: 10.5px; line-height: 1.3; text-align: center; color: var(--mid); background-color: var(--fill); border: 1px solid var(--line);
+      background-image: linear-gradient(to top right, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)), linear-gradient(to top left, transparent calc(50% - .6px), var(--line) 50%, transparent calc(50% + .6px)); }
+    .ph > span { padding: 1px 4px; background: var(--fill); border-radius: 2px; }
+    .cov { aspect-ratio: 2 / 3; min-height: 0; }
+    .wide { aspect-ratio: 16 / 10; }
+    .tall { aspect-ratio: 3 / 4; }
+    .k { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--mid); }
+    .h { margin: 4px 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .h.l { height: auto; margin: 4px 0; font-size: 17px; background: none; border-radius: 0; }
+    .h.xl { font-size: 21px; }
+    .p { margin: 4px 0; color: #444; }
+    .l { display: block; height: 7px; margin: 6px 0; background: var(--fill); border-radius: 3px; }
+    .l.s { width: 62%; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 3px 12px; font-size: 11.5px; font-weight: 600; white-space: nowrap; background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; }
+    .btn.p { color: #fff; background: var(--ink); }
+    .btn.full { width: 100%; }
+    .lnk { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .chip { display: inline-flex; align-items: center; min-height: 22px; margin: 2px 2px 2px 0; padding: 0 9px; font-size: 10.5px; white-space: nowrap; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+    .chip.on { font-weight: 700; border-color: var(--ink); }
+    .inp { display: flex; align-items: center; min-height: 32px; padding: 0 10px; color: var(--soft); background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; }
+    .inp.typed { color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row.nw { flex-wrap: nowrap; }
+    .row.sb { justify-content: space-between; }
+    .g2, .g3, .g4, .g5, .g6 { display: grid; gap: 8px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g5 { grid-template-columns: repeat(5, 1fr); }
+    .g6 { grid-template-columns: repeat(6, 1fr); }
+    .cap { margin-top: 4px; font-size: 10.5px; line-height: 1.3; }
+    .cap b { display: block; font-size: 11px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    .split.r46 { grid-template-columns: 4fr 6fr; }
+    .split.r64 { grid-template-columns: 6fr 4fr; }
+    .split.r37 { grid-template-columns: 3fr 7fr; }
+    .split.side { grid-template-columns: 190px 1fr; align-items: start; }
+    .top { align-items: start; }
+    .tag { display: inline-block; margin: 0 0 6px; padding: 1px 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; border-radius: 3px; }
+    .tag.story { color: #fff; background: var(--note); }
+    .tag.info { color: var(--note); border: 1px solid var(--note); }
+    .n { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: 0 3px; font-size: 10.5px; font-weight: 700; font-style: normal; color: #fff; vertical-align: middle; background: var(--note); border-radius: 50%; }
+    .box { padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    .box.cur { border-left: 3px solid var(--note); }
+    .box + .box { margin-top: 8px; }
+    .muted { color: var(--soft); }
+    .dot { display: inline-block; flex: none; width: 7px; height: 7px; margin: 0 0 0 5px; vertical-align: 2px; background: var(--ink); border-radius: 50%; }
+    .stats { display: flex; gap: 16px; margin-top: 6px; }
+    .stats b { display: block; font-size: 16px; }
+    .dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 0; font-size: 11px; }
+    .dl dt { color: var(--mid); }
+    .dl dd { margin: 0; }
+    .tbl { width: 100%; margin-top: 6px; font-size: 10.5px; border-collapse: collapse; }
+    .tbl th, .tbl td { padding: 5px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+    .tbl th { font-weight: 700; color: var(--mid); }
+    .ed { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--fill2); }
+    .ed .ph { width: 30px; flex: none; }
+    .bar { height: 8px; margin: 3px 0 8px; overflow: hidden; background: var(--fill); border-radius: 4px; }
+    .bar i { display: block; height: 100%; background: var(--ink); }
+    .foot { padding: 14px 12px; font-size: 11px; background: var(--fill2); border-top: 1px solid var(--line); }
+    .frame.d .foot { padding: 16px 24px; }
+    .drawer { position: absolute; inset: 40px 0 0 0; padding: 6px 14px; overflow: hidden; background: #fff; }
+    .drawer .it { display: flex; align-items: center; min-height: 44px; font-weight: 600; border-bottom: 1px solid var(--fill); }
+    .drawer .sub { padding: 2px 0 8px 10px; border-bottom: 1px solid var(--fill); }
+    .drawer .sub .k { margin-top: 6px; }
+    .mega { padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 10px 18px rgb(0 0 0 / 6%); }
+    .mega h4 { margin: 0 0 6px; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--mid); }
+    .mega .col > span { display: block; padding: 2px 0; }
+    .dim { position: relative; }
+    .dim::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 16%); }
+    .sheet { margin: 0 8px 8px; padding: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px 14px 8px 8px; }
+    .sheet .k { margin-top: 8px; }
+    .crumb { font-size: 10.5px; color: var(--mid); }
+    .spines { display: flex; align-items: flex-end; gap: 2px; height: 96px; padding: 0 4px; border-bottom: 3px solid var(--ink); }
+    .spines.big { height: 150px; }
+    .spines i { position: relative; flex: 1; background: var(--fill); border: 1px solid var(--line); border-bottom: 0; border-radius: 2px 2px 0 0; }
+    .spines i::before { content: ""; position: absolute; left: 20%; right: 20%; top: 10%; height: 14%; border: 1px solid rgb(0 0 0 / 22%); border-radius: 1px; }
+    .spines i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8%; height: 2px; background: rgb(0 0 0 / 14%); }
+    .spines i.on { background: #9d9d9d; border-color: #7a7a7a; }
+    .ruler { display: flex; justify-content: space-between; padding-top: 6px; font-size: 9.5px; color: var(--mid); border-top: 2px solid var(--ink); }
+    .ruler span.on { font-weight: 800; color: var(--ink); }
+    .rail { display: flex; flex-direction: column; gap: 7px; font-size: 10.5px; }
+    .rail span { padding-left: 8px; border-left: 2px solid var(--line); }
+    .rail span.on { font-weight: 700; border-color: var(--ink); }
+    .rail.h { flex-direction: row; flex-wrap: nowrap; gap: 10px; overflow: hidden; }
+    .rail.h span { padding: 0 0 3px; border-left: 0; border-bottom: 2px solid var(--line); white-space: nowrap; }
+    .rail.h span.on { border-color: var(--ink); }
+    .strip { position: sticky; top: 40px; z-index: 3; display: flex; gap: 12px; padding: 7px 12px; overflow: hidden; font-size: 10.5px; white-space: nowrap; background: #fff; border-bottom: 1px solid var(--line); }
+    .strip span.on { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .fan3 { position: relative; flex: none; width: 86px; height: 72px; }
+    .fan3 .ph { position: absolute; width: 44px; height: 64px; min-height: 0; padding: 0; }
+    .fan3 .ph:nth-child(1) { left: 0; top: 8px; }
+    .fan3 .ph:nth-child(2) { left: 21px; top: 4px; }
+    .fan3 .ph:nth-child(3) { left: 42px; top: 0; }
+    .fan3.big { width: 100%; height: 124px; }
+    .fan3.big .ph { width: 46%; height: 112px; }
+    .fan3.big .ph:nth-child(2) { left: 27%; }
+    .fan3.big .ph:nth-child(3) { left: 54%; }
+    .pick { position: relative; padding: 6px; border: 1px solid var(--line); border-radius: 8px; }
+    .pick.on { border: 2px solid var(--ink); }
+    .pick .mark { position: absolute; top: 10px; right: 10px; padding: 0 6px; font-size: 10px; font-weight: 700; background: #fff; border: 1px solid var(--ink); border-radius: 999px; }
+    .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1.5px solid var(--ink); }
+    .light { padding: 10px; color: #fff; background: #2b2b2b; border-radius: 8px; }
+    .light .ph { color: #ddd; background-color: #444; border-color: #555; }
+    .light .ph > span { background: #444; }
+    .soon { opacity: .55; }
+    .center { text-align: center; }
+
+    /* Story demo: a sticky stage plus steps; the step on the reading line picks the stage layer. */
+    .stage { position: sticky; top: 40px; z-index: 2; padding: 8px 12px 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    .has-strip .stage { top: 69px; }
+    .layers { position: relative; height: 200px; margin-top: 4px; }
+    .layer { position: absolute; inset: 0; opacity: 0; transition: opacity .75s ease; }
+    .layer.on { opacity: 1; }
+    .layer > .ph { height: 100%; }
+    .steps { padding: 0 12px 8px; }
+    .step { min-height: 230px; margin: 18px 0; padding: 4px 0 4px 10px; border-left: 3px solid var(--fill); transition: border-color .3s; }
+    .step.on { border-left-color: var(--note); }
+    .story.d2 { display: grid; grid-template-columns: 56% 44%; }
+    .story.d2 .stage { top: 40px; height: 518px; padding: 16px 24px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .story.d2 .layers { height: calc(100% - 22px); }
+    .story.d2 .steps { padding: 0 24px; }
+    .story.d2 .step { min-height: 320px; }
+    .readline { position: absolute; left: 0; right: 0; top: 55%; z-index: 6; pointer-events: none; border-top: 1.5px dashed var(--note); }
+    .readline span { position: absolute; right: 6px; top: -18px; padding: 0 5px; font-size: 10px; font-weight: 700; color: var(--note); background: #fff; border-radius: 3px; }
+
+    /* Hosting diagram */
+    .diagram { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+    .flow h3 { margin: 0 0 10px; font-size: 16px; }
+    .flow .node { padding: 10px 12px; font-size: 13px; background: #fff; border: 1.5px solid var(--ink); border-radius: 8px; }
+    .flow .node.new { border-style: dashed; border-color: var(--note); }
+    .flow .node small { display: block; margin-top: 2px; color: var(--mid); }
+    .flow .arrow { position: relative; width: 0; height: 24px; margin: 0 auto; border-left: 2px solid var(--ink); }
+    .flow .arrow::after { content: ""; position: absolute; bottom: -2px; left: -6px; border: 5px solid transparent; border-top: 7px solid var(--ink); }
+    .flow .fan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .warn { color: #9a3412; }
+    .cols4 { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, max-content); column-gap: 28px; }
+    .cols4 > span { display: block; padding: 2px 0; }
+    .ghost { color: var(--soft); border-bottom: 1px dashed var(--line); }
+    .has-strip .story.d2 .stage { top: 69px; height: 489px; }
+    .strip { overflow-x: auto; scrollbar-width: none; }
+    .strip [data-chapter-link] { cursor: pointer; }
+    /* Home shelf: book-like proportions, standing on the bottom of the stage. */
+    .layer > .spines.shelf-fit { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; }
+    .story.d2 .layer > .spines.shelf-fit { height: 210px; }
+    .chip .dot { margin: 0 6px 0 0; }
+    .hero-m { padding: 18px 16px 22px; text-align: center; }
+    .ann { display: block; margin: 2px 0 4px; font-size: 10px; font-style: italic; line-height: 1.35; color: var(--note); }
+    .ann code { font-size: 9.5px; }
+    .new { outline: 1.5px dashed var(--note); outline-offset: 2px; border-radius: 2px; }
+    .new::after { content: "mới"; margin-left: 5px; padding: 0 3px; font-size: 8.5px; font-weight: 700; font-style: normal; letter-spacing: 0; text-transform: none; color: #fff; vertical-align: 1px; background: var(--note); border-radius: 2px; }
+    @media (max-width: 860px) { .diagram { grid-template-columns: 1fr; } .flow .fan { grid-template-columns: 1fr; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .layer, .step { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="toc" aria-label="Các trang trong wireframe">
+    <a href="#nguyen-tac">Nguyên tắc chữ</a>
+    <a href="#co-che">Cơ chế kể chuyện</a>
+    <a href="#menu">00 Header, menu</a>
+    <a href="#trang-chu">01 Trang chủ</a>
+    <a href="#chi-tiet-sach">02 Chi tiết sách</a>
+    <a href="#sach-bo">03 Danh sách series</a>
+    <a href="#mot-bo">04 Một series</a>
+    <a href="#tim-kiem">05 Tìm kiếm</a>
+    <a href="#vinh-danh">06 Vinh danh</a>
+    <a href="#vinh-danh-nam">07 Vinh danh theo năm</a>
+    <a href="#binh-chon">08 Một cuộc bình chọn</a>
+    <a href="#ds-binh-chon">08b Bình chọn (danh sách)</a>
+    <a href="#chauchaubook">09 Chauchaubook</a>
+    <a href="#tac-pham">10 Tác phẩm</a>
+    <a href="#gioi-thieu">11 Giới thiệu</a>
+    <a href="#on-truyen">12 Ôn truyện</a>
+    <a href="#kim-dung">13 Kim Dung</a>
+    <a href="#trang-404">14 Trang 404</a>
+    <a href="#nhap-sach">15 Nhập sách</a>
+    <a href="#cloudflare">Cloudflare</a>
+  </nav>
+
+  <div class="doc">
+    <header class="intro">
+      <h1>Nâng cấp biacung.com · wireframe</h1>
+      <p>Bản phác thảo để chốt bố cục, thứ tự và luồng của từng trang. 26/12/2026, branch <code>feature/site-upgrade</code>.</p>
+      <p>Cố ý để xám: màu và kiểu chữ chọn ở bước sau. Kế hoạch đầy đủ ở <a href="plan.md">plan.md</a>, số thứ tự trang khớp nhau.</p>
+      <div class="legend">
+        <span><span class="ph"></span> Ảnh thật (bìa, tranh, chân dung)</span>
+        <span><span class="l" style="width: 34px; margin: 0"></span> Chữ hiện có, rút gọn</span>
+        <span><span class="btn p">Nút chính</span> <span class="btn">Nút phụ</span></span>
+        <span><span class="ann">Chữ xanh nghiêng</span> Ghi chú, không lên trang</span>
+        <span><span class="new">Chữ</span> Chữ mới, cần duyệt</span>
+        <span><i class="n">1</i> Ghi chú bên dưới khung</span>
+      </div>
+    </header>
+
+    <!-- Copy rules for the whole wireframe -->
+    <section class="pg" id="nguyen-tac">
+      <div class="pg-head">
+        <h2><span class="num">·</span>Nguyên tắc chữ: đổi bố cục, giữ chữ và format</h2>
+      </div>
+      <div class="only-note">
+        <ol class="notes" style="columns: 1">
+          <li>Mọi nhãn, nút, câu trong khung là chữ đang có trên site, lấy từ HTML và JS hiện tại. Tên sách, tác giả, năm, số là dữ liệu thật trong <code>data/</code>.</li>
+          <li>Giữ format hiển thị hiện tại: <code>Phát hành: 08/2026</code>, <code>Giá bìa: 5tr500k</code> (đúng chuỗi trong dữ liệu), <code>Số trang: 652 trang</code>, <code>Số lượng in: 24 bản</code>, thẻ phiên bản <code>S500 • Đông A</code> và <code>2026 • 2tr400k</code>, <code>(16 phiên bản)</code>, <code>27 tác phẩm</code>, hạn bình chọn <code>đến hết 20/01</code>, thập niên <code>2020s</code>.</li>
+          <li>Chữ mới chỉ dùng khi không tránh được, có viền xanh đứt. Cả wireframe còn 2 chỗ: <span class="new">Nhà sách</span> (tên bạn đặt cho mục menu) và <span class="new">Không tìm thấy trang</span> (trang 404 chưa có chữ nào).</li>
+          <li>Những phần cần chữ mới đã bỏ khỏi đợt này: bộ lọc và sắp xếp ở trang tìm kiếm, "cùng tác giả", dòng "Sắp có" ở Ôn truyện, nhãn đánh dấu sách có trên site ở Vinh danh, cột "Xem nhanh" trong menu. Muốn thêm thì duyệt chữ riêng.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Shared story mechanism -->
+    <section class="pg" id="co-che">
+      <div class="pg-head">
+        <h2><span class="num">·</span>Cơ chế kể chuyện dùng chung</h2>
+        <p><span class="mode">Dùng chung</span>Mọi khúc chuyện trên site chạy cùng một cơ chế, theo luật đã kiểm ở <code>/kim-dung/</code>. Cuộn thử trong hai khung: ví dụ là "16 Phiên Bản Bìa" của Bố Già, đúng danh sách và thứ tự đang có (mới trước), chỉ gom theo năm.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · cuộn trong khung</figcaption>
+          <div class="screen">
+            <div class="demo" data-demo>
+              <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+              <div class="sec">
+                <div class="h l">Bố Già - Mario Puzo</div>
+                <div class="muted">The Godfather</div>
+                <div class="h" style="margin-top: 10px">16 Phiên Bản Bìa</div>
+              </div>
+              <div class="story">
+<div class="stage"><div class="layers">
+<div class="layer" data-layer="2026"><div class="ph"><span>Bìa 2026 · Bìa mềm</span></div></div>
+<div class="layer" data-layer="2025"><div class="ph"><span>Bìa 2025 · Bìa da dê Anh</span></div></div>
+<div class="layer" data-layer="2024"><div class="ph"><span>Bìa 2024 · Bìa da dê Pháp</span></div></div>
+<div class="layer" data-layer="2023"><div class="ph"><span>Bìa 2023 · Bìa mềm</span></div></div>
+<div class="layer" data-layer="2021"><div class="ph"><span>Bìa 2021 · Bìa da dê</span></div></div>
+<div class="layer" data-layer="2019"><div class="ph"><span>Bìa 2019 · Bìa vải</span></div></div>
+</div></div>
+<div class="steps">
+<div class="step" data-step="2026"><div class="k">2026</div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2026 • 250k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2026 • 2tr400k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa cứng áo ôm</div><div class="muted">2026 • 599k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Giới Hạn • Đông A</b><div class="muted">Bìa cứng</div><div class="muted">2026 • 990k</div></div></div></div>
+<div class="step" data-step="2025"><div class="k">2025</div><div class="ed"><span class="ph cov"></span><div><b>Bản Chữ A • Đông A</b><div class="muted">Bìa da dê Anh</div><div class="muted">2025</div></div></div></div>
+<div class="step" data-step="2024"><div class="k">2024</div><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Đặt Trước • Đông A</b><div class="muted">Bìa da dê Pháp</div><div class="muted">2024 • 3tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Đặt Trước • Đông A</b><div class="muted">Bìa buckram</div><div class="muted">2024 • 1tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa buckram</div><div class="muted">2024</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2024 • 200k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa bonded leather</div><div class="muted">2024</div></div></div></div>
+<div class="step" data-step="2023"><div class="k">2023</div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2023 • 250k</div></div></div></div>
+<div class="step" data-step="2021"><div class="k">2021</div><div class="ed"><span class="ph cov"></span><div><b>Bản Chữ A • Đông A</b><div class="muted">Bìa da dê</div><div class="muted">2021</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa cứng</div><div class="muted">2021 • 250k</div></div></div></div>
+<div class="step" data-step="2019"><div class="k">2019</div><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2019 • 500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S100 • Đông A</b><div class="muted">Bìa da PU · Bìa buckram · Bìa da bò Ý · Bìa da dê Pháp</div><div class="muted">2019 • 1tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm áo ôm</div><div class="muted">2019</div></div></div></div>
+</div>
+</div>
+              <div class="sec"><span class="ann">Hết khúc chuyện, trang chạy tiếp như cũ (mục 02).</span><span class="l"></span><span class="l s"></span></div>
+            </div>
+            <div class="readline"><span>Vạch đọc 55%</span></div>
+          </div>
+        </figure>
+
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · cuộn trong khung</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="demo" data-demo>
+                <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+                <div class="sec"><div class="row sb"><div><div class="h l">Bố Già - Mario Puzo</div><div class="muted">The Godfather</div></div><div class="h">16 Phiên Bản Bìa</div></div></div>
+                <div class="story d2">
+<div class="stage"><div class="layers">
+<div class="layer" data-layer="2026"><div class="ph"><span>Bìa 2026 · Bìa mềm</span></div></div>
+<div class="layer" data-layer="2025"><div class="ph"><span>Bìa 2025 · Bìa da dê Anh</span></div></div>
+<div class="layer" data-layer="2024"><div class="ph"><span>Bìa 2024 · Bìa da dê Pháp</span></div></div>
+<div class="layer" data-layer="2023"><div class="ph"><span>Bìa 2023 · Bìa mềm</span></div></div>
+<div class="layer" data-layer="2021"><div class="ph"><span>Bìa 2021 · Bìa da dê</span></div></div>
+<div class="layer" data-layer="2019"><div class="ph"><span>Bìa 2019 · Bìa vải</span></div></div>
+</div></div>
+<div class="steps">
+<div class="step" data-step="2026"><div class="k">2026</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2026 • 250k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2026 • 2tr400k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa cứng áo ôm</div><div class="muted">2026 • 599k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Giới Hạn • Đông A</b><div class="muted">Bìa cứng</div><div class="muted">2026 • 990k</div></div></div></div></div>
+<div class="step" data-step="2025"><div class="k">2025</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>Bản Chữ A • Đông A</b><div class="muted">Bìa da dê Anh</div><div class="muted">2025</div></div></div></div></div>
+<div class="step" data-step="2024"><div class="k">2024</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Đặt Trước • Đông A</b><div class="muted">Bìa da dê Pháp</div><div class="muted">2024 • 3tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Đặt Trước • Đông A</b><div class="muted">Bìa buckram</div><div class="muted">2024 • 1tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa buckram</div><div class="muted">2024</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2024 • 200k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa bonded leather</div><div class="muted">2024</div></div></div></div></div>
+<div class="step" data-step="2023"><div class="k">2023</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2023 • 250k</div></div></div></div></div>
+<div class="step" data-step="2021"><div class="k">2021</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>Bản Chữ A • Đông A</b><div class="muted">Bìa da dê</div><div class="muted">2021</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa cứng</div><div class="muted">2021 • 250k</div></div></div></div></div>
+<div class="step" data-step="2019"><div class="k">2019</div><div class="g2"><div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2019 • 500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>S100 • Đông A</b><div class="muted">Bìa da PU · Bìa buckram · Bìa da bò Ý · Bìa da dê Pháp</div><div class="muted">2019 • 1tr500k</div></div></div><div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm áo ôm</div><div class="muted">2019</div></div></div></div></div>
+</div>
+</div>
+                <div class="sec"><span class="ann">Hết khúc chuyện, trang chạy tiếp như cũ (mục 02).</span><span class="l"></span><span class="l s"></span></div>
+              </div>
+              <div class="readline"><span>Vạch đọc 55%</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <ol class="notes">
+          <li>Chữ trôi theo tay, không ghim, không giành quyền cuộn.</li>
+          <li>Nhịp nào chạm vạch đọc (55% chiều cao) thì sân khấu đổi sang hình của nhịp đó, mờ chồng 0,75 giây.</li>
+          <li>Hình nào hiện cũng rõ ít nhất 1,2 giây, kể cả khi vuốt nhanh hay cuộn ngược. Hai khung này làm đúng luật đó.</li>
+          <li>Dừng ở đâu cũng rõ. Bật giảm chuyển động thì đổi hình ngay. Không có JS thì mỗi nhịp tự có ảnh của nó.</li>
+          <li>Mỗi dòng giữ đúng thẻ phiên bản hôm nay (<code>S500 • Đông A</code>, <code>2026 • 2tr400k</code>), thêm một dòng hình thức, chỉ ghi giá trị (<code>Bìa mềm</code>, <code>Bìa da PU · Bìa buckram</code>), không nhãn; ô "Thông tin phát hành" vẫn ghi <code>Hình thức: Bìa mềm</code> như hôm nay. Bấm dòng nào là chọn phiên bản đó như hôm nay (<code>&amp;edition=</code>).</li>
+          <li>Ba kiểu sân khấu dùng lại khắp site: Bìa (ở đây), Kệ (mục 04), Trục năm (mục 06).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 00 Shared header, menu, quick search, footer -->
+    <section class="pg" id="menu">
+      <div class="pg-head">
+        <h2><span class="num">00</span>Header, menu, tìm nhanh, footer</h2>
+        <p><span class="mode">Dùng chung</span>Viết một lần cho cả 138 trang. Gộp "Nhà Xuất Bản" và "Cty phát hành" vào một mục "Nhà sách" (chữ "Nhà" như "nhà xuất bản", "nhà Đông A"), thêm Sách bộ, Ôn truyện, Bình chọn; Giới thiệu xuống footer.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại · menu đang mở</figcaption>
+          <div class="screen" style="height: 640px">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic on">✕</span></div>
+            <div class="drawer">
+              <div class="it"><span class="new">Nhà sách</span><span class="sp"></span>▴</div>
+              <div class="sub">
+                <div class="k">Nhà Xuất Bản</div>
+                <div><span class="chip">NXB Trẻ</span><span class="chip">NXB Kim Đồng</span><span class="chip">NXB Dân Trí</span><span class="chip">NXB Hội Nhà Văn</span></div>
+                <div class="k">Cty phát hành</div>
+                <div><span class="chip">Đông A</span><span class="chip">Đông Tây</span><span class="chip">Nhã Nam</span><span class="chip">Huy Hoàng</span><span class="chip">Bách Việt</span><span class="chip">Tao Đàn</span><span class="chip">Alpha Books</span><span class="chip">Omega Plus</span></div>
+              </div>
+              <div class="it">Sách bộ</div>
+              <div class="it">Vinh danh</div>
+              <div class="it">Ôn truyện</div>
+              <div class="it">Bình chọn<span class="dot"></span><i class="n">3</i></div>
+              <div class="it">Chauchaubook<span class="sp"></span>▾</div>
+              <div class="row" style="margin-top: 14px"><span class="lnk">Giới thiệu</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="stack">
+          <figure class="frame d">
+            <figcaption>Máy tính · mục "Nhà sách" đang mở</figcaption>
+            <div class="scroller">
+              <div class="screen">
+                <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span class="on">Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+                <div class="mega" style="display: flex; gap: 48px; align-items: flex-start">
+                  <div class="col"><h4>Nhà Xuất Bản</h4><div class="cols4"><span>NXB Trẻ</span><span>NXB Kim Đồng</span><span>NXB Dân Trí</span><span>NXB Hội Nhà Văn</span></div></div>
+                  <div class="col"><h4>Cty phát hành</h4><div class="cols4"><span>Đông A</span><span>Đông Tây</span><span>Nhã Nam</span><span>Huy Hoàng</span><span>Bách Việt</span><span>Tao Đàn</span><span>Alpha Books</span><span>Omega Plus</span><span class="ghost">&nbsp;</span><span class="ghost">&nbsp;</span></div><span class="ann">Mỗi cột tối đa 4 tên; thêm Cty thì thêm cột sang phải (ô gạch là chỗ cho Cty mới).</span></div>
+                </div>
+                <div class="sec dim"><div class="split r64"><div><span class="l"></span><span class="l"></span><span class="l s"></span></div><div class="ph wide"><span>Trang phía dưới</span></div></div></div>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="frame d">
+            <figcaption>Máy tính · bảng tìm nhanh (bấm "Tìm kiếm" hoặc phím /)<i class="n">2</i></figcaption>
+            <div class="scroller">
+              <div class="screen">
+                <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic on">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+                <div class="mega">
+                  <div class="inp typed">dong a classic</div>
+                  <div class="g2" style="margin-top: 8px">
+                    <div class="ed"><span class="ph cov"></span><div style="flex: 1"><span class="l"></span><span class="l s"></span><div class="muted">(3 phiên bản)</div></div></div>
+                    <div class="ed"><span class="ph cov"></span><div style="flex: 1"><span class="l"></span><span class="l s"></span><div class="muted">(1 phiên bản)</div></div></div>
+                    <div class="ed"><span class="ph cov"></span><div style="flex: 1"><span class="l"></span><span class="l s"></span><div class="muted">(2 phiên bản)</div></div></div>
+                    <div class="ed"><span class="ph cov"></span><div style="flex: 1"><span class="l"></span><span class="l s"></span><div class="muted">(1 phiên bản)</div></div></div>
+                  </div>
+                  <div style="margin-top: 8px"><span class="lnk">Xem thêm</span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="frame d">
+            <figcaption>Footer mới<i class="n">6</i></figcaption>
+            <div class="scroller">
+              <div class="screen">
+                <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ol class="notes">
+          <li>Menu: <span class="new">Nhà sách</span> ▾ · Sách bộ · Vinh danh · Ôn truyện · Bình chọn · Chauchaubook ▾. Trong "Nhà sách": Nhà Xuất Bản trước, Cty phát hành sau; tên từng nhà và link (<code>/search?q=Đông A</code>) giữ như hôm nay. Máy tính: mỗi nhóm xếp cột, mỗi cột tối đa 4 tên, thêm nhà thì thêm cột sang phải nên bảng không dài thêm. Điện thoại: tên xếp thành hàng nút, tự xuống dòng. Chauchaubook giữ "Câu chuyện &amp; Quy trình", "Tác phẩm".</li>
+          <li>Ô tìm thành nút "Tìm kiếm" (phím /), mở bảng tìm nhanh. Ô nhập giữ chữ gợi ý "Tìm theo tên sách, tác giả, NXB"; nút "Xem thêm" ở cuối mở trang tìm kiếm với từ khoá đó. Chỉ mục sách chỉ tải khi mở lần đầu.</li>
+          <li>"Bình chọn" dẫn tới <code>/vote/</code> (mục 08b). Có cuộc đang mở thì hiện chấm nhỏ, không thêm chữ.</li>
+          <li>Điện thoại: ngăn kéo, mục con mở tại chỗ, mỗi dòng cao ít nhất 44 px, đóng bằng nút hoặc phím Esc. "Giới thiệu" là link nhỏ cuối ngăn kéo.</li>
+          <li>Mục đang xem có gạch chân và <code>aria-current</code>. Header, footer nằm trong một file chung.</li>
+          <li>Footer: các mục menu, "Giới thiệu" và dòng <code>@BIACUNG.COM 2026</code> (năm tự cập nhật) như hôm nay.</li>
+          <li>Đã đo với kiểu chữ menu hiện tại (in hoa, giãn chữ): 6 mục và nút vừa một hàng từ khoảng 1.100 px (dư 47 đến 80 px); hẹp hơn thì dùng menu điện thoại. Chọn xong kiểu chữ mới thì đo lại.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 01 Home -->
+    <section class="pg" id="trang-chu">
+      <div class="pg-head">
+        <h2><span class="num">01</span>Trang chủ <code>/</code></h2>
+        <p><span class="mode">Persuade</span>Bỏ câu "Mỗi bìa sách là một tác phẩm nghệ thuật.". Màn đầu gọn: một phiên bản vừa phát hành, ảnh bìa làm chủ. Sau đó là một khúc chuyện cuộn liền qua 4 khu đang có, thứ tự: Bình Chọn, Ôn Truyện, Bìa Mới, Sách Bộ. Sân khấu dính đổi hình theo từng nhịp, chữ trôi bên cạnh. Cuộn thử trong cả hai khung.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · cuộn thử trong khung</figcaption>
+          <div class="screen">
+            <div class="demo has-strip" data-demo>
+              <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+              <div class="hero-m">
+                <div class="ph tall" style="width: 80%; margin: 0 auto 12px"><span>Bìa phiên bản, ảnh lớn</span></div>
+                <div class="muted">Thái Hà</div>
+                <div class="h xl">Hoàng Tử Bé</div>
+                <div class="muted">Antoine De Saint-Exupéry</div>
+                <div style="margin-top: 10px"><span class="btn p">Xem chi tiết</span></div>
+                <span class="ann" style="margin-top: 8px">Chọn tự động (ghi chú 1)</span>
+              </div>
+              <div class="strip"><span data-chapter-link="binh-chon" class="on">Bình Chọn</span><span data-chapter-link="on-truyen">Ôn Truyện</span><span data-chapter-link="bia-moi">Bìa Mới</span><span data-chapter-link="sach-bo">Sách Bộ</span></div>
+              <div class="story">
+                <div class="stage">
+                  <div class="layers" style="height: 200px">
+                    <div class="layer" data-layer="b1"><div class="ph"><span>Bìa vẽ tay Anna Karenina (bìa bình chọn)</span></div></div>
+                    <div class="layer" data-layer="o1"><div class="ph"><span>Tranh thuỷ mạc: núi Hoa Sơn</span></div></div>
+                    <div class="layer" data-layer="a1"><div class="ph"><span>Bìa: Thiên Thần Và Ác Quỷ</span></div></div>
+                    <div class="layer" data-layer="a2"><div class="ph"><span>Bìa: Tụng ca man dã</span></div></div>
+                    <div class="layer" data-layer="a3"><div class="ph"><span>Bìa: Shōgun - Tướng Quân</span></div></div>
+                    <div class="layer" data-layer="s1"><div class="spines big shelf-fit" data-spines="27" data-lit="2"></div></div>
+                    <div class="layer" data-layer="s2"><div class="spines big shelf-fit" data-spines="27" data-lit="9"></div></div>
+                    <div class="layer" data-layer="s3"><div class="spines big shelf-fit" data-spines="27" data-lit="18"></div></div>
+                    <div class="layer" data-layer="s4"><div class="spines big shelf-fit" data-spines="27" data-lit="26"></div></div>
+                  </div>
+                </div>
+                <div class="steps">
+                  <div class="step" data-step="b1" data-chapter="binh-chon"><div class="h l">Bình Chọn</div><span class="chip"><span class="dot"></span>Đang mở bình chọn đến hết 20/01</span><div class="h">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div><p class="p">Năm 2026, Chauchaubook đã custom rất nhiều bìa sách. Xem lại 16 chiếc bìa biacung.com lưu trữ được và chọn chiếc bìa bạn yêu thích nhất.</p><div class="row"><span class="btn">Bình chọn ngay</span><span class="muted"><b>N</b> người đã bình chọn</span></div></div>
+                  <div class="step" data-step="o1" data-chapter="on-truyen"><div class="h l">Ôn Truyện</div><div class="k">15 bộ · Xuân Thu → Càn Long</div><div class="h">Kiếm hiệp Kim Dung</div><p class="p">Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.</p><span class="btn p">Mở cuộn tranh</span></div>
+                  <div class="step" data-step="a1" data-chapter="bia-moi"><div class="h l">Bìa Mới</div><b>Thiên Thần Và Ác Quỷ</b><div class="muted">Dan Brown</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div></div>
+                  <div class="step" data-step="a2" data-chapter="bia-moi"><b>Tụng ca man dã</b><div class="muted">Giosuè Carducci</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div></div>
+                  <div class="step" data-step="a3" data-chapter="bia-moi"><b>Shōgun - Tướng Quân</b><div class="muted">James Clavell</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div><div class="g4" style="margin-top: 10px; max-width: 260px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div><span class="ann">Hàng 12 bìa như hôm nay, trượt ngang.</span><div style="margin-top: 8px"><span class="btn">Xem thêm</span></div></div>
+                  <div class="step" data-step="s1" data-chapter="sach-bo"><div class="h l">Sách Bộ</div><b>Đông A Classic (hoa văn)</b><div class="k" style="margin-top: 8px">2018</div><div>2 tác phẩm</div></div>
+                  <div class="step" data-step="s2" data-chapter="sach-bo"><div class="k">2021</div><div>9 tác phẩm</div></div>
+                  <div class="step" data-step="s3" data-chapter="sach-bo"><div class="k">2023</div><div>18 tác phẩm</div></div>
+                  <div class="step" data-step="s4" data-chapter="sach-bo"><div class="k">2025</div><div>26 tác phẩm</div><div class="g2" style="margin-top: 10px; max-width: 260px; row-gap: 8px"><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>50 Năm Fahasa</b>14 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Cánh Cửa Mở Rộng</b>24 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Đông A Classic (hoa văn)</b>27 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Khái lược những tư tưởng lớn</b>18 tác phẩm</div></div></div><div style="margin-top: 8px"><span class="btn">Xem thêm</span></div></div>
+                </div>
+              </div>
+              <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+            </div>
+            <div class="readline"><span>Vạch đọc 55%</span></div>
+          </div>
+        </figure>
+
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · cuộn thử trong khung</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="demo has-strip" data-demo>
+                <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+                <div class="sec" style="padding: 28px 24px">
+                  <div class="split r46">
+                    <div class="ph tall" style="width: 74%; justify-self: center"><span>Bìa phiên bản, ảnh lớn</span></div>
+                    <div>
+                      <div class="muted">Thái Hà</div>
+                      <div class="h xl" style="font-size: 30px">Hoàng Tử Bé</div>
+                      <div class="muted">Antoine De Saint-Exupéry</div>
+                      <div style="margin-top: 14px"><span class="btn p">Xem chi tiết</span></div>
+                      <span class="ann" style="margin-top: 10px">Chọn tự động (ghi chú 1)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="strip"><span data-chapter-link="binh-chon" class="on">Bình Chọn</span><span data-chapter-link="on-truyen">Ôn Truyện</span><span data-chapter-link="bia-moi">Bìa Mới</span><span data-chapter-link="sach-bo">Sách Bộ</span></div>
+                <div class="story d2">
+                  <div class="stage">
+                    <div class="layers" style="height: calc(100% - 22px)">
+                    <div class="layer" data-layer="b1"><div class="ph"><span>Bìa vẽ tay Anna Karenina (bìa bình chọn)</span></div></div>
+                    <div class="layer" data-layer="o1"><div class="ph"><span>Tranh thuỷ mạc: núi Hoa Sơn</span></div></div>
+                    <div class="layer" data-layer="a1"><div class="ph"><span>Bìa: Thiên Thần Và Ác Quỷ</span></div></div>
+                    <div class="layer" data-layer="a2"><div class="ph"><span>Bìa: Tụng ca man dã</span></div></div>
+                    <div class="layer" data-layer="a3"><div class="ph"><span>Bìa: Shōgun - Tướng Quân</span></div></div>
+                    <div class="layer" data-layer="s1"><div class="spines big shelf-fit" data-spines="27" data-lit="2"></div></div>
+                    <div class="layer" data-layer="s2"><div class="spines big shelf-fit" data-spines="27" data-lit="9"></div></div>
+                    <div class="layer" data-layer="s3"><div class="spines big shelf-fit" data-spines="27" data-lit="18"></div></div>
+                    <div class="layer" data-layer="s4"><div class="spines big shelf-fit" data-spines="27" data-lit="26"></div></div>
+                  </div>
+                  </div>
+                  <div class="steps">
+                    <div class="step" data-step="b1" data-chapter="binh-chon"><div class="h xl">Bình Chọn</div><span class="chip"><span class="dot"></span>Đang mở bình chọn đến hết 20/01</span><div class="h">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div><p class="p">Năm 2026, Chauchaubook đã custom rất nhiều bìa sách. Xem lại 16 chiếc bìa biacung.com lưu trữ được và chọn chiếc bìa bạn yêu thích nhất.</p><div class="row"><span class="btn">Bình chọn ngay</span><span class="muted"><b>N</b> người đã bình chọn</span></div></div>
+                    <div class="step" data-step="o1" data-chapter="on-truyen"><div class="h xl">Ôn Truyện</div><div class="k">15 bộ · Xuân Thu → Càn Long</div><div class="h">Kiếm hiệp Kim Dung</div><p class="p">Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.</p><span class="btn p">Mở cuộn tranh</span></div>
+                    <div class="step" data-step="a1" data-chapter="bia-moi"><div class="h xl">Bìa Mới</div><b>Thiên Thần Và Ác Quỷ</b><div class="muted">Dan Brown</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div></div>
+                    <div class="step" data-step="a2" data-chapter="bia-moi"><b>Tụng ca man dã</b><div class="muted">Giosuè Carducci</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div></div>
+                    <div class="step" data-step="a3" data-chapter="bia-moi"><b>Shōgun - Tướng Quân</b><div class="muted">James Clavell</div><span class="chip">Sắp phát hành</span><div class="muted">(1 phiên bản)</div><div class="g4" style="margin-top: 10px; max-width: 260px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div><span class="ann">Hàng 12 bìa như hôm nay, trượt ngang.</span><div style="margin-top: 8px"><span class="btn">Xem thêm</span></div></div>
+                    <div class="step" data-step="s1" data-chapter="sach-bo"><div class="h xl">Sách Bộ</div><b>Đông A Classic (hoa văn)</b><div class="k" style="margin-top: 8px">2018</div><div>2 tác phẩm</div></div>
+                    <div class="step" data-step="s2" data-chapter="sach-bo"><div class="k">2021</div><div>9 tác phẩm</div></div>
+                    <div class="step" data-step="s3" data-chapter="sach-bo"><div class="k">2023</div><div>18 tác phẩm</div></div>
+                    <div class="step" data-step="s4" data-chapter="sach-bo"><div class="k">2025</div><div>26 tác phẩm</div><div class="g2" style="margin-top: 10px; max-width: 260px; row-gap: 8px"><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>50 Năm Fahasa</b>14 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Cánh Cửa Mở Rộng</b>24 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Đông A Classic (hoa văn)</b>27 tác phẩm</div></div><div><div class="fan3"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Khái lược những tư tưởng lớn</b>18 tác phẩm</div></div></div><div style="margin-top: 8px"><span class="btn">Xem thêm</span></div></div>
+                  </div>
+                </div>
+                <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+              </div>
+              <div class="readline"><span>Vạch đọc 55%</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <ol class="notes">
+          <li>Màn đầu chọn tự động lúc build: trong các phiên bản phát hành 5 ngày gần nhất (không tính "Sắp phát hành"), lấy phiên bản mới nhất theo ngày phát hành. Trùng ngày thì ưu tiên phiên bản không có giá bìa (thường là tựa bí ẩn), rồi giá bìa cao nhất; còn trùng nữa thì lấy tựa mới vào kho hơn (thứ tự Bìa Mới). 5 ngày qua không có phiên bản nào thì lấy phiên bản gần nhất trước đó. Hôm nay ra Hoàng Tử Bé, bản Thái Hà phát hành 25/12.</li>
+          <li>Màn đầu chỉ có ảnh bìa, một dòng thẻ phiên bản, tên sách, tác giả và nút "Xem chi tiết". Thông số (phát hành, giá bìa, số lượng in) để ở trang sách.</li>
+          <li>Giá bìa chỉ quy ra số để so khi trùng ngày (<code>5tr500k</code> = 5.500k, <code>5tr9</code> = 5.900k, <code>12tr</code> = 12.000k, <code>65USD</code> xếp cuối); trên trang hiện đúng chuỗi trong dữ liệu.</li>
+          <li>Một sân khấu cho cả trang: bìa bình chọn → tranh thuỷ mạc → bìa mới → kệ sáng dần. Dải mục lục sáng theo khu đang đọc, bấm để nhảy.</li>
+          <li>Giữ 4 khu đang có, không thêm khu; thứ tự Bình Chọn → Ôn Truyện → Bìa Mới → Sách Bộ (hôm nay Sách Bộ đứng trước Bìa Mới). Chữ và nút lấy từ thẻ hôm nay ("Bình chọn ngay", "Mở cuộn tranh", "Xem thêm"). Phần thêm chỉ là các nhịp dựng từ dữ liệu: kệ Đông A Classic (hoa văn) sáng dần theo năm, 3 bìa mới nhất.</li>
+          <li>Khu Bình Chọn chạy như hôm nay: đang mở thì "Bình chọn ngay", đã đóng thì "Đã đóng bình chọn" và "Xem kết quả". Bốn bộ ở Sách Bộ vẫn chọn tay trong <code>data/home.json</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 02 Book detail -->
+    <section class="pg" id="chi-tiet-sach">
+      <div class="pg-head">
+        <h2><span class="num">02</span>Chi tiết sách <code>/detail?id=&amp;edition=</code></h2>
+        <p><span class="mode">Read</span>Giữ cấu trúc và thứ tự hôm nay: phần đầu của tựa sách, rồi mục "16 Phiên Bản Bìa" có khối "Phiên bản đang xem". Chỉ danh sách phiên bản đổi bố cục: gom theo năm, có sân khấu bìa (cơ chế ở trên). Ví dụ: Bố Già.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="ph tall" style="width: 70%; margin: 0 auto 8px"><span>Bìa sách</span></div>
+              <div class="h xl">Bố Già - Mario Puzo</div>
+              <div class="muted">The Godfather</div>
+              <div><span class="chip">Mario Puzo</span><span class="chip">50 Năm Fahasa</span><span class="chip">S500</span><span class="chip">Đông A</span></div>
+            </div>
+            <div class="sec">
+              <div class="h">16 Phiên Bản Bìa</div>
+              <div class="box cur" style="margin-top: 6px">
+                <div class="k">Phiên bản đang xem</div>
+                <b>Bố Già</b>
+                <div class="ph tall" style="width: 60%; margin: 6px auto"><span>Bìa phiên bản</span></div>
+                <div class="g4"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div>
+                <div class="k" style="margin-top: 8px">Đơn vị phát hành</div>
+                <div><span class="chip">NXB Dân Trí</span><span class="chip">Đông A</span></div>
+                <div class="k" style="margin-top: 8px">Những người thực hiện</div>
+                <div class="cap">Tác giả: Mario Puzo<br />Dịch giả: Nguyễn Minh<br />Họa sĩ: Art Werger</div>
+                <div class="k" style="margin-top: 8px">Thông tin phát hành</div>
+                <div class="cap">Phát hành: 08/2026<br />Hình thức: Bìa mềm<br />Giá bìa: 250k<br />Số trang: 652 trang</div>
+                <div class="k" style="margin-top: 8px">Quy cách ấn phẩm</div>
+                <div class="cap">- Phiên Bản Trung Thu.</div>
+              </div>
+              <span class="ann" style="margin-top: 10px">Sau khối trên là danh sách theo năm, cuộn như khung ở mục Cơ chế.</span>
+              <div class="stage" style="position: static; padding: 0; border: 0"><div class="ph wide"><span>Sân khấu Bìa</span></div></div>
+              <div class="k" style="margin-top: 8px">2026</div>
+              <div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2026 • 250k</div></div></div>
+              <div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2026 • 2tr400k</div></div></div>
+              <div class="cap muted">2025 · 2024 · 2023 · 2021 · 2019</div>
+            </div>
+            <div class="sec"><span class="ann">Đầu sách 1 phiên bản (296 trên 421): không có khúc chuyện, giữ như hôm nay.</span></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · đang chọn phiên bản đầu</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="split r37">
+                  <div class="ph tall" style="width: 80%; justify-self: center"><span>Bìa sách</span></div>
+                  <div>
+                    <div class="h xl">Bố Già - Mario Puzo</div>
+                    <div class="muted">The Godfather</div>
+                    <div><span class="chip">Mario Puzo</span><span class="chip">50 Năm Fahasa</span><span class="chip">S500</span><span class="chip">Ấn Bản Giới Hạn</span><span class="chip">NXB Văn Học</span><span class="chip">Đông A</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="h">16 Phiên Bản Bìa</div>
+                <div class="split r37 top" style="margin-top: 6px">
+                  <div class="ph tall"><span>Sân khấu Bìa (dính trên màn)</span></div>
+                  <div>
+                    <div class="k">2026</div>
+                    <div class="g2">
+                      <div class="ed" style="outline: 2px solid var(--ink); outline-offset: 2px"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa mềm</div><div class="muted">2026 • 250k</div></div></div>
+                      <div class="ed"><span class="ph cov"></span><div><b>S500 • Đông A</b><div class="muted">Bìa vải</div><div class="muted">2026 • 2tr400k</div></div></div>
+                    </div>
+                    <div class="box cur" style="margin: 8px 0">
+                      <div class="k">Phiên bản đang xem</div>
+                      <b>Bố Già</b>
+                      <div class="split r37 top" style="margin-top: 6px">
+                        <div><div class="ph tall"><span>Bìa phiên bản</span></div><div class="g4" style="margin-top: 4px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div></div>
+                        <div class="g2">
+                          <div><div class="k">Đơn vị phát hành</div><span class="chip">NXB Dân Trí</span><span class="chip">Đông A</span></div>
+                          <div><div class="k">Những người thực hiện</div><div class="cap">Tác giả: Mario Puzo<br />Dịch giả: Nguyễn Minh<br />Họa sĩ: Art Werger</div></div>
+                          <div><div class="k">Thông tin phát hành</div><div class="cap">Phát hành: 08/2026<br />Hình thức: Bìa mềm<br />Giá bìa: 250k<br />Số trang: 652 trang</div></div>
+                          <div><div class="k">Quy cách ấn phẩm</div><div class="cap">- Phiên Bản Trung Thu.</div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="g2">
+                      <div class="ed"><span class="ph cov"></span><div><b>Đông A</b><div class="muted">Bìa cứng áo ôm</div><div class="muted">2026 • 599k</div></div></div>
+                      <div class="ed"><span class="ph cov"></span><div><b>Ấn Bản Giới Hạn • Đông A</b><div class="muted">Bìa cứng</div><div class="muted">2026 • 990k</div></div></div>
+                    </div>
+                    <div class="k" style="margin-top: 10px">2025</div>
+                    <div class="ed"><span class="ph cov"></span><div><b>Bản Chữ A • Đông A</b><div class="muted">Bìa da dê Anh</div><div class="muted">2025</div></div></div>
+                    <div class="cap muted">2024 · 2023 · 2021 · 2019</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ cấu trúc hôm nay: phần đầu (bìa, <code>Bố Già - Mario Puzo</code>, tên gốc, các thẻ), rồi "16 Phiên Bản Bìa". Khối "Phiên bản đang xem" giữ đúng thứ tự 4 ô: "Đơn vị phát hành", "Những người thực hiện", "Thông tin phát hành" ("Thông tin tác phẩm" với bìa Chauchaubook), "Quy cách ấn phẩm"; ảnh phụ dưới bìa.</li>
+          <li>Khối "Phiên bản đang xem" đặt như hôm nay: điện thoại ở đầu danh sách, máy tính mở ngay dưới hàng của phiên bản đang chọn.</li>
+          <li>Format giữ nguyên: <code>Phát hành: 08/2026</code>, <code>Giá bìa: 250k</code>, <code>Số trang: 652 trang</code>, <code>Số lượng in: N bản</code>, <code>Đánh số:</code>; thẻ phiên bản <code>S500 • Đông A</code>, <code>2026 • 2tr400k</code>.</li>
+          <li>Trạng thái giữ chữ cũ: "Đang tải chi tiết sách...", "Không tìm thấy dữ liệu sách" kèm "Mở trang tìm kiếm"; ảnh lỗi dùng bìa thay thế như hôm nay.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 Series list -->
+    <section class="pg" id="sach-bo">
+      <div class="pg-head">
+        <h2><span class="num">03</span>Danh sách series <code>/series</code></h2>
+        <p><span class="mode">Operate</span>Trang để chọn, không kể chuyện. Giữ chữ hiện có; thẻ bộ có 3 bìa xếp chồng.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="k">Series</div>
+              <div class="h xl">Danh sách series</div>
+              <p class="p">Khám phá các series hiện có và danh sách tác phẩm thuộc từng bộ sách trên Bìa Cứng.</p>
+              <div class="muted">Hiển thị tất cả 20 series</div>
+            </div>
+            <div class="sec">
+              <div class="g2">
+                <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Việt Nam Danh Tác (Nhã Nam)</b>(35 tác phẩm)</div></div>
+                <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Đông A Classic (hoa văn)</b>(27 tác phẩm)</div></div>
+                <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Dune</b>(2 tác phẩm)</div></div>
+                <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Mỗi Nhà Văn Một Tác Phẩm</b>(0 tác phẩm)</div></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span class="on">Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="k">Series</div>
+                <div class="h xl">Danh sách series</div>
+                <p class="p">Khám phá các series hiện có và danh sách tác phẩm thuộc từng bộ sách trên Bìa Cứng.</p>
+                <div class="muted">Hiển thị tất cả 20 series</div>
+              </div>
+              <div class="sec">
+                <div class="g5">
+                  <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Việt Nam Danh Tác (Nhã Nam)</b>(35 tác phẩm)</div></div>
+                  <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Đông A Classic (hoa văn)</b>(27 tác phẩm)</div></div>
+                  <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Đông A Classics (bỏ túi)</b>(25 tác phẩm)</div></div>
+                  <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Nhã Nam 20 Năm</b>(20 tác phẩm)</div></div>
+                  <div><div class="fan3 big"><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="cap"><b>Trăm Năm Nobel</b>(14 tác phẩm)</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Chữ và số giữ như hôm nay: "Series", "Danh sách series", câu giới thiệu, "Hiển thị tất cả 20 series", <code>(35 tác phẩm)</code>.</li>
+          <li>Thẻ bộ: 3 bìa đầu bộ xếp chồng thay cho một ảnh. Bộ chưa có cuốn nào vẫn hiện <code>(0 tác phẩm)</code>.</li>
+          <li>Không thêm bộ lọc (sẽ cần chữ mới). Hai bộ còn dùng ảnh ở trang ngoài: đưa ảnh về repo để qua Image Transformations.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 One series -->
+    <section class="pg" id="mot-bo">
+      <div class="pg-head">
+        <h2><span class="num">04</span>Một series <code>/series?id=</code></h2>
+        <p><span class="mode">Read</span>Khúc chuyện "lên kệ": gáy sáng dần theo năm, số tác phẩm lấy từ dữ liệu, viết như thẻ series hôm nay <code>(9 tác phẩm)</code>. Ví dụ: Đông A Classic (hoa văn), 2018 → 2025, 27 tác phẩm.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · cuộn thử trong khung</figcaption>
+          <div class="screen">
+            <div class="demo" data-demo>
+              <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+              <div class="sec">
+                <div class="k">Series</div>
+                <div class="h xl">Đông A Classic (hoa văn)</div>
+                <span class="l"></span><span class="l s"></span>
+              </div>
+              <div class="story">
+                <div class="stage">
+                  <div class="layers" style="height: 150px">
+                    <div class="layer" data-layer="y18"><div class="spines big" data-spines="27" data-lit="2"></div></div>
+                    <div class="layer" data-layer="y20"><div class="spines big" data-spines="27" data-lit="6"></div></div>
+                    <div class="layer" data-layer="y21"><div class="spines big" data-spines="27" data-lit="9"></div></div>
+                    <div class="layer" data-layer="y23"><div class="spines big" data-spines="27" data-lit="18"></div></div>
+                    <div class="layer" data-layer="y24"><div class="spines big" data-spines="27" data-lit="21"></div></div>
+                    <div class="layer" data-layer="y25"><div class="spines big" data-spines="27" data-lit="26"></div></div>
+                    <div class="layer" data-layer="up"><div class="spines big" data-spines="27" data-lit="27"></div></div>
+                  </div>
+                </div>
+                <div class="steps">
+                  <div class="step" data-step="y18"><div class="k">2018</div><div class="h">(2 tác phẩm)</div><div class="g3"><div class="ph cov"></div><div class="ph cov"></div></div></div>
+                  <div class="step" data-step="y20"><div class="k">2020</div><div class="h">(6 tác phẩm)</div></div>
+                  <div class="step" data-step="y21"><div class="k">2021</div><div class="h">(9 tác phẩm)</div></div>
+                  <div class="step" data-step="y23"><div class="k">2023</div><div class="h">(18 tác phẩm)</div></div>
+                  <div class="step" data-step="y24"><div class="k">2024</div><div class="h">(21 tác phẩm)</div></div>
+                  <div class="step" data-step="y25"><div class="k">2025</div><div class="h">(26 tác phẩm)</div></div>
+                  <div class="step" data-step="up"><span class="chip">Sắp phát hành</span><div class="h">(27 tác phẩm)</div></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="muted">Hiển thị 27 phiên bản sách thuộc series “Đông A Classic (hoa văn)”</div>
+                <div class="g3" style="margin-top: 6px">
+                  <div><div class="ph cov"></div><span class="l"></span><div class="cap">(1 phiên bản)</div></div>
+                  <div><div class="ph cov"></div><span class="l"></span><div class="cap">(2 phiên bản)</div></div>
+                  <div><div class="ph cov"></div><span class="l"></span><div class="cap">(1 phiên bản)</div></div>
+                </div>
+                <div style="margin-top: 8px"><span class="btn">Xem thêm</span></div>
+              </div>
+            </div>
+            <div class="readline"><span>Vạch đọc 55%</span></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span class="on">Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="k">Series</div>
+                <div class="h xl">Đông A Classic (hoa văn)</div>
+                <span class="l"></span><span class="l s"></span>
+              </div>
+              <div class="sec">
+                <div class="split r64 top">
+                  <div><div class="spines big" data-spines="27" data-lit="18"></div><div class="ruler"><span>2018</span><span>2020</span><span>2021</span><span class="on">2023</span><span>2024</span><span>2025</span></div></div>
+                  <div><div class="box"><div class="k">2021</div>(9 tác phẩm)</div><div class="box cur"><div class="k">2023</div><b>(18 tác phẩm)</b><div class="g4" style="margin-top: 6px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div></div><div class="box"><div class="k">2024</div>(21 tác phẩm)</div></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="muted">Hiển thị 27 phiên bản sách thuộc series “Đông A Classic (hoa văn)”</div>
+                <div class="g6" style="margin-top: 6px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Mỗi nhịp là một năm có sách mới; số là tổng tác phẩm tới năm đó, viết như thẻ series hôm nay (<code>(9 tác phẩm)</code>). Cuốn chưa có năm thì vào nhịp "Sắp phát hành".</li>
+          <li>Gáy dựng bằng chính ảnh bìa (cắt bằng CSS), không sinh ảnh mới. Bấm một gáy mở cuốn đó.</li>
+          <li>Chữ giữ như hôm nay: tên bộ, mô tả bộ (dữ liệu), "Hiển thị 27 phiên bản sách thuộc series “...”", <code>(N phiên bản)</code>, "Xem thêm".</li>
+          <li>Bộ dưới 4 tác phẩm (Dune: 2) bỏ khúc chuyện; bộ 0 tác phẩm hiện "Series này hiện chưa có tác phẩm nào."</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 Search -->
+    <section class="pg" id="tim-kiem">
+      <div class="pg-head">
+        <h2><span class="num">05</span>Tìm kiếm <code>/search?q=</code></h2>
+        <p><span class="mode">Operate</span>Không kể chuyện. Giữ cách tìm và mọi câu hiện có, chỉ đổi bố cục. Các nhà trong menu "Nhà sách" vẫn dẫn về đây.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · từ menu "Đông A"</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="h l">Kết quả tìm kiếm</div>
+              <div class="inp typed" style="margin-top: 6px">Đông A</div>
+              <div class="muted" style="margin-top: 6px">Tìm thấy N phiên bản sách phù hợp điều kiện tìm kiếm</div>
+            </div>
+            <div class="sec">
+              <div class="g2">
+                <div><div class="ph cov"></div><span class="l"></span><span class="l s"></span><div class="cap">(3 phiên bản)</div></div>
+                <div><div class="ph cov"></div><span class="l"></span><span class="l s"></span><span class="chip">Sắp phát hành</span></div>
+                <div><div class="ph cov"></div><span class="l"></span><span class="l s"></span><div class="cap">(1 phiên bản)</div></div>
+                <div><div class="ph cov"></div><span class="l"></span><span class="l s"></span><div class="cap">(16 phiên bản)</div></div>
+              </div>
+              <div style="margin-top: 8px"><span class="btn full">Xem thêm</span></div>
+            </div>
+            <div class="sec">
+              <span class="ann">Không có kết quả:</span>
+              <div class="box">Không tìm thấy kết quả phù hợp cho “kim dug”. Thử dùng tên tác giả, tên sách, NXB hoặc một từ khóa ngắn hơn.</div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · chưa nhập từ khoá</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="row sb"><div class="h xl">Kết quả tìm kiếm</div><div class="inp" style="width: 360px">Tìm theo tên sách, tác giả, NXB</div></div>
+                <p class="p">Nhập từ khóa vào ô tìm kiếm để xem những bìa sách, series và tác phẩm phù hợp trong kho dữ liệu.</p>
+              </div>
+              <div class="sec">
+                <div class="g6"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div>
+                <div class="g6" style="margin-top: 8px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div>
+                <div class="center" style="margin-top: 10px"><span class="btn">Xem thêm</span></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ tham số <code>q</code> và các câu hiện có: tiêu đề "Kết quả tìm kiếm", câu hướng dẫn khi chưa nhập, "Tìm thấy N phiên bản sách...", câu khi không có kết quả, "Xem thêm". Tiêu đề tab giữ "Kết quả tìm kiếm “...”" và "Tất cả kết quả".</li>
+          <li>Đợt này không thêm bộ lọc, sắp xếp: cần nhãn mới. Muốn có thì duyệt chữ riêng.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 Awards -->
+    <section class="pg" id="vinh-danh">
+      <div class="pg-head">
+        <h2><span class="num">06</span>Vinh danh <code>/award/</code></h2>
+        <p><span class="mode">Read</span>Giữ chữ và cách chia thập niên hiện có. Thập niên thành trục dính trên màn: cuộn tới đâu, trục sáng tới đó.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="k">Sách · Tác giả · Giải thưởng</div>
+              <div class="h xl">Giải thưởng sách và văn học 2026</div>
+              <p class="p">Mỗi mùa giải là một dịp văn chương thế giới đọc lại chính mình. Bìa Cứng lưu dấu những tác giả và tác phẩm được vinh danh — những tiếng nói làm nên diện mạo của một năm.</p>
+            </div>
+            <div class="strip" style="position: static"><span class="on">2020s</span><span>2010s</span><span>2000s</span><span>1990s</span><span>1980s</span><span>…</span></div>
+            <div class="sec">
+              <div class="h">2026</div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Nobel</div><div class="muted">Người đoạt giải</div><b>Anne Carson</b></div></div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Pulitzer</div><div class="muted">Tác phẩm đoạt giải</div><span class="l" style="width: 120px"></span><div class="muted">Daniel Kraus</div></div></div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Booker</div><div class="muted">Tác phẩm đoạt giải</div><span class="l" style="width: 120px"></span><div class="muted">M. John Harrison</div></div></div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Goncourt</div><div class="muted">Tác phẩm đoạt giải</div><span class="l" style="width: 120px"></span><div class="muted">Philippe Jaenada</div></div></div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Goodreads Choice Awards</div><div class="muted">Chưa công bố</div></div></div>
+            </div>
+            <div class="sec"><div class="h">2025</div><span class="l"></span><span class="l s"></span></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span class="on">Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="k">Sách · Tác giả · Giải thưởng</div>
+                <div class="h xl">Giải thưởng sách và văn học 2026</div>
+                <span class="l"></span><span class="l s"></span>
+              </div>
+              <div class="sec">
+                <div class="split side">
+                  <div class="rail"><span class="on">2020s</span><span>2010s</span><span>2000s</span><span>1990s</span><span>1980s</span><span>1970s</span><span>…</span><span>1900s</span></div>
+                  <div>
+                    <div class="h">2026</div>
+                    <div class="g5" style="margin-top: 6px">
+                      <div><div class="ph tall"><span>Chân dung</span></div><div class="cap"><b>Nobel</b>Anne Carson</div></div>
+                      <div><div class="ph tall"><span>Bìa</span></div><div class="cap"><b>Pulitzer</b>Daniel Kraus</div></div>
+                      <div><div class="ph tall"><span>Bìa</span></div><div class="cap"><b>Booker</b>M. John Harrison</div></div>
+                      <div><div class="ph tall"><span>Bìa</span></div><div class="cap"><b>Goncourt</b>Philippe Jaenada</div></div>
+                      <div><div class="ph tall soon"></div><div class="cap"><b>Goodreads Choice Awards</b>Chưa công bố</div></div>
+                    </div>
+                    <div class="h" style="margin-top: 12px">2025</div><span class="l"></span><span class="l s"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ chữ hiện có: "Sách · Tác giả · Giải thưởng", tiêu đề, câu giới thiệu, "Người đoạt giải", "Tác phẩm đoạt giải", "Chưa công bố", "Không trao giải", thập niên <code>2020s</code>, ghi nguồn ảnh "Ảnh: ...".</li>
+          <li>Tác phẩm có sách trên site thì tên là link về trang sách như hôm nay, kèm bìa nhỏ của site. Không thêm nhãn đánh dấu.</li>
+          <li>Trục thập niên dính bên trái (điện thoại: dải ngang dưới header), bấm để nhảy tới thập niên.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 07 Award year pages -->
+    <section class="pg" id="vinh-danh-nam">
+      <div class="pg-head">
+        <h2><span class="num">07</span>Vinh danh theo năm <code>/award/&lt;năm&gt;/</code> (126 trang)</h2>
+        <p><span class="mode">Read</span>Mỗi giải một chương, giữ đủ khối chữ đang có. Ví dụ năm 2025.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="k">Sách · Tác giả · Giải thưởng</div>
+              <div class="h xl">Giải thưởng sách và văn học 2025</div>
+              <div class="row sb"><span class="btn">‹ 2024</span><span class="btn">2026 ›</span></div>
+            </div>
+            <div class="strip" style="position: static"><span class="on">Nobel</span><span>Pulitzer</span><span>Booker</span><span>Goncourt</span><span>Goodreads Choice Awards</span></div>
+            <div class="sec">
+              <div class="k">Nobel</div>
+              <div class="ph wide"><span>Chân dung László Krasznahorkai</span></div>
+              <div class="muted" style="margin-top: 6px">Người đoạt giải</div>
+              <div class="h l">László Krasznahorkai</div>
+              <dl class="dl"><dt>Quốc tịch</dt><dd>Hungary</dd><dt>Sinh</dt><dd>1954 · Gyula, Hungary</dd></dl>
+              <div class="box" style="margin-top: 8px"><div class="muted">— Lý do trao giải</div><span class="l"></span><span class="l s"></span></div>
+            </div>
+            <div class="sec">
+              <div class="k">Pulitzer</div>
+              <div class="row nw top"><div class="ph cov" style="width: 64px; flex: none"></div><div><div class="muted">Tác phẩm đoạt giải</div><div class="h">James</div><div class="muted">Percival Everett</div></div></div>
+              <dl class="dl"><dt>Nhà xuất bản</dt><dd><span class="l" style="width: 90px; margin: 4px 0"></span></dd><dt>Xuất bản</dt><dd><span class="l" style="width: 60px; margin: 4px 0"></span></dd></dl>
+              <div class="box" style="margin-top: 8px"><div class="muted">— Nhận định của hội đồng</div><span class="l"></span></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span class="on">Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="row sb"><div><div class="k">Sách · Tác giả · Giải thưởng</div><div class="h xl">Giải thưởng sách và văn học 2025</div></div><div class="row"><span class="btn">‹ 2024</span><span class="btn">2026 ›</span></div></div>
+              </div>
+              <div class="sec">
+                <div class="split side">
+                  <div class="rail"><span class="on">Nobel</span><span>Pulitzer</span><span>Booker</span><span>Goncourt</span><span>Goodreads Choice Awards</span></div>
+                  <div>
+                    <div class="split r37 top"><div class="ph tall"><span>Chân dung</span></div><div><div class="k">Nobel</div><div class="muted">Người đoạt giải</div><div class="h l">László Krasznahorkai</div><dl class="dl"><dt>Quốc tịch</dt><dd>Hungary</dd><dt>Sinh</dt><dd>1954 · Gyula, Hungary</dd></dl><div class="box" style="margin-top: 8px"><div class="muted">— Lý do trao giải</div><span class="l"></span><span class="l s"></span></div></div></div>
+                    <div class="g3" style="margin-top: 12px">
+                      <div class="box"><div class="k">Booker</div><div class="muted">Tác phẩm đoạt giải</div><b>Flesh</b><div class="muted">David Szalay</div></div>
+                      <div class="box"><div class="k">Goncourt</div><div class="muted">Tác phẩm đoạt giải</div><b>La Maison vide</b><div class="muted">Laurent Mauvignier</div></div>
+                      <div class="box"><div class="k">Goodreads Choice Awards</div><div class="muted">Tác phẩm đoạt giải</div><span class="l"></span><div class="muted">Fredrik Backman</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ mọi nhãn và câu: "Người đoạt giải", "Quốc tịch", "Sinh", "— Lý do trao giải", "Tác phẩm đoạt giải", "Nhà xuất bản", "Xuất bản", "— Nhận định của hội đồng", "Không trao giải".</li>
+          <li>Mục lục giải dính trên màn; năm trước, năm sau bằng mũi tên và số năm, không thêm chữ.</li>
+          <li>Sửa một lần trong template <code>script/generate-award-pages.js</code>, sinh lại cả 126 trang.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08 One poll -->
+    <section class="pg" id="binh-chon">
+      <div class="pg-head">
+        <h2><span class="num">08</span>Một cuộc bình chọn <code>/vote/&lt;poll&gt;/</code></h2>
+        <p><span class="mode">Operate</span>Giữ toàn bộ chữ của từng cuộc; chỉ đổi bố cục để chọn và gửi nhanh hơn trên điện thoại. Ví dụ: Chauchaubook.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · đã chọn một bìa</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="ph wide"><span>3 bìa vẽ tay xếp chồng</span></div>
+              <div class="k" style="margin-top: 8px">Bình chọn cộng đồng · Chauchaubook 2026</div>
+              <div class="h l">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div>
+              <p class="p">Năm 2026, Châu (Chauchaubook) đã thực hiện custom rất nhiều bìa sách, dưới đây là 16 chiếc bìa biacung.com lưu trữ được. Cùng xem lại và chọn chiếc bìa bạn yêu thích nhất.</p>
+              <div class="stats"><div><b>16</b>Bìa bình chọn</div><div><b>2026</b>Năm</div><div><b>N</b>phiếu</div></div>
+              <div class="muted">đến hết 20/01</div>
+              <div class="row" style="margin-top: 8px"><span class="btn p">Bình chọn ngay</span><span class="btn">Chauchaubook là ai?</span></div>
+            </div>
+            <div class="sec" style="padding-bottom: 70px">
+              <div class="h">Chọn một chiếc bìa</div>
+              <span class="l"></span><span class="l s"></span>
+              <div class="g2" style="margin-top: 6px">
+                <div class="pick on"><div class="ph cov"></div><div class="cap"><b>Anna Karenina</b></div><span class="btn full">Đã chọn bìa này</span></div>
+                <div class="pick"><div class="ph cov"></div><div class="cap"><span class="l"></span></div><span class="btn full">Chọn bìa này</span></div>
+              </div>
+            </div>
+            <div class="dock"><b>Anna Karenina</b><span class="btn p">Gửi bình chọn</span><i class="n">2</i></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span class="on">Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="split r46">
+                  <div class="ph wide"><span>3 bìa vẽ tay xếp chồng</span></div>
+                  <div><div class="k">Bình chọn cộng đồng · Chauchaubook 2026</div><div class="h xl">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div><span class="l"></span><span class="l s"></span><div class="stats"><div><b>16</b>Bìa bình chọn</div><div><b>2026</b>Năm</div><div><b>Canvas</b>Chất liệu</div><div><b>Acrylic</b>Màu vẽ</div><div><b>N</b>phiếu</div></div><div class="muted">đến hết 20/01</div><div class="row" style="margin-top: 10px"><span class="btn p">Bình chọn ngay</span><span class="btn">Chauchaubook là ai?</span></div></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="split" style="grid-template-columns: 1fr 270px; align-items: start">
+                  <div>
+                    <div class="h">Chọn một chiếc bìa</div>
+                    <span class="l"></span>
+                    <div class="g4" style="margin-top: 6px">
+                      <div class="pick on"><div class="ph cov"></div><div class="cap"><b>Anna Karenina</b>Xem chi tiết ↗</div><span class="btn full">Đã chọn bìa này</span></div>
+                      <div class="pick"><div class="ph cov"></div><div class="cap"><span class="l"></span>Xem chi tiết ↗</div><span class="btn full">Chọn bìa này</span></div>
+                      <div class="pick"><div class="ph cov"></div><div class="cap"><span class="l"></span>Xem chi tiết ↗</div><span class="btn full">Chọn bìa này</span></div>
+                      <div class="pick"><div class="ph cov"></div><div class="cap"><span class="l"></span>Xem chi tiết ↗</div><span class="btn full">Chọn bìa này</span></div>
+                    </div>
+                    <div style="margin-top: 10px"><span class="btn p">Gửi bình chọn</span></div>
+                  </div>
+                  <div class="box"><div class="h">Bảng xếp hạng</div><div class="muted">Tự cập nhật khi có phiếu mới.</div><div class="cap"><span class="chip">Dẫn đầu</span></div><div class="bar"><i style="width: 72%"></i></div><div class="bar"><i style="width: 55%"></i></div><div class="cap"><span class="chip">Bạn chọn</span></div><div class="bar"><i style="width: 31%"></i></div><div class="h" style="margin-top: 8px">Rủ bạn cùng bình chọn</div><div class="muted">Gửi qua Zalo, Messenger…</div><div class="row"><span class="btn">Facebook</span><span class="btn">Chép liên kết</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ nguyên API (Worker <code>biacung-vote</code>, D1) và chữ của từng cuộc, kể cả ô "Bạn muốn chất liệu gì?" của Andersen S500 và khối "Lưu ý" cuối trang. Cuộc Chauchaubook giữ theme xanh rêu như hiện tại.</li>
+          <li>Trên điện thoại, chọn xong thì nút "Gửi bình chọn" dính ở đáy, kèm tên bìa đã chọn: không phải cuộn ngược tìm nút.</li>
+          <li>Cả thẻ là vùng chạm; nút trong thẻ giữ chữ "Chọn bìa này" / "Đã chọn bìa này".</li>
+          <li>Thông báo giữ chữ cũ: "Cảm ơn bạn! Đã ghi nhận phiếu cho “...”.", "Bình chọn đã đóng. Đây là kết quả cuối cùng.", "Chưa kết nối được máy chủ bình chọn. Trang sẽ tự thử lại.", "Mạng bạn đang dùng đã gửi quá nhiều phiếu...".</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08b Poll list (new page) -->
+    <section class="pg" id="ds-binh-chon">
+      <div class="pg-head">
+        <h2><span class="num">08b</span>Bình chọn (danh sách) <code>/vote/</code> · trang mới</h2>
+        <p><span class="mode">Operate</span>Đích của mục "Bình chọn" trên menu. Chỉ dùng chữ đang có trên trang chủ và trang bình chọn. Hôm nay có 2 cuộc: Chauchaubook (đang mở) và Andersen S500 (đã đóng).</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec"><div class="h xl">Bình Chọn</div></div>
+            <div class="sec">
+              <div class="k">Đang mở bình chọn</div>
+              <div class="box" style="margin-top: 6px">
+                <div class="ph wide"><span>Bìa nổi bật của cuộc</span></div>
+                <div class="k" style="margin-top: 8px">Bình chọn cộng đồng · Chauchaubook 2026</div>
+                <div class="h">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div>
+                <div class="stats"><div><b>16</b>Bìa bình chọn</div><div><b>N</b>phiếu</div></div><div class="muted">đến hết 20/01</div>
+                <div style="margin-top: 8px"><span class="btn p full">Bình chọn ngay</span></div>
+              </div>
+            </div>
+            <div class="sec">
+              <div class="k">Đã đóng bình chọn</div>
+              <div class="ed"><span class="ph cov"></span><div><div class="k">Bình chọn cộng đồng · Đông A S500</div><b>Bìa nào cho S500 Truyện cổ Andersen?</b><div><span class="chip">Dẫn đầu</span><span class="l" style="display: inline-block; width: 80px; margin: 0"></span> · N phiếu</div><span class="lnk">Xem kết quả</span></div></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span class="on">Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec"><div class="h xl">Bình Chọn</div></div>
+              <div class="sec">
+                <div class="k">Đang mở bình chọn</div>
+                <div class="split r46" style="margin-top: 8px">
+                  <div class="ph wide"><span>Bìa nổi bật của cuộc</span></div>
+                  <div><div class="k">Bình chọn cộng đồng · Chauchaubook 2026</div><div class="h l">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</div><div class="stats"><div><b>16</b>Bìa bình chọn</div><div><b>N</b>phiếu</div></div><div class="muted">đến hết 20/01</div><div class="row" style="margin-top: 10px"><span class="btn p">Bình chọn ngay</span></div></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="k">Đã đóng bình chọn</div>
+                <div class="g3" style="margin-top: 8px">
+                  <div class="box"><div class="row nw top"><div class="ph cov" style="width: 64px; flex: none"></div><div><div class="k">Bình chọn cộng đồng · Đông A S500</div><b>Bìa nào cho S500 Truyện cổ Andersen?</b><div style="margin-top: 4px"><span class="chip">Dẫn đầu</span><span class="l" style="display: inline-block; width: 70px; margin: 0"></span></div><div class="muted">N phiếu</div><span class="lnk">Xem kết quả</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Sinh lúc build từ <code>data/vote/*.json</code> theo <code>opens_at</code>, <code>closes_at</code>: đang mở (gần hạn trước), rồi đã đóng (mới nhất trước). Mỗi thẻ dẫn tới <code>/vote/&lt;poll&gt;/</code>.</li>
+          <li>Số phiếu và bìa dẫn đầu lấy từ API (<code>GET /api/vote/:pollId</code>). API lỗi thì vẫn hiện danh sách, chỉ ẩn số.</li>
+          <li>Không có cuộc nào mở thì ẩn nhóm "Đang mở bình chọn" và tắt chấm trên menu; không thêm câu báo.</li>
+          <li>Chữ trên trang đều có sẵn: "Bình Chọn", "Đang mở bình chọn", "Đã đóng bình chọn", dòng nhỏ "Bình chọn cộng đồng · ...", "Bìa bình chọn", "phiếu", "đến hết 20/01", "Dẫn đầu", "Bình chọn ngay", "Xem kết quả".</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 09 Chauchaubook portfolio -->
+    <section class="pg" id="chauchaubook">
+      <div class="pg-head">
+        <h2><span class="num">09</span>Chauchaubook <code>/chauchaubook</code></h2>
+        <p><span class="mode">Experience</span>Giữ toàn bộ chữ và 6 phần đang có. "02 · Quy trình" thành khúc chuyện cuộn: ảnh từng bước đổi theo nhịp.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="k">Châu · Chauchaubook</div>
+              <div class="h xl">Họa sĩ minh họa sách và phục chế sách thủ công</div>
+              <span class="l"></span><span class="l s"></span>
+              <div class="ph wide"><span>Không Gia Đình · bìa vẽ tay</span></div>
+              <div class="row" style="margin-top: 8px"><span class="btn p">Khám phá tác phẩm</span><span class="btn">Xem quy trình</span></div>
+            </div>
+            <div class="sec">
+              <div class="k">01 · Câu chuyện</div>
+              <div class="h">Trở lại với giấc mơ họa sĩ thuở bé</div>
+              <span class="l"></span><span class="l s"></span>
+            </div>
+            <div class="sec">
+              <div class="k">02 · Quy trình</div>
+              <div class="h">Từ những ý tưởng còn trong trí tưởng tượng đến chiếc bìa hoàn chỉnh</div>
+              <div class="ph wide" style="margin-top: 6px"><span>Ảnh của bước đang đọc</span></div>
+              <div class="box cur" style="margin-top: 8px"><b>Trao đổi và thấu hiểu</b><span class="l"></span><span class="l s"></span></div>
+              <div class="box"><b>Hiểu cuốn sách</b></div>
+              <div class="box"><b>Ý tưởng và thiết kế demo</b></div>
+              <div class="box"><b>Gia công và hoàn thiện</b></div>
+              <div class="box"><b>Kiểm tra và trao trả</b></div>
+            </div>
+            <div class="sec">
+              <div class="k">03 · Nguyên phụ liệu và Bảo quản</div><div class="h">Chọn đúng vật liệu, gìn giữ đúng cách</div><span class="l"></span>
+              <div class="k" style="margin-top: 8px">04 · Tuyển chọn</div><div class="h">Một vài bìa sách đã thực hiện</div><div class="g3"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div><span class="lnk">Xem toàn bộ tác phẩm →</span>
+              <div class="k" style="margin-top: 8px">05 · Báo chí</div><span class="l"></span>
+              <div class="k" style="margin-top: 8px">06 · Liên hệ</div><span class="l"></span>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span class="on">Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="split r46">
+                  <div><div class="k">Châu · Chauchaubook</div><div class="h xl">Họa sĩ minh họa sách và phục chế sách thủ công</div><span class="l"></span><span class="l s"></span><div class="row" style="margin-top: 10px"><span class="btn p">Khám phá tác phẩm</span><span class="btn">Xem quy trình</span></div></div>
+                  <div class="ph wide"><span>Không Gia Đình · bìa vẽ tay</span></div>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="k">02 · Quy trình</div>
+                <div class="split r46 top" style="margin-top: 6px">
+                  <div class="ph wide"><span>Ảnh bước đang đọc (dính)</span></div>
+                  <div><div class="box"><b>Trao đổi và thấu hiểu</b></div><div class="box cur"><b>Hiểu cuốn sách</b><span class="l"></span><span class="l s"></span></div><div class="box"><b>Ý tưởng và thiết kế demo</b></div><div class="box"><b>Gia công và hoàn thiện</b></div><div class="box"><b>Kiểm tra và trao trả</b></div></div>
+                </div>
+              </div>
+              <div class="sec"><div class="k">04 · Tuyển chọn</div><div class="g6" style="margin-top: 6px"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div><span class="lnk">Xem toàn bộ tác phẩm →</span></div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Giữ đủ 6 phần và chữ: 01 · Câu chuyện, 02 · Quy trình, 03 · Nguyên phụ liệu và Bảo quản, 04 · Tuyển chọn, 05 · Báo chí, 06 · Liên hệ.</li>
+          <li>Giữ màu xanh rêu như hiện tại (màu yêu thích của nghệ nhân Chauchaubook). Khung trang và cách kể chuyện theo diện mạo chung; ảnh của họa sĩ làm chủ.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 10 Chauchaubook works -->
+    <section class="pg" id="tac-pham">
+      <div class="pg-head">
+        <h2><span class="num">10</span>Tác phẩm Chauchaubook <code>/chauchaubook/works</code></h2>
+        <p><span class="mode">Operate</span>Lưới tác phẩm, xem ảnh lớn ngay trên trang. Sửa ảnh loader bị 404.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="k">Tuyển tập Chauchaubook</div>
+              <div class="h xl">Bìa sách được Chauchaubook thực hiện</div>
+              <p class="p">Mỗi tác phẩm kể lại tinh thần cuốn sách qua màu sắc, chất liệu và dấu ấn thủ công.</p>
+              <div class="g2"><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div><div class="ph cov"></div></div>
+              <div style="margin-top: 8px"><span class="btn full">Xem thêm</span></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · đang xem ảnh lớn</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span class="on">Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec light">
+                <div class="row sb"><span class="ic" style="color: #fff">‹</span><div class="ph wide" style="width: 60%"><span>Ảnh lớn tác phẩm</span></div><span class="ic" style="color: #fff">›</span></div>
+                <div class="row sb" style="margin-top: 8px"><span><b>Babel</b> <span class="muted">R.F. Kuang</span></span><span class="row"><span class="lnk" style="color: #fff">Xem chi tiết ↗</span><span class="ic" style="color: #fff">✕</span></span></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Chữ giữ như hôm nay: "Tuyển tập Chauchaubook", tiêu đề, câu giới thiệu, "Xem thêm".</li>
+          <li>Xem ảnh lớn: nút ‹ › ✕ là biểu tượng, nhãn cho trình đọc màn hình dùng chữ đang có ở trang bình chọn ("Ảnh trước", "Ảnh sau", "Đóng"); link "Xem chi tiết ↗". Dùng được bằng bàn phím.</li>
+          <li>Thay ảnh loader 404 bằng khung xương.</li>
+          <li>Giữ màu xanh rêu như trang 09.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 11 About -->
+    <section class="pg" id="gioi-thieu">
+      <div class="pg-head">
+        <h2><span class="num">11</span>Giới thiệu <code>/about</code></h2>
+        <p><span class="mode">Read</span>Chữ hiện có chia thành 3 nhịp, không thêm tiêu đề; giữ giọng "(chúng) tôi", "ổng". Rời menu chính, vào từ footer.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="ph wide"><span>Tranh minh hoạ hiện có</span></div>
+              <div class="h xl" style="margin-top: 8px">Xin chào, (chúng) tôi là biacung.com – sách bìa cứng.</div>
+              <div class="box cur"><span class="cap">Một website do ông Khánh Tô khơi mào, …</span><span class="l"></span></div>
+              <div class="box"><span class="cap">Nội dung sẽ được cập nhật dần trong tương lai xa - gần chưa rõ, …</span><span class="l"></span></div>
+              <div class="box"><span class="cap">Đại khái là vậy, cũng không có gì wow lắm. …</span><span class="l"></span></div>
+              <div class="stats"><div><b>272</b>Tác giả</div><div><b>420</b>Tựa sách</div><div><b>704</b>Bản bìa</div></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec">
+                <div class="split top">
+                  <div class="ph" style="aspect-ratio: 1"><span>Tranh minh hoạ hiện có</span></div>
+                  <div><div class="h xl">Xin chào, (chúng) tôi là biacung.com – sách bìa cứng.</div><div class="box cur"><span class="cap">Một website do ông Khánh Tô khơi mào, …</span><span class="l"></span></div><div class="box"><span class="cap">Nội dung sẽ được cập nhật dần …</span><span class="l"></span></div><div class="box"><span class="cap">Đại khái là vậy, …</span><span class="l"></span></div><div class="stats"><div><b>272</b>Tác giả</div><div><b>420</b>Tựa sách</div><div><b>704</b>Bản bìa</div></div></div>
+                </div>
+              </div>
+              <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Không đổi chữ, chỉ chia 3 nhịp theo 3 đoạn đang có. Con số tự sinh từ <code>data/site-stats.json</code>.</li>
+          <li>Vào trang từ footer (và link nhỏ cuối ngăn kéo trên điện thoại).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 12 On truyen hub (new page) -->
+    <section class="pg" id="on-truyen">
+      <div class="pg-head">
+        <h2><span class="num">12</span>Ôn truyện <code>/on-truyen/</code> · trang mới</h2>
+        <p><span class="mode">Experience</span>Nơi gom các cuộn tranh truyện. Dùng lại chữ của khu mục Ôn Truyện trên trang chủ, không thêm chữ. Hiện có Kim Dung.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec">
+              <div class="h xl">Ôn Truyện</div>
+            </div>
+            <div class="sec">
+              <div class="ph tall"><span>Tranh thuỷ mạc · núi Hoa Sơn</span></div>
+              <div class="k" style="margin-top: 8px">15 bộ · Xuân Thu → Càn Long</div>
+              <div class="h l">Kiếm hiệp Kim Dung</div>
+              <p class="p">Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.</p>
+              <span class="btn p">Mở cuộn tranh</span>
+            </div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span class="on">Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec"><div class="h xl">Ôn Truyện</div></div>
+              <div class="sec">
+                <div class="split r64">
+                  <div class="ph wide"><span>Tranh thuỷ mạc · núi Hoa Sơn</span></div>
+                  <div><div class="k">15 bộ · Xuân Thu → Càn Long</div><div class="h xl">Kiếm hiệp Kim Dung</div><p class="p">Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.</p><span class="btn p">Mở cuộn tranh</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Danh sách truyện trong một file dữ liệu (<code>data/on-truyen.json</code>): thêm truyện là thêm một mục, chữ của mục đó duyệt cùng trang truyện.</li>
+          <li>Không hiện "Sắp có": Tam Quốc diễn nghĩa, Tây Du ký chỉ lên khi trang đã xong.</li>
+          <li>Khu Ôn Truyện trên trang chủ vẫn giữ, thành một nhịp trong khúc cuộn. Thêm trang vào sitemap, có ảnh chia sẻ riêng.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 13 Kim Dung -->
+    <section class="pg" id="kim-dung">
+      <div class="pg-head">
+        <h2><span class="num">13</span>Kim Dung <code>/kim-dung/</code> · giữ nguyên</h2>
+        <p><span class="mode">Experience</span>Không đổi lời, tranh, chuyển động. Thanh trên thêm link "Ôn truyện" cạnh "Bìa Cứng".</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390 · thanh trên</figcaption>
+          <div class="screen" style="height: 220px">
+            <div class="hd"><span>Bìa Cứng</span><span class="muted">›</span><span>Ôn truyện</span><span class="sp"></span><span class="ic">Mục lục</span></div>
+            <div class="sec"><div class="ph wide"><span>Trang Kim Dung giữ nguyên</span></div></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440 · thanh trên</figcaption>
+          <div class="scroller">
+            <div class="screen" style="height: 220px">
+              <div class="hd"><span>Bìa Cứng</span><span class="muted">›</span><span>Ôn truyện</span><span class="sp"></span><span class="ic">Mục lục</span></div>
+              <div class="sec"><div class="ph wide" style="max-width: 520px"><span>Trang Kim Dung giữ nguyên</span></div></div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Mọi sửa làm theo skill <code>story-scroll-page</code>, chạy lại <code>qa_page.mjs</code> và <code>qa_motion.mjs</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 14 404 (new page) -->
+    <section class="pg" id="trang-404">
+      <div class="pg-head">
+        <h2><span class="num">14</span>Trang 404 · trang mới</h2>
+        <p><span class="mode">Operate</span>Hôm nay là trang 404 mặc định của GitHub. Trang mới chỉ cần một dòng chữ mới; còn lại dùng ô tìm và nút đang có.</p>
+      </div>
+      <div class="frames">
+        <figure class="frame m">
+          <figcaption>Điện thoại 390</figcaption>
+          <div class="screen">
+            <div class="hd"><span class="logo">BÌA CỨNG</span><span class="sp"></span><span class="ic">⌕</span><span class="ic">☰</span></div>
+            <div class="sec center" style="padding: 40px 16px">
+              <div class="h xl"><span class="new">Không tìm thấy trang</span></div>
+              <div class="inp" style="margin-top: 14px">Tìm theo tên sách, tác giả, NXB</div>
+              <div style="margin-top: 10px"><span class="btn p">Mở trang tìm kiếm</span></div>
+            </div>
+            <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+          </div>
+        </figure>
+        <figure class="frame d">
+          <figcaption>Máy tính 1440</figcaption>
+          <div class="scroller">
+            <div class="screen">
+              <div class="hd"><span class="logo">BÌA CỨNG</span><nav><span>Nhà sách ▾</span><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn<span class="dot"></span></span><span>Chauchaubook ▾</span></nav><span class="sp"></span><span class="ic">⌕ Tìm kiếm&nbsp;&nbsp;/</span></div>
+              <div class="sec center" style="padding: 56px 24px">
+                <div class="h xl"><span class="new">Không tìm thấy trang</span></div>
+                <div class="inp" style="width: 420px; margin: 14px auto 0">Tìm theo tên sách, tác giả, NXB</div>
+                <div style="margin-top: 10px"><span class="btn p">Mở trang tìm kiếm</span></div>
+              </div>
+              <div class="foot"><div class="row sb"><span class="logo">BÌA CỨNG</span><div class="row" style="gap: 14px"><span>Sách bộ</span><span>Vinh danh</span><span>Ôn truyện</span><span>Bình chọn</span><span>Chauchaubook</span><span>Giới thiệu</span></div></div><div class="muted" style="margin-top: 8px">@BIACUNG.COM 2026</div></div>
+            </div>
+          </div>
+        </figure>
+        <ol class="notes">
+          <li>Cloudflare trả trang này với mã 404. Header và footer chung đã có đủ lối đi tiếp.</li>
+          <li>Câu "Không tìm thấy trang" là chữ mới, cần duyệt (có thể thay bằng chữ bạn muốn).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 15 Book input (internal) -->
+    <section class="pg" id="nhap-sach">
+      <div class="pg-head">
+        <h2><span class="num">15</span>Nhập sách <code>/book-input.html</code> · nội bộ</h2>
+        <p><span class="mode">Nội bộ</span>Không vẽ lại.</p>
+      </div>
+      <div class="only-note">Giữ nguyên giao diện và logic (CLAUDE.md không cho đổi form, API nhập liệu). Hiện trang này đang mở công khai trên production; sau khi migrate sẽ không còn lên production, vẫn chạy bằng <code>npm start</code> như cũ.</div>
+    </section>
+
+    <!-- Hosting before and after -->
+    <section class="pg" id="cloudflare">
+      <div class="pg-head">
+        <h2><span class="num">CF</span>Hosting: hiện nay và sau khi chuyển sang Cloudflare</h2>
+        <p><span class="mode">Hạ tầng</span>Làm trước, chưa đổi giao diện. Chi tiết các bước ở mục 6 của plan.md.</p>
+      </div>
+      <div class="diagram">
+        <div class="flow">
+          <h3>Hiện nay</h3>
+          <div class="node">Người xem</div>
+          <div class="arrow"></div>
+          <div class="node">Cloudflare<small>DNS · HTTPS · Web Analytics · Image Transformations</small></div>
+          <div class="arrow"></div>
+          <div class="fan">
+            <div class="node"><b>/detail*, /series*</b><small>Worker biacung-og</small></div>
+            <div class="node"><b>/api/vote*</b><small>Worker biacung-vote → D1</small></div>
+            <div class="node"><b>Còn lại</b><small>GitHub Pages (Jekyll), mở cả repo</small><small class="warn">Kể cả CLAUDE.md, docs/, worker/, book-input.html</small></div>
+          </div>
+        </div>
+        <div class="flow">
+          <h3>Sau khi chuyển</h3>
+          <div class="node">Người xem</div>
+          <div class="arrow"></div>
+          <div class="node">Cloudflare (giữ)<small>DNS · HTTPS · Web Analytics · Image Transformations</small></div>
+          <div class="arrow"></div>
+          <div class="fan">
+            <div class="node"><b>/detail*, /series*</b><small>biacung-og (giữ)</small></div>
+            <div class="node"><b>/api/vote*</b><small>biacung-vote (giữ) → D1</small></div>
+            <div class="node new"><b>Còn lại</b><small>Worker biacung-site (mới): chỉ dist/, _headers, _redirects, trang 404</small></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node new">Build: push GitHub → Workers Builds → <code>npm run build</code> + build sạch → deploy<small>Nhánh main lên production; nhánh khác có link xem trước</small></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <script>
+    // Wireframe helpers.
+    // 1) Fill each [data-spines] shelf with book spines; the first data-lit ones are lit.
+    // 2) Inside each [data-demo] scroller, the step on the reading line (55% of its height)
+    //    picks the stage layer. A shown layer stays at least 1.2 s, the rule tested on /kim-dung/.
+    const HOLD_MS = 1200;
+    const SPINE_HEIGHTS = [86, 72, 95, 80, 68, 91, 77, 99, 83, 70, 93, 75, 88];
+    const SPINE_WIDTHS = [1, 1.35, 0.85, 1.15, 1.5, 0.9, 1.2, 1, 1.4, 0.8, 1.1];
+
+    document.querySelectorAll("[data-spines]").forEach((shelf) => {
+      const total = Number(shelf.dataset.spines);
+      const lit = Number(shelf.dataset.lit || 0);
+      for (let i = 0; i < total; i += 1) {
+        const spine = document.createElement("i");
+        // Uneven heights and widths so the row reads as books on a shelf, not as a chart.
+        spine.style.height = `${SPINE_HEIGHTS[i % SPINE_HEIGHTS.length]}%`;
+        spine.style.flexGrow = SPINE_WIDTHS[i % SPINE_WIDTHS.length];
+        if (i < lit) spine.className = "on";
+        shelf.append(spine);
+      }
+    });
+
+    document.querySelectorAll("[data-demo]").forEach((scroller) => {
+      scroller.querySelectorAll(".story").forEach((story) => {
+        const layers = Array.from(story.querySelectorAll("[data-layer]"));
+        const steps = Array.from(story.querySelectorAll("[data-step]"));
+        if (!layers.length || !steps.length) return;
+
+        let shownAt = 0;
+        let timer = 0;
+        let wanted = steps[0].dataset.step;
+
+        const showLayer = (key) => {
+          layers.forEach((layer) => layer.classList.toggle("on", layer.dataset.layer === key));
+          shownAt = performance.now();
+        };
+        const markStep = (key) => {
+          steps.forEach((step) => step.classList.toggle("on", step.dataset.step === key));
+          // Light the chapter index entry of the active step, if the demo has one.
+          const chapter = steps.find((step) => step.dataset.step === key)?.dataset.chapter;
+          if (chapter) {
+            scroller.querySelectorAll("[data-chapter-link]").forEach((link) => {
+              const on = link.dataset.chapterLink === chapter;
+              link.classList.toggle("on", on);
+              // Keep the lit entry visible when the index is wider than the phone.
+              if (on) link.parentElement.scrollTo({ left: link.offsetLeft - 12, behavior: "smooth" });
+            });
+          }
+        };
+        const request = (key) => {
+          wanted = key;
+          markStep(key);
+          clearTimeout(timer);
+          const wait = Math.max(0, HOLD_MS - (performance.now() - shownAt));
+          timer = setTimeout(() => showLayer(wanted), wait);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) request(entry.target.dataset.step);
+          });
+        }, { root: scroller, rootMargin: "-55% 0px -44% 0px" });
+
+        steps.forEach((step) => observer.observe(step));
+
+        // Chapter index: a click brings the first step of that chapter to the reading line.
+        scroller.querySelectorAll("[data-chapter-link]").forEach((link) => {
+          link.addEventListener("click", () => {
+            const first = steps.find((step) => step.dataset.chapter === link.dataset.chapterLink);
+            if (!first) return;
+            const offset = first.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+            scroller.scrollBy({ top: offset - scroller.clientHeight * 0.5, behavior: "smooth" });
+          });
+        });
+        markStep(wanted);
+        showLayer(wanted);
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -106,8 +106,10 @@ function buildSitemapEntries(rootDir) {
     { loc: `${SITE_URL}/award/`, lastmod: awardUpdatedAt },
     ...awardYears.map((year) => ({ loc: `${SITE_URL}/award/${year}/`, lastmod: awardUpdatedAt })),
     { loc: `${SITE_URL}/chauchaubook` },
-    { loc: `${SITE_URL}/chauchaubook/works`, lastmod: latestBookDate },
+    { loc: `${SITE_URL}/chauchaubook/works/`, lastmod: latestBookDate },
+    { loc: `${SITE_URL}/vote/` },
     ...getVoteEntries(rootDir),
+    { loc: `${SITE_URL}/on-truyen/` },
     { loc: `${SITE_URL}/kim-dung/` },
     { loc: `${SITE_URL}/series`, lastmod: latestSeriesDate },
     ...publicSeriesEntries.map((entry) => ({

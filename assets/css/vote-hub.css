@@ -1,0 +1,98 @@
+/* /vote/: open polls first, then closed ones. Card parts come from poll-card.css. */
+
+.vote-hub {
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--container) + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) 0;
+}
+
+.vote-hub__title {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 72;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.vote-hub__list {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.vote-group {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.vote-group__title {
+  margin: 0;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.vote-card {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+  padding-block: 0.5rem;
+}
+
+.vote-card + .vote-card {
+  padding-block-start: 1.75rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.vote-card__media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--cloth);
+  box-shadow: var(--shadow-book);
+}
+
+.vote-card__media img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.vote-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1vw + 1.1rem, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.vote-card__title a:hover {
+  color: var(--violet-deep);
+}
+
+.vote-card .home-vote__badge.is-closed {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .vote-card {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Closed polls already sit under "Đã đóng bình chọn": no need to repeat it on each card. */
+.vote-group .home-vote__badge.is-closed {
+  display: none;
+}

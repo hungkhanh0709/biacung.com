@@ -13,7 +13,8 @@
 }
 
 .chauchaubook-main {
-  overflow: hidden;
+  /* clip, not hidden: hidden would make a scroll box and stop the sticky process stage. */
+  overflow: clip;
 }
 
 .chauchaubook-hero {
@@ -1003,5 +1004,77 @@
   .chauchaubook-press-card,
   .chauchaubook-contact-card {
     transition: none;
+  }
+}
+
+/* ---------- "02 · Quy trình" as a scroll story ----------
+   The photo of each step stays beside the words on a moss board (story.js, story.css).
+   Without JS the five columns stay as before and each step shows its own photo. */
+
+.js .chauchaubook-process-story .story__stage {
+  background: var(--chauchaubook-moss-dark);
+}
+
+.chauchaubook-process-stage .story__scene {
+  padding: clamp(1rem, 3vw, 2rem);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.chauchaubook-process-stage img {
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 36px -14px rgb(0 0 0 / 60%);
+}
+
+.chauchaubook-process-list .story__step-media img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-md);
+}
+
+.js .chauchaubook-process-story .chauchaubook-process-list {
+  display: block;
+}
+
+.js .chauchaubook-process-story .chauchaubook-process-list li,
+.js .chauchaubook-process-story .chauchaubook-process-list li:nth-child(2),
+.js .chauchaubook-process-story .chauchaubook-process-list li:last-child {
+  padding-inline: 0;
+  border-inline: 0;
+  border-block-start: 1px solid rgb(255 255 255 / 18%);
+}
+
+.js .chauchaubook-process-story .chauchaubook-step {
+  margin-block-end: 1rem;
+  font-size: 2.25rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.js .chauchaubook-process-story .story__step.is-current .chauchaubook-step {
+  color: var(--chauchaubook-moss);
+}
+
+.js .chauchaubook-process-story .chauchaubook-process-list h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+.js .chauchaubook-process-story .chauchaubook-process-list p {
+  max-inline-size: 30rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 56.24rem) {
+  /* The page sits in .container (1rem sides): the stage spans the screen. */
+  .js .chauchaubook-process-story .story__stage {
+    margin-inline: -1rem;
+  }
+
+  .js .chauchaubook-process-story .chauchaubook-process-list li {
+    min-block-size: 46svh;
   }
 }

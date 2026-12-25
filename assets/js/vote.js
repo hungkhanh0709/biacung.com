@@ -307,7 +307,25 @@
       otherInput?.focus({ preventScroll: true });
     }
     submitButton.disabled = state.submitting;
+    showChoice(option);
     setStatus("");
+  }
+
+  // The chosen cover's name next to the submit button, which stays at the bottom while people scroll.
+  function showChoice(option) {
+    const box = submitButton.closest(".vote-submit");
+    if (!box) {
+      return;
+    }
+    let choice = box.querySelector("[data-vote-choice]");
+    if (!choice) {
+      choice = document.createElement("p");
+      choice.className = "vote-choice";
+      choice.dataset.voteChoice = "";
+      box.insertBefore(choice, submitButton);
+    }
+    choice.textContent = option?.label || "";
+    choice.hidden = !choice.textContent;
   }
 
   // After voting (or when the poll is closed) the form shows the choice and cannot be changed.

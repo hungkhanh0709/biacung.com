@@ -1,7 +1,8 @@
 /* Awards overview page. Depends on tokens.css and home.css. */
 
+/* clip, not hidden: hidden would make a scroll box and stop the sticky decade axis. */
 .award-main {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .award-hero-inner {
@@ -50,6 +51,11 @@
 
 .award-content {
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(4.5rem, 9vw, 8rem);
+}
+
+/* The years are drawn by JS: hold a screen for them, so the footer never shows first and then jumps away. */
+.js .award-content {
+  min-block-size: 100svh;
 }
 
 .award-years {
@@ -714,5 +720,149 @@
 @media (prefers-reduced-motion: reduce) {
   .award-page * {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- Decade axis and year arrows ---------- */
+
+.award-decade {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+
+.award-axis {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.award-axis-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  color: var(--ink-soft);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.award-axis-link:hover {
+  color: var(--violet-deep);
+}
+
+/* The decade being read: ink, with the ribbon mark of "you are here". */
+.award-axis-link[aria-current="true"] {
+  color: var(--ink);
+}
+
+.award-year-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.award-year-step {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-decoration: none;
+}
+
+.award-year-step:hover {
+  border-color: var(--violet);
+  color: var(--violet-deep);
+}
+
+.award-year-step--newer {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 62.0625rem) {
+  .award-content.has-axis {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .award-content.has-axis > :not(.award-axis) {
+    grid-column: 2;
+  }
+
+  .award-axis {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 1.5rem);
+    display: grid;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .award-axis-link {
+    padding-inline-start: 1rem;
+  }
+
+  .award-axis-link[aria-current="true"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.6rem;
+    inset-inline-start: -1px;
+    inline-size: 2px;
+    background: var(--ribbon);
+  }
+}
+
+@media (max-width: 62rem) {
+  /* A strip under the header that scrolls sideways. */
+  .award-axis {
+    position: sticky;
+    inset-block-start: var(--header-height);
+    z-index: 5;
+    display: flex;
+    gap: 1.25rem;
+    margin-inline: -1rem;
+    margin-block-end: 1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--paper);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .award-axis::-webkit-scrollbar {
+    display: none;
+  }
+
+  .award-axis-link {
+    white-space: nowrap;
+    font-size: 0.9375rem;
+  }
+
+  .award-axis-link[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--ribbon);
+  }
+}
+
+@media (max-width: 62rem) {
+  /* Room for the decade strip under the header. */
+  .award-decade {
+    scroll-margin-block-start: calc(var(--header-height) + var(--tap) + 1rem);
   }
 }

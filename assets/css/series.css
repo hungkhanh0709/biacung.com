@@ -1,0 +1,72 @@
+/* One series page: a short shelf story above the list (see series.js, shelf.css, story.css). */
+
+.series-shelf {
+  margin-block: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.series-step {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+/* The year: a large numeral, the beat's only headline. */
+.series-step__year {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 600;
+  font-variation-settings: "opsz" 72;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+/* "Sắp phát hành" is a phrase, not a year: smaller, with room for its descenders. */
+.series-step__year.is-word {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.15;
+}
+
+.series-shelf .shelf__year.is-word {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.series-step__count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 56.25rem) {
+  /* A Read page: a short passage, then the list. */
+  .js .series-shelf .story__step {
+    min-block-size: 42svh;
+    align-content: center;
+  }
+
+  .js .series-shelf .story__steps {
+    padding-block: 8svh 22svh;
+  }
+}
+
+@media (max-width: 56.24rem) {
+  /* The list sits in .container (1rem sides): the stage spans the screen. */
+  .js .series-shelf .story__stage {
+    margin-inline: -1rem;
+  }
+
+  .js .series-shelf .story__step {
+    min-block-size: 40svh;
+  }
+
+  .series-step__year {
+    font-size: 2.75rem;
+  }
+
+  .series-step__year.is-word {
+    font-size: 2rem;
+  }
+}

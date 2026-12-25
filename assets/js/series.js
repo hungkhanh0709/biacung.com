@@ -209,7 +209,8 @@ function setLoadMoreState() {
   loadMoreButton.textContent = "Xem thêm";
 }
 
-function createCard({ title, subtitle, description, image, href, meta, isUpcoming }) {
+// index: the card's place in the list; the first covers on screen load first (they are the page's LCP).
+function createCard({ title, subtitle, description, image, href, meta, isUpcoming }, index = Infinity) {
   const article = document.createElement("article");
   article.className = "book-card";
 
@@ -229,7 +230,9 @@ function createCard({ title, subtitle, description, image, href, meta, isUpcomin
     src: normalizeUrl(image),
     size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
-    fallbackSrc: BOOK_FALLBACK_COVER
+    fallbackSrc: BOOK_FALLBACK_COVER,
+    loading: index < 4 ? "eager" : "lazy",
+    fetchPriority: index < 2 ? "high" : ""
   });
   media.appendChild(img);
 
@@ -289,8 +292,8 @@ function appendVisibleResults() {
   const nextVisibleCount = Math.min(visibleCount + SEARCH_PAGE_SIZE, currentResults.length);
   const nextItems = currentResults.slice(visibleCount, nextVisibleCount);
 
-  nextItems.forEach((result) => {
-    resultsNode.appendChild(createCard(result));
+  nextItems.forEach((result, offset) => {
+    resultsNode.appendChild(createCard(result, visibleCount + offset));
   });
 
   visibleCount = nextVisibleCount;
@@ -345,9 +348,10 @@ async function loadSeriesBooks(seriesSlug) {
   }
 
   const workIds = Array.isArray(series.work_ids) ? series.work_ids.map((workId) => normalizeText(workId)).filter(Boolean) : [];
+  const works = [];
 
   const bookGroups = await Promise.all(
-    workIds.map(async (workId) => {
+    workIds.map(async (workId, workIndex) => {
       const bookDetailUrl = buildBookDetailDataUrl(workId);
       const book = bookDetailUrl && isSafeDetailPath(bookDetailUrl, SAFE_BOOK_DETAIL_PATH)
         ? await fetchOptionalJson(bookDetailUrl)
@@ -359,6 +363,8 @@ async function loadSeriesBooks(seriesSlug) {
       const editions = publication.sortEditions(book.editions);
       const matchingEditions = getMatchingSeriesEditions(editions, seriesSlug);
       const selectedEditions = matchingEditions.length ? matchingEditions : editions.slice(0, 1);
+      // Keep the series order (fetches finish in any order).
+      works[workIndex] = createShelfWork(book, matchingEditions.length ? matchingEditions : editions);
 
       return selectedEditions.map((edition) => ({
         title: normalizeText(edition.title) || getBookDisplayTitle(book),
@@ -376,8 +382,128 @@ async function loadSeriesBooks(seriesSlug) {
 
   return {
     series,
+    works: works.filter(Boolean),
     books: bookGroups.flat().filter(Boolean)
   };
+}
+
+// The shelf: one spine per work, lit from the year its first edition in this series came out.
+const SHELF_MIN_WORKS = 4;
+const SHELF_MAX_STEPS = 6;
+
+function createShelfWork(book, editions) {
+  const dated = editions.filter((edition) => !publication.isUpcoming(edition) && publication.getEditionYear(edition));
+  const years = dated.map((edition) => publication.getEditionYear(edition)).sort((left, right) => left - right);
+  // The oldest edition of the series gives the spine its cover.
+  const edition = editions[editions.length - 1] || null;
+  return {
+    title: normalizeText(edition?.title) || getBookDisplayTitle(book),
+    href: buildBookDetailUrl(book.id, edition?.id || ""),
+    cover: normalizeUrl(edition?.thumbnail || book.thumbnail) || BOOK_FALLBACK_COVER,
+    year: years[0] || null
+  };
+}
+
+// Keep the first and last year and spread the rest, so the story stays short.
+function spreadYears(years, count) {
+  if (years.length <= count) {
+    return years;
+  }
+
+  return Array.from({ length: count }, (item, index) => years[Math.round((index * (years.length - 1)) / (count - 1))]);
+}
+
+function cssUrl(value) {
+  const src = managedImageLoader?.getOptimizedUrl?.(value, "card") || value;
+  return `url("${String(src).replace(/["\\]/g, "\\$&")}")`;
+}
+
+function createShelfScene(works, beat) {
+  const scene = document.createElement("div");
+  scene.className = "story__scene";
+  scene.dataset.scene = `shelf-${beat.key}`;
+  scene.setAttribute("aria-hidden", "true");
+
+  const shelf = document.createElement("div");
+  shelf.className = "shelf";
+  const row = document.createElement("div");
+  row.className = "shelf__row";
+
+  works.forEach((work) => {
+    const spine = document.createElement("a");
+    spine.className = "shelf__spine";
+    if (!work.year) {
+      spine.classList.add("is-upcoming");
+      spine.classList.toggle("is-next", beat.key === "upcoming");
+    } else if (work.year <= beat.year) {
+      spine.classList.add("is-lit");
+    }
+    spine.href = work.href;
+    spine.title = work.title;
+    // The same books are listed below as cards: keep the spines out of the tab order.
+    spine.tabIndex = -1;
+    spine.style.setProperty("--cover", cssUrl(work.cover));
+    row.appendChild(spine);
+  });
+
+  const year = document.createElement("p");
+  year.className = `shelf__year${beat.key === "upcoming" ? " is-word" : ""}`;
+  year.textContent = beat.label;
+  shelf.append(row, year);
+  scene.appendChild(shelf);
+  return scene;
+}
+
+function renderSeriesShelf(works) {
+  const shelfNode = document.querySelector("[data-series-shelf]");
+  const stageNode = shelfNode?.querySelector("[data-stage]");
+  const stepsNode = shelfNode?.querySelector("[data-series-steps]");
+  if (!shelfNode || !stageNode || !stepsNode) {
+    return;
+  }
+
+  const ordered = [...works].sort((left, right) => (left.year || 9999) - (right.year || 9999));
+  const years = Array.from(new Set(ordered.filter((work) => work.year).map((work) => work.year))).sort((a, b) => a - b);
+  const beats = spreadYears(years, SHELF_MAX_STEPS).map((year) => ({ key: String(year), label: String(year), year }));
+  if (ordered.some((work) => !work.year)) {
+    beats.push({ key: "upcoming", label: "Sắp phát hành", year: Infinity });
+  }
+
+  // Short series (Dune: 2 works) go straight to the list.
+  if (ordered.length < SHELF_MIN_WORKS || !beats.length) {
+    shelfNode.hidden = true;
+    delete shelfNode.dataset.story;
+    return;
+  }
+
+  stageNode.replaceChildren();
+  stepsNode.replaceChildren();
+  beats.forEach((beat) => {
+    stageNode.appendChild(createShelfScene(ordered, beat));
+
+    const step = document.createElement("article");
+    step.className = "story__step series-step";
+    step.dataset.step = "";
+    step.dataset.scene = `shelf-${beat.key}`;
+
+    const label = document.createElement("p");
+    label.className = `series-step__year${beat.key === "upcoming" ? " is-word" : ""}`;
+    label.textContent = beat.label;
+
+    const count = document.createElement("p");
+    count.className = "series-step__count";
+    const total = beat.key === "upcoming"
+      ? ordered.length
+      : ordered.filter((work) => work.year && work.year <= beat.year).length;
+    count.textContent = `(${total} tác phẩm)`;
+
+    step.append(label, count);
+    stepsNode.appendChild(step);
+  });
+
+  shelfNode.hidden = false;
+  shelfNode.dataset.story = "";
+  window.BiaCungStory?.mount(shelfNode);
 }
 
 async function renderSeriesIndexPage() {
@@ -418,7 +544,7 @@ async function renderSeriesDetailPage() {
     empty: "Không thể tải series này."
   });
 
-  const { series, books } = await loadSeriesBooks(seriesId);
+  const { series, works, books } = await loadSeriesBooks(seriesId);
   const workCount = Array.isArray(series.work_ids) ? series.work_ids.length : 0;
 
   document.title = `${normalizeText(series.name || series.id)} | Bìa Cứng`;
@@ -440,6 +566,7 @@ async function renderSeriesDetailPage() {
 
   setResults(books);
   setPageState("results");
+  renderSeriesShelf(works);
   updateCopy({
     title: normalizeText(series.name || series.id),
     summary: `Hiển thị ${books.length} phiên bản sách thuộc series “${normalizeText(series.name || series.id)}”`,
@@ -588,13 +715,23 @@ function updateSeriesDetailSeo(series, books) {
 
 async function main() {
   if (seriesId === "chauchaubook") {
-    window.location.replace("/chauchaubook/works");
+    window.location.replace("/chauchaubook/works/");
     return;
   }
 
   if (!resultsNode || !summaryNode || !emptyNode || !titleNode) {
     window.BiaCungPageLoader?.hide();
     return;
+  }
+
+  // On one series, "Series" leads back to the list of series.
+  const kickerNode = document.querySelector("[data-series-kicker]");
+  if (seriesId && kickerNode) {
+    const link = document.createElement("a");
+    link.className = kickerNode.className;
+    link.href = "/series";
+    link.textContent = kickerNode.textContent;
+    kickerNode.replaceWith(link);
   }
 
   syncSearchInput();

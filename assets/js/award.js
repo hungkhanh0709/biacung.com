@@ -396,7 +396,28 @@ function renderDisclosureIcon() {
   return icon;
 }
 
-function renderAwardYear(yearKey, payloads, internalBookIds, isInitial) {
+// Older and newer year, as arrows with the year number only (no new words).
+function renderYearSteps(yearKey, publishedYears) {
+  const index = publishedYears.indexOf(yearKey);
+  const older = publishedYears[index + 1];
+  const newer = publishedYears[index - 1];
+  if (!older && !newer) return null;
+
+  const nav = createElement("div", "award-year-steps");
+  if (older) {
+    const link = createElement("a", "award-year-step award-year-step--older", `‹ ${older}`);
+    link.href = `/award/${older}/`;
+    nav.append(link);
+  }
+  if (newer) {
+    const link = createElement("a", "award-year-step award-year-step--newer", `${newer} ›`);
+    link.href = `/award/${newer}/`;
+    nav.append(link);
+  }
+  return nav;
+}
+
+function renderAwardYear(yearKey, payloads, internalBookIds, isInitial, publishedYears) {
   const details = createElement("details", "award-year");
   const summary = createElement("summary", "award-year-summary");
   const heading = createElement("h2", "", yearKey);
@@ -407,6 +428,8 @@ function renderAwardYear(yearKey, payloads, internalBookIds, isInitial) {
   let isRendered = false;
   const renderContent = () => {
     if (isRendered) return;
+    const steps = renderYearSteps(yearKey, publishedYears);
+    if (steps) panel.append(steps);
     panel.append(renderAwardYearContent(yearKey, payloads, internalBookIds));
     isRendered = true;
   };
@@ -426,14 +449,16 @@ function renderAwardYear(yearKey, payloads, internalBookIds, isInitial) {
   return details;
 }
 
-function renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear) {
+function renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear, publishedYears) {
   const details = createElement("details", "award-decade");
+  details.id = `decade-${decade}`;
+  details.dataset.decade = String(decade);
   const summary = createElement("summary", "award-decade-summary");
   summary.append(renderDisclosureIcon(), createElement("span", "", `${decade}s`));
 
   const list = createElement("div", "award-decade-years");
   list.append(...yearKeys.map((yearKey) => (
-    renderAwardYear(yearKey, payloads, internalBookIds, yearKey === initialYear)
+    renderAwardYear(yearKey, payloads, internalBookIds, yearKey === initialYear, publishedYears)
   )));
   details.append(summary, list);
   details.open = yearKeys.includes(initialYear);
@@ -483,6 +508,59 @@ function updateYearLocation(yearKey) {
   if (canonical) canonical.href = `https://biacung.com${path}`;
 }
 
+// The decades as a sticky axis: left column on desktop, a strip under the header on phones.
+// It lights the decade being read and opens a decade on click.
+function renderDecadeAxis(decades) {
+  if (!decades.length || !yearsNode.parentElement) return;
+  const axis = createElement("ol", "award-axis");
+  const links = decades.map((details) => {
+    const item = createElement("li");
+    const link = createElement("a", "award-axis-link", `${details.dataset.decade}s`);
+    link.href = `#${details.id}`;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      details.open = true;
+      details.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    item.append(link);
+    axis.append(item);
+    return link;
+  });
+  yearsNode.parentElement.classList.add("has-axis");
+  yearsNode.before(axis);
+
+  let ticking = false;
+  let lit = -1;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.3;
+    let current = 0;
+    decades.forEach((details, index) => {
+      if (details.getBoundingClientRect().top <= line) current = index;
+    });
+    if (current === lit) return;
+    lit = current;
+    links.forEach((link, index) => {
+      const on = index === current;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+      // Phones: keep the lit decade in view inside the sideways strip.
+      if (on && axis.scrollWidth > axis.clientWidth) {
+        axis.scrollTo({ left: link.offsetLeft - (axis.clientWidth - link.offsetWidth) / 2 });
+      }
+    });
+  };
+  const request = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  decades.forEach((details) => details.addEventListener("toggle", request));
+  update();
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
@@ -502,12 +580,13 @@ async function loadAwards() {
     const requestedYear = getRequestedYear(publishedYears);
     const initialYear = requestedYear || publishedYears[0];
     const decades = [...groupYearsByDecade(publishedYears)].map(([decade, yearKeys]) => (
-      renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear)
+      renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear, publishedYears)
     ));
 
     yearsNode.replaceChildren(...decades);
     yearsNode.hidden = false;
     statusNode.hidden = true;
+    renderDecadeAxis(decades);
 
     if (window.location.hash && requestedYear) updateYearLocation(initialYear);
   } catch (error) {

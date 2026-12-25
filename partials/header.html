@@ -1,0 +1,89 @@
+<header class="bc-header" data-site-header>
+    <div class="bc-header__bar">
+      <a class="bc-brand" href="/" aria-label="Bìa Cứng trang chủ">
+        <img src="/assets/img/core/logo.png" alt="Bìa Cứng Book Blog" width="140" height="46" />
+      </a>
+
+      <nav class="bc-nav" id="site-nav" aria-label="Điều hướng chính" data-site-nav>
+        <ul class="bc-nav__list">
+          <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
+            <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
+              <span>Nhà sách</span>
+              <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="bc-menu bc-menu--houses" id="nav-houses">
+              <section class="bc-menu__group" aria-labelledby="nav-publishers-title">
+                <h2 class="bc-menu__title" id="nav-publishers-title">Nhà Xuất Bản</h2>
+                <ul class="bc-menu__links">
+                  <li><a href="/search?q=NXB Trẻ">NXB Trẻ</a></li>
+                  <li><a href="/search?q=NXB Kim Đồng">NXB Kim Đồng</a></li>
+                  <li><a href="/search?q=NXB Dân Trí">NXB Dân Trí</a></li>
+                  <li><a href="/search?q=NXB Hội Nhà Văn">NXB Hội Nhà Văn</a></li>
+                </ul>
+              </section>
+              <section class="bc-menu__group" aria-labelledby="nav-issuers-title">
+                <h2 class="bc-menu__title" id="nav-issuers-title">Cty phát hành</h2>
+                <ul class="bc-menu__links">
+                  <li><a href="/search?q=Đông A">Đông A</a></li>
+                  <li><a href="/search?q=Đông Tây">Đông Tây</a></li>
+                  <li><a href="/search?q=Nhã Nam">Nhã Nam</a></li>
+                  <li><a href="/search?q=Huy Hoàng">Huy Hoàng</a></li>
+                  <li><a href="/search?q=Bách Việt">Bách Việt</a></li>
+                  <li><a href="/search?q=Tao Đàn">Tao Đàn</a></li>
+                  <li><a href="/search?q=Alpha Books">Alpha Books</a></li>
+                  <li><a href="/search?q=Omega Plus">Omega Plus</a></li>
+                </ul>
+              </section>
+            </div>
+          </li>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/series">Sách bộ</a></li>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/award/">Vinh danh</a></li>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/on-truyen/">Ôn truyện</a></li>
+          <li class="bc-nav__item">
+            <a class="bc-nav__link" href="/vote/">Bình chọn<span class="bc-nav__dot" data-vote-dot data-closes-at="" hidden><span class="visually-hidden">Đang mở bình chọn</span></span></a>
+          </li>
+          <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
+            <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-chauchaubook">
+              <span>Chauchaubook</span>
+              <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="bc-menu bc-menu--small" id="nav-chauchaubook">
+              <ul class="bc-menu__links">
+                <li><a href="/chauchaubook">Câu chuyện &amp; Quy trình</a></li>
+                <li><a href="/chauchaubook/works/">Tác phẩm</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="bc-nav__about" href="/about">Giới thiệu</a>
+      </nav>
+
+      <button class="bc-search-button" type="button" aria-expanded="false" aria-controls="quick-search" data-quick-search-open>
+        <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <span class="bc-search-button__label">Tìm kiếm</span>
+        <kbd class="bc-search-button__key" aria-hidden="true">/</kbd>
+      </button>
+
+      <button class="bc-menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="bc-menu-button__top" d="M4 7h16" /><path class="bc-menu-button__mid" d="M4 12h16" /><path class="bc-menu-button__bottom" d="M4 17h16" /></svg>
+        <span class="visually-hidden">Mở menu</span>
+      </button>
+    </div>
+
+    <div class="bc-quick" id="quick-search" hidden data-quick-search>
+      <search class="bc-quick__inner">
+        <form class="bc-quick__form" action="/search" method="get">
+          <label class="visually-hidden" for="quick-search-input">Tìm kiếm</label>
+          <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          <input id="quick-search-input" type="search" name="q" placeholder="Tìm theo tên sách, tác giả, NXB"
+            autocomplete="off" data-quick-search-input />
+          <button class="bc-quick__close" type="button" data-quick-search-close>
+            <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            <span class="visually-hidden">Đóng</span>
+          </button>
+        </form>
+        <ul class="bc-quick__results" data-quick-search-results></ul>
+        <a class="button button-primary bc-quick__more" href="/search" data-quick-search-more hidden>Xem thêm</a>
+      </search>
+    </div>
+  </header>
