@@ -54,7 +54,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - 02:30 · Xong B1 đến B5 và B10: `DESIGN.md` (thế giới “bìa vải và ép nhũ”), header/menu/tìm nhanh/footer dùng chung qua `partials/` và `script/build-partials.js` (139 trang), `story.js` theo luật `/kim-dung/`, trang chủ 4 khối với hero tự chọn (hôm nay: Hoàng Tử Bé, Thái Hà, 25/12), `/on-truyen/`, `/vote/`, `404.html`. Trang từng cuộc bình chọn đã mang khung mới, phần thân rà ở B13.
 - 02:35 · `npm test` 138 pass; `release:check` exit 0. Commit theo nhóm, push. Bắt đầu B6.
 - 02:42 · Xong B6: “N Phiên Bản Bìa” gom theo năm, sân khấu bìa dính bên cạnh (điện thoại: ở trên), dòng phiên bản thêm giá trị hình thức; khối “Phiên bản đang xem” giữ vị trí cũ, trên máy tính trượt đè sân khấu. Kiểm 390, 1366, 1440; đổi phiên bản vẫn cập nhật `&edition=`. `npm test` 138 pass.
-- 02:45 → 03:20 · Tạm dừng vì chạm giới hạn phiên; cron gọi lại lúc 03:07, làm tiếp từ 03:24.
+- 02:45 → 03:20 · Ngắt quãng (nhiều khả năng do giới hạn phiên, reset 03:00); cron gọi lại lúc 03:07, làm tiếp từ 03:24.
 - 03:24 · Bắt đầu B7 (series).
 - 03:28 · Xong B7: trang một series có khúc “lên kệ” theo năm (tối đa 6 nhịp, thêm nhịp “Sắp phát hành”), số viết `(N tác phẩm)`, gáy cắt từ bìa và bấm được; bộ dưới 4 tác phẩm (Dune) vào lưới ngay. CSS kệ tách ra `shelf.css` dùng chung với trang chủ. Thẻ ở `/series` giữ ảnh series tuyển sẵn: xếp chồng 3 bìa cần tải thêm khoảng 60 file JSON, chưa làm.
 - 03:30 · Xong B8: ô tìm lớn ở đầu trang tìm kiếm (chữ “Tìm kiếm” cũ thành nút), lưới 5 cột trên màn rộng, mỗi lần 20 kết quả cho đủ hàng.
