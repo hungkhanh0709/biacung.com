@@ -11,6 +11,9 @@
 //   2. Rest states: stop anywhere, wait, then look for things left half faded,
 //      two paintings mixed, or rail labels on top of each other.
 //   3. Slow drag: share of the scroll during which visible words do not move with the finger.
+//   4. Figure rooms (plain paper, phone layout): a fling into the room must show the figure whole
+//      for a moment before it steps back for its words (wholeMs), and a fling back up out of the
+//      words must not flash it (backPeak stays at the pale level).
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import path from "node:path";
@@ -201,6 +204,45 @@ const drag = await page.evaluate(async ({ top, end }) => {
 }, story);
 report.drag = drag;
 console.log("drag", JSON.stringify(drag));
+
+// 4. Figure rooms: fling in from the chapter above, then fling back up out of the words.
+async function figureFling(id, startVh, dy, speed) {
+  await page.evaluate(([id, v]) => { const s = document.getElementById(id); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * v); }, [id, startVh]);
+  await page.waitForTimeout(2200);
+  await page.evaluate((id) => {
+    const log = (window.__fig = []), t0 = performance.now();
+    const sec = document.getElementById(id), hero = sec.dataset.hero, wpn = sec.dataset.weapon;
+    const loop = (t) => {
+      const f = hero ? [...document.querySelectorAll("#stage .fig")].find((e) => e.querySelector(".portrait")?.src.includes(`portrait-${hero}.`))
+        : [...document.querySelectorAll("#stage img.weapon")].find((e) => e.src.includes(`/${wpn}.webp`));
+      const p = hero ? f?.querySelector(".portrait") : null;
+      log.push({ t: t - t0, o: (f ? +getComputedStyle(f).opacity : 0) * (p ? +getComputedStyle(p).opacity : 1) });
+      if (t - t0 < 3600) requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }, id);
+  await cdp.send("Input.synthesizeScrollGesture", { x: 195, y: dy < 0 ? 700 : 200, yDistance: dy, speed, gestureSourceType: "touch", preventFling: false });
+  await page.waitForTimeout(3700);
+  return page.evaluate(() => window.__fig);
+}
+const rooms = await page.evaluate(() => {
+  const all = [...document.querySelectorAll('main [data-stop][data-scene="none"]')].filter((s) => s.dataset.hero || s.dataset.weapon);
+  return [...new Set([all[0], all[1], all.find((s) => !s.dataset.hero), all.at(-1)].filter(Boolean).map((s) => s.id))];
+});
+// Reduced motion from the start gives a plain article (no .live), with no stage to check.
+const liveStory = await page.evaluate(() => document.documentElement.classList.contains("live"));
+report.figures = [];
+for (const id of liveStory ? rooms : []) {
+  const into = await figureFling(id, 1.6, -1100, 3200);
+  const k0 = into.findIndex((r) => r.o >= 0.85);
+  const k1 = k0 < 0 ? -1 : into.findIndex((r, k) => k > k0 && r.o < 0.85);
+  const wholeMs = k0 < 0 ? 0 : Math.round((k1 < 0 ? into.at(-1).t : into[k1].t) - into[k0].t);
+  const back = await figureFling(id, -0.35, 1000, 3000);
+  const backPeak = +Math.max(...back.map((r) => r.o)).toFixed(2);
+  const r = { id, wholeMs, backPeak, ok: wholeMs >= 800 && backPeak <= 0.35 };
+  report.figures.push(r);
+  console.log("figure", JSON.stringify(r));
+}
 
 fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
 await browser.close();

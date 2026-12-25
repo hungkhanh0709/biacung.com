@@ -257,3 +257,29 @@ Nhánh `feature/home-on-truyen`. Bản trên mạng vẫn là `?v=20261225-34`; 
 
 - Ảnh xem trước `assets/img/kim-dung/og.jpg` còn chữ "VŨ TRỤ KIM DUNG" cũ (xem mục báo cáo cuối phiên).
 - Bài đăng group Facebook: nháp và ảnh ở `.cache/kim-dung-fb/` (gitignore).
+
+## 11. Chân dung chớp khi vuốt vào phòng nhân vật (25/12/2026)
+
+### Góp ý
+
+Người duyệt gửi video quay màn hình điện thoại (`bug-ux.mp4`, 20 giây): "cái đoạn trước khi vào Kiều Phong, Bùm 1 cái bro đâu xuất hiện xong chưa kịp coi gì hết cái velocity trước đó đẩy mấy tiêu bro lun, Thành ra em bị 2 lần appear và biến mất"; "trên pc hình xuất hiện cùng với text- ok".
+
+### Xác nhận
+
+- Đếm khung hình trong video (15 khung/giây): lần một chân dung Kiều Phong rõ trọn khoảng 0,33s rồi mờ; lần hai khoảng 0,2s. Khi cuộn ngược lên, chân dung bật rõ lại rồi tắt ngay (giây 14,5). A Thanh ở đầu video cũng vậy.
+- Tái hiện trên điện thoại giả lập (390×844, vuốt chạm có đà): vuốt nhanh thì chân dung chỉ rõ tới 0,39, không lúc nào rõ trọn; vuốt vừa rõ trọn 34ms; vuốt ngược lên bật rõ 0,97 trong 150ms.
+- Nguyên nhân: trên điện thoại có hai vạch cuộn cho cùng một hình. Chương mới qua 55% màn thì chân dung hiện; chữ đầu tiên qua 78% thì chân dung lùi còn 0,26. Hai vạch cách nhau 0,47 màn, vuốt có đà đi hết trong 0,3s, nên hai lần đổi chạy liền thành một cái chớp. Máy tính không bị vì chân dung đứng cạnh chữ, không lùi.
+
+### Đã sửa
+
+- `kim-dung.js`, `stepBack()`: hình chỉ lùi khi đã hiện 1,2s (rõ trọn khoảng 1s); cuộn ngược chỉ rõ lại khi người đọc dừng tay 450ms; hình tới khi chữ đã ở trên màn thì tới thẳng ở dạng bóng mờ. Áp dụng cho cả chân dung và binh khí (Cái Bang).
+- `kim-dung.css`: lớp mờ `.fig.back` không gắn với `.on`, hình mờ rút đi không sáng lên trước.
+- Phiên bản tài nguyên `?v=20261225-36`.
+
+### Số đo sau khi sửa (A Thanh, Kiều Phong, Đoàn Dự, Lệnh Hồ Xung, Cái Bang)
+
+- Vuốt nhanh, vuốt vừa, kéo chậm vào phòng: hình rõ trọn 0,98–1,0s rồi mới lùi; kéo chậm vẫn lùi đúng chỗ chữ tới.
+- Vuốt ngược lên từ chữ về chương trước: độ rõ cao nhất 0,26 (trước 0,97), không bật sáng.
+- `qa_motion.mjs` chạy lại đủ (390×844, CPU chậm 4 lần): 6 cú vuốt không khung nào quá 20ms, 0 khung dài; dừng 60 vị trí 0 chỗ dở; kéo chậm đi theo tay 93%, không chữ 7%, 55,8 màn; mục mới "phòng nhân vật" (A Thanh, Kiều Phong, Cái Bang, Trần Gia Lạc): rõ trọn 967–983ms, vuốt ngược độ rõ cao nhất 0,26. Bản giảm chuyển động như cũ. `npm test` 123/123.
+- Phép đo đưa vào `qa_motion.mjs` (mục 4, `report.figures`); phim kiểm tạm ở `.cache/kim-dung-qa/figure_film.mjs` (gitignore).
+

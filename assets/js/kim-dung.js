@@ -532,18 +532,40 @@
     // Wait for the painting to be decoded, but not for long.
     Promise.race([s.ready, new Promise((r) => setTimeout(r, 600))]).then(apply);
   }
+  // A figure on plain paper (phone layout) steps back for its words only after it has been seen
+  // whole for a moment, so a fling into a portrait does not flash it: on, then gone at once.
+  // On the way back up it steps forward only once the reader pauses in the gap above the words,
+  // so scrolling back through the gap does not flash it either. A figure that comes on with its
+  // words already in view (a jump, or arriving from below) comes on stepped back: one change.
+  const SEEN = 1200, PAUSE = 450;
+  const lead = { el: null, at: 0, t: 0, fwd: false };
+  function stepBack(el, beat) {
+    clearTimeout(lead.t); lead.fwd = false;
+    if (el !== lead.el) {
+      lead.el = el; lead.at = performance.now();
+      el?.classList.toggle("back", beat);
+      return;
+    }
+    if (!el || el.classList.contains("back") === beat) return;
+    if (!beat) { lead.fwd = true; pause(); return; }
+    const wait = lead.at + SEEN - performance.now();
+    if (wait <= 0) el.classList.add("back");
+    else lead.t = setTimeout(() => el.classList.add("back"), wait);
+  }
+  // Called again on every scroll while a step forward waits: it runs once the page is still.
+  function pause() {
+    clearTimeout(lead.t);
+    lead.t = setTimeout(() => { lead.fwd = false; lead.el?.classList.remove("back"); }, PAUSE);
+  }
   function stageTo(i, beat) {
     const c = C[i];
     showScene(c, i);
     const F = fig(c);
     Object.values(figs).forEach((x) => setOn(x.el, x === F, 800));
-    if (F) F.el.classList.toggle("back", beat);
     const wId = c.weapon && !c.hero ? c.weapon : null;
-    if (wId) weapon(wId);
-    Object.entries(weapons).forEach(([id, img]) => {
-      img.classList.toggle("on", id === wId);
-      img.classList.toggle("back", id === wId && beat);
-    });
+    const W = wId ? weapon(wId) : null;
+    Object.entries(weapons).forEach(([id, img]) => img.classList.toggle("on", id === wId));
+    stepBack(F ? F.el : W, beat);
     five.classList.toggle("on", c.labels === "peaks");
   }
 
@@ -602,6 +624,8 @@
     // The stage waits for the reader to slow down: a fling through five chapters fades once,
     // into the chapter where it stops.
     clearTimeout(stageT);
+    // A figure's pending step waits for its own chapter: none fires while the stage is changing.
+    if (moved) { clearTimeout(lead.t); lead.fwd = false; }
     if (first || !moved) stageTo(i, beat);
     else stageT = setTimeout(() => stageTo(at.i, at.beat), 90);
     if (moved) $$("a", tocList).forEach((a) => a.setAttribute("aria-current", a.hash === `#${C[i].id}` ? "true" : "false"));
@@ -643,7 +667,7 @@
   // Preload the opening painting right away; the rest load around the reader.
   loadScene(scene("hoa-son"));
   update();
-  addEventListener("scroll", request, { passive: true });
+  addEventListener("scroll", () => { if (lead.fwd) pause(); request(); }, { passive: true });
   // Only a real change of width or of the small screen height lays the stage out again;
   // the address bar sliding in and out changes neither.
   addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => relayout(false), 150); });
