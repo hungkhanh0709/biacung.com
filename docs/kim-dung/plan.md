@@ -10,7 +10,7 @@ Góp ý cho bản 1 (25/12/2026), bản 2 phải sửa:
 2. **Nội dung sơ sài.** Bộ truyện hơn hai nghìn trang mà tóm bằng ba câu kiểu "A là con B. C là bang chủ D." Người chưa đọc không thấy gì hấp dẫn.
 3. **Thiếu nhân vật.** Mỗi nhân vật chính một màn riêng, có chân dung thuỷ mạc.
 
-Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); `.impeccable/surfaces/kim-dung-index-html.md`; skill `ink-wash-art`; [design-review.md](design-review.md).
+Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); `.impeccable/surfaces/kim-dung-index-html.md`; skill `ink-wash-art` (repo `../paint.biacung.com`); [design-review.md](design-review.md).
 
 ## 1. Mục tiêu (không đổi)
 
@@ -103,7 +103,7 @@ Mỗi dữ kiện phải đối chiếu thẻ tri thức `../video.biacung.com/k
 
 ## 6. Chân dung
 
-Theo skill `ink-wash-art`, mục 4 "Chân dung nhân vật" của `references/prompts.md`: vẽ 768×1024, xuất `assets/img/kim-dung/portrait-<id>.webp` 600×800, nền trong suốt. Mỗi người 3 seed, tự xem, chọn một. Không chạy hai tiến trình mflux cùng lúc.
+Theo skill `ink-wash-art` (repo `../paint.biacung.com`), mục 4 "Chân dung nhân vật" của `references/prompts.md`: vẽ 768×1024, xuất `assets/img/kim-dung/portrait-<id>.webp` 600×800, nền trong suốt. Mỗi người 3 seed, tự xem, chọn một. Không chạy hai tiến trình mflux cùng lúc.
 
 - Đã chốt (25/12/2026): mỗi nhân vật vẽ theo **diện mạo phổ biến** mà người đọc đã quen, kể cả khi diện mạo ấy tới giữa truyện mới có. Ví dụ: Dương Quá một tay cầm Huyền thiết trọng kiếm, Trương Vô Kỵ là chàng trai trẻ, Khang Hy mặc long bào. Lời kể vẫn giữ giới hạn lộ truyện ở mục 5; chỉ tranh và dòng tuyệt kỹ, binh khí theo diện mạo phổ biến.
 
@@ -133,7 +133,7 @@ Thêm một tranh cảnh mới `thu-kiem` (l và p, bg + fg): sóng triều sôn
 ## 7. Chia việc
 
 - **Tôi (agent chính):** khung trang (HTML, CSS, JS cho màn nhân vật), ráp lời, chỉnh lời lần cuối, chụp màn hình, kiểm.
-- **Sub-agent vẽ:** thêm chân dung vào `script/kim-dung-art/ink/` (`generate.py`, `compose.py`, `scenes.json`), vẽ, tự xem, chọn seed, xuất webp, vẽ tranh `thu-kiem`. Chỉ đụng các file đó và `assets/img/kim-dung/portrait-*`, `thu-kiem-*`.
+- **Sub-agent vẽ:** thêm chân dung vào `ink/` và `projects/kim-dung/scenes.json` của repo `../paint.biacung.com` (`generate.py`, `compose.py`, `scenes.json`; trước đây ở `script/kim-dung-art/ink/`), vẽ, tự xem, chọn seed, xuất webp, vẽ tranh `thu-kiem`. Chỉ đụng các file đó và `assets/img/kim-dung/portrait-*`, `thu-kiem-*`.
 - **Hai sub-agent viết:** mỗi agent một nửa khung chương, ghi vào `docs/kim-dung/script/<phần>.md` theo mẫu ở mục 8. Không sửa file khác.
 
 ### Độ dài đã kiểm (25/12/2026)
@@ -175,7 +175,7 @@ Chưa commit. Nhánh `claude/project-thread-aplo60`. Xem trang: `npm start`, m�
 
 ### Đang dở (agent chạy nền; nếu phiên đã đóng thì làm lại theo danh sách)
 
-Tranh, theo skill `ink-wash-art`, mỗi tấm 3 seed, không chạy hai mflux cùng lúc:
+Tranh, theo skill `ink-wash-art` (repo `../paint.biacung.com`), mỗi tấm 3 seed, không chạy hai mflux cùng lúc:
 1. Vẽ lại theo diện mạo phổ biến: `dich-van` (cầm Huyết đao đỏ; ba seed đầu ra chắn tay katana và dép tông, đang vẽ lại với áo nông dân, giày vải, chắn tay thẳng). Đã xong: `tieu-long-nu` (dải lụa có chuông vàng), `duong-qua` (một tay, kiếm sắt đen; còn lỗi mũi kiếm nhọn và vạt áo bị lật ngược), `truong-vo-ky` (chàng trai ~20), `khang-hy` (long bào; vẽ tỉ mỉ, nhiều màu hơn cả bộ), `ho-phi` (đao cong).
 2. ~~Cảnh mới `khoang-trong`~~: đã có và đã gắn vào trang (seed 181).
 3. Cảnh `thu-kiem` (sóng triều Tiền Đường): đã ba lượt ra thác nước, chưa có file trên trang (đang 404).

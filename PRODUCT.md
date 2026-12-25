@@ -29,7 +29,7 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 ## Capabilities and Constraints
 
 - Site tĩnh trên GitHub Pages qua Cloudflare; script Node trong `script/`; không framework.
-- Tranh vẽ bằng mô hình ảnh chạy trên máy (mflux, Z-Image-Turbo), theo skill `ink-wash-art`.
+- Tranh vẽ bằng mô hình ảnh chạy trên máy (mflux, Z-Image-Turbo), theo skill `ink-wash-art` ở repo dùng chung `../paint.biacung.com`.
 - Nguyên tác và bản dịch còn bản quyền: không chép nguyên văn truyện; chữ từ Wikipedia, Fandom theo CC BY-SA, phải ghi nguồn.
 - Đã chốt (24/12/2026): trang Kim Dung không giới thiệu hay dẫn tới bán sách; chỉ kể truyện.
 
@@ -42,7 +42,7 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 ## Evidence on Hand
 
 - Kho tri thức Kim Dung (đường dẫn trên), `data/kim-dung/cards.json` (469 thẻ).
-- 14 tranh cảnh, 8 tranh binh khí thuỷ mạc trong `assets/img/kim-dung/`; ảnh thử chân dung, phân đoạn trong `.cache/kim-dung-ink/trial-20261224/` (chưa commit).
+- 14 tranh cảnh, 8 tranh binh khí thuỷ mạc trong `assets/img/kim-dung/`; ảnh thử chân dung, phân đoạn trong `../paint.biacung.com/.cache/kim-dung-ink/trial-20261224/` (chưa commit).
 - Không có số liệu lượt xem, lượt chia sẻ, lời nhận xét của người đọc: không bịa.
 
 ## Product Principles
