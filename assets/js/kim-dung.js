@@ -53,6 +53,31 @@
   const chaps = $$("main [data-stop]");
   const after = $(".after");
 
+  /* ---------- character decks: swipe sideways, or use the arrows and the count */
+  $$(".deck").forEach((deck) => {
+    const list = $(".roster", deck), nav = $(".deck-nav", deck), count = $(".count", deck);
+    const cards = $$(".card", list);
+    nav.hidden = false;
+    const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : list.clientWidth;
+    const at = () => Math.round(list.scrollLeft / step());
+    const sync = () => {
+      const k = Math.min(cards.length - 1, Math.max(0, at()));
+      count.textContent = `${k + 1} / ${cards.length}`;
+      $(".prev", nav).disabled = list.scrollLeft <= 2;
+      $(".next", nav).disabled = list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;
+    };
+    const move = (d) => list.scrollBy({ left: d * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $(".prev", nav).addEventListener("click", () => move(-1));
+    $(".next", nav).addEventListener("click", () => move(1));
+    let queued = false;
+    list.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; sync(); });
+    }, { passive: true });
+    sync();
+  });
+
   /* ---------- table of contents (works with or without the live story) */
   const toc = $(".toc"), tocList = $("ol", toc);
   chaps.forEach((c) => {
@@ -61,7 +86,7 @@
     const yr = c.dataset.yearText || (c.dataset.year === "sheath" ? "" : yearText(+c.dataset.year));
     a.innerHTML = `<span></span><b></b>`;
     a.firstChild.textContent = c.dataset.hero ? "" : yr; a.lastChild.textContent = c.dataset.toc;
-    if (c.dataset.hero) li.className = "sub";
+    if (c.dataset.hero || c.dataset.sub) li.className = "sub";
     li.append(a); tocList.append(li);
   });
   [["bat-dau", "Nhập môn từ bộ nào"], ["cau-doi", "Câu đối mười bốn chữ"]].forEach(([id, label]) => {
@@ -470,7 +495,8 @@
     // Threads: the chapter's own threads in cinnabar, ones already met stay faint.
     const lit = new Set(c.threads);
     if (f > 0.1) c.threads.forEach((id) => seenThreads.add(id));
-    const lift = lerp(18, Math.min(vh * 0.22, 150), mapMode);
+    // Arcs grow in the map chapter but stay in the band under the words, so both can be read together.
+    const lift = lerp(18, Math.min(vh * 0.13, 110), mapMode);
     drawThreads(lift);
     threadEls.forEach(({ id, p }) => {
       const on = lit.has(id) && f > 0.06 && order < 0.05;
@@ -484,9 +510,8 @@
     c.threads.forEach((id) => { if (c.mode !== "map") THREADS[id].path.forEach((p) => here.add(p)); });
     ticks.forEach((tk) => tk.dot.classList.toggle("on", here.has(tk.n.id)));
 
-    // In the map chapter the timeline rises to mid screen.
-    const rise = mapMode * (vh * 0.5 - (railH + 40));
-    hudIn.style.transform = `translate3d(0,${(-rise).toFixed(1)}px,0)`;
+    // The timeline stays at the bottom: rising to mid screen covered the words of the map chapter.
+    hudIn.style.transform = "";
     // The arcs rise into the readout's place, so the readout steps aside.
     whenEl.style.opacity = (1 - mapMode).toFixed(3);
 

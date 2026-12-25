@@ -2,14 +2,14 @@
 
 ## roster-thien-long
 - tiêu đề: Kẻ chắn đường, người dẫn lối
-- lời dẫn: Tám gương mặt sớm muộn ba chàng trai ấy cũng gặp. Vuốt sang, xem từng người.
+- lời dẫn: Tám gương mặt mà sớm muộn gì ba chàng trai ấy cũng phải gặp.
 
 ## vuong-ngu-yen
 - tên: Vương Ngữ Yên
 - hán: 王語嫣
-- móc: Cô gái áo trắng thuộc làu võ học gần hết các phái mà không đánh nổi một chiêu. Chỉ nhìn một thế, nàng đọc ra chỗ yếu.
+- móc: Thuộc lòng sách võ của gần hết các phái mà tự mình không đánh nổi một chiêu. Chỉ nhìn người ta ra một thế, nàng đã thấy chỗ yếu.
 - tuyệt kỹ: Nhìn chiêu đoán phái · Chỉ chiêu từ ngoài trận
-- binh khí: không cầm binh khí; thứ nàng dùng là lời chỉ chiêu cho người khác đánh
+- binh khí: không cầm; chỉ chiêu cho người khác đánh
 - dáng vẽ: Thiếu nữ trẻ dáng mảnh, áo trắng thanh nhã như một pho tượng ngọc, vẻ dịu dàng, đơn thuần. Tay cầm một cuốn sách đóng chỉ, phía sau một cành trà hoa đỏ son.
 - nguồn: people/vuong-ngu-yen.md "Tóm tắt", "Tướng mạo" ý 2, "Tính cách", "Võ công" ý 1–2, "Cuộc đời" ý 1, keywords "trà hoa", "Lang Hoàn ngọc động"; cuốn sách và cành trà hoa là gợi ý vẽ, không phải dữ kiện truyện
 - ranh giới: không nói cha mẹ ruột, không nói nàng yêu ai, không nhắc biểu ca, Đoàn Dự, pho tượng ngọc, nhảy vực, giếng khô, kết cục hai bản
@@ -17,7 +17,7 @@
 ## a-chau
 - tên: A Châu
 - hán: 阿朱
-- móc: Tỳ nữ nhà Mộ Dung, đổi được cả mặt, giọng nói, dáng điệu. Có lần nàng giả một nhà sư, vào tận Thiếu Lâm trộm kinh.
+- móc: Cô hầu nhà Mộ Dung, giả được cả mặt, giọng nói, dáng điệu người khác. Có lần nàng giả một nhà sư, vào tận Thiếu Lâm trộm kinh.
 - tuyệt kỹ: Dịch dung · Giả giọng, giả dáng người khác
 - binh khí: tấm mặt nạ dịch dung
 - dáng vẽ: Thiếu nữ xinh xắn, lanh lợi, mắt cười tinh nghịch, áo tỳ nữ nhà giàu điểm màu đỏ son. Một tay cầm tấm mặt nạ da mỏng hình mặt một bà lão vừa gỡ xuống.
@@ -47,7 +47,7 @@
 ## cuu-ma-tri
 - tên: Cưu Ma Trí
 - hán: 鳩摩智
-- móc: Quốc sư Thổ Phồn, lời lẽ từ bi, sang Đại Lý đòi một cuốn kiếm phổ. Sách bị đốt, y bắt luôn người thuộc lòng nó.
+- móc: Quốc sư nước Thổ Phồn (Tây Tạng xưa), lời lẽ từ bi, sang Đại Lý đòi một cuốn kiếm phổ. Sách bị đốt, y bắt luôn người thuộc lòng nó.
 - tuyệt kỹ: Hỏa diễm đao
 - binh khí: lưỡi đao vô hình chém ra từ bàn tay (Hỏa diễm đao)
 - dáng vẽ: Nhà sư trung niên đầu trọc, áo cà sa kiểu Thổ Phồn (Tây Tạng) đỏ thẫm viền vàng, phong thái trang nghiêm như bậc cao tăng đắc đạo. Một tay giơ thẳng như lưỡi đao, quanh cạnh bàn tay có làn khí như lửa.
@@ -57,8 +57,8 @@
 ## doan-dien-khanh
 - tên: Đoàn Diên Khánh
 - hán: 段延慶
-- móc: Lão đại Tứ đại ác nhân có gương mặt đen như sơn, không hề động đậy. Miệng không mở, lão nói bằng bụng, đi bằng hai gậy sắt.
-- tuyệt kỹ: Trượng pháp điểm huyệt · Truyền âm nhập mật · Nói bằng bụng
+- móc: Đứng đầu Tứ đại ác nhân, bốn kẻ ác khét tiếng. Mặt lão đen như sơn, không hề động đậy; lão nói bằng bụng, đi bằng hai gậy sắt.
+- tuyệt kỹ: Trượng pháp điểm huyệt · Truyền âm nhập mật
 - binh khí: hai cây gậy sắt chống thay chân
 - dáng vẽ: Lão nhân áo bào xanh, râu dài tới ngực, mặt đen như sơn và bất động như mặt nạ, đôi mắt to sáng. Hai chân tàn phế buông thõng, chống hai cây gậy sắt dài thay chân.
 - nguồn: people/doan-dien-khanh.md "Tóm tắt" (lão đại Tứ đại ác nhân), "Tướng mạo" ý 1–2, "Võ công" ý 2–3
@@ -67,7 +67,7 @@
 ## dinh-xuan-thu
 - tên: Đinh Xuân Thu
 - hán: 丁春秋
-- móc: Tóc bạc, mặt hồng như trẻ con, tổ sư Tinh Tú nghe đệ tử gọi "lão tiên". Ai trúng độc của y sẽ cười ba tiếng rồi chết.
+- móc: Tóc bạc, mặt hồng như trẻ con, tổ sư phái Tinh Tú thích nghe đệ tử tâng là "lão tiên". Ai trúng độc của y sẽ cười ba tiếng rồi chết.
 - tuyệt kỹ: Hóa công đại pháp · Tam tiếu tiêu dao tán
 - binh khí: Bích lân châm · độc dược
 - dáng vẽ: Lão nhân tóc bạc trắng, mặt hồng hào như trẻ con, dáng tiên ông, áo bào rộng sáng màu, nụ cười tự mãn. Kẽ ngón tay kẹp mấy mũi kim ánh xanh lục.
@@ -79,7 +79,7 @@
 - hán: 天山童姥
 - móc: Bà lão chín mươi sáu tuổi trong dáng một bé gái. Mỗi ngày bà lớn thêm một tuổi; giờ Ngọ nào cũng phải uống máu sống.
 - tuyệt kỹ: Bất lão trường xuân công · Thiên Sơn lục dương chưởng
-- binh khí: Thiên Sơn chiết mai thủ, đôi bàn tay bé con
+- binh khí: đôi bàn tay bé con
 - dáng vẽ: Thân hình bé gái chừng sáu tuổi, tóc búi hai bên, áo rộng, nhưng ánh mắt già dặn, ngang ngược, chắp tay sau lưng như người quen ra lệnh. Điểm một vệt đỏ son nơi khoé môi.
 - nguồn: people/thien-son-dong-lao.md era "96 tuổi khi xuất hiện", "Tóm tắt", "Tướng mạo", "Tính cách" ý 1, "Võ công" ý 1–2 (giờ Ngọ uống máu sống, mỗi ngày hồi một năm công lực và dung mạo); tóc búi, vệt son là gợi ý vẽ
 - ranh giới: không nói Tiêu Dao phái, Linh Thứu cung, Vô Nhai Tử, Lý Thu Thủy, hầm băng, cái chết; không ghi Sinh tử phù vì thẻ Hư Trúc đang dùng làm binh khí, đặt cạnh nhau sẽ lộ quan hệ truyền võ

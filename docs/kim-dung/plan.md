@@ -204,3 +204,18 @@ Lời: **đã xong** ở `docs/kim-dung/script/roster-thien-long.md`. Tiêu đ�
 - Builder: `python3 script/kim-dung-art/build_page.py` (dựng lại `<main>` từ `FRAME` + `docs/kim-dung/script/*.md`; không đụng phần "Nhập môn", câu đối, footer). Sau mỗi lần sửa CSS/JS tăng `?v=20261225-N` trong `kim-dung/index.html`.
 - Xem một màn ở tiến độ f trong DevTools: `__at = async (id, f) => { const s = document.getElementById(id); scrollTo(0, s.offsetTop + Math.max(1, s.offsetHeight - innerHeight) * f); }` (f 0,3 = nhịp một, 0,85 = nhịp hai).
 - Ảnh chụp kiểm lưu ở `.cache/kim-dung-shots/` (bị gitignore).
+
+### 9.x Kiểm toàn trang trước khi báo người dùng (25/12/2026)
+
+Người dùng không muốn phải nhắc từng lỗi nhỏ. Sau mỗi đợt sửa tranh hoặc chữ, chạy đủ ba bước rồi mới báo:
+
+1. `npm start`, rồi `node script/kim-dung-art/qa_page.mjs`: chụp mọi màn ở 390×844 và 1440×900 (nhân vật chụp cả hai nhịp), đo chữ tràn ở 375×667, báo màn thiếu dòng tên bộ, ảnh hỏng, chân dung không hiện, lỗi console. Kết quả ở `.cache/kim-dung-qa/`.
+2. `python3 script/kim-dung-art/qa_sheet.py`: ghép tờ ảnh chụp từng khổ và tờ chân dung có ghi binh khí bên dưới. Rà bằng mắt: chân dung có cầm đúng thứ ghi ở dòng binh khí và đúng diện mạo phổ biến không; chữ có đè tranh hay bản đồ không; màn nào cũng biết đang nói bộ nào.
+3. Đọc như người lần đầu: có câu nào nhắc tên, sự việc chưa được giới thiệu không.
+
+### 9.y Trạng thái cuối ngày 25/12/2026
+
+- Xong: dòng tên bộ ở mọi màn (`BOOK`, `CTX` trong builder); 77 chỗ sửa chữ (`copy-review.md`); 26 chân dung đạt theo `portrait-looks.md`; màn bàn chọn nhân vật `roster-thien-long` (vuốt ngang, nút trước/sau, đếm 1/8, chạy được khi không có JS); bản đồ mối nối không còn đè chữ; footer theo nền giấy; chữ Hán trong đoạn văn dùng font Yuji.
+- Kiểm toàn trang (`qa_page.mjs`): không ảnh hỏng, không lỗi console, mọi màn có dòng tên bộ; ở 390×844 và 375×667 không màn nào tràn quá 25px. `npm test` 123/123.
+- Người dùng đã chốt: giữ hai chi tiết ở mục Lộc đỉnh ký phần Nhập môn; câu đối có thêm dòng nghĩa tiếng Việt (đại ý).
+- Chưa commit.

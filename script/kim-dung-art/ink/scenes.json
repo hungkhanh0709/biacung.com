@@ -198,8 +198,8 @@
       "bg": "Watching the tide at the Qiantang river. A vast flat open river estuary meeting the sea under an empty sky, a flat low horizon, no mountains, no cliffs, no rocks, no waterfall. A long low band of huge white curling ocean breakers with foamy crests and flying spray stretches across the whole river from one bank to the other, rushing toward the shore, painted with curling ink wave lines. On the near shore a long straight stone embankment with a small pavilion with an upturned roof, and a tiny young scholar in a pale robe standing on the embankment watching the waves. Faint pale indigo tint in the water.",
       "fg": "Wet riverbank stones and low reeds with a few splashes of spray.",
       "seed": {
-        "l": 161,
-        "p": 161
+        "l": 191,
+        "p": 193
       },
       "fg_seed": {
         "l": 161,
@@ -286,23 +286,23 @@
       "seed": 12
     },
     "kieu-phong": {
-      "prompt": "A tall powerful broad-shouldered man about thirty, a square weathered face with thick eyebrows, big eyes, a high nose and a wide mouth, a short beard, black hair tied in a topknot, wearing a dark grey coarse robe open at the chest with a wide sash, a big round wine jar hanging at his hip, standing firm, heroic and commanding, calm steady gaze.",
+      "prompt": "A tall powerful broad-shouldered man about thirty, a square weathered face with thick eyebrows, big eyes, a high nose and a wide mouth, rough beard stubble, black hair tied in a topknot, wearing a dark grey coarse robe open at the chest with a wide sash, a big round black wine jar in one hand, the other hand holding a slender pale jade green bamboo staff planted on the ground, taller than his shoulder, standing firm, heroic and commanding, calm steady gaze.",
       "seed": 5
     },
     "doan-du": {
-      "prompt": "A slender young scholar about nineteen, a fair handsome refined face with gentle eyes and a soft innocent smile, black hair tied up under a small scholar cap, wearing an elegant long scholar robe in a pale indigo blue wash with wide sleeves, holding a thin book in one hand, standing gracefully, bookish and gentle, not a warrior.",
-      "seed": 12
+      "prompt": "A slender young scholar about nineteen, a fair handsome refined face with alert calm eyes, black hair tied up under a small scholar cap, wearing an elegant long scholar robe in a pale indigo blue wash with wide sleeves, his right arm extended straight forward with the index and middle fingers pointing ahead, three or four fine straight lines of ink and pale blue sword energy shooting out from his fingertips, his left hand holding a closed folding fan at his side, an elegant scholar who is also a martial arts master.",
+      "seed": 31
     },
     "hu-truc": {
-      "prompt": "A young Chinese Buddhist monk about twenty-three, stocky, a plain homely kind face with thick eyebrows, big eyes, an upturned nose, ears sticking out and thick lips, a clean shaved bald head, wearing a plain grey Shaolin monk robe, holding a string of wooden prayer beads in both hands in front of his chest, standing shyly, simple, honest and kind.",
-      "seed": 11
+      "prompt": "A young Chinese Buddhist monk about twenty-five, a sturdy thick-set young man, a smooth unlined young face with no wrinkles, clean-shaven with no beard and no mustache, thick bushy eyebrows, a big broad nose, large ears, thick lips and an honest, slightly bewildered expression, a shaved head with a neat row of small round ordination burn dots on the top of the crown, wearing a worn faded grey-brown Shaolin monk robe and plain cloth shoes, standing in a firm wide martial stance, his left hand holding a string of wooden prayer beads at his chest, his right arm stretched out with the palm open and turned up, a few thin pale blue slivers of ice floating just above it, small sharp glinting shards, honest and kind, yet a martial arts master.",
+      "seed": 22
     },
     "quach-tinh": {
       "prompt": "A sturdy broad-chested young man about eighteen, an honest simple face with thick eyebrows and big eyes, black hair tied in a topknot with a cloth band, wearing a coarse plain cloth robe with a belt and boots, holding a large bow in his left hand, standing straight with his back upright, steady, honest and determined, calm steady gaze.",
       "seed": 11
     },
     "hoang-dung": {
-      "prompt": "A clever beautiful girl about sixteen, slender, bright lively eyes and a playful mischievous smile, long black hair falling over her shoulders tied with a golden ribbon, wearing a flowing white robe, both hands empty and clasped behind her back, standing with her head tilted, lively and witty.",
+      "prompt": "A clever beautiful girl about sixteen, slender, bright lively eyes and a confident playful smile, long black hair falling over her shoulders tied with a golden ribbon, wearing a flowing white robe, standing in a light ready martial stance, holding a slender pale jade green bamboo staff taller than her shoulder diagonally across her body with both hands, ready to strike, lively, witty and quick, a martial arts heroine.",
       "seed": 11
     },
     "duong-qua": {
@@ -336,12 +336,12 @@
       "seed": 41
     },
     "truong-vo-ky": {
-      "prompt": "A handsome young man about twenty, tall and well built, a gentle kind honest face with warm calm eyes, black hair tied in a topknot, wearing a plain light grey long robe with a sash and cloth shoes, empty hands relaxed at his sides, standing calmly, gentle, kind and quietly strong.",
-      "seed": 42
+      "prompt": "A handsome young man about twenty, tall and well built, a gentle kind open face with warm calm eyes, black hair tied in a topknot, wearing a plain light grey long robe with a sash and cloth shoes, in a calm ready martial stance, his right hand holding a light brown wooden tai chi practice sword raised diagonally in front of him, the whole sword made of plain wood with wood grain, a long straight narrow wooden blade, his left hand raised with two fingers pointing in a sword gesture, a small plain black iron tablet with only a small red flame shape on it and no writing hanging from his belt on a red cord, gentle, kind and quietly strong, a martial arts master.",
+      "seed": 133
     },
     "thach-pha-thien": {
-      "prompt": "A poor beggar boy about thirteen, small and thin, a simple honest round face with innocent wide eyes, messy unkempt black hair, wearing ragged torn patched clothes, barefoot, holding a round flat baked pancake in both hands, standing shyly, naive and pure-hearted.",
-      "seed": 11
+      "prompt": "A sturdy young man about nineteen, a farm boy build with broad shoulders, adult proportions, a broad honest face with a simple trusting smile, short messy black hair tied with a cloth strip, wearing plain coarse hemp clothes, a patched jacket closed with cloth ties and loose trousers, cloth shoes, one hand raised holding up a red cord from which hangs a small thick rough square black iron token with rusty edges and a round hole, the size of his palm, standing simply, naive, kind and honest.",
+      "seed": 92
     },
     "lenh-ho-xung": {
       "prompt": "A carefree young swordsman about twenty-five, lean and tall, a handsome face with a broad laughing grin, black hair loosely tied with a few loose strands, wearing a loose dark grey robe slightly open at the collar, a wine gourd hanging at his hip, holding a sheathed straight double-edged Chinese jian sword in one hand, standing relaxed, free-spirited and unruly.",
@@ -352,8 +352,8 @@
       "seed": 21
     },
     "vi-tieu-bao": {
-      "prompt": "A cheeky boy about thirteen, small and wiry, a sly round face with a toothy grin and darting naughty eyes, the front of his head shaved and the rest of his hair in a long Manchu queue braid, wearing a Qing dynasty junior palace servant robe and a small round cap, holding two dice in one raised hand, standing with a swaggering pose, cunning and funny.",
-      "seed": 12
+      "prompt": "A cheeky Qing dynasty teenage boy about fifteen, slim, a sly grin and darting naughty eyes, the front half of his head shaved bald and a long black braided queue hanging over his shoulder, a small round black melon skullcap with a red knot on top, wearing a fine silk Manchu jacket with a round collar and cloth knot buttons, a little too fine for him, over a long Qing robe, one hand tossing two dice in the air, the other hand tucking a few folded paper notes into his sleeve, standing with a swaggering pose, cunning and funny.",
+      "seed": 103
     },
     "khang-hy": {
       "prompt": "A young Manchu emperor about sixteen, slim, a sharp clever face with keen bright eyes and a dignified calm look, the front of his head shaved and the rest of his hair in a long queue braid, wearing a long Qing dynasty imperial court robe in a pale imperial yellow wash with dragons drawn in ink, horse-hoof cuffs, a round Qing court hat with a red tassel top, hands clasped behind his back, standing tall, regal and commanding.",
@@ -361,14 +361,14 @@
     },
     "dich-van": {
       "prompt": "A simple country young man about nineteen, sturdy, an honest plain rustic face with innocent eyes, black hair tied with a cloth strip, wearing a coarse Chinese peasant jacket with cloth frog buttons, loose trousers and cloth shoes, holding point down in one hand a thin flexible Chinese saber with a narrow slightly wavy blade tinted dark blood red and a small plain crossguard bar, standing awkwardly, honest, naive and humble.",
-      "seed": 11
+      "seed": 51
     },
     "ly-van-tu": {
       "prompt": "A young Han Chinese woman about seventeen, slender, a gentle sad beautiful face with a quiet gaze, black hair in two long braids, wearing a Kazakh nomad steppe robe with a fur-trimmed hat and riding boots, holding a horse whip, standing quietly, lonely and tender.",
       "seed": 13
     },
     "tran-gia-lac": {
-      "prompt": "An elegant young nobleman scholar about twenty-four, tall and graceful, a handsome refined face with a gentle confident smile, black hair neatly tied with a jade hairpin, wearing a fine pale long scholar robe, holding a folded paper fan, standing gracefully, noble and cultured.",
+      "prompt": "An elegant young nobleman scholar about twenty-four, tall and graceful, a handsome refined face with a confident smile, black hair neatly tied with a jade hairpin, wearing a fine white long scholar robe, his right hand holding an open paper fan at chest height, his left hand lowered at his side pinching two or three small round black and white Go stones between his fingers, ready to flick them, standing upright and confident, noble, cultured and a martial arts master.",
       "seed": 12
     },
     "ho-phi": {
@@ -377,35 +377,35 @@
     },
     "vuong-ngu-yen": {
       "prompt": "A graceful beautiful young lady about eighteen, slender, an exquisite gentle face with dreamy soft eyes like a jade statue, long black hair partly tied up with a simple hairpin, wearing a flowing pure white robe with a faint pale lilac tint, holding a thin old thread-bound book in both hands, standing quietly, gentle, dreamy and elegant like a fairy.",
-      "seed": 61
+      "seed": 62
     },
     "a-chau": {
       "prompt": "A lively pretty young maid about seventeen, slim, a clever sweet face with bright eyes and a cheerful knowing smile, black hair in two neat buns, wearing a simple red robe in a soft vermilion wash, holding in one hand a thin pale mask of a human face used for disguise, standing lightly, clever, warm and playful.",
       "seed": 61
     },
     "a-tu": {
-      "prompt": "A small mischievous pretty girl about fifteen, petite, a sly grin and big bright restless eyes, black hair tied in two small buns with ribbons, wearing a purple dress in a soft violet wash, holding a small round jade incense cauldron with three legs in her hands, standing with a cheeky tilt, spoiled, sly and wicked.",
-      "seed": 61
+      "prompt": "A slim pretty young woman about sixteen, tall with adult proportions, a long slender neck and a small oval face, a sly grin and big bright restless eyes glancing over her shoulder, black hair in two small buns with purple ribbons and long strands falling to her waist, wearing a long purple robe reaching her shoes in a soft violet wash, holding a small round jade incense cauldron with three legs in her hands, standing with a cheeky tilt, spoiled, sly and wicked.",
+      "seed": 82
     },
     "mo-dung-phuc": {
-      "prompt": "A proud handsome noble young man about twenty-seven, tall and elegant, a refined handsome face with a cool haughty look, black hair neatly tied with a small jade crown, wearing a fine long pale blue-white scholar robe with a jade belt, a straight Chinese jian sword hanging at his waist, standing with one hand behind his back, proud, ambitious and elegant.",
-      "seed": 61
+      "prompt": "A proud handsome noble young man about twenty-seven, tall and elegant, a refined handsome face with a cool haughty look, black hair neatly tied with a small jade crown, wearing a fine long pale blue-white scholar robe with a jade belt, a sheathed straight double-edged Chinese jian sword hanging at his waist with a small flat crossguard bar and a red tassel on the hilt, standing with one hand behind his back, proud, ambitious and elegant.",
+      "seed": 71
     },
     "cuu-ma-tri": {
-      "prompt": "A Tibetan Buddhist monk-king about fifty, tall and lean, a calm dignified face with a faint cunning smile, a clean shaved head, wearing a crimson and saffron Tibetan monk robe draped over one shoulder, a string of prayer beads in his left hand, his right palm raised upright in front of his chest, standing serenely, learned and cunning.",
-      "seed": 61
+      "prompt": "A middle-aged Tibetan lama about fifty, tall and lean, a lean weathered face with high cheekbones, narrow knowing eyes and a faint polite smile that is not kind, a few lines on his face, a clean shaved head, wearing a crimson and saffron Tibetan monk robe draped over one shoulder, a string of prayer beads in his left hand, his right palm raised upright in front of his chest, standing serenely, learned, proud and cunning.",
+      "seed": 72
     },
     "doan-dien-khanh": {
-      "prompt": "A crippled man about fifty, gaunt, a dark stiff expressionless face like black lacquer with big bright piercing eyes and a long black beard down to his chest, long hair tied back, wearing a long dark blue-green robe, his thin useless legs hanging limp above the ground, propped up on two long iron crutches under his arms, eerie and menacing.",
-      "seed": 61
+      "prompt": "A crippled man about fifty, gaunt, a dark stiff expressionless face like black lacquer with big bright piercing eyes and a long black beard down to his chest, long black hair tied in a topknot, wearing a long dark blue-green robe reaching the ground that hides his useless legs, leaning his weight on two long plain black iron rods, one in each hand, taller than his shoulders like old walking staffs, eerie and menacing.",
+      "seed": 72
     },
     "dinh-xuan-thu": {
       "prompt": "An old man about sixty, slim, a rosy smooth face like a child's with a smug self-satisfied smile, long snow-white hair and a long flowing white beard, wearing a flamboyant fine flowing robe like an immortal sage, holding a white feather fan, standing with his chin raised, vain, smug and sly.",
-      "seed": 61
+      "seed": 63
     },
     "thien-son-dong-lao": {
       "prompt": "A tiny girl about six years old in body, very small and short, a child's round face but cold sharp old eyes and a stern imperious look, black hair tied in two small buns, wearing a plain white robe, hands clasped behind her back, standing with her chin raised, haughty and commanding like an old grand master.",
-      "seed": 61
+      "seed": 62
     }
   }
 }

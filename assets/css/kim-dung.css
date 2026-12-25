@@ -1,6 +1,6 @@
 /* Kim Dung scroll story. One fixed ink-wash stage, chapters scroll over it,
    a long sword at the bottom points at the year inside the story. */
-@font-face { font-family: "Yuji KD"; src: url("../font/kim-dung/yuji-boku-kd.woff2?v=2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji KD"; src: url("../font/kim-dung/yuji-boku-kd.woff2?v=4") format("woff2"); font-display: swap; }
 
 :root {
   --paper: #f3eee3;
@@ -11,7 +11,7 @@
   --cinnabar: #b3332b;
   --cinnabar-text: #9e2a22;
   --white: #fbf8f1;
-  --text: "Be Vietnam Pro", system-ui, sans-serif;
+  --text: "Be Vietnam Pro", "Yuji KD", system-ui, sans-serif;
   --han: "Yuji KD", "Songti TC", "Noto Serif TC", serif;
   --bar: 3.25rem;
   --hud: 7rem;
@@ -68,6 +68,35 @@ main { position: relative; z-index: 1; }
 .copy { max-width: 36rem; display: grid; gap: .9rem; }
 h1 { font-size: clamp(3rem, 13.5vw, 6rem); line-height: .96; letter-spacing: -.035em; }
 .chap h2 { font-size: clamp(1.875rem, 7.6vw, 3.5rem); margin-bottom: .15rem; }
+/* Book line above a book's first headline: Han title, Vietnamese title, year written. */
+.book { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; margin-bottom: -.3rem; font-size: .95rem; line-height: 1.35; color: var(--ink-soft); }
+.book .han { font: 400 1.9rem/1 var(--han); color: var(--cinnabar); letter-spacing: .04em; }
+.book .lead { font-weight: 600; }
+.book .it { display: inline-flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
+.book cite { font-style: normal; font-weight: 700; font-size: 1.3rem; color: var(--cinnabar-text); }
+.book .w::before { content: "·"; margin-right: .55rem; }
+/* Roster: a row of character cards that swipes sideways inside the sticky words. */
+.chap.roster .copy { max-width: min(76rem, 100%); }
+.lede { color: var(--ink-soft); }
+.deck { display: grid; gap: .6rem; margin-inline: calc(-1 * var(--edge)); }
+ul.roster { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 17rem); gap: 1rem; margin: 0; padding: .25rem var(--edge) .5rem; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+ul.roster::-webkit-scrollbar { display: none; }
+ul.roster:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: -2px; }
+.card { scroll-snap-align: start; display: grid; grid-template-columns: 6.5rem 1fr; align-content: start; column-gap: .9rem; row-gap: .35rem; padding: .85rem 1rem 1rem; background: color-mix(in srgb, var(--white) 88%, transparent); border: 1px solid rgb(28 27 25 / 12%); border-radius: 4px; }
+.card img { grid-row: 1 / span 2; align-self: start; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+.card .nm { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; font-size: 1.15rem; line-height: 1.2; }
+.card .nm .han { font: 400 1.4rem/1 var(--han); color: var(--cinnabar); }
+.card .hook { font-size: .9375rem; line-height: 1.45; }
+.card .kit { grid-column: 1 / -1; font-size: .875rem; }
+.card .kit div { grid-template-columns: 4.25rem 1fr; }
+.deck-nav { display: flex; align-items: center; gap: .75rem; padding-inline: var(--edge); }
+.deck-nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(28 27 25 / 25%); border-radius: 50%; background: var(--paper); color: var(--ink); font: 600 1.1rem/1 var(--text); cursor: pointer; }
+.deck-nav button:disabled { opacity: .35; cursor: default; }
+.deck-nav button:not(:disabled):hover { border-color: var(--ink); }
+.deck-nav .count { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+/* Context line on the other chapters: smaller, lead words in ink, titles in red. */
+.book.ctx { gap: .15rem .4rem; margin-bottom: -.4rem; }
+.book.ctx cite { font-size: 1.05rem; }
 .trait { font-size: clamp(1.125rem, 4.4vw, 1.4rem); line-height: 1.35; font-weight: 500; }
 .more { display: grid; gap: .9rem; }
 /* Skills and weapon: two short rows under the name, read at a glance. */
@@ -185,13 +214,23 @@ h1 { font-size: clamp(3rem, 13.5vw, 6rem); line-height: .96; letter-spacing: -.0
 .couplet a { display: grid; place-items: center; min-width: 4.5rem; min-height: 4.5rem; font: 400 clamp(3rem, 15vw, 5rem)/1.05 var(--han); text-decoration: none; transition: color .25s; }
 .couplet a:hover, .couplet a:focus-visible { color: var(--cinnabar); }
 .reading { text-align: center; margin-top: 2rem; font-size: 1.125rem; font-weight: 500; }
+/* Meaning of the couplet in Vietnamese, under the Han-Viet reading. */
+.meaning { max-width: 34rem; margin: .9rem auto 0; text-align: center; text-wrap: balance; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 600px) { .meaning br { display: none; } }
 
 /* ---------- wide screens: words on the left, stage on the right */
 @media (min-width: 900px) {
   :root { --hud: 8rem; }
   .live .copy { width: min(34rem, 40vw); padding-top: calc(var(--bar) + 12svh); }
-  .live .copy::before { width: calc(100% + var(--edge) + 14vw); height: 80%; background: radial-gradient(ellipse 70% 72% at 26% 34%, var(--paper) 46%, color-mix(in srgb, var(--paper) 80%, transparent) 64%, transparent 100%); }
+  /* Paper wash reaches past the last line, so the words never sit on dark ink. */
+  .live .copy::before { width: calc(100% + var(--edge) + 14vw); top: -4%; height: 118%; background: radial-gradient(ellipse 70% 66% at 26% 48%, var(--paper) 56%, color-mix(in srgb, var(--paper) 84%, transparent) 72%, transparent 100%); }
   .live #mo-dau .copy { width: min(46rem, 56vw); }
+  /* The roster needs the full width: four cards side by side under the heading. */
+  .live .chap.roster .copy { width: min(72rem, calc(100vw - 2 * var(--edge))); max-width: none; padding-top: calc(var(--bar) + 4svh); }
+  .live .chap.roster .copy::before { width: calc(100% + 2 * var(--edge)); background: radial-gradient(ellipse 60% 70% at 30% 45%, var(--paper) 50%, color-mix(in srgb, var(--paper) 80%, transparent) 70%, transparent 100%); }
+  .chap.roster .copy > h2, .chap.roster .lede, .chap.roster .book { max-width: 40rem; }
+  ul.roster { grid-auto-columns: 22rem; }
+  .card { grid-template-columns: 7.5rem 1fr; }
   .fig .portrait { left: auto; right: max(4vw, calc(50vw - 40rem)); height: min(80svh, 46vw); translate: none; bottom: calc(var(--hud) - 2.5rem); }
   .fig .arm { left: auto; right: calc(max(4vw, calc(50vw - 40rem)) + min(80svh, 46vw) * .72); height: min(62svh, 34vw); }
   .fig .hn { right: auto; left: 44vw; top: calc(var(--bar) + 6svh); font-size: clamp(6rem, 22svh, 14rem); }
@@ -202,6 +241,16 @@ h1 { font-size: clamp(3rem, 13.5vw, 6rem); line-height: .96; letter-spacing: -.0
   .when .yr { font-size: 1.375rem; }
 }
 @media (max-width: 600px) {
+  .book { gap: .1rem .45rem; font-size: .875rem; }
+  .book .han { font-size: 1.5rem; }
+  .book cite { font-size: 1.1rem; }
+  .book.ctx cite { font-size: 1rem; }
+  .book .w { display: none; }
+  /* Phone cards: portrait on the left of the name and hook, kit underneath. */
+  .card { grid-template-columns: 5.75rem 1fr; column-gap: .75rem; row-gap: .3rem; padding: .75rem .85rem .85rem; }
+  .card .kit { font-size: .8125rem; }
+  .live .copy .card .nm { font-size: 1.05rem; flex-wrap: wrap; gap: .1rem .4rem; }
+  .live .copy .card .hook { font-size: .875rem; line-height: 1.42; }
   .live .copy p { font-size: 1rem; line-height: 1.55; }
   .live .copy { gap: .8rem; }
   /* Long chapters fill the phone screen: a paper halo keeps each line legible over the painting. */
@@ -214,6 +263,12 @@ h1 { font-size: clamp(3rem, 13.5vw, 6rem); line-height: .96; letter-spacing: -.0
   .chap h2 { font-size: 1.75rem; }
   .live .copy { gap: .65rem; }
   .copy p { font-size: 1rem; line-height: 1.5; }
+  /* Short phones (iPhone SE): slightly smaller words so each screen fits under the menu bar. */
+  .live .copy p { font-size: .9375rem; line-height: 1.47; }
+  .live .copy .book { margin-bottom: -.5rem; }
+  .chap.roster .lede { display: none; }
+  .live .copy .card .hook { font-size: .8125rem; line-height: 1.38; }
+  .card { grid-template-columns: 5rem 1fr; }
 }
 .after section { scroll-margin-top: var(--bar); }
 
@@ -230,6 +285,6 @@ h1 { font-size: clamp(3rem, 13.5vw, 6rem); line-height: .96; letter-spacing: -.0
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
 /* ---------- site footer, same as the rest of biacung.com */
-.footer { margin-top: 3rem; padding-block: 1.15rem; background: #f3f3f5; color: #20212a; text-align: center; font: 700 .98rem/1.6 "Literata", Georgia, serif; letter-spacing: .04em; }
+.footer { margin-top: 3rem; padding-block: 1.4rem calc(1.4rem + env(safe-area-inset-bottom)); background: none; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink-soft); text-align: center; font: 700 .98rem/1.6 "Literata", Georgia, serif; letter-spacing: .04em; }
 /* The back-to-top button lifts above the footer band when it comes into view. */
 .to-top.lift { bottom: calc(var(--foot, 3.5rem) + 1rem + env(safe-area-inset-bottom)); }

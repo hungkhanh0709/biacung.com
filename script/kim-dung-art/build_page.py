@@ -12,6 +12,65 @@ PAGE = ROOT / "kim-dung" / "index.html"
 SCRIPT = ROOT / "docs" / "kim-dung" / "script"
 IMG = "/assets/img/kim-dung/"
 
+# Book line shown above the headline on the chapter that opens a book:
+# chapter id -> list of (Vietnamese title, Han title, year written).
+BOOK = {
+    "viet-nu": [("Việt nữ kiếm", "越女劍", 1970)],
+    "thien-long": [("Thiên long bát bộ", "天龍八部", 1963)],
+    "xa-dieu": [("Anh hùng xạ điêu", "射鵰英雄傳", 1957)],
+    "than-dieu": [("Thần điêu hiệp lữ", "神鵰俠侶", 1959)],
+    "y-thien": [("Ỷ thiên đồ long ký", "倚天屠龍記", 1961)],
+    "hiep-khach": [("Hiệp khách hành", "俠客行", 1965)],
+    "tieu-ngao": [("Tiếu ngạo giang hồ", "笑傲江湖", 1967)],
+    "bich-huyet": [("Bích huyết kiếm", "碧血劍", 1956)],
+    "loc-dinh": [("Lộc đỉnh ký", "鹿鼎記", 1969)],
+    "ba-bo-ngan": [("Uyên ương đao", "鴛鴦刀", 1961), ("Liên thành quyết", "連城訣", 1963),
+                   ("Bạch mã khiếu tây phong", "白馬嘯西風", 1961)],
+    "thu-kiem": [("Thư kiếm ân cừu lục", "書劍恩仇錄", 1955)],
+    "ho-phi": [("Phi hồ ngoại truyện", "飛狐外傳", 1960), ("Tuyết sơn phi hồ", "雪山飛狐", 1959)],
+}
+
+
+# Context line for chapters that do not open a book: which book(s) the screen is about.
+# A plain string is lead text; a string starting with "*" is a book title.
+CTX = {
+    "thu-tu": ["Cả mười lăm bộ"],
+    "khoang-trong": ["Giữa", "*Việt nữ kiếm", "và", "*Thiên long bát bộ"],
+    "hoa-son": ["Kể lại trong", "*Anh hùng xạ điêu"],
+    "noi-nguoc": ["Mối nối", "*Việt nữ kiếm", "và", "*Thiên long bát bộ", "→", "*Anh hùng xạ điêu"],
+    "cai-bang": ["Từ", "*Thiên long bát bộ", "tới", "*Lộc đỉnh ký"],
+    "ban-do": ["Cả mười lăm bộ"],
+    "roster-thien-long": ["Giang hồ trong", "*Thiên long bát bộ"],
+}
+
+
+def ctx_line(parts):
+    out = "".join(f"<cite>{x[1:]}</cite>" if x.startswith("*") else f'<span class="lead">{x}</span>'
+                  for x in parts)
+    return f'        <p class="book ctx">{out}</p>\n'
+
+
+def book_line(cid, kind="", a=None):
+    books = BOOK.get(cid)
+    if cid in CTX:
+        return ctx_line(CTX[cid])
+    if not books and kind == "hero" and a and a.get("novel"):
+        return ctx_line(["Nhân vật trong", "*" + a["novel"]])
+    if not books:
+        return ""
+    if len(books) == 1:
+        vi, han, w = books[0]
+        return (f'        <p class="book"><span class="han" lang="zh-Hant">{han}</span>'
+                f'<cite>{vi}</cite><span class="w">Kim Dung viết năm {w}</span></p>\n')
+    # Each book keeps its Han title next to the Vietnamese one, as on single-book screens.
+    names = "".join(f'<span class="it"><span class="han" lang="zh-Hant">{han}</span><cite>{vi}</cite></span>'
+                    for vi, han, _ in books)
+    years = sorted({w for _, _, w in books})
+    span = f"{years[0]}–{years[-1]}" if len(years) > 1 else str(years[0])
+    label = "Ba truyện ngắn" if len(books) == 3 else "Hai bộ"
+    return (f'        <p class="book"><span class="lead">{label}</span>{names}'
+            f'<span class="w">viết {span}</span></p>\n')
+
 # id, kind, attrs. kind: scene | hero | link
 FRAME = [
     ("mo-dau", "top", dict(scene="hoa-son", year="sheath", when="Năm trong truyện", toc="Mở đầu")),
@@ -23,6 +82,7 @@ FRAME = [
     ("kieu-phong", "hero", dict(han="喬峯", year="1092", when="Bắc Tống", novel="Thiên long bát bộ", toc="Kiều Phong")),
     ("doan-du", "hero", dict(han="段譽", year="1092", when="Bắc Tống", novel="Thiên long bát bộ", toc="Đoàn Dự")),
     ("hu-truc", "hero", dict(han="虛竹", year="1092", when="Bắc Tống", novel="Thiên long bát bộ", toc="Hư Trúc")),
+    ("roster-thien-long", "roster", dict(scene="thien-long", dim="0.35", year="1092", when="Bắc Tống", novel="Thiên long bát bộ", toc="Tám gương mặt quanh ba chàng trai", sub="1")),
     ("hoa-son", "scene", dict(scene="hoa-son", year="1190", when="Nam Tống, trước năm 1199", labels="peaks", toc="Hoa Sơn luận kiếm")),
     ("xa-dieu", "scene", dict(scene="xa-dieu", year="1199", when="Nam Tống", novel="Anh hùng xạ điêu", toc="Anh hùng xạ điêu")),
     ("quach-tinh", "hero", dict(han="郭靖", year="1199", when="Nam Tống", novel="Anh hùng xạ điêu", toc="Quách Tĩnh")),
@@ -73,8 +133,8 @@ OWN = {
     "mo-dau": None,  # kept from the page as is
     "thu-tu": {
         "tiêu đề": "Viết sau cùng, xảy ra trước nhất",
-        "đoạn 1": "Mười lăm chữ Hán ấy là chữ đầu tên mười lăm bộ, xếp theo năm Kim Dung viết: *Thư kiếm ân cừu lục* mở đầu năm 1955, *Việt nữ kiếm* khép lại năm 1970.",
-        "đoạn 2": "Đặt lại theo thời trong truyện thì trật tự đảo ngược. Truyện ngắn cuối cùng ông viết lùi về tận thời Xuân Thu, còn bộ đầu tay lại đứng gần cuối, giữa đời Càn Long.",
+        "đoạn 1": "Tên gốc của mỗi bộ là tiếng Hán. Lấy chữ đầu tên mỗi bộ, ta có mười lăm chữ, như 天 của *Thiên long bát bộ*, 鹿 của *Lộc đỉnh ký*. Xếp theo năm Kim Dung viết, chữ 書 của *Thư kiếm ân cừu lục* đứng đầu, năm 1955; chữ 越 của *Việt nữ kiếm* đứng cuối, năm 1970.",
+        "đoạn 2": "Xếp lại theo năm xảy ra trong truyện thì thứ tự xáo trộn hẳn. Truyện ngắn ông viết sau cùng lùi về tận thời Xuân Thu, hơn bốn trăm năm trước Công nguyên, còn bộ đầu tay lại đứng gần cuối, giữa đời Càn Long.",
     },
 }
 
@@ -116,12 +176,43 @@ def kit(b):
 
 
 def attrs_html(kind, a):
-    keys = ["scene", "dim", "weapon", "hero", "han", "year", "to", "year_text", "mode", "labels", "threads", "when", "novel", "toc"]
+    keys = ["scene", "dim", "weapon", "hero", "han", "year", "to", "year_text", "mode", "labels", "threads", "when", "novel", "toc", "sub"]
     parts = ["data-stop"]
     for k in keys:
         if k in a:
             parts.append(f'data-{k.replace("_", "-")}="{html.escape(a[k])}"')
     return " ".join(parts)
+
+
+# Cards of the roster screen, in this order, from docs/kim-dung/script/roster-*.md.
+ROSTER = {
+    "roster-thien-long": ["vuong-ngu-yen", "a-chau", "a-tu", "mo-dung-phuc",
+                          "cuu-ma-tri", "doan-dien-khanh", "dinh-xuan-thu", "thien-son-dong-lao"],
+}
+
+
+def roster_html(cid, copy):
+    """A row of character cards that swipes sideways; plain list without script."""
+    cards = []
+    for n, pid in enumerate(ROSTER[cid], 1):
+        p = copy.get(pid, {})
+        name = html.escape(p.get("tên", pid))
+        cards.append(
+            f'          <li class="card" id="nv-{pid}">\n'
+            f'            <img src="{IMG}portrait-{pid}.webp" alt="Chân dung thuỷ mạc: {name}." loading="lazy" decoding="async" width="600" height="800" />\n'
+            f'            <p class="nm"><span class="han" lang="zh-Hant">{html.escape(p.get("hán", ""))}</span><b>{name}</b></p>\n'
+            f'            <p class="hook">{inline(p.get("móc", ""))}</p>\n'
+            f'  {kit(p).strip()}\n'
+            f'          </li>')
+    total = len(cards)
+    return (f'        <div class="deck">\n'
+            f'          <ul class="roster" tabindex="0" aria-label="{total} nhân vật, vuốt ngang để xem">\n'
+            + "\n".join(cards) +
+            f'\n          </ul>\n'
+            f'          <div class="deck-nav" hidden><button type="button" class="prev" aria-label="Người trước">←</button>'
+            f'<span class="count" aria-live="polite">1 / {total}</span>'
+            f'<button type="button" class="next" aria-label="Người sau">→</button></div>\n'
+            f'        </div>\n')
 
 
 def still(cid, kind, a):
@@ -147,7 +238,7 @@ def main():
     out = []
     missing = []
     for cid, kind, a in FRAME:
-        cls = "chap" + {"top": " top", "long": " long", "hero": " hero"}.get(kind, "")
+        cls = "chap" + {"top": " top", "long": " long", "hero": " hero", "roster": " long roster"}.get(kind, "")
         if kind == "hero":
             a = dict(a, hero=cid, scene=a.get("scene", "none"))
         head = f'    <section class="{cls}" id="{cid}" {attrs_html(kind, a)}>'
@@ -165,13 +256,17 @@ def main():
         paras = [b.get("đoạn 1", ""), b.get("đoạn 2", "")]
         paras = "\n".join(f"          <p>{inline(p)}</p>" for p in paras if p)
         title = inline(b.get("tiêu đề", a["toc"]))
-        if kind == "hero":
-            inner = (f'<div class="copy">\n        <h2 tabindex="-1">{title}</h2>\n'
+        if kind == "roster":
+            inner = (f'<div class="copy">\n{book_line(cid, kind, a)}        <h2 tabindex="-1">{title}</h2>\n'
+                     f'        <p class="lede">{inline(b.get("lời dẫn", ""))}</p>\n'
+                     f'{roster_html(cid, copy)}      </div>')
+        elif kind == "hero":
+            inner = (f'<div class="copy">\n{book_line(cid, kind, a)}        <h2 tabindex="-1">{title}</h2>\n'
                      f'        <p class="trait">{inline(b.get("đặc điểm", ""))}</p>\n'
                      f'{kit(b)}'
                      f'        <div class="more">\n{paras}\n        </div>\n      </div>')
         else:
-            inner = f'<div class="copy">\n        <h2 tabindex="-1">{title}</h2>\n{paras.replace("          <p>", "        <p>")}\n      </div>'
+            inner = f'<div class="copy">\n{book_line(cid, kind, a)}        <h2 tabindex="-1">{title}</h2>\n{paras.replace("          <p>", "        <p>")}\n      </div>'
         out.append(f"{head}\n      {inner}\n      {still(cid, kind, a)}\n    </section>")
     main_html = "<main>\n" + "\n\n".join(out) + "\n  </main>"
     page = re.sub(r"<main>.*?</main>", lambda m: main_html, page, flags=re.S)

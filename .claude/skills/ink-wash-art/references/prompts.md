@@ -82,6 +82,18 @@ Vẽ bộ 18 chân dung ngày 25/12/2026 (`scenes.json` mục `portraits`, ảnh
 - Mô hình hay bỏ "sheathed" (vẫn rút kiếm ra cầm) và "upright" (cầm mũi chúi xuống). Không ảnh hưởng bộ tranh, không cần sửa.
 - Một màu nhạt (`pale indigo`, `pale yellow wash`) thường ra màu đậm, phủ kín áo (Đoàn Dự áo xanh, Khang Hy áo vàng). Chấp nhận được; muốn nhạt hơn thì thêm `almost monochrome`.
 - Tách nền áo trắng: `compose.py` (`figure_to_alpha`) chỉ làm trong suốt phần giấy nối ra mép tranh. Giấy bị nét mực bao kín (áo trắng, khe giữa cung và dây) vẫn đục và được đổi về đúng màu giấy trang `#f3eee3`, nên đặt lên giấy thì liền, đặt lên nền xám vẫn thấy áo trắng. Nét mực có khe hở dưới 20 px vẫn tính là kín.
+- Tuổi: `girl about fifteen` hay ra bé 5–10 tuổi, chân trần. Muốn thiếu nữ thì ghi `young woman about sixteen, tall with adult proportions` và áo dài chấm giày. Ngược lại, muốn trẻ con thật (Thiên Sơn Đồng Lão) thì ghi `tiny girl about six years old in body`.
+- Vật phẳng màu đen cầm trên lòng bàn tay ra giống điện thoại. Lệnh bài phải treo trên dây đỏ, dày, mép gỉ, có lỗ.
+- Nạng (`crutches`) ra nạng nhôm hiện đại có đầu cao su. Ghi `two long plain black iron rods ... like old walking staffs` và áo dài chấm đất che chân.
+- Nhà Thanh: chỉ ghi `Qing dynasty` thì vẫn ra áo giao lĩnh, khăn chít đầu thời Minh. Phải tả từng dấu hiệu: `front half of his head shaved bald`, `long black braided queue`, `small round black melon skullcap with a red knot`, `Manchu jacket with a round collar and cloth knot buttons`. Long bào (`imperial court robe ... dragons`) ra tỉ mỉ, màu đậm hơn cả bộ.
+- Chắn tay tròn trên kiếm, đao, cộng dép tông hay áo quấn, là ra dáng samurai. Ghi `small plain crossguard bar`, `red tassel`, `cloth shoes`, `Chinese peasant jacket with cloth frog buttons`.
+- Người cụt tay (Dương Quá seed 41): mô hình luôn đặt kiếm vào tay phải. Xoá bàn tay rảnh (`erase`) rồi lật ngang (`mirror`), kiếm sang tay trái, tay áo phải buông trống. Giá phải trả: vạt áo bắt chéo ngược chiều áo Hán.
+- Vẽ lại chỉ một chi tiết (đổi binh khí, thêm vật cầm) thì giữ seed cũ và sửa câu tả: mặt, áo, dáng gần như giữ nguyên. Nhớ chép ảnh thô cũ ra file khác trước khi chạy `--force`.
+- Đối chiếu `docs/kim-dung/portrait-looks.md` trước khi vẽ. Mỗi tấm phải ra dáng cao thủ: ghi rõ tư thế (`in a calm ready martial stance`, `standing in a firm wide martial stance`, `holding ... diagonally across her body with both hands, ready to strike`) và kết câu bằng `a martial arts master`. Không ghi thì mô hình vẽ người đứng thõng tay.
+- Kiếm gỗ (Trương Vô Kỵ): `wooden practice sword ... no metal` vẫn ra kiếm thép; `stick of pale wood carved like a blade` ra mái chèo, gậy chống. Câu đạt (seed 133): `a light brown wooden tai chi practice sword raised diagonally in front of him, the whole sword made of plain wood with wood grain, a long straight narrow wooden blade`. Chắn tay vẫn hơi tròn nhưng nhỏ.
+- Kiếm khí, chưởng khí (Đoàn Dự Lục mạch thần kiếm): `index and middle fingers pointing ahead, three or four fine straight lines of ink and pale blue sword energy shooting out from his fingertips` ra đúng ở cả ba seed. Mảnh băng Sinh tử phù: `a few thin pale blue slivers of ice floating just above it`; sau khi tách nền mảnh băng nhạt đi một chút, vẫn đọc được.
+- Nhà sư trẻ (Hư Trúc) hay bị vẽ ria mép, nếp nhăn trán, trông ngoài bốn mươi. Thêm `a smooth unlined young face with no wrinkles, clean-shaven with no beard and no mustache`. Dấu giới đao (`ordination burn dots`) mô hình gần như bỏ qua.
+- Quân cờ vây kẹp giữa ngón (Trần Gia Lạc): `pinching two or three small round black and white Go stones between his fingers` ra được ở seed 12 và 31.
 
 Câu tả chân dung, theo thứ tự: tuổi, giới, dáng người → nét mặt → tóc → y phục, màu duy nhất → vật cầm hoặc đeo → tư thế, thần thái. Ví dụ:
 
@@ -122,15 +134,16 @@ Thử ngày 24/12/2026 (Xạ điêu: bắn điêu, Đào Hoa đảo): bố cục
 | Tranh nền có viền giấy mỏng | `compose.py` đã cắt 1% mỗi cạnh |
 | Chữ Hán hoặc ấn đỏ tự mọc ra | Giữ đủ câu "No text… no seal stamp"; còn thì đổi seed |
 | Mặt hề, mắt trợn (chân dung nam) | Thêm thần thái: `calm steady gaze, dignified`; đổi seed |
-| Người cụt tay vẫn ra đủ hai tay | Không sửa được bằng prompt. Xoá tay sau khi vẽ (mục dưới) |
+| Người cụt tay vẫn ra đủ hai tay | Không sửa được bằng prompt. `erase` bàn tay, cần thì `mirror` (mục dưới) |
 | Kiếm ra katana Nhật | Ghi `Chinese jian sword with a straight double-edged blade`; hoặc bỏ kiếm khỏi chân dung |
 | Chim điêu ra đại bàng đầu trắng của Mỹ | Tả `dark brown steppe eagles with dark heads, no white head`; điêu trắng của Quách Tĩnh thì `huge white condors` |
 | Panel phủ kín khung, không tan mép | Làm mép tan ở bước ráp, không chờ mô hình |
 
 ## Sửa sau khi vẽ
 
-Nền giấy trắng cho phép sửa chắc chắn mà không cần vẽ lại: khai báo ở mục của tranh đó, `compose.py` áp lúc ráp, ảnh thô giữ nguyên. Hiện `compose.py` có `flip` và cách tách nền chân dung giữ áo trắng (`figure_to_alpha`, ngày 25/12); `erase` và mép tan của panel đã thử bằng script tạm ngày 24/12, sẽ đưa vào `compose.py` ở giai đoạn 0 (docs/kim-dung/plan.md).
+Nền giấy trắng cho phép sửa chắc chắn mà không cần vẽ lại: khai báo ở mục của tranh đó, `compose.py` áp lúc ráp, ảnh thô giữ nguyên. Hiện `compose.py` có `flip` (binh khí), và cho chân dung: `erase`, `mirror`, cách tách nền giữ áo trắng (`figure_to_alpha`), ngày 25/12. Mép tan của panel đã thử bằng script tạm ngày 24/12, sẽ đưa vào `compose.py` ở giai đoạn 0 (docs/kim-dung/plan.md).
 
-- `erase`: một hộp `[x0, y0, x1, y1]` (toạ độ trên ảnh thô) và loại điểm cần xoá (`skin` cho tay, mặt; `ink` cho nét mực). Điểm thuộc loại đó trong hộp, nở thêm vài px để ăn cả viền nét, được thay bằng màu giấy, mép làm mờ 2 px. Ví dụ Dương Quá seed 7: hộp `[248, 512, 310, 636]`, `skin` (ngưỡng đỏ trừ lam > 16, sáng > 95), giữ nguyên áo bên phải cạnh `x = 294`.
+- `erase`: danh sách `{"box": [x0, y0, x1, y1], "kind": "skin" | "ink" | "all"}` (toạ độ trên ảnh thô, trước khi lật) ở mục chân dung trong `scenes.json`. `skin` cho tay, mặt; `ink` cho nét mực; `all` xoá hết trong hộp. Ví dụ Dương Quá seed 41: `skin` hộp `[490, 522, 548, 612]` và `all` hộp `[503, 528, 541, 606]`. Điểm thuộc loại đó trong hộp, nở thêm vài px để ăn cả viền nét, được thay bằng màu giấy, mép làm mờ 2 px. Ngưỡng `skin`: đỏ trừ lam > 16, sáng > 95.
 - `flip`: lật dọc (binh khí vẽ ngược).
+- `mirror`: lật ngang chân dung, làm sau `erase`.
 - Sau khi sửa phải mở ảnh xem lại; còn vệt da hay vệt mực thì nới ngưỡng, không vẽ đè bằng tay.
