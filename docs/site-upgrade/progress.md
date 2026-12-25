@@ -41,7 +41,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - [x] B8. Tìm kiếm
 - [x] B9. Vinh danh, 126 trang năm, Giới thiệu
 - [x] B10. Bình chọn: trang danh sách `/vote/`, trang từng cuộc
-- [ ] B11. Chauchaubook (giữ xanh rêu)
+- [x] B11. Chauchaubook (giữ xanh rêu)
 - [ ] B12. Kim Dung: chỉ nối menu
 - [ ] B13. Kiểm toàn site theo DoD mục 5, sửa theo loại lỗi
 - [ ] B14. Commit, push, mở PR
@@ -60,3 +60,6 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - 03:30 · Xong B8: ô tìm lớn ở đầu trang tìm kiếm (chữ “Tìm kiếm” cũ thành nút), lưới 5 cột trên màn rộng, mỗi lần 20 kết quả cho đủ hàng.
 - 03:34 · Xong B9: trục thập niên dính ở `/award/` và 126 trang năm (máy tính cột trái, điện thoại dải ngang), mũi tên năm trước/sau trong mỗi năm; trang Giới thiệu: tranh ép nhũ trên nền vải dính bên trái, 4 đoạn thành các nhịp, 3 con số như hàng bảng. `npm test` 138 pass.
 - 03:35 · Bắt đầu B11 (Chauchaubook).
+- 03:44 · Xong B11: “02 · Quy trình” thành khúc cuộn trên nền xanh rêu, ảnh từng bước lấy lại từ ảnh có sẵn trên trang (cần bạn duyệt cặp bước–ảnh). Trang giữ xanh rêu. `.chauchaubook-main` đổi `overflow: hidden` sang `clip` (cùng loại lỗi với `/award/`).
+- 03:50 · B12: thanh trên của `/kim-dung/` thêm “Bìa Cứng / Ôn truyện”; đang chạy `qa_page.mjs`.
+- 03:55 · B13: script QA toàn site (21 trang × 390, 375, 768, 1366, 1440): không tràn ngang, không lỗi console, không ảnh hỏng, không phần dính bị chặn. Sửa: `page-loader.js` không tải GIF ẩn nữa (trang trong thư mục báo 404). Trang từng cuộc bình chọn: nút “Gửi bình chọn” dính đáy kèm tên bìa đã chọn. `release:check` qua. Rà chữ so với `main`: chữ mới chỉ có “Nhà sách”, “Không tìm thấy trang” và mô tả meta của `/vote/` (chờ duyệt). `impeccable detect`: cảnh báo còn lại là của trang cũ (nút cam Andersen 3.0:1, eyebrow ở hero bình chọn) hoặc báo nhầm (chấm menu, ảnh chờ JS).
