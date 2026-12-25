@@ -23,7 +23,15 @@ Tách thành việc:
 
 ## 2. Góp ý đã chốt
 
-Phải đúng đến khi xong cả đợt. Tất cả đã áp vào plan và wireframe ngày 26/12/2026; khi làm trang thật, mỗi trang phải giữ đúng các điểm này.
+Phải đúng đến khi xong cả đợt; khi làm trang thật, mỗi trang phải giữ đúng các điểm này. Phần chữ, menu, trang chủ, chi tiết sách đã áp vào plan và wireframe ngày 26/12/2026. Phần màu áp từ giai đoạn 2, vì wireframe cố ý để xám.
+
+### Khi có thắc mắc
+
+- **Mọi thắc mắc tham khảo quyết định đã làm ở trang `/kim-dung/`**, trang hoàn thành gần nhất. Quyết định ghi ở:
+  - skill `story-scroll-page`: `.claude/skills/story-scroll-page/SKILL.md` và thư mục `references/` (chữ, chuyển động, chân dung, kiểm tra, nhật ký góp ý);
+  - `docs/kim-dung/`: `plan.md`, `design-review.md`, `copy-review.md`, `portrait-looks.md`;
+  - code của trang: `kim-dung/index.html`, `assets/css/kim-dung.css`, `assets/js/kim-dung.js`.
+- Chỉ hỏi lại bạn khi `/kim-dung/` không có tiền lệ cho việc đang làm.
 
 ### Chữ và format
 
@@ -31,6 +39,16 @@ Phải đúng đến khi xong cả đợt. Tất cả đã áp vào plan và wir
 - **Đổi bố cục, không tự ý đổi format.** Giữ cách hiển thị hiện tại. Ví dụ ngày phát hành hiện là `08/2026`, không đổi thành `19/08/2026`. Bảng format ở plan mục 2.5.
 - **Dùng "Cty phát hành",** không dùng "Nhà phát hành".
 - **Giữ thứ tự khối như hôm nay.** Ví dụ khối "Phiên bản đang xem": Đơn vị phát hành → Những người thực hiện → Thông tin phát hành → Quy cách ấn phẩm.
+
+### Màu
+
+- **Màu do Claude tự chọn** (bạn đã giao), miễn hợp với:
+  - logo: tím `#6f4fc8`;
+  - trang `/kim-dung/`: giấy `#f3eee3`, mực `#1c1b19`, đỏ son `#b3332b`.
+- Cách kể chuyện này sẽ còn dùng nhiều (sau này có Tam Quốc, Tây Du), nên bảng màu phải dùng chung được cho mọi trang kể chuyện.
+- **Trang Chauchaubook giữ màu xanh rêu như hiện tại**, vì đó là màu yêu thích của nghệ nhân Chauchaubook:
+  - áp dụng cho `/chauchaubook` và `/chauchaubook/works` (`#a1b283`, `#354129` trong `assets/css/chauchaubook-portfolio.css`);
+  - trang bình chọn `/vote/chauchaubook/` đang dùng cùng màu này (theme Chauchaubook trong `assets/css/vote.css`), cũng giữ nguyên.
 
 ### Menu
 
@@ -71,12 +89,12 @@ Phải đúng đến khi xong cả đợt. Tất cả đã áp vào plan và wir
 - [x] Từng trang, không sót: 13 loại trang đang có và 3 trang mới (plan mục 5; wireframe 01 đến 15 và 08b).
 - [x] Kế hoạch migrate Cloudflare (plan mục 6).
 - [x] Wireframe có khung điện thoại 390 px và máy tính 1440 px; các khúc cuộn thử được ngay trong khung.
-- [x] Mọi góp ý ở mục 2 đã áp vào plan và wireframe.
+- [x] Các góp ý ở mục 2 đã áp vào plan và wireframe (riêng màu áp từ giai đoạn 2).
 - [x] Đã kiểm wireframe:
   - so chữ bằng script, chỉ còn "Nhà sách" là chữ mới;
   - thử cuộn và bấm mục lục trên điện thoại, máy tính;
   - không tràn ngang, console không có lỗi.
-- [ ] Bạn chốt các điểm ở plan mục 9. Luật chọn hero đã chốt; điểm 5 chỉ còn câu hỏi có cần ghim tay một phiên bản không.
+- [ ] Bạn chốt 7 điểm còn lại ở plan mục 9. Đã chốt: luật chọn hero, màu. Điểm 5 chỉ còn câu hỏi có cần ghim tay một phiên bản không.
 - [ ] Commit plan, wireframe và DoD khi bạn yêu cầu.
 
 ## 4. Giai đoạn 1: migrate Cloudflare

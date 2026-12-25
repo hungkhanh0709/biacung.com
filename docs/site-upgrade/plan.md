@@ -15,7 +15,8 @@ Làm theo hai skill: `impeccable` (lệnh `shape`: lập brief trước khi vi�
 - **Một cơ chế kể chuyện dùng chung**, lấy luật đã kiểm ở `/kim-dung/`: chữ trôi theo tay, cuộn chỉ chọn nhịp, hình đổi theo thời gian, hình nào cũng rõ ít nhất 1,2 giây.
 - **Không sót trang nào:** 13 loại trang đang có (138 file HTML, gồm 126 trang năm của Vinh danh và form nhập sách nội bộ) và 3 trang mới (Ôn truyện, danh sách Bình chọn `/vote/`, 404).
 - **Cloudflare:** chuyển từ GitHub Pages sang Cloudflare Workers (static assets). Làm trước, chưa đổi giao diện. Hai Worker đang chạy (ảnh chia sẻ, bình chọn) giữ nguyên.
-- **Màu và kiểu chữ chưa chốt ở đây.** Wireframe cố ý để xám. Chọn diện mạo là bước đầu của phần chi tiết.
+- **Màu:** Claude tự chọn ở bước chi tiết, miễn hợp với logo và trang `/kim-dung/`; Chauchaubook giữ xanh rêu. Wireframe cố ý để xám.
+- **Gặp thắc mắc:** theo quyết định đã làm ở `/kim-dung/`, trang hoàn thành gần nhất (xem [DoD.md](DoD.md) mục 2).
 
 ## 1. Hiện trạng (đã kiểm ngày 26/12/2026)
 
@@ -161,13 +162,13 @@ Theo 4 chế độ của impeccable. Chế độ do từng trang quyết, không
 ### 3.4 Diện mạo: chốt ở bước chi tiết
 
 - Wireframe cố ý để xám, chỉ để chốt bố cục, thứ tự, luồng; chưa nói màu, kiểu chữ.
-- Giữ chắc: logo, tên Bìa Cứng, giọng văn và chữ đang có. Kim Dung giữ thuỷ mạc.
-- Bước đầu của phần chi tiết là vòng chọn diện mạo của impeccable (`concept-seed`): 3 thẻ hướng đi, trong đó có một thẻ "kiểu quen thuộc", rồi chọn một. Theo impeccable, không tự đặt màu, kiểu chữ trước vòng này.
+- Giữ chắc: logo, tên Bìa Cứng, giọng văn và chữ đang có. Kim Dung giữ thuỷ mạc. Chauchaubook giữ xanh rêu (màu yêu thích của nghệ nhân).
+- Bước đầu của phần chi tiết là vòng chọn diện mạo của impeccable (`concept-seed`): 3 thẻ hướng đi, trong đó có một thẻ "kiểu quen thuộc", rồi chọn một. Theo impeccable, không tự đặt màu, kiểu chữ trước vòng này. Bạn đã giao việc chọn cho Claude, trong khung màu dưới đây.
 - Gợi ý của ui-ux-pro-max **không dùng** ở ba điểm:
   - bảng màu (nền kem, nâu, hổ phách) và cặp chữ Cormorant Garamond + Libre Baskerville: đúng lối mòn "giấy kem + chữ có chân" cho chủ đề sách mà impeccable cảnh báo, và Cormorant nằm trong danh sách phông mặc định cần tránh;
   - mẫu trang "Hero + lời khen + nút": site không có lời nhận xét thật của người đọc, mà `PRODUCT.md` cấm bịa;
   - phần còn lại của ui-ux-pro-max (luật UX, mẫu kể chuyện, kiểm trước khi giao) vẫn dùng như mục 3.3 và mục 8.
-- Cần chốt (mục 9): giữ tím của logo làm màu chính, hay để vòng chọn diện mạo đề xuất cả bảng màu mới (logo giữ hình, có thể đổi màu).
+- **Màu, đã chốt (26/12/2026):** Claude tự chọn, miễn hợp với logo (tím `#6f4fc8`) và trang `/kim-dung/` (giấy `#f3eee3`, mực `#1c1b19`, đỏ son `#b3332b`). Cách kể chuyện này sẽ còn dùng nhiều, nên bảng màu phải dùng chung được cho mọi trang kể chuyện. Chauchaubook (`/chauchaubook`, `/chauchaubook/works`, theme bình chọn Chauchaubook) giữ xanh rêu như hiện tại.
 
 ## 4. Menu và sơ đồ trang
 
@@ -330,6 +331,7 @@ Mỗi mục ghi: chế độ, bố cục, chữ giữ lại, trạng thái. Hìn
 - Đổi bố cục: trên điện thoại, chọn xong thì nút "Gửi bình chọn" dính ở đáy, kèm tên bìa đã chọn; cả thẻ là vùng chạm.
 - Thông báo giữ chữ cũ ("Cảm ơn bạn! Đã ghi nhận phiếu cho “...”.", "Bình chọn đã đóng. Đây là kết quả cuối cùng.", "Chưa kết nối được máy chủ bình chọn. Trang sẽ tự thử lại."...).
 - Giữ nguyên API và D1.
+- Cuộc Chauchaubook giữ theme xanh rêu như hiện tại (lấy từ trang Chauchaubook).
 
 ### 08b Bình chọn, danh sách `/vote/` · Operate · MỚI
 
@@ -343,7 +345,7 @@ Mỗi mục ghi: chế độ, bố cục, chữ giữ lại, trạng thái. Hìn
 
 - Giữ 6 phần và toàn bộ chữ: 01 · Câu chuyện, 02 · Quy trình, 03 · Nguyên phụ liệu và Bảo quản, 04 · Tuyển chọn ("Xem toàn bộ tác phẩm →"), 05 · Báo chí, 06 · Liên hệ.
 - "02 · Quy trình" (5 bước: Trao đổi và thấu hiểu, Hiểu cuốn sách, Ý tưởng và thiết kế demo, Gia công và hoàn thiện, Kiểm tra và trao trả) thành khúc chuyện cuộn: ảnh từng bước đổi theo nhịp.
-- Bỏ phong cách riêng, đưa về diện mạo chung của site; ảnh của họa sĩ làm chủ.
+- **Giữ màu xanh rêu như hiện tại**, màu yêu thích của nghệ nhân Chauchaubook. Khung trang (header, footer) và cách kể chuyện theo diện mạo chung; ảnh của họa sĩ làm chủ.
 
 ### 10 Tác phẩm Chauchaubook `/chauchaubook/works` · Operate
 
@@ -353,6 +355,7 @@ Mỗi mục ghi: chế độ, bố cục, chữ giữ lại, trạng thái. Hìn
   - link "Xem chi tiết ↗";
   - dùng được bằng bàn phím.
 - Sửa lỗi ảnh loader 404, thay bằng khung xương.
+- Giữ màu xanh rêu như trang 09.
 
 ### 11 Giới thiệu `/about` · Read
 
@@ -477,9 +480,8 @@ Build: push lên GitHub → Workers Builds → npm run build + build-site → de
 3. Hai chữ mới: "Nhà sách" (giữ, hay đổi "Nhà làm sách") và "Không tìm thấy trang" ở trang 404.
 4. Bình chọn lên menu, kèm trang danh sách `/vote/` (đề xuất: có).
 5. Màn đầu trang chủ: gọn (bìa, thẻ phiên bản, tên sách, tác giả, "Xem chi tiết"), luật chọn đã chốt ở mục 5 (ngày trước, trùng ngày mới xét giá); còn lại: có cần khoá ghim tay không.
-6. Màu: giữ tím của logo làm màu chính, hay để vòng chọn diện mạo đề xuất bảng màu mới.
-7. Làm migrate Cloudflare trước, deploy bằng Workers Builds (push `main` là lên, nhánh khác có link xem trước).
-8. Giao diện mới lên production cả đợt một lần, hay từng trang.
+6. Làm migrate Cloudflare trước, deploy bằng Workers Builds (push `main` là lên, nhánh khác có link xem trước).
+7. Giao diện mới lên production cả đợt một lần, hay từng trang.
 
 ## Tài liệu tham khảo
 
