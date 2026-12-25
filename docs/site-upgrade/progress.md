@@ -36,7 +36,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - [x] B3. `story.js`, `story.css`: cơ chế kể chuyện theo luật của `/kim-dung/`
 - [x] B4. Trang chủ: hero tự chọn lúc build, khúc cuộn 4 khối
 - [x] B5. Trang Ôn truyện `/on-truyen/`, trang 404
-- [ ] B6. Chi tiết sách: danh sách phiên bản thành khúc cuộn
+- [x] B6. Chi tiết sách: danh sách phiên bản thành khúc cuộn
 - [ ] B7. Series: danh sách, một bộ (kệ sáng dần)
 - [ ] B8. Tìm kiếm
 - [ ] B9. Vinh danh, 126 trang năm, Giới thiệu
@@ -53,3 +53,5 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - 02:06 · Merge `feature/cloudflare-workers` vào `feature/site-upgrade` để giao diện mới chạy được trên Worker. Bắt đầu B1.
 - 02:30 · Xong B1 đến B5 và B10: `DESIGN.md` (thế giới “bìa vải và ép nhũ”), header/menu/tìm nhanh/footer dùng chung qua `partials/` và `script/build-partials.js` (139 trang), `story.js` theo luật `/kim-dung/`, trang chủ 4 khối với hero tự chọn (hôm nay: Hoàng Tử Bé, Thái Hà, 25/12), `/on-truyen/`, `/vote/`, `404.html`. Trang từng cuộc bình chọn đã mang khung mới, phần thân rà ở B13.
 - 02:35 · `npm test` 138 pass; `release:check` exit 0. Commit theo nhóm, push. Bắt đầu B6.
+- 03:10 · Xong B6: “N Phiên Bản Bìa” gom theo năm, sân khấu bìa dính bên cạnh (điện thoại: ở trên), dòng phiên bản thêm giá trị hình thức; khối “Phiên bản đang xem” giữ vị trí cũ, trên máy tính trượt đè sân khấu. Kiểm 390, 1366, 1440; đổi phiên bản vẫn cập nhật `&edition=`. `npm test` 138 pass.
+- 03:25 · Bắt đầu B7 (series).
