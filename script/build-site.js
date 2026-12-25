@@ -68,10 +68,10 @@ function absolutize(html) {
 // It reuses the header, footer and styles of about.html.
 function buildFallbackNotFoundPage(root = ROOT) {
   const about = fs.readFileSync(path.join(root, "about.html"), "utf8");
-  const header = absolutize(sliceBlock(about, '<header class="site-header">', "</header>"));
-  const footer = sliceBlock(about, '<footer class="footer">', "</footer>");
-  const styles = (about.match(/<link rel="stylesheet" href="[^"]*(?:tokens|home)\.css[^"]*" \/>/g) || []).map(absolutize);
-  const nav = (about.match(/<script src="[^"]*nav\.js[^"]*" defer><\/script>/) || [""])[0];
+  // Shared head, header and footer, as build-partials.js writes them into every page.
+  const head = absolutize(sliceBlock(about, "<!-- site-head:start -->", "<!-- site-head:end -->"));
+  const header = absolutize(sliceBlock(about, "<!-- site-header:start -->", "<!-- site-header:end -->"));
+  const footer = absolutize(sliceBlock(about, "<!-- site-footer:start -->", "<!-- site-footer:end -->"));
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -80,15 +80,11 @@ function buildFallbackNotFoundPage(root = ROOT) {
   <title>Không tìm thấy trang | Bìa Cứng</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet" />
-  ${styles.join("\n  ")}
-  ${absolutize(nav)}
+  ${head}
 </head>
 <body class="not-found-page">
   ${header}
-  <main class="about-main">
+  <main>
     <section class="section">
       <div class="container">
         <h1 class="section-heading">Không tìm thấy trang</h1>

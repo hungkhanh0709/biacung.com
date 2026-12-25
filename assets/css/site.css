@@ -1,0 +1,602 @@
+/* Shared page chrome: header, menu, quick search, footer. See DESIGN.md.
+   Loaded on every page after tokens.css and base.css. */
+
+.bc-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Header ---------- */
+
+.bc-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-block-end: 1px solid var(--rule);
+}
+
+.bc-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--container) + 2 * var(--gutter)));
+  min-block-size: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bc-brand {
+  flex: none;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.bc-brand img {
+  inline-size: 7.5rem;
+  block-size: auto;
+}
+
+.bc-nav {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.bc-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-nav__item {
+  position: relative;
+}
+
+.bc-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: var(--tap);
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55rem;
+  transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
+}
+
+.bc-nav__link:hover,
+.bc-nav__toggle[aria-expanded="true"] {
+  color: var(--violet-deep);
+}
+
+/* Current page: a cinnabar underline, like the ribbon left in a book. */
+.bc-nav__link[aria-current="page"],
+.bc-nav__item.has-current > .bc-nav__toggle {
+  text-decoration-color: var(--ribbon);
+}
+
+.bc-icon--chevron {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.bc-nav__toggle[aria-expanded="true"] .bc-icon--chevron {
+  transform: rotate(180deg);
+}
+
+.bc-nav__dot {
+  display: inline-block;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  margin-inline-start: 0.35rem;
+  border-radius: 50%;
+  background: var(--ribbon);
+  vertical-align: 0.3em;
+}
+
+.bc-nav__dot[hidden] {
+  display: none;
+}
+
+.bc-nav__about {
+  display: none;
+}
+
+/* Dropdown menus */
+.bc-menu {
+  display: none;
+}
+
+.bc-nav__toggle[aria-expanded="true"] + .bc-menu {
+  display: flex;
+}
+
+.bc-menu__group {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.bc-menu__title {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.bc-menu__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-menu__links a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3rem;
+}
+
+.bc-menu__links a:hover {
+  color: var(--violet-deep);
+}
+
+.bc-menu__links a[aria-current="page"] {
+  text-decoration-color: var(--ribbon);
+}
+
+/* Search button */
+.bc-search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: var(--tap);
+  padding: 0 0.6rem 0 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.bc-search-button:hover,
+.bc-search-button[aria-expanded="true"] {
+  border-color: var(--violet);
+  color: var(--violet-deep);
+}
+
+.bc-search-button__key {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+.bc-menu-button {
+  display: none;
+}
+
+/* ---------- Quick search ---------- */
+
+.bc-quick {
+  border-block-start: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-panel);
+}
+
+.bc-quick[hidden] {
+  display: none;
+}
+
+.bc-quick__inner {
+  display: grid;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(44rem + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: 1rem var(--gutter) 1.25rem;
+}
+
+.bc-quick__form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 3.25rem;
+  padding-inline: 1rem 0.25rem;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.bc-quick__form:focus-within {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 2px;
+}
+
+.bc-quick__form input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.bc-quick__form input:focus {
+  outline: none;
+}
+
+.bc-quick__form input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.bc-quick__close {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.bc-quick__close:hover {
+  color: var(--ink);
+}
+
+.bc-quick__results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-quick__results:empty {
+  display: none;
+}
+
+.bc-quick__result {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+.bc-quick__result:hover,
+.bc-quick__result.is-active {
+  background: var(--violet-wash);
+}
+
+.bc-quick__thumb {
+  inline-size: 2.5rem;
+  block-size: 3.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-deep);
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgb(28 27 25 / 20%);
+}
+
+.bc-quick__title {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bc-quick__author {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.bc-quick__more {
+  justify-self: start;
+}
+
+.bc-quick__more[hidden] {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+
+.bc-footer {
+  margin-block-start: var(--space-block-gap);
+  background: var(--cloth);
+  color: var(--foil-soft);
+}
+
+.bc-footer__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--container) + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: 3rem var(--gutter) 2.25rem;
+  text-align: center;
+}
+
+/* The logo is stamped in white foil on the cloth. */
+.bc-footer__brand img {
+  inline-size: 7.5rem;
+  block-size: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+
+.bc-footer__brand:focus-visible,
+.bc-footer__links a:focus-visible {
+  outline-color: var(--foil);
+}
+
+.bc-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bc-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: 0.6rem;
+  color: var(--foil-soft);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.bc-footer__links a:hover {
+  color: var(--foil);
+}
+
+.bc-footer__links a[aria-current="page"] {
+  color: var(--foil);
+  text-decoration: underline 2px var(--ribbon);
+  text-underline-offset: 0.45rem;
+}
+
+.bc-footer__line {
+  margin: 0;
+  color: var(--foil-soft);
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Desktop menus (from about 1100px) ---------- */
+
+@media (min-width: 68.75rem) {
+  .bc-menu {
+    position: absolute;
+    inset-block-start: calc(100% + 0.6rem);
+    inset-inline-start: 0;
+    z-index: 5;
+    gap: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--paper-raised);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Each group fills columns of at most 4 names; more names add columns, never rows. */
+  .bc-menu--houses .bc-menu__links {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    column-gap: 2rem;
+  }
+
+  .bc-menu--small {
+    inset-inline: auto 0;
+  }
+}
+
+/* ---------- Phone and tablet: drawer ---------- */
+
+@media (max-width: 68.74rem) {
+  .bc-header__bar {
+    gap: 0.5rem;
+  }
+
+  .bc-brand {
+    margin-inline-end: auto;
+  }
+
+  .bc-search-button {
+    inline-size: var(--tap);
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: none;
+    color: var(--ink);
+  }
+
+  .bc-search-button__label,
+  .bc-search-button__key {
+    display: none;
+  }
+
+  .bc-menu-button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--tap);
+    block-size: var(--tap);
+    margin-inline-end: -0.6rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .bc-menu-button path {
+    transform-origin: 12px 12px;
+    transition: transform 220ms var(--ease-out), opacity 160ms var(--ease-out);
+  }
+
+  .bc-header.is-nav-open .bc-menu-button__top {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .bc-header.is-nav-open .bc-menu-button__mid {
+    opacity: 0;
+  }
+
+  .bc-header.is-nav-open .bc-menu-button__bottom {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .bc-nav {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 4;
+    display: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 0.5rem var(--gutter) 2rem;
+    background: var(--paper);
+  }
+
+  .bc-header.is-nav-open .bc-nav {
+    display: block;
+  }
+
+  .bc-nav__list {
+    display: grid;
+    gap: 0;
+  }
+
+  .bc-nav__item {
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .bc-nav__link {
+    justify-content: flex-start;
+    inline-size: 100%;
+    min-block-size: 3.25rem;
+    padding-inline: 0;
+    font-size: 0.875rem;
+  }
+
+  .bc-nav__toggle {
+    justify-content: space-between;
+  }
+
+  .bc-nav__toggle[aria-expanded="true"] + .bc-menu {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 0.25rem 1.25rem;
+  }
+
+  /* Names wrap as a row of buttons. */
+  .bc-menu__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .bc-menu__links a {
+    min-block-size: var(--tap);
+    padding-inline: 0.85rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+  }
+
+  .bc-menu__links a[aria-current="page"] {
+    border-color: var(--ribbon);
+    text-decoration-color: transparent;
+  }
+
+  .bc-nav__about {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--tap);
+    margin-block-start: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  body.is-nav-open {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-icon--chevron,
+  .bc-menu-button path,
+  .page-loader-media::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Button on the cloth: a paper label pasted on the board. */
+.button-on-cloth {
+  min-inline-size: 10rem;
+  border-color: var(--foil);
+  background: var(--foil);
+  color: var(--cloth);
+}
+
+.button-on-cloth:hover {
+  border-color: var(--foil-soft);
+  background: var(--foil-soft);
+  color: var(--cloth);
+}

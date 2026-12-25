@@ -29,7 +29,8 @@ test("build-site: trang 404 tạm dùng header của site, đường dẫn tuy�
   const html = buildFallbackNotFoundPage(ROOT);
   assert.match(html, /Không tìm thấy trang/);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
-  assert.match(html, /class="site-header"/);
+  assert.match(html, /data-site-header/);
+  assert.match(html, /class="bc-footer"/);
   assert.match(html, /href="\/search"/);
   assert.doesNotMatch(html, /(href|src)="(\.\/)?assets\//);
 });
