@@ -43,7 +43,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - [x] B10. Bình chọn: trang danh sách `/vote/`, trang từng cuộc
 - [x] B11. Chauchaubook (giữ xanh rêu)
 - [x] B12. Kim Dung: chỉ nối menu
-- [~] B13. Kiểm toàn site theo DoD mục 5, sửa theo loại lỗi (còn 4 chỗ kém `main`, xem nhật ký 04:47)
+- [x] B13. Kiểm toàn site theo DoD mục 5, sửa theo loại lỗi
 - [x] B14. Commit, push, mở PR
 
 ## Nhật ký
@@ -72,3 +72,9 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
   - form và API nhập sách không đổi so với `main`;
   - hiệu năng điện thoại (Slow 4G, CPU ×4): trang chủ tải 37 ảnh, 5,5 MB ngay lần đầu. Ảnh sân khấu và gáy kệ nay tải theo cảnh (`data-src`, `data-cover` trong `story.js`), sau sự kiện `load`, qua bản 480 px của Cloudflare trên biacung.com; hero có preload sinh lúc build. Lần đầu còn 4 ảnh; LCP 3,3 s → 2,2 s (server local có gzip), CLS 0,001.
 - 04:47 · B14: mở PR [#133](https://github.com/hungkhanh0709/biacung.com/pull/133). So với `main` cùng điều kiện, còn 4 chỗ kém: `/series` LCP 11,5 s (`main` 0,69 s), `/chauchaubook` LCP 4,1 s (0,64 s), `/about` CLS 0,198 (0,001), `/award/` CLS 0,32 (0,15). Làm tiếp trên PR này.
+- 05:11 · Commit `12286f6e`, sửa 4 chỗ kém `main` (đo kiểu điện thoại, ảnh JS qua bản thu nhỏ giả lập Cloudflare, `main` đo cùng cách):
+  - `/about` CLS 0,198 → 0: chữ chạy dòng lại khi font Google về; `tokens.css` thêm font dự phòng khớp số đo (đo trong Chrome trên chữ Việt), dùng cho mọi trang;
+  - `/award/` CLS 0,32 → 0,015, trang năm 0,31 → 0,003: footer hiện trước rồi bị đẩy đi; giữ sẵn một màn cho phần JS vẽ;
+  - `/chauchaubook`: LCP 0,65 s, ngang `main` (lần đo 4,1 s trước là do font dự phòng lệch số đo làm ảnh thành LCP);
+  - `/series` (danh sách) và `/search`: 4 bìa đầu tải ngay, 2 bìa đầu ưu tiên cao. `/series` vẫn 3,9 s vì chuỗi JSON trước khi vẽ thẻ, giống `main`; ghi đề xuất dựng sẵn lúc build vào PR.
+  - QA toàn site chạy lại: không tràn, không lỗi console, không ảnh hỏng. `npm test` 138 pass, `release:check` qua. Cập nhật mô tả PR #133.
