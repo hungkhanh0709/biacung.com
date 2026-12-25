@@ -10,7 +10,7 @@ Góp ý cho bản 1 (25/12/2026), bản 2 phải sửa:
 2. **Nội dung sơ sài.** Bộ truyện hơn hai nghìn trang mà tóm bằng ba câu kiểu "A là con B. C là bang chủ D." Người chưa đọc không thấy gì hấp dẫn.
 3. **Thiếu nhân vật.** Mỗi nhân vật chính một màn riêng, có chân dung thuỷ mạc.
 
-Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); `.impeccable/surfaces/kim-dung-index-html.md`; skill `ink-wash-art` (repo `../paint.biacung.com`); [design-review.md](design-review.md).
+Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); skill `ink-wash-art` (repo `../paint.biacung.com`); [design-review.md](design-review.md).
 
 ## 1. Mục tiêu (không đổi)
 

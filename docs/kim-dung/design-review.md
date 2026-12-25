@@ -44,7 +44,7 @@ Bộ kế hoạch **chưa** được làm theo hai triết lý này. Nó là k�
 | # | Tình trạng |
 |---|---|
 | F1 | Xong: có `PRODUCT.md`, đã hỏi mục đích, người xem, điều làm trang hỏng |
-| F2 | Xong ở mức hướng đi: đã chọn Cuộn tranh tay qua trang so sánh của impeccable. Hợp đồng hướng đi ở `.impeccable/surfaces/kim-dung-index-html.md` |
+| F2 | Xong ở mức hướng đi: đã chọn Cuộn tranh tay qua trang so sánh của impeccable. Luật đang dùng ghi ở `plan.md` và skill `story-scroll-page` |
 | F3 | Màu: thêm lụa bồi, gỗ trục, dây chàm (pages.md, mục 5). Font: còn mở, thử ở giai đoạn 0 |
 | F4 | Xong trên giấy: bỏ 5 ô số liệu |
 | F5 | Xong trên giấy: một ngữ pháp chuyển động (mở cuộn, mực thấm, đóng triện, phóng vào lá tranh) |
