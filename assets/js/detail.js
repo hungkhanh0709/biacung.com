@@ -231,20 +231,6 @@ function collectBookTags(book) {
   return dedupeStringsLoose(tags);
 }
 
-function getGridColumnCount(gridNode) {
-  if (!gridNode) {
-    return 1;
-  }
-
-  const styles = window.getComputedStyle(gridNode);
-  const columns = styles.gridTemplateColumns
-    .split(" ")
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  return Math.max(1, columns.length);
-}
-
 function getEditionCardNode(index) {
   if (!editionsGridNode) {
     return null;
@@ -329,10 +315,13 @@ function revealFocusCard() {
   }
 
   const rect = focusCardNode.getBoundingClientRect();
+  // The site header stays on top of the page: keep the block's first line below it.
+  const headerHeight = document.querySelector("[data-site-header]")?.offsetHeight || 0;
   const topTarget =
     window.scrollY +
     rect.top -
-    Math.max(FOCUS_CARD_TOP_OFFSET, window.innerHeight * 0.08) +
+    headerHeight -
+    Math.max(FOCUS_CARD_TOP_OFFSET, window.innerHeight * 0.03) +
     FOCUS_CARD_EXTRA_SCROLL;
   window.scrollTo({
     top: Math.max(0, topTarget),
@@ -731,126 +720,208 @@ function syncFocusCopyLayout() {
   });
 }
 
+// Editions are listed newest first (publication.sortEditions); runs of the same year share one heading.
+function editionGroupKey(edition) {
+  if (publication.isUpcoming(edition)) {
+    return "upcoming";
+  }
+
+  return formatValue(publication.getEditionYear(edition)) || "";
+}
+
+function groupEditions(editions) {
+  const groups = [];
+  editions.forEach((edition, index) => {
+    const key = editionGroupKey(edition);
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) {
+      last.items.push({ edition, index });
+      return;
+    }
+    groups.push({ key, items: [{ edition, index }] });
+  });
+  return groups;
+}
+
+function createEditionCard(book, edition, index) {
+  const article = document.createElement("article");
+  article.className = `detail-edition-card${index === activeEditionIndex ? " is-active" : ""}`;
+  article.dataset.editionIndex = String(index);
+  // Each row is a step of the cover stage beside the list.
+  article.dataset.step = "";
+  article.dataset.scene = `edition-${index}`;
+
+  const button = document.createElement("button");
+  button.className = "detail-edition-button";
+  button.type = "button";
+  button.setAttribute("aria-pressed", index === activeEditionIndex ? "true" : "false");
+  button.addEventListener("click", () => {
+    preserveEditionViewport(index, () => {
+      activeEditionIndex = index;
+      activeImageIndex = 0;
+      renderActiveEdition();
+      renderEditions(book);
+    });
+
+    window.requestAnimationFrame(() => {
+      revealFocusCard();
+    });
+  });
+
+  const inner = document.createElement("div");
+  inner.className = "detail-edition-card-inner";
+
+  const media = document.createElement("div");
+  media.className = "detail-edition-media";
+
+  const image = document.createElement("img");
+  image.width = 240;
+  image.height = 340;
+  managedImageLoader?.mount({
+    imageNode: image,
+    frameNode: media,
+    src: normalizeUrl(edition.thumbnail),
+    size: "card",
+    alt: "",
+    fallbackSrc: BOOK_FALLBACK_COVER
+  });
+
+  const content = document.createElement("div");
+  content.className = "detail-edition-content";
+
+  const title = document.createElement("h4");
+  title.className = "detail-edition-title";
+  title.textContent = getEditionTitle(book, edition);
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "detail-edition-subtitle";
+  subtitle.textContent = [
+    getEditionCaption(book, edition),
+    dedupeStrings(edition.issuers).join(", ") || normalizeText(edition.publisher) || "Bìa Cứng"
+  ].filter(Boolean).join(" • ");
+
+  // Only the format value here ("Bìa mềm"); the "Thông tin phát hành" panel keeps "Hình thức: Bìa mềm".
+  const format = document.createElement("p");
+  format.className = "detail-edition-format";
+  format.textContent = bookFormat.text(edition.format);
+
+  const meta = document.createElement("p");
+  meta.className = "detail-edition-meta";
+  meta.textContent = [
+    formatValue(publication.getEditionYear(edition)),
+    normalizeText(edition.cover_price)
+  ].filter(Boolean).join(" • ");
+
+  media.appendChild(image);
+  content.append(title, subtitle);
+  if (publication.isUpcoming(edition)) {
+    const badge = document.createElement("span");
+    badge.className = "publication-badge";
+    badge.textContent = "Sắp phát hành";
+    content.appendChild(badge);
+  }
+  if (format.textContent) {
+    content.appendChild(format);
+  }
+  if (meta.textContent) {
+    content.appendChild(meta);
+  }
+  inner.append(media, content);
+  button.appendChild(inner);
+  article.appendChild(button);
+  return article;
+}
+
+function createEditionScene(edition, index) {
+  const scene = document.createElement("figure");
+  scene.className = "story__scene detail-edition-scene";
+  scene.dataset.scene = `edition-${index}`;
+  scene.setAttribute("aria-hidden", "true");
+
+  const frame = document.createElement("div");
+  frame.className = "detail-edition-scene-frame";
+
+  const image = document.createElement("img");
+  image.width = 480;
+  image.height = 680;
+  // Same size as the row thumbnail, so the browser reuses the image it already has.
+  managedImageLoader?.mount({
+    imageNode: image,
+    frameNode: frame,
+    src: normalizeUrl(edition.thumbnail),
+    size: "card",
+    alt: "",
+    fallbackSrc: BOOK_FALLBACK_COVER
+  });
+
+  frame.appendChild(image);
+  scene.appendChild(frame);
+  return scene;
+}
+
 function renderEditions(book) {
   if (!editionsGridNode || !editionsHeadingNode || !focusCardNode) {
     return;
   }
 
   const editions = Array.isArray(book.editions) ? book.editions : [];
+  const isMobile = usesMobileDetailLayout();
   editionsGridNode.replaceChildren();
-  editionsGridNode.dataset.layout = usesMobileDetailLayout() ? "mobile" : "desktop";
+  editionsGridNode.dataset.layout = isMobile ? "mobile" : "desktop";
   const hasEditionChoices = editions.length > 1;
 
   editionsHeadingNode.textContent = hasEditionChoices ? `${editions.length} Phiên Bản Bìa` : "";
   editionsHeadingNode.hidden = !hasEditionChoices;
+  editionsGridNode.classList.toggle("is-story", hasEditionChoices);
 
   if (!hasEditionChoices) {
+    delete editionsGridNode.dataset.story;
     editionsGridNode.appendChild(focusCardNode);
+    window.BiaCungStory?.mount(editionsGridNode);
     return;
   }
 
-  const editionNodes = [];
-
+  // A cover stage that stays beside the list (on phones: above it) and shows the row at the reading line.
+  editionsGridNode.dataset.story = "";
+  const stage = document.createElement("div");
+  stage.className = "detail-edition-stage";
+  stage.dataset.stage = "";
+  stage.setAttribute("aria-hidden", "true");
   editions.forEach((edition, index) => {
-    const article = document.createElement("article");
-    article.className = `detail-edition-card${index === activeEditionIndex ? " is-active" : ""}`;
-    article.dataset.editionIndex = String(index);
-
-    const button = document.createElement("button");
-    button.className = "detail-edition-button";
-    button.type = "button";
-    button.setAttribute("aria-pressed", index === activeEditionIndex ? "true" : "false");
-    button.addEventListener("click", () => {
-      preserveEditionViewport(index, () => {
-        activeEditionIndex = index;
-        activeImageIndex = 0;
-        renderActiveEdition();
-        renderEditions(book);
-      });
-
-      window.requestAnimationFrame(() => {
-        revealFocusCard();
-      });
-    });
-
-    const inner = document.createElement("div");
-    inner.className = "detail-edition-card-inner";
-
-    const media = document.createElement("div");
-    media.className = "detail-edition-media";
-
-    const image = document.createElement("img");
-    image.width = 240;
-    image.height = 340;
-    managedImageLoader?.mount({
-      imageNode: image,
-      frameNode: media,
-      src: normalizeUrl(edition.thumbnail),
-      size: "card",
-      alt: "",
-      fallbackSrc: BOOK_FALLBACK_COVER
-    });
-
-    const content = document.createElement("div");
-    content.className = "detail-edition-content";
-
-    const title = document.createElement("h3");
-    title.className = "detail-edition-title";
-    title.textContent = getEditionTitle(book, edition);
-
-    const subtitle = document.createElement("p");
-    subtitle.className = "detail-edition-subtitle";
-    subtitle.textContent = [
-      getEditionCaption(book, edition),
-      dedupeStrings(edition.issuers).join(", ") || normalizeText(edition.publisher) || "Bìa Cứng"
-    ].filter(Boolean).join(" • ");
-
-    const meta = document.createElement("p");
-    meta.className = "detail-edition-meta";
-
-    const metaParts = [
-      formatValue(publication.getEditionYear(edition)),
-      normalizeText(edition.cover_price)
-    ].filter(Boolean);
-
-    meta.textContent = metaParts.join(" • ");
-
-    media.appendChild(image);
-    content.append(title, subtitle);
-    if (publication.isUpcoming(edition)) {
-      const badge = document.createElement("span");
-      badge.className = "publication-badge";
-      badge.textContent = "Sắp phát hành";
-      content.appendChild(badge);
-    }
-    if (meta.textContent) {
-      content.appendChild(meta);
-    }
-    inner.append(media, content);
-    button.appendChild(inner);
-    article.appendChild(button);
-    editionNodes.push(article);
+    stage.appendChild(createEditionScene(edition, index));
   });
 
-  if (usesMobileDetailLayout()) {
+  const list = document.createElement("div");
+  list.className = "detail-edition-list";
+
+  groupEditions(editions).forEach((group) => {
+    const section = document.createElement("section");
+    section.className = `detail-edition-year${group.key === "upcoming" ? " detail-edition-year--upcoming" : ""}`;
+
+    if (group.key) {
+      const heading = document.createElement("h3");
+      heading.className = "detail-edition-year-title";
+      heading.textContent = group.key === "upcoming" ? "Sắp phát hành" : group.key;
+      section.appendChild(heading);
+    }
+
+    group.items.forEach(({ edition, index }) => {
+      section.appendChild(createEditionCard(book, edition, index));
+      // Desktop: the "Phiên bản đang xem" block opens right under the chosen row, as before.
+      if (!isMobile && index === activeEditionIndex) {
+        section.appendChild(focusCardNode);
+      }
+    });
+
+    list.appendChild(section);
+  });
+
+  // Phones: the block stays at the top of the list, as before.
+  if (isMobile) {
     editionsGridNode.appendChild(focusCardNode);
-    editionNodes.forEach((node) => {
-      editionsGridNode.appendChild(node);
-    });
-    return;
   }
-
-  const columns = getGridColumnCount(editionsGridNode);
-  const rowIndex = Math.floor(activeEditionIndex / columns);
-  const insertAfterIndex = Math.min(((rowIndex + 1) * columns) - 1, editionNodes.length - 1);
-
-  editionNodes.forEach((node, index) => {
-    editionsGridNode.appendChild(node);
-
-    if (index === insertAfterIndex) {
-      editionsGridNode.appendChild(focusCardNode);
-    }
-  });
+  editionsGridNode.append(stage, list);
+  window.BiaCungStory?.mount(editionsGridNode);
 }
 
 function renderActiveEdition() {

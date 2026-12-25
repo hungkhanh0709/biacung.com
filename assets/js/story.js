@@ -117,34 +117,41 @@
       else settleTimer = window.setTimeout(applyStage, SETTLE_MS);
     }
 
-    return { measure, update, root };
+    function destroy() {
+      window.clearTimeout(settleTimer);
+      window.clearTimeout(holdTimer);
+    }
+
+    return { measure, update, destroy, root };
   }
 
-  function main() {
-    const stories = Array.from(document.querySelectorAll("[data-story]")).map(createStory).filter(Boolean);
-    if (!stories.length) return;
+  const stories = new Map();
+  let ticking = false;
+  let started = false;
+  let observer = null;
+
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      ticking = false;
+      stories.forEach((story) => story.update());
+    });
+  }
+
+  function remeasure() {
+    stories.forEach((story) => story.measure());
+    request();
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
     document.documentElement.classList.add("story-live");
-    let ticking = false;
-    const request = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        ticking = false;
-        stories.forEach((story) => story.update());
-      });
-    };
-    const remeasure = () => {
-      stories.forEach((story) => story.measure());
-      request();
-    };
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", remeasure);
     // Fonts and images change heights after load: measure again.
-    if ("ResizeObserver" in window) {
-      const observer = new ResizeObserver(remeasure);
-      stories.forEach((story) => observer.observe(story.root));
-    }
-    remeasure();
+    if ("ResizeObserver" in window) observer = new ResizeObserver(remeasure);
 
     // Chapter links scroll the step's first words to the reading line.
     document.addEventListener("click", (event) => {
@@ -158,6 +165,30 @@
       history.replaceState(null, "", link.hash);
     });
   }
+
+  // (Re)build the story of one root. Pages that draw their steps with JS call this after each render.
+  function mount(root) {
+    if (!root) return null;
+    const old = stories.get(root);
+    if (old) {
+      old.destroy();
+      stories.delete(root);
+    }
+    const story = createStory(root);
+    if (!story) return null;
+    stories.set(root, story);
+    start();
+    observer?.observe(root);
+    story.measure();
+    request();
+    return story;
+  }
+
+  function main() {
+    document.querySelectorAll("[data-story]").forEach(mount);
+  }
+
+  window.BiaCungStory = { mount };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", main);
   else main();
