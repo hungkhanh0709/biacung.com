@@ -7,6 +7,10 @@
     "start": "node script/book-input-server.js",
     "build": "node script/sort-book.js && node script/generate-award-pages.js && node script/generate-sitemap.js && node script/generate-book-catalog.js && node script/generate-site-stats.js",
     "release:check": "npm run build && node script/release-audit.js",
+    "build:site": "node script/build-site.js",
+    "site:dev": "npm run build:site && worker/node_modules/.bin/wrangler dev --config wrangler.jsonc --port 8787",
+    "site:check": "node script/check-site-urls.js",
+    "site:deploy": "npm run build && npm run build:site && worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc",
     "vote:dev": "node worker/dev/server.js"
   },
   "devDependencies": {
