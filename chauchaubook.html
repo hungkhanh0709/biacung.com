@@ -56,7 +56,10 @@
   <script src="/assets/js/nav.js?v=5aa738aa" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/chauchaubook-portfolio.css?v=f5aea8d9" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=39ae892a" />
+
+  <link rel="stylesheet" href="/assets/css/chauchaubook-portfolio.css?v=c55b8ef5" />
+  <script src="/assets/js/story.js?v=d857cc0c" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -260,39 +263,54 @@
           </div>
           <p>Không có một mẫu chung cho mọi cuốn sách. Mỗi thiết kế đều chứa đựng nhiều tâm sức và tình cảm.</p>
         </div>
-        <ol class="chauchaubook-process-list">
-          <li>
-            <span class="chauchaubook-step">01</span>
-            <h3>Trao đổi và thấu hiểu</h3>
-            <p>Mình cùng bạn trò chuyện như hai người bạn, lắng nghe cảm nhận, câu chuyện và kỷ niệm xoay quanh cuốn
-              sách. Từ đó, mình hiểu rõ hơn tình cảm bạn dành cho cuốn sách yêu quý.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">02</span>
-            <h3>Hiểu cuốn sách</h3>
-            <p>Mình nghiên cứu nội dung từ góc nhìn của bản thân, khách hàng và những người viết review để cảm nhận sâu
-              sắc hơn thông điệp tác giả muốn truyền tải.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">03</span>
-            <h3>Ý tưởng và thiết kế demo</h3>
-            <p>Từ hai bước trên, mình phác họa thiết kế phù hợp với câu chuyện của khách hàng và nội dung cuốn sách. Bản
-              demo được gửi để cùng xem lại và điều chỉnh trước khi thực hiện.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">04</span>
-            <h3>Gia công và hoàn thiện</h3>
-            <p>Sau khi thống nhất thiết kế, mình chuẩn bị nguyên phụ liệu, gia công bìa mới và vẽ minh họa thủ công bằng
-              màu acrylic, nắn nót từng chi tiết để bám sát bản demo. Bạn có thể gửi ruột sách qua chuyển phát hoặc nhờ
-              mình đặt mua từ nơi phù hợp.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">05</span>
-            <h3>Kiểm tra và trao trả</h3>
-            <p>Mình kiểm tra lại kết cấu và hình ảnh, sau đó gửi ảnh thành phẩm để bạn xác nhận lần cuối. Khi cuốn sách
-              đạt yêu cầu, mình đóng gói và gửi lại qua đơn vị chuyển phát.</p>
-          </li>
-        </ol>
+        <!-- The photo of each step stays beside the words (story.js, same rules as /kim-dung/). -->
+        <div class="story chauchaubook-process-story" data-story>
+          <div class="story__stage chauchaubook-process-stage" data-stage aria-hidden="true">
+            <div class="story__scene" data-scene="step-1"><img src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg" alt="" width="1920" height="2560" loading="lazy" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-2"><img src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-3"><img src="/assets/img/chauchaubook/chauchaubook-acrylic-palette.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-4"><img src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg" alt="" width="2778" height="1284" loading="lazy" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-5"><img src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></div>
+          </div>
+          <ol class="chauchaubook-process-list story__steps">
+            <li class="story__step" data-step data-scene="step-1">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg" alt="" width="1920" height="2560" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">01</span>
+              <h3>Trao đổi và thấu hiểu</h3>
+              <p>Mình cùng bạn trò chuyện như hai người bạn, lắng nghe cảm nhận, câu chuyện và kỷ niệm xoay quanh cuốn
+                sách. Từ đó, mình hiểu rõ hơn tình cảm bạn dành cho cuốn sách yêu quý.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-2">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">02</span>
+              <h3>Hiểu cuốn sách</h3>
+              <p>Mình nghiên cứu nội dung từ góc nhìn của bản thân, khách hàng và những người viết review để cảm nhận sâu
+                sắc hơn thông điệp tác giả muốn truyền tải.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-3">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-acrylic-palette.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">03</span>
+              <h3>Ý tưởng và thiết kế demo</h3>
+              <p>Từ hai bước trên, mình phác họa thiết kế phù hợp với câu chuyện của khách hàng và nội dung cuốn sách. Bản
+                demo được gửi để cùng xem lại và điều chỉnh trước khi thực hiện.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-4">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg" alt="" width="2778" height="1284" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">04</span>
+              <h3>Gia công và hoàn thiện</h3>
+              <p>Sau khi thống nhất thiết kế, mình chuẩn bị nguyên phụ liệu, gia công bìa mới và vẽ minh họa thủ công bằng
+                màu acrylic, nắn nót từng chi tiết để bám sát bản demo. Bạn có thể gửi ruột sách qua chuyển phát hoặc nhờ
+                mình đặt mua từ nơi phù hợp.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-5">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">05</span>
+              <h3>Kiểm tra và trao trả</h3>
+              <p>Mình kiểm tra lại kết cấu và hình ảnh, sau đó gửi ảnh thành phẩm để bạn xác nhận lần cuối. Khi cuốn sách
+                đạt yêu cầu, mình đóng gói và gửi lại qua đơn vị chuyển phát.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
