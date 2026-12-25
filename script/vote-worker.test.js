@@ -1,4 +1,4 @@
-const { test } = require('node:test');
+const { test, mock, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -6,6 +6,11 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const DEVICE_A = '0f8c2a52-1b7e-4d1a-9c3e-2f6a7b8c9d01';
 const DEVICE_B = '5a1d3c4e-7f80-4b2a-8c9d-0e1f2a3b4c5d';
+
+// Pin the clock inside the Andersen poll's open window, so the tests keep
+// passing after the real poll has closed (it closed on 26/12/2026).
+before(() => mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-10T12:00:00+07:00') }));
+after(() => mock.timers.reset());
 
 async function loadWorker() {
     const { handleRequest, cleanOtherText } = await import('../worker/src/index.js');

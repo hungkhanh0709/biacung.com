@@ -21,3 +21,7 @@ worker/node_modules/
 
 # Local scratch: QA shots, drafts (Facebook post), temp files
 .cache/
+
+# Cloudflare site build output and local wrangler state
+dist/
+.wrangler/
