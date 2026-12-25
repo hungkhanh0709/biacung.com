@@ -5,7 +5,8 @@
    - every scene stays fully shown for at least 1.2s before the next change, both ways;
    - reduced motion: scenes swap at once; no JS: every step shows its own picture.
    Markup: <section data-story> with [data-stage] > [data-scene="id"] and [data-step][data-scene="id"].
-   Optional [data-chapter-link] links (href="#step-id", data-chapter) light up with aria-current. */
+   Optional [data-chapter-link] links (href="#step-id", data-chapter) light up with aria-current.
+   Stage pictures may be written as <img data-src> or [data-cover] to load late (see fillScene). */
 (function () {
   "use strict";
 
@@ -22,11 +23,59 @@
   document.body.append(probe);
   const screenHeight = () => probe.offsetHeight || window.innerHeight;
 
+  // Stage pictures written as <img data-src> or [data-cover] (a CSS --cover background, such as a
+  // shelf spine) load only when one of their steps comes within a screen, or when their scene shows.
+  // nav.js gives the resized URL on biacung.com; elsewhere the original file is used.
+  const imageUrl = (src) => (typeof window.BiaCungImageUrl === "function" ? window.BiaCungImageUrl(src) : src);
+  const LAZY_MEDIA = "img[data-src], [data-cover]";
+
+  // Stage pictures also wait for the page's own load (hero, fonts), so they never slow its first picture.
+  function afterLoad(callback) {
+    if (document.readyState === "complete") callback();
+    else window.addEventListener("load", callback, { once: true });
+  }
+
+  function fillScene(scene) {
+    if (!scene || scene.dataset.filled) return;
+    scene.dataset.filled = "true";
+    afterLoad(() => loadSceneMedia(scene));
+  }
+
+  function loadSceneMedia(scene) {
+    scene.querySelectorAll("img[data-src]").forEach((img) => {
+      const original = img.dataset.src;
+      const url = imageUrl(original);
+      img.removeAttribute("data-src");
+      // Stage pictures never compete with the page's main picture (the hero).
+      img.fetchPriority = "low";
+      if (url !== original) img.addEventListener("error", () => { img.src = original; }, { once: true });
+      img.src = url;
+    });
+    scene.querySelectorAll("[data-cover]").forEach((node) => {
+      node.style.setProperty("--cover", `url("${imageUrl(node.dataset.cover)}")`);
+      node.removeAttribute("data-cover");
+    });
+  }
+
   function createStory(root) {
     const steps = Array.from(root.querySelectorAll("[data-step]"));
     const stage = root.querySelector("[data-stage]");
     if (!steps.length || !stage) return null;
     const scenes = new Map(Array.from(stage.querySelectorAll("[data-scene]")).map((node) => [node.dataset.scene, node]));
+    const waiting = steps.filter((step) => scenes.get(step.dataset.scene)?.querySelector(LAZY_MEDIA));
+    let near = null;
+    if (waiting.length && "IntersectionObserver" in window) {
+      near = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          fillScene(scenes.get(entry.target.dataset.scene));
+          near.unobserve(entry.target);
+        });
+      }, { rootMargin: "100% 0px" });
+      waiting.forEach((step) => near.observe(step));
+    } else {
+      waiting.forEach((step) => fillScene(scenes.get(step.dataset.scene)));
+    }
     const links = Array.from(document.querySelectorAll("[data-chapter-link]"))
       .filter((link) => root.contains(document.getElementById(link.hash.slice(1))) || root.querySelector(`[data-chapter="${link.dataset.chapterLink}"]`));
 
@@ -45,6 +94,7 @@
     function show(sceneId) {
       const next = scenes.get(sceneId) || null;
       if (!next || next === shown) return;
+      fillScene(next);
       // Start from where the fade is, so a change mid-fade never jumps.
       scenes.forEach((node) => {
         const on = node === next;
@@ -120,6 +170,7 @@
     function destroy() {
       window.clearTimeout(settleTimer);
       window.clearTimeout(holdTimer);
+      near?.disconnect();
     }
 
     return { measure, update, destroy, root };

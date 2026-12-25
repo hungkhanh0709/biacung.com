@@ -1,5 +1,6 @@
 // Shared header behaviour: dropdown menus, phone drawer, current page marks,
-// the open-poll dot and the quick search panel ("/" opens it).
+// the open-poll dot, the quick search panel ("/" opens it), and keyboard focus
+// kept clear of sticky bars.
 (function () {
   "use strict";
 
@@ -72,6 +73,9 @@
     if (!/^\/assets\/img\/.+\.(?:jpe?g|png|webp)$/i.test(value)) return value;
     return `/cdn-cgi/image/width=480,fit=scale-down,format=auto,onerror=redirect${value}`;
   }
+
+  // Shared with story.js for stage pictures on static pages (the "card" width, 480px).
+  window.BiaCungImageUrl = getOptimizedImageUrl;
 
   function setupMenus(header) {
     const toggles = Array.from(header.querySelectorAll(".bc-nav__toggle"));
@@ -262,9 +266,81 @@
     });
   }
 
+  // Keyboard focus must never sit under a sticky bar: the header, a story strip or stage,
+  // the award axis, the vote submit bar. Once the browser has scrolled the focused element
+  // into view, nudge the page just enough to clear any sticky or fixed box still over it.
+  function isStickyBox(node) {
+    const position = window.getComputedStyle(node).position;
+    return position === "sticky" || position === "fixed";
+  }
+
+  function isInsideStickyBox(node) {
+    for (let current = node; current && current !== document.documentElement; current = current.parentElement) {
+      if (isStickyBox(current)) return true;
+    }
+    return false;
+  }
+
+  function findCoverAt(target, x, y) {
+    if (y < 0 || y >= window.innerHeight) return null;
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || target.contains(hit) || hit.contains(target)) return null;
+    for (let node = hit; node && node !== document.documentElement; node = node.parentElement) {
+      if (isStickyBox(node)) return node;
+    }
+    return null;
+  }
+
+  // Walk past covers stacked against one edge (header, then strip, then stage) to the first clear line.
+  function findClearLine(target, x, y, direction) {
+    for (let index = 0; index < 4; index += 1) {
+      const cover = findCoverAt(target, x, y);
+      if (!cover) break;
+      const rect = cover.getBoundingClientRect();
+      y = direction > 0 ? rect.bottom + 1 : rect.top - 1;
+    }
+    return y;
+  }
+
+  function revealFocused(target) {
+    const gap = 12;
+    const box = target.getBoundingClientRect();
+    if (!box.width || !box.height || box.bottom <= 0 || box.top >= window.innerHeight) return;
+    const x = Math.min(Math.max(box.left + box.width / 2, 1), window.innerWidth - 2);
+    const top = findClearLine(target, x, 1, 1);
+    const bottom = findClearLine(target, x, window.innerHeight - 2, -1);
+    let delta = 0;
+    if (box.top < top + gap) delta = box.top - top - gap;
+    else if (box.bottom > bottom - gap) delta = Math.min(box.bottom - bottom + gap, box.top - top - gap);
+    if (delta) window.scrollBy({ top: delta, behavior: "instant" });
+  }
+
+  function keepFocusClearOfStickyBars() {
+    let latest = 0;
+    document.addEventListener("focusin", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.matches(":focus-visible") || isInsideStickyBox(target)) return;
+      // The browser's own scroll into view may be smooth: wait until it settles.
+      const run = ++latest;
+      let lastY = NaN;
+      let steady = 0;
+      let frames = 0;
+      const tick = () => {
+        if (run !== latest) return;
+        steady = window.scrollY === lastY ? steady + 1 : 0;
+        lastY = window.scrollY;
+        frames += 1;
+        if (steady >= 2 || frames > 60) revealFocused(target);
+        else window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+    });
+  }
+
   function main() {
     syncFooterYear();
     syncVoteDot();
+    keepFocusClearOfStickyBars();
     const header = document.querySelector("[data-site-header]");
     const footer = document.querySelector(".bc-footer");
     if (footer) markCurrentLinks(footer);

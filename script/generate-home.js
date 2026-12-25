@@ -155,6 +155,13 @@ function firstEdition(book) {
   return publication.sortEditions(book.editions || [])[0] || {};
 }
 
+// The hero cover is the page's largest picture (its LCP): ask for it before the stylesheets and scripts.
+function renderHeroPreload(pick) {
+  if (!pick) return "";
+  const cover = text(pick.edition.thumbnail) || FALLBACK_COVER;
+  return `<link rel="preload" as="image" href="${escapeHtml(cover)}" fetchpriority="high" />`;
+}
+
 function renderHero(rootDir, pick) {
   if (!pick) return "";
   const { book, edition } = pick;
@@ -179,11 +186,13 @@ function renderHero(rootDir, pick) {
   ].filter(Boolean).join("\n");
 }
 
+// Stage pictures use data-src (and spines data-cover): story.js loads a scene's pictures only when
+// one of its steps comes near, so the first visit does not download the whole story at once.
 function coverScene(rootDir, id, src) {
   return [
     `<div class="story__scene" data-scene="${id}" aria-hidden="true">`,
     '          <figure class="story-cover">',
-    `            <img src="${escapeHtml(src)}"${imageAttributes(rootDir, src)} alt="" loading="lazy" decoding="async" />`,
+    `            <img data-src="${escapeHtml(src)}"${imageAttributes(rootDir, src)} alt="" decoding="async" />`,
     "          </figure>",
     "        </div>"
   ].join("\n");
@@ -267,7 +276,7 @@ function renderSeriesParts(rootDir, homeConfig) {
   const spinesUntil = (year) => works.map((work) => {
     const cover = text(work.edition.thumbnail) || FALLBACK_COVER;
     const state = !work.year ? " is-upcoming" : work.year <= year ? " is-lit" : "";
-    return `<span class="shelf__spine${state}" style="--cover:url('${escapeHtml(cover)}')"></span>`;
+    return `<span class="shelf__spine${state}" data-cover="${escapeHtml(cover)}"></span>`;
   }).join("");
   const scenes = stepYears.map((year) => [
     `<div class="story__scene" data-scene="shelf-${year}" aria-hidden="true">`,
@@ -289,7 +298,7 @@ function renderSeriesParts(rootDir, homeConfig) {
   scenes.push([
     '<div class="story__scene" data-scene="series-all" aria-hidden="true">',
     '          <div class="home-mosaic">',
-    focus.map((item) => `            <img src="${escapeHtml(text(item.thumbnail) || FALLBACK_COVER)}"${imageAttributes(rootDir, item.thumbnail)} alt="" loading="lazy" decoding="async" />`).join("\n"),
+    focus.map((item) => `            <img data-src="${escapeHtml(text(item.thumbnail) || FALLBACK_COVER)}"${imageAttributes(rootDir, item.thumbnail)} alt="" decoding="async" />`).join("\n"),
     "          </div>",
     "        </div>"
   ].join("\n"));
@@ -326,10 +335,10 @@ function renderSeriesParts(rootDir, homeConfig) {
   return { scenes: scenes.join("\n        "), steps: steps.join("\n        ") };
 }
 
-function replaceBetween(html, name, content) {
+function replaceBetween(html, name, content, indent = "        ") {
   const pattern = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
   if (!pattern.test(html)) throw new Error(`index.html: missing <!-- ${name}:start --> marker`);
-  return html.replace(pattern, (match, start, end) => `${start}\n        ${content}\n        ${end}`);
+  return html.replace(pattern, (match, start, end) => `${start}\n${indent}${content}\n${indent}${end}`);
 }
 
 function generateHome({ rootDir = ROOT_DIR, now = new Date(), log = console.log } = {}) {
@@ -340,6 +349,7 @@ function generateHome({ rootDir = ROOT_DIR, now = new Date(), log = console.log 
   const seriesParts = renderSeriesParts(rootDir, readJson(rootDir, "data/home.json"));
   const file = path.join(rootDir, "index.html");
   let html = fs.readFileSync(file, "utf8");
+  html = replaceBetween(html, "home-preload", renderHeroPreload(pick), "  ");
   html = replaceBetween(html, "home-hero", renderHero(rootDir, pick));
   html = replaceBetween(html, "home-new-scenes", newParts.scenes);
   html = replaceBetween(html, "home-new-steps", newParts.steps);

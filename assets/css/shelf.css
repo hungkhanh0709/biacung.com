@@ -32,7 +32,9 @@
   max-inline-size: 1.5rem;
   block-size: 94%;
   border-radius: 2px 2px 1px 1px;
-  /* A vertical slice through the middle of the book's own cover, shaded like a rounded spine. */
+  /* A vertical slice through the middle of the book's own cover, shaded like a rounded spine.
+     Until story.js sets the cover (or with no JS), the spine is plain cloth. */
+  --cover: none;
   background:
     linear-gradient(90deg, rgb(0 0 0 / 45%), rgb(255 255 255 / 14%) 28%, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 50%)),
     var(--cover) center 55% / auto 130% no-repeat,
