@@ -30,7 +30,9 @@ Mô hình cũ: chữ `position: sticky` cao 100svh, mỗi màn cao cố định 
 9. **Chữ trên tranh và chữ trên giấy trơn** (bố cục điện thoại, `max-width: 899px`, chữ và sân khấu chung một khoảng):
    - Chương có tranh (`data-scene` khác `none`, kể cả chương nhân vật có tranh như Hồ Phỉ): chữ nằm trên dải giấy mờ (`.copy::before`) đi theo chữ.
    - Chương giấy trơn có một hình (chân dung, binh khí): không dùng dải giấy vì nó cắt đôi hình. Hình đứng một mình trong khoảng tranh; chữ tới thì hình lùi thành bóng mờ (`.back`, độ mờ 0,26), chữ có quầng giấy (`text-shadow` ba lớp màu giấy).
-   - **Hình lùi theo thời gian, không chỉ theo vạch** (`stepBack()` trong JS). Từ lúc hình hiện tới vạch chữ chỉ có 0,47 màn; vuốt có đà thì quãng đó trôi qua trong 0,3s, hình hiện rồi mờ ngay, người duyệt thấy "bùm" rồi mất. Luật: hình chỉ lùi khi đã hiện ít nhất 1,2s (tính từ lúc bắt đầu hoà vào, tức rõ trọn khoảng 1s). Cuộn ngược lên, chữ rời vạch: hình chỉ rõ lại khi người đọc dừng tay 450ms trong khoảng trống; cuộn tiếp lên chương trước thì hình rút đi từ bóng mờ, không bật sáng. Hình tới khi chữ đã ở trên màn (nhảy mục lục, đi từ dưới lên) thì tới thẳng ở dạng bóng mờ: một lần đổi.
+   - **Hình lùi theo thời gian, không chỉ theo vạch** (`stepBack()`, `forward()` trong JS). Từ lúc hình hiện tới vạch chữ chỉ có 0,47 màn; vuốt có đà thì quãng đó trôi qua trong 0,3s, hình hiện rồi mờ ngay, người duyệt thấy "bùm" rồi mất. Hai luật, giống nhau cho cả hai chiều cuộn:
+     - Mỗi lần hình hiện rõ (tới từ chương trên, tới từ chương dưới, hay rõ lại), nó giữ rõ ít nhất 1,2s rồi mới lùi, kể cả khi chữ đã ở trên màn. Tới từ dưới lên cũng phải được nhìn rõ: bản đầu cho hình tới thẳng ở dạng mờ, người dùng chê "cuộn lên lại, hình nhân vật vẫn mờ".
+     - Cuộn ngược lên, chữ rời vạch: hình rõ lại ngay nếu người đọc sẽ còn ở khoảng trống ít nhất 0,9s (tính từ tốc độ cuộn và quãng còn lại tới chỗ chương trên thế chỗ), hoặc khi cuộn dừng. Lướt nhanh lên thì hình giữ mờ qua khoảng trống rồi rút đi, không bật sáng ngay trước khi chương trên thế chỗ. Đừng chờ người đọc dừng hẳn mới cho hình rõ lại: bản đầu làm vậy, cuộn lên chậm thấy hình đứng một mình mà vẫn mờ.
    - Lớp mờ là `.fig.back`, không gắn với `.on`: hình đang mờ mà rút đi thì mờ dần từ 0,26, không sáng lên 0,4 rồi mới tắt.
    - Máy tính: chữ bên trái trên lớp giấy hình elip, sân khấu bên phải, hình không lùi.
 10. **Hết truyện.** Khi phần sau truyện chạm mép trên HUD (cuộn ngược thì trễ 40px để khỏi chập chờn), sân khấu mờ đi, HUD vừa trượt xuống vừa mờ (không để cung nào thò lên), nút "Lên đầu trang" hiện.
@@ -44,7 +46,7 @@ Một khoảnh khắc chính cho mỗi chương (tranh hoặc chân dung hiện)
 |---|---|---|
 | Hoà tranh cảnh | 0,75s | 0,75s (hoà chéo) |
 | Chân dung | 0,75s (trồi 14px trong 0,8s) | 0,75s (hoà chéo) |
-| Chân dung lùi khi chữ tới (điện thoại) | độ mờ 0,5s, lùi 18px và thu 0,96 trong 0,8s; chỉ khi hình đã hiện 1,2s | rõ lại khi dừng tay 450ms |
+| Chân dung lùi khi chữ tới (điện thoại) | độ mờ 0,5s, lùi 18px và thu 0,96 trong 0,8s; chỉ khi hình đã rõ 1,2s | rõ lại ngay khi cuộn lên chậm hoặc dừng; lướt nhanh lên thì giữ mờ |
 | Binh khí | 0,75s (nghiêng trong 0,9s) | 0,75s |
 | La bàn Hoa Sơn | 0,5s, chờ 150ms rồi so le 110ms mỗi điểm | 0,5s |
 | Thanh kiếm tới năm của chương | 900ms; vượt nghìn năm trống 1800ms | — |
@@ -80,7 +82,7 @@ python3 script/<slug>-art/qa_sheet.py --motion <nhãn>                        # 
 1. Sáu cú vuốt (ba nhanh, hai chậm, một ngược lên): khoảng cách giữa các khung hình của trang (p50, p95, lớn nhất, số khung trên 20ms, trên 34ms), số lần ghi DOM mỗi khung, số khung dài (long animation frame), thời gian luồng chính theo loại (từ trace). Cú vuốt đầu được quay lại thành khung hình, quay thêm 1,2s sau khi cuộn dừng để thấy trạng thái đã lắng.
 2. Trạng thái dừng: dừng ở 60 vị trí, đợi 1,3s, tìm chữ mờ dở (độ mờ không phải 0 hay 1), hai tranh cùng hiện, tranh không ở độ mờ của chương (1 hoặc `data-dim`), chân dung không ở 1 hay 0,26, nhãn trục đè nhau.
 3. Kéo chậm từng 24px: tỉ lệ quãng cuộn mà chữ đứng yên (bị ghim), chữ đi theo tay, không có chữ.
-4. Phòng nhân vật trên giấy trơn (phòng đầu, phòng kế, phòng binh khí, phòng cuối): vuốt có đà từ chương trên vào phòng, đo thời gian hình rõ trọn trước khi lùi (`wholeMs`, phải từ 800ms); vuốt ngược từ chữ lên chương trên, đo độ rõ cao nhất (`backPeak`, phải không quá 0,35). Ảnh chụp lúc dừng không bắt được lỗi này: phải vuốt có đà (`preventFling: false`) và đo theo thời gian.
+4. Phòng nhân vật trên giấy trơn (phòng đầu, phòng kế, phòng binh khí, phòng cuối): vuốt có đà từ chương trên vào phòng, đo thời gian hình rõ trọn trước khi lùi (`wholeMs`, phải từ 800ms); vuốt nhanh ngược từ chữ lên chương trên, đo độ rõ cao nhất (`backPeak`, phải không quá 0,35); cuộn chậm ngược lên qua khoảng trống (`upPeak`, phải từ 0,85); cuộn từ chương dưới lên vào chữ của phòng (`belowMs`, phải từ 800ms). Phần trạng thái dừng chờ 2s mỗi vị trí, vì hình tới cùng chữ giữ rõ 1,2s rồi mới lùi. Ảnh chụp lúc dừng không bắt được lỗi này: phải vuốt có đà (`preventFling: false`) và đo theo thời gian.
 
 Ngưỡng đạt: không vị trí dừng nào dở dang; 0% bị ghim; không khung nào trên 20ms khi vuốt; không khung dài. Xem dải khung hình: lúc vuốt tranh đứng yên, khi dừng chỉ một lần hoà, không có lúc hai lớp chữ chồng nhau hay hình hiện nửa chừng.
 
