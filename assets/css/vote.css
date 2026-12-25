@@ -1426,3 +1426,19 @@
     transition: none;
   }
 }
+
+/* The chosen cover's name, shown with the submit button while it stays at the bottom. */
+.vote-choice {
+  margin: 0 0 0.5rem;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vote-form.is-locked .vote-choice {
+  display: none;
+}
