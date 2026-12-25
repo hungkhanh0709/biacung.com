@@ -53,6 +53,11 @@
   padding-block: clamp(3.5rem, 8vw, 7rem) clamp(4.5rem, 9vw, 8rem);
 }
 
+/* The years are drawn by JS: hold a screen for them, so the footer never shows first and then jumps away. */
+.js .award-content {
+  min-block-size: 100svh;
+}
+
 .award-years {
   display: grid;
   gap: 1rem;

@@ -256,7 +256,8 @@ function setLoadMoreState() {
   loadMoreButton.textContent = "Xem thêm";
 }
 
-function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcoming }) {
+// index: the card's place in the list; the first covers on screen load first (they are the page's LCP).
+function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcoming }, index = Infinity) {
   const article = document.createElement("article");
   article.className = "book-card";
 
@@ -276,7 +277,9 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
     src: normalizeUrl(image),
     size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
-    fallbackSrc: BOOK_FALLBACK_COVER
+    fallbackSrc: BOOK_FALLBACK_COVER,
+    loading: index < 4 ? "eager" : "lazy",
+    fetchPriority: index < 2 ? "high" : ""
   });
   media.appendChild(img);
 
@@ -329,8 +332,8 @@ function appendVisibleResults() {
   const nextVisibleCount = Math.min(visibleCount + SEARCH_PAGE_SIZE, currentResults.length);
   const nextItems = currentResults.slice(visibleCount, nextVisibleCount);
 
-  nextItems.forEach((result) => {
-    resultsNode.appendChild(createCard(result));
+  nextItems.forEach((result, offset) => {
+    resultsNode.appendChild(createCard(result, visibleCount + offset));
   });
 
   visibleCount = nextVisibleCount;

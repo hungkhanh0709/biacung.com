@@ -39,8 +39,8 @@
   --shadow-card: var(--shadow-book);
 
   /* Type */
-  --font-heading: "Literata", Georgia, serif;
-  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-heading: "Literata", "Literata Fallback", Georgia, serif;
+  --font-body: "Be Vietnam Pro", "Be Vietnam Pro Fallback", system-ui, sans-serif;
   --text-display: clamp(2.25rem, 4vw + 1rem, 4.5rem);
   --text-headline: clamp(1.75rem, 2vw + 1rem, 2.75rem);
   --text-title: 1.25rem;
@@ -61,4 +61,48 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --fade-scene: 0.75s;
   --tap: 44px;
+}
+
+/* Metric-matched stand-ins for the web fonts (measured in Chrome against Vietnamese text).
+   While Literata and Be Vietnam Pro load (display: swap), text in the local fallback takes the
+   same room, so lines do not rewrap or jump when the real font arrives. Where Arial or Georgia
+   is missing (most Android phones), these faces are skipped and the next font in the stack is used. */
+@font-face {
+  font-family: "Be Vietnam Pro Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 500;
+  size-adjust: 107.67%;
+  ascent-override: 92.88%;
+  descent-override: 24.15%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  size-adjust: 102.47%;
+  ascent-override: 97.59%;
+  descent-override: 25.37%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Literata Fallback";
+  src: local("Georgia");
+  font-weight: 100 500;
+  size-adjust: 106.32%;
+  ascent-override: 110.98%;
+  descent-override: 29.16%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Literata Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-weight: 600 900;
+  size-adjust: 93.68%;
+  ascent-override: 125.96%;
+  descent-override: 33.09%;
+  line-gap-override: 0%;
 }
