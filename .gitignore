@@ -18,3 +18,6 @@ worker/node_modules/
 
 # Local secrets
 .env
+
+# Kim Dung art: raw paintings from the local image model
+.cache/
