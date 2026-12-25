@@ -1,0 +1,223 @@
+/* Shared scroll story layout (see story.js and DESIGN.md).
+   Desktop: sticky stage on the left, steps on the right.
+   Phone: sticky stage on top, steps scroll below it.
+   Without JS (no .js on <html>) the stage is hidden and every step shows its own picture. */
+
+.story {
+  --strip-height: 0px;
+  position: relative;
+}
+
+.story__stage {
+  display: none;
+}
+
+.story__step {
+  position: relative;
+}
+
+.story__step-media {
+  margin-block-end: 1.25rem;
+}
+
+.js .story__stage {
+  display: block;
+  position: sticky;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--cloth);
+  color: var(--foil);
+}
+
+.js .story__step-media {
+  display: none;
+}
+
+.story__scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  /* Same length and curve both ways: the two scenes always add up to one, no dim flash. */
+  transition: opacity var(--fade-scene) var(--ease-out), visibility 0s linear var(--fade-scene);
+}
+
+.story__scene.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-scene) var(--ease-out), visibility 0s;
+}
+
+/* A book cover placed on the cloth like a plate set into the board. */
+.story-cover {
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 5%, 3rem);
+}
+
+.story-cover img {
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 30%), 0 24px 48px -16px rgb(0 0 0 / 60%);
+  object-fit: contain;
+}
+
+/* A painting fills the stage. */
+.story-painting {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.story-painting img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Chapter strip: sticky under the header, the current chapter carries the ribbon. */
+.story-strip {
+  position: sticky;
+  inset-block-start: var(--header-height);
+  z-index: 4;
+  background: var(--paper);
+  border-block-end: 1px solid var(--rule);
+}
+
+.story-strip__list {
+  display: flex;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--container) + 2 * var(--gutter)));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.story-strip__list::-webkit-scrollbar {
+  display: none;
+}
+
+.story-strip__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding-inline: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 200ms var(--ease-out);
+}
+
+.story-strip__link:hover {
+  color: var(--ink);
+}
+
+.story-strip__link[aria-current="true"] {
+  color: var(--ink);
+}
+
+/* The ribbon hangs from the strip's lower edge under the current chapter. */
+.story-strip__link::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  inline-size: 0.5rem;
+  block-size: 0.85rem;
+  margin-inline-start: -0.25rem;
+  background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 300ms var(--ease-out);
+}
+
+.story-strip__link[aria-current="true"]::after {
+  transform: scaleY(1);
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 56.25rem) {
+  .js .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .js .story__stage {
+    inset-block-start: calc(var(--header-height) + var(--strip-height) + 1.5rem);
+    block-size: calc(100svh - var(--header-height) - var(--strip-height) - 3rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .js .story__steps {
+    padding-block: 12svh 30svh;
+  }
+
+  .js .story__step {
+    min-block-size: 62svh;
+    display: grid;
+    align-content: center;
+  }
+}
+
+/* ---------- Phone and small tablet ---------- */
+
+@media (max-width: 56.24rem) {
+  .story-strip__list {
+    justify-content: space-between;
+  }
+
+  .story-strip__link {
+    padding-inline: 0.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .js .story__stage {
+    inset-block-start: calc(var(--header-height) + var(--strip-height));
+    block-size: 42svh;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .js .story__steps {
+    position: relative;
+    z-index: 1;
+    padding-block: 6svh 24svh;
+  }
+
+  .js .story__step {
+    min-block-size: 52svh;
+    padding-block: 4svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__scene,
+  .story__scene.is-on {
+    transition: none;
+  }
+
+  .story-strip__link::after {
+    transition: none;
+  }
+}
