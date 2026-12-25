@@ -37,9 +37,9 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - [x] B4. Trang chủ: hero tự chọn lúc build, khúc cuộn 4 khối
 - [x] B5. Trang Ôn truyện `/on-truyen/`, trang 404
 - [x] B6. Chi tiết sách: danh sách phiên bản thành khúc cuộn
-- [ ] B7. Series: danh sách, một bộ (kệ sáng dần)
-- [ ] B8. Tìm kiếm
-- [ ] B9. Vinh danh, 126 trang năm, Giới thiệu
+- [x] B7. Series: danh sách, một bộ (kệ sáng dần)
+- [x] B8. Tìm kiếm
+- [x] B9. Vinh danh, 126 trang năm, Giới thiệu
 - [x] B10. Bình chọn: trang danh sách `/vote/`, trang từng cuộc
 - [ ] B11. Chauchaubook (giữ xanh rêu)
 - [ ] B12. Kim Dung: chỉ nối menu
@@ -55,3 +55,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - 02:35 · `npm test` 138 pass; `release:check` exit 0. Commit theo nhóm, push. Bắt đầu B6.
 - 03:10 · Xong B6: “N Phiên Bản Bìa” gom theo năm, sân khấu bìa dính bên cạnh (điện thoại: ở trên), dòng phiên bản thêm giá trị hình thức; khối “Phiên bản đang xem” giữ vị trí cũ, trên máy tính trượt đè sân khấu. Kiểm 390, 1366, 1440; đổi phiên bản vẫn cập nhật `&edition=`. `npm test` 138 pass.
 - 03:25 · Bắt đầu B7 (series).
+- 03:45 · Xong B7: trang một series có khúc “lên kệ” theo năm (tối đa 6 nhịp, thêm nhịp “Sắp phát hành”), số viết `(N tác phẩm)`, gáy cắt từ bìa và bấm được; bộ dưới 4 tác phẩm (Dune) vào lưới ngay. CSS kệ tách ra `shelf.css` dùng chung với trang chủ. Thẻ ở `/series` giữ ảnh series tuyển sẵn: xếp chồng 3 bìa cần tải thêm khoảng 60 file JSON, chưa làm.
+- 03:55 · Xong B8: ô tìm lớn ở đầu trang tìm kiếm (chữ “Tìm kiếm” cũ thành nút), lưới 5 cột trên màn rộng, mỗi lần 20 kết quả cho đủ hàng.
+- 04:15 · Xong B9: trục thập niên dính ở `/award/` và 126 trang năm (máy tính cột trái, điện thoại dải ngang), mũi tên năm trước/sau trong mỗi năm; trang Giới thiệu: tranh ép nhũ trên nền vải dính bên trái, 4 đoạn thành các nhịp, 3 con số như hàng bảng. `npm test` 138 pass.
+- 04:16 · Bắt đầu B11 (Chauchaubook).
