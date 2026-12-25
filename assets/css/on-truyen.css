@@ -1,0 +1,96 @@
+/* Ôn Truyện: one large ink-wash painting per story page, the work leads. */
+
+.ot-page {
+  box-sizing: border-box;
+  inline-size: min(100%, calc(var(--container) + 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) 0;
+}
+
+.ot-page__title {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 72;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.ot-list {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+/* The painting is printed on the same paper as the page, so it needs no frame. */
+.ot-story {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.ot-story__painting {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--paper-deep);
+}
+
+.ot-story__painting img {
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform 900ms var(--ease-out);
+}
+
+.ot-story:hover .ot-story__painting img {
+  transform: scale(1.015);
+}
+
+.ot-story__body {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-inline-size: 40rem;
+}
+
+.ot-story__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-headline);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.ot-story__title a:hover {
+  color: var(--violet-deep);
+}
+
+.ot-story__meta {
+  margin: 0;
+  color: var(--ribbon);
+  font-weight: 600;
+}
+
+.ot-story__text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.ot-story .button {
+  margin-block-start: 0.5rem;
+}
+
+@media (min-width: 56.25rem) {
+  .ot-story {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-story__painting img {
+    transition: none;
+  }
+}

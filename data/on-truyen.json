@@ -1,0 +1,17 @@
+[
+  {
+    "id": "kim-dung",
+    "href": "/kim-dung/",
+    "title": "Kiếm hiệp Kim Dung",
+    "meta": "15 bộ · Xuân Thu → Càn Long",
+    "text": "Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.",
+    "cta": "Mở cuộn tranh",
+    "image": {
+      "src": "/assets/img/on-truyen/kim-dung-1200.webp",
+      "srcset": "/assets/img/on-truyen/kim-dung-640.webp 640w, /assets/img/on-truyen/kim-dung-1200.webp 1200w",
+      "width": 1200,
+      "height": 773,
+      "alt": "Tranh thuỷ mạc: núi Hoa Sơn, một người ngồi dưới gốc tùng."
+    }
+  }
+]

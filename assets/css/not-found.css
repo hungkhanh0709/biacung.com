@@ -1,0 +1,59 @@
+/* 404: one line, a search box, and the way back to the search page. */
+
+.not-found {
+  display: grid;
+  place-items: center;
+  min-block-size: 60svh;
+  box-sizing: border-box;
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+
+.not-found__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  inline-size: min(100%, 36rem);
+  text-align: center;
+}
+
+.not-found__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-headline);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.not-found search {
+  inline-size: 100%;
+}
+
+.not-found__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.not-found__form input {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  min-block-size: var(--tap);
+  box-sizing: border-box;
+  padding: 0 1rem;
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.not-found__form input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.not-found__form .button {
+  flex: 1 1 auto;
+}
