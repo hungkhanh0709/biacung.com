@@ -44,12 +44,12 @@
   <script src="/assets/js/nav.js?v=5aa738aa" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/search.css?v=368c13f3" />
+  <link rel="stylesheet" href="/assets/css/search.css?v=ab9a4de4" />
   <script src="/assets/js/page-loader.js?v=c11b7a18" defer></script>
   <script src="/assets/js/publication-date.js?v=7b3a872c" defer></script>
   <script src="/assets/js/book-format.js?v=971d35a9" defer></script>
   <script src="/assets/js/book-data.js?v=d6bbc3d6" defer></script>
-  <script src="/assets/js/search.js?v=07189c80" defer></script>
+  <script src="/assets/js/search.js?v=7a200f5b" defer></script>
 </head>
 
 <body class="search-page">
@@ -149,10 +149,14 @@
     <section class="section search-results-section" aria-labelledby="search-results-title">
       <div class="container">
         <div class="search-results-header">
-          <div>
-            <span class="search-results-kicker">Tìm kiếm</span>
-            <h1 class="section-heading search-results-title" id="search-results-title">Kết quả tìm kiếm</h1>
-          </div>
+          <h1 class="section-heading search-results-title" id="search-results-title">Kết quả tìm kiếm</h1>
+          <!-- The big search box; search.js keeps it in step with ?q= -->
+          <form class="search-page-form" action="/search" method="get" role="search">
+            <label class="visually-hidden" for="site-search">Tìm kiếm</label>
+            <input class="search-page-input" id="site-search" type="search" name="q" autocomplete="off" enterkeyhint="search"
+              placeholder="Tìm theo tên sách, tác giả, NXB" />
+            <button class="button button-primary search-page-submit" type="submit">Tìm kiếm</button>
+          </form>
         </div>
 
         <p class="search-summary" data-search-summary role="status" hidden></p>

@@ -4,7 +4,8 @@ const HOME_DATA_URL = "data/home.json";
 const BOOK_INDEX_URL = "data/book.json";
 const BOOK_FALLBACK_COVER = "assets/img/core/book-cover.png.avif";
 const SERIES_DETAIL_DIR = "data/series";
-const SEARCH_PAGE_SIZE = 16;
+// 20 fills whole rows of 4 and of 5 covers.
+const SEARCH_PAGE_SIZE = 20;
 const MAX_QUERY_LENGTH = 120;
 const SAFE_BOOK_DETAIL_PATH = /^data\/book\/[a-z0-9-]+\.json$/;
 const SAFE_SERIES_DETAIL_PATH = /^data\/series\/[a-z0-9-]+\.json$/;
@@ -79,7 +80,7 @@ function maybeRedirectPresetPage(query) {
     return false;
   }
 
-  window.location.replace("/chauchaubook/works");
+  window.location.replace("/chauchaubook/works/");
   return true;
 }
 
@@ -126,7 +127,7 @@ function buildDetailUrl(type, slug, editionId = "") {
 
   if (type === "series") {
     if (value === "chauchaubook") {
-      return "/chauchaubook/works";
+      return "/chauchaubook/works/";
     }
     return `/series?id=${encodeURIComponent(value)}`;
   }

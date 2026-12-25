@@ -721,6 +721,16 @@ async function main() {
     return;
   }
 
+  // On one series, "Series" leads back to the list of series.
+  const kickerNode = document.querySelector("[data-series-kicker]");
+  if (seriesId && kickerNode) {
+    const link = document.createElement("a");
+    link.className = kickerNode.className;
+    link.href = "/series";
+    link.textContent = kickerNode.textContent;
+    kickerNode.replaceWith(link);
+  }
+
   syncSearchInput();
   resetRenderedResults();
   setPageState("loading");
