@@ -43,7 +43,7 @@ Thêm khi đổi JS, CSS: `node --check assets/js/<slug>.js`, `npm test`, và t�
 | 375×667 | Như trên; cung bản đồ không đè chữ; không gì bị cắt dưới thanh menu |
 | 1440×900, 1366×650 | Chữ nằm trên nền giấy, không đè chủ thể tranh; bàn nhân vật thấy 4 người trọn, người thứ năm ló mờ ở mép phải; ở 1366×650 cả hàng (hình, tên, chữ) lọt giữa menu và HUD |
 | Mọi khổ | `problems` rỗng; không ảnh hỏng, không lỗi console, không request 4xx; trang không rộng hơn màn |
-| Chuyển động | 0 vị trí dừng dở dang; 0% chữ bị ghim; không khung nào trên 20ms khi vuốt (`motion.md`) |
+| Chuyển động | 0 vị trí dừng dở dang; 0% chữ bị ghim; không khung nào trên 20ms khi vuốt; phòng nhân vật `wholeMs` và `belowMs` từ 800ms, `backPeak` không quá 0,35, `upPeak` từ 0,85 (`motion.md`) |
 
 ## Lỗi bố cục đã gặp và cách sửa
 
@@ -56,6 +56,8 @@ Thêm khi đổi JS, CSS: `node --check assets/js/<slug>.js`, `npm test`, và t�
 | Trục năm xếp lại khi người đọc còn ở đoạn một | Điện thoại | Chương thứ tự dùng chung vạch 78% với chân dung | Vạch riêng: đoạn hai qua 50% màn |
 | HUD biến mất, cung bản đồ thò lên ở chương cuối | Mọi khổ | Phần sau truyện tới ngay sau chữ, phủ lên HUD | Đuôi chương cuối 55svh; hết truyện khi phần sau chạm HUD; HUD trượt xuống và mờ |
 | Cung bản đồ đè mấy dòng chữ cuối | Điện thoại thấp | Cung nhô lên khỏi nền giấy của HUD | Nền giấy cao thêm đúng phần cung nhô (`--rise`) |
+| Chân dung hiện rồi mờ ngay khi vuốt vào phòng ("bùm" rồi mất) | Điện thoại | Vạch hiện hình và vạch lùi chỉ cách 0,47 màn, vuốt có đà qua trong 0,3s | Hình lùi theo thời gian: chỉ lùi khi đã rõ 1,2s (`stepBack()`) |
+| Cuộn lên lại, chân dung vẫn mờ | Điện thoại | Bản sửa trên chỉ cho hình rõ lại khi dừng tay; hình tới từ chương dưới đã mờ sẵn | Mọi lần hình hiện đều giữ rõ 1,2s; rõ lại theo tốc độ cuộn (`forward()`), không chờ dừng hẳn |
 | Chân dung không lùi khi xoay ngang điện thoại | Điện thoại ngang | Luật lùi gắn với `.tall` (tỉ lệ màn), không phải bố cục | Gắn với bố cục điện thoại (`max-width: 899px`) |
 | Bộ kiểm báo nhầm "tranh mờ dở" | — | Bộ kiểm chỉ nhận độ mờ 1 và 0,35 | Nhận cả `data-dim` khai báo trong trang |
 | Chữ nằm trên vùng mực tối | Máy tính | Lớp giấy mờ sau chữ (`.copy::before`) quá nhỏ | Lớp giấy hình elip rộng hơn khối chữ, giữ màu giấy tới 58% |

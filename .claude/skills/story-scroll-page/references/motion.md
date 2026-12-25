@@ -116,5 +116,8 @@ Rồi rà bằng agent `impeccable-motion-reviewer`. Nếu máy chưa cài agent
 | Quãng cuộn không có chữ | 31% | 7% |
 | Khung trên 20ms khi vuốt nhanh | có, lẻ tẻ 33ms | 0 (lớn nhất 16,8ms) |
 | Ghi DOM mỗi khung khi vuốt | 18–22 | 1,6–3,4 |
+| Chân dung rõ trọn sau cú vuốt vào phòng | 0–0,33s | 0,97–1s |
+| Cuộn chậm lên qua khoảng trống: độ rõ cao nhất | 0,26 (bản sửa đầu) | 1 |
+| Tới từ chương dưới: chân dung rõ trọn | 0 (bản sửa đầu) | 1s |
 | Khung dài | 0 | 0 |
 | Chiều dài trang | 65,8 màn | 55,8 màn |

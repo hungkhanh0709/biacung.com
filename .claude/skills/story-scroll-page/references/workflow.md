@@ -108,7 +108,7 @@ Sau mỗi lần sửa CSS, JS: tăng `?v=YYYYMMDD-N` ở cả hai thẻ trong `<
 
 ## Phát hành (chỉ khi người dùng bảo)
 
-1. Commit, rồi push ngay lên nhánh hiện tại.
+1. Xem `git status -sb` để biết nhánh đang checkout (phiên khác có thể đã đổi nhánh), commit đúng file của mình theo đường dẫn, rồi push ngay đúng nhánh đó; không ghi cứng tên nhánh.
 2. Tạo PR vào `main`, hoặc dùng PR đã có. PR đang là draft thì `gh pr ready <số>` trước khi merge.
 3. Merge (`gh pr merge <số> --merge`), giữ lại nhánh.
 4. GitHub Pages build từ `main`: theo dõi lượt "pages build and deployment" tới khi thành công (`gh run list`, `gh run watch`).
