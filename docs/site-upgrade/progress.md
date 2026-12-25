@@ -11,7 +11,7 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 | Nhánh | Việc | PR |
 |---|---|---|
 | `feature/cloudflare-workers` (từ `main`) | Giai đoạn 1: build `dist/`, Worker `biacung-site`, `_headers`, 404, kiểm URL | [#132](https://github.com/hungkhanh0709/biacung.com/pull/132) |
-| `feature/site-upgrade` (đã merge `feature/cloudflare-workers` vào) | Giai đoạn 2 đến 7: giao diện mới | chưa mở |
+| `feature/site-upgrade` (đã merge `feature/cloudflare-workers` vào) | Giai đoạn 2 đến 7: giao diện mới | [#133](https://github.com/hungkhanh0709/biacung.com/pull/133) |
 
 ## Các bước
 
@@ -42,9 +42,9 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - [x] B9. Vinh danh, 126 trang năm, Giới thiệu
 - [x] B10. Bình chọn: trang danh sách `/vote/`, trang từng cuộc
 - [x] B11. Chauchaubook (giữ xanh rêu)
-- [ ] B12. Kim Dung: chỉ nối menu
-- [ ] B13. Kiểm toàn site theo DoD mục 5, sửa theo loại lỗi
-- [ ] B14. Commit, push, mở PR
+- [x] B12. Kim Dung: chỉ nối menu
+- [~] B13. Kiểm toàn site theo DoD mục 5, sửa theo loại lỗi (còn 4 chỗ kém `main`, xem nhật ký 04:47)
+- [x] B14. Commit, push, mở PR
 
 ## Nhật ký
 
@@ -60,6 +60,15 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
 - 03:30 · Xong B8: ô tìm lớn ở đầu trang tìm kiếm (chữ “Tìm kiếm” cũ thành nút), lưới 5 cột trên màn rộng, mỗi lần 20 kết quả cho đủ hàng.
 - 03:34 · Xong B9: trục thập niên dính ở `/award/` và 126 trang năm (máy tính cột trái, điện thoại dải ngang), mũi tên năm trước/sau trong mỗi năm; trang Giới thiệu: tranh ép nhũ trên nền vải dính bên trái, 4 đoạn thành các nhịp, 3 con số như hàng bảng. `npm test` 138 pass.
 - 03:35 · Bắt đầu B11 (Chauchaubook).
-- 03:44 · Xong B11: “02 · Quy trình” thành khúc cuộn trên nền xanh rêu, ảnh từng bước lấy lại từ ảnh có sẵn trên trang (cần bạn duyệt cặp bước–ảnh). Trang giữ xanh rêu. `.chauchaubook-main` đổi `overflow: hidden` sang `clip` (cùng loại lỗi với `/award/`).
-- 03:50 · B12: thanh trên của `/kim-dung/` thêm “Bìa Cứng / Ôn truyện”; đang chạy `qa_page.mjs`.
-- 03:55 · B13: script QA toàn site (21 trang × 390, 375, 768, 1366, 1440): không tràn ngang, không lỗi console, không ảnh hỏng, không phần dính bị chặn. Sửa: `page-loader.js` không tải GIF ẩn nữa (trang trong thư mục báo 404). Trang từng cuộc bình chọn: nút “Gửi bình chọn” dính đáy kèm tên bìa đã chọn. `release:check` qua. Rà chữ so với `main`: chữ mới chỉ có “Nhà sách”, “Không tìm thấy trang” và mô tả meta của `/vote/` (chờ duyệt). `impeccable detect`: cảnh báo còn lại là của trang cũ (nút cam Andersen 3.0:1, eyebrow ở hero bình chọn) hoặc báo nhầm (chấm menu, ảnh chờ JS).
+- 03:38 · Xong B11: “02 · Quy trình” thành khúc cuộn trên nền xanh rêu, ảnh từng bước lấy lại từ ảnh có sẵn trên trang (cần bạn duyệt cặp bước–ảnh). Trang giữ xanh rêu. `.chauchaubook-main` đổi `overflow: hidden` sang `clip` (cùng loại lỗi với `/award/`).
+- 03:41 · B12: thanh trên của `/kim-dung/` thêm “Bìa Cứng / Ôn truyện”; chạy `qa_page.mjs` trong nền.
+- 03:50 · B13: script QA toàn site (21 trang × 390, 375, 768, 1366, 1440): không tràn ngang, không lỗi console, không ảnh hỏng, không phần dính bị chặn. Sửa: `page-loader.js` không tải GIF ẩn nữa (trang trong thư mục báo 404). Trang từng cuộc bình chọn: nút “Gửi bình chọn” dính đáy kèm tên bìa đã chọn. `release:check` qua. Rà chữ so với `main`: chữ mới chỉ có “Nhà sách”, “Không tìm thấy trang” và mô tả meta của `/vote/` (chờ duyệt). `impeccable detect`: cảnh báo còn lại là của trang cũ (nút cam Andersen 3.0:1, eyebrow ở hero bình chọn) hoặc báo nhầm (chấm menu, ảnh chờ JS).
+- 03:51 · Đo nhịp khúc cuộn ở trang chủ, chi tiết sách, series, Chauchaubook (cuộn nhanh xuống rồi lên): hai lần đổi cảnh cách nhau ít nhất 1,95 s, dừng đúng cảnh cuối; giảm chuyển động thì đổi ngay.
+- 03:55 · Xong B12: `qa_page.mjs` (375, 390, 1366, 1440) không báo lỗi; thêm 320 px: hai link cao 44 px, một dòng, không tràn. Commit, push.
+- 04:46 · Rà lại DoD mục 5 rồi commit `e8a0a753`:
+  - tắt JS: mọi khúc cuộn đọc đủ, mỗi nhịp có ảnh riêng; trang năm Vinh danh và lựa chọn bình chọn vốn do JS vẽ, như `main`;
+  - bàn phím: menu mở bằng Enter, Escape đóng và trả focus. Lỗi tìm ra: khi Tab, nhất là Shift+Tab, phần tử được focus có thể nằm dưới header, sân khấu, trục thập niên hoặc nút gửi bình chọn. `nav.js` nay đẩy trang cho lộ ra; đo lại 13 trang × 390, 1440, hai chiều: 0 phần tử bị che;
+  - mô tả meta của `/vote/` đổi sang câu mô tả site có sẵn, không còn chữ mới cần duyệt;
+  - form và API nhập sách không đổi so với `main`;
+  - hiệu năng điện thoại (Slow 4G, CPU ×4): trang chủ tải 37 ảnh, 5,5 MB ngay lần đầu. Ảnh sân khấu và gáy kệ nay tải theo cảnh (`data-src`, `data-cover` trong `story.js`), sau sự kiện `load`, qua bản 480 px của Cloudflare trên biacung.com; hero có preload sinh lúc build. Lần đầu còn 4 ảnh; LCP 3,3 s → 2,2 s (server local có gzip), CLS 0,001.
+- 04:47 · B14: mở PR [#133](https://github.com/hungkhanh0709/biacung.com/pull/133). So với `main` cùng điều kiện, còn 4 chỗ kém: `/series` LCP 11,5 s (`main` 0,69 s), `/chauchaubook` LCP 4,1 s (0,64 s), `/about` CLS 0,198 (0,001), `/award/` CLS 0,32 (0,15). Làm tiếp trên PR này.
