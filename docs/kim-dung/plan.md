@@ -283,3 +283,11 @@ Người duyệt gửi video quay màn hình điện thoại (`bug-ux.mp4`, 20 g
 - `qa_motion.mjs` chạy lại đủ (390×844, CPU chậm 4 lần): 6 cú vuốt không khung nào quá 20ms, 0 khung dài; dừng 60 vị trí 0 chỗ dở; kéo chậm đi theo tay 93%, không chữ 7%, 55,8 màn; mục mới "phòng nhân vật" (A Thanh, Kiều Phong, Cái Bang, Trần Gia Lạc): rõ trọn 967–983ms, vuốt ngược độ rõ cao nhất 0,26. Bản giảm chuyển động như cũ. `npm test` 123/123.
 - Phép đo đưa vào `qa_motion.mjs` (mục 4, `report.figures`).
 
+### Sửa lần hai: chiều cuộn lên (25/12/2026)
+
+- Người dùng: "lúc cuộn xuống thì cũng ổn đi, nhưng lúc cuộn lên lại, hình nhân vật vẫn mờ, tính năng sao? lạ vậy ta".
+- Nguyên nhân (do bản sửa đầu): cuộn ngược lên, hình chỉ rõ lại khi người đọc dừng tay 450ms, nên cuộn chậm thấy hình đứng một mình mà mờ suốt 1,17s rồi tắt; hình tới từ chương dưới thì tới thẳng ở dạng mờ (rõ nhất 0,27).
+- Sửa: mỗi lần hình hiện rõ (từ trên, từ dưới, hay rõ lại) đều giữ rõ 1,2s rồi mới lùi; chữ rời vạch thì hình rõ lại ngay nếu theo tốc độ cuộn người đọc sẽ còn ở khoảng trống từ 0,9s, hoặc khi cuộn dừng; lướt nhanh lên vẫn giữ mờ cho khỏi chớp. Phiên bản `?v=20261225-37`.
+- Đo (Kiều Phong): cuộn chậm lên rõ trọn 1,08s (trước: không lúc nào rõ, mờ một mình 1,17s); cuộn lên rồi dừng rõ ngay (trước chờ 1,1s); từ chương dưới lên rõ 1s rồi lùi (trước 0,27); lướt nhanh lên vẫn 0,26.
+- `qa_motion.mjs` thêm `upPeak`, `belowMs`, phần dừng chờ 2s: 4 phòng đều đạt (rõ 967–1000ms, vuốt nhanh lên 0,26, cuộn chậm lên 1, từ dưới lên 1000ms); 6 cú vuốt không khung nào quá 20ms; 0/60 chỗ dở; kéo chậm 93%.
+

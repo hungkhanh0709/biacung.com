@@ -12,8 +12,10 @@
 //      two paintings mixed, or rail labels on top of each other.
 //   3. Slow drag: share of the scroll during which visible words do not move with the finger.
 //   4. Figure rooms (plain paper, phone layout): a fling into the room must show the figure whole
-//      for a moment before it steps back for its words (wholeMs), and a fling back up out of the
-//      words must not flash it (backPeak stays at the pale level).
+//      for a moment before it steps back for its words (wholeMs); a fling back up out of the words
+//      must not flash it (backPeak stays at the pale level); a slow scroll back up must bring it
+//      back whole in the gap above the words (upPeak); arriving from the chapter below, it must
+//      show whole for a moment too (belowMs).
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import path from "node:path";
@@ -148,7 +150,8 @@ const N = 60, rest = [];
 for (let k = 0; k < N; k++) {
   const y = Math.round(story.top + (story.end - story.top) * (k + 0.37) / N);
   await page.evaluate((y) => scrollTo(0, y), y);
-  await page.waitForTimeout(1300);
+  // A figure that arrives with its words holds whole for 1.2s, then steps back in 0.5s.
+  await page.waitForTimeout(2000);
   const found = await page.evaluate(() => {
     const out = [];
     const vh = innerHeight;
@@ -206,8 +209,9 @@ report.drag = drag;
 console.log("drag", JSON.stringify(drag));
 
 // 4. Figure rooms: fling in from the chapter above, then fling back up out of the words.
-async function figureFling(id, startVh, dy, speed) {
-  await page.evaluate(([id, v]) => { const s = document.getElementById(id); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * v); }, [id, startVh]);
+// The fling starts with section `from` (default: the room itself) at startVh screens from the top.
+async function figureFling(id, startVh, dy, speed, from = id) {
+  await page.evaluate(([id, v]) => { const s = document.getElementById(id); scrollTo(0, s.getBoundingClientRect().top + scrollY - innerHeight * v); }, [from, startVh]);
   await page.waitForTimeout(2200);
   await page.evaluate((id) => {
     const log = (window.__fig = []), t0 = performance.now();
@@ -239,7 +243,16 @@ for (const id of liveStory ? rooms : []) {
   const wholeMs = k0 < 0 ? 0 : Math.round((k1 < 0 ? into.at(-1).t : into[k1].t) - into[k0].t);
   const back = await figureFling(id, -0.35, 1000, 3000);
   const backPeak = +Math.max(...back.map((r) => r.o)).toFixed(2);
-  const r = { id, wholeMs, backPeak, ok: wholeMs >= 800 && backPeak <= 0.35 };
+  const up = await figureFling(id, -0.35, 950, 350);
+  const upPeak = +Math.max(...up.map((r) => r.o)).toFixed(2);
+  const next = await page.evaluate((id) => { let n = document.getElementById(id).nextElementSibling; while (n && !n.matches("[data-stop]")) n = n.nextElementSibling; return n?.id || null; }, id);
+  let belowMs = null;
+  if (next) {
+    const below = await figureFling(id, 0.45, 350, 400, next);
+    const b0 = below.findIndex((r) => r.o >= 0.85), b1 = b0 < 0 ? -1 : below.findIndex((r, k) => k > b0 && r.o < 0.85);
+    belowMs = b0 < 0 ? 0 : Math.round((b1 < 0 ? below.at(-1).t : below[b1].t) - below[b0].t);
+  }
+  const r = { id, wholeMs, backPeak, upPeak, belowMs, ok: wholeMs >= 800 && backPeak <= 0.35 && upPeak >= 0.85 && (belowMs === null || belowMs >= 800) };
   report.figures.push(r);
   console.log("figure", JSON.stringify(r));
 }
