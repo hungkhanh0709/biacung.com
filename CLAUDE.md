@@ -16,6 +16,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - `/book-queue [list] [n | chọn tựa]` — nhập 1-n tựa từ checklist (theo thứ tự hoặc STT/khoảng/handle/từ khóa) qua queue JSON (`script/book-queue.js`).
 - Điểm tin sách mới từ fanpage (`/check-book-news`) đã tách sang repo `../news.biacung.com`.
 - `/award-data-collector`, `/chauchaubook-input`.
+- Tạo hình ảnh bằng mô hình chạy trên máy (tranh thuỷ mạc, `/ink-wash-art`) đã chuyển sang repo dùng chung `../paint.biacung.com`; repo này không giữ model, prompt hay script vẽ. Khi cần tranh: đọc `../paint.biacung.com/.claude/skills/ink-wash-art/SKILL.md`, chạy lệnh từ repo đó (webp xuất về `assets/img/...` của repo này theo `out_dir` trong `projects/<tên>/scenes.json`). Commit hai repo riêng: prompt/script ở paint, webp đã ráp ở đây.
 - Đăng sách mới lên fanpage (`/fb-post`) đã tách sang repo `../news.biacung.com`, đổi tên thành `/biacung-fb-post`; skill đó chỉ đọc `data/book` và ảnh của repo này.
 
 ## Quy tắc chung

@@ -191,8 +191,14 @@ ROSTER = {
 }
 
 
+ARROW = {
+    "prev": '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M17 10H4M9 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    "next": '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+}
+
+
 def roster_html(cid, copy):
-    """A row of character cards that swipes sideways; plain list without script."""
+    """A row of standing figures that swipes sideways, like a handscroll; plain list without script."""
     cards = []
     for n, pid in enumerate(ROSTER[cid], 1):
         p = copy.get(pid, {})
@@ -209,9 +215,10 @@ def roster_html(cid, copy):
             f'          <ul class="roster" tabindex="0" aria-label="{total} nhân vật, vuốt ngang để xem">\n'
             + "\n".join(cards) +
             f'\n          </ul>\n'
-            f'          <div class="deck-nav" hidden><button type="button" class="prev" aria-label="Người trước">←</button>'
-            f'<span class="count" aria-live="polite">1 / {total}</span>'
-            f'<button type="button" class="next" aria-label="Người sau">→</button></div>\n'
+            f'          <div class="deck-nav" hidden><button type="button" class="prev" aria-label="Người trước">{ARROW["prev"]}</button>'
+            f'<span class="track" aria-hidden="true"><i></i></span>'
+            f'<button type="button" class="next" aria-label="Người sau">{ARROW["next"]}</button>'
+            f'<span class="count sr" aria-live="polite"></span></div>\n'
             f'        </div>\n')
 
 

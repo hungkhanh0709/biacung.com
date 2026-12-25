@@ -11,7 +11,7 @@ related_targets: []
 - **Mode:** experience.
 - **Người xem:** người chưa đọc Kim Dung, phần lớn vào từ link Facebook, trên điện thoại.
 - **Việc của trang:** kể bằng scroll cho người xem thấy Kim Dung viết những bộ nào, các bộ nối với nhau ra sao, và nên bắt đầu đọc từ bộ nào. Đo bằng lượt chia sẻ và khách mới.
-- **Ràng buộc:** không giống wiki, không chậm hay nặng trên điện thoại, không lộ kết cục, không giống trang phim hay game. Tranh thuỷ mạc theo skill `ink-wash-art`. Trên điện thoại chỉ cuộn dọc. Mỗi chương có neo URL, giữ vị trí khi quay lại, có mục lục để nhảy.
+- **Ràng buộc:** không giống wiki, không chậm hay nặng trên điện thoại, không lộ kết cục, không giống trang phim hay game. Tranh thuỷ mạc theo skill `ink-wash-art` (repo `../paint.biacung.com`). Trên điện thoại chỉ cuộn dọc. Mỗi chương có neo URL, giữ vị trí khi quay lại, có mục lục để nhảy.
 
 ## Direction contract
 

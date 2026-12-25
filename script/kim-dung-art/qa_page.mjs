@@ -14,9 +14,10 @@ const VIEWS = [
   { name: "m390", width: 390, height: 844, mobile: true },
   { name: "m375", width: 375, height: 667, mobile: true },
   { name: "d1440", width: 1440, height: 900, mobile: false },
+  { name: "d1366", width: 1366, height: 650, mobile: false },
 ];
-// Only these sizes get screenshots; m375 is checked for overflow only.
-const SHOOT = new Set(["m390", "d1440"]);
+// Views that get screenshots (all of them; trim this list for a quick run).
+const SHOOT = new Set(VIEWS.map((v) => v.name));
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const report = { views: {} };
@@ -38,42 +39,59 @@ for (const v of VIEWS) {
   // Static checks, read once per view.
   const info = await page.evaluate(() => {
     const out = [];
+    let prevStage = "";
     for (const s of document.querySelectorAll("main section")) {
-      const c = s.querySelector(".copy");
       const hero = s.classList.contains("hero");
+      // A chapter brings a new stage when it has its own portrait or weapon, or a painting the last one did not show.
+      const stage = hero ? `hero:${s.id}` : s.dataset.weapon ? `weapon:${s.dataset.weapon}` : s.dataset.scene || "";
       out.push({
         id: s.id,
         hero,
-        top: c ? parseInt(getComputedStyle(c).top) : 0,
+        newStage: stage !== prevStage && stage !== "none",
         book: !!s.querySelector(".copy .book"),
         kit: hero ? s.querySelectorAll(".kit dd, .kit li, .kit div").length : null,
         h2: (s.querySelector("h2")?.textContent || "").trim(),
       });
+      prevStage = stage;
     }
     return out;
   });
+  const overflowX = await page.evaluate(() => document.scrollingElement.scrollWidth - innerWidth);
 
   const shots = [];
   if (SHOOT.has(v.name)) {
     for (const ch of info) {
-      // Hero chapters have two beats: name + kit first, then the story.
-      const points = ch.hero ? [["a", 0.08], ["b", 0.3]] : [["", 0.3]];
-      for (const [tag, k] of points) {
-        await page.evaluate(([id, k]) => {
-          const s = document.getElementById(id);
-          scrollTo(0, s.offsetTop + s.offsetHeight * k);
-        }, [ch.id, k]);
-        await page.waitForTimeout(900);
+      // Rest states a reader meets in the flowing story:
+      //   room  - the stage alone, the words still under the timeline (only when the stage changes)
+      //   read  - the first words just under the menu bar (where the contents menu lands)
+      //   story - a character's story in the middle of the screen
+      //   end   - the last lines above the timeline, when the words are taller than the screen
+      const spots = await page.evaluate((id) => {
+        const s = document.getElementById(id), c = s.querySelector(".copy");
+        const vh = innerHeight, bar = document.querySelector(".bar").offsetHeight;
+        const hud = document.getElementById("hud").offsetHeight;
+        const top = (el) => el.getBoundingClientRect().top + scrollY;
+        const r = c.getBoundingClientRect(), copyTop = r.top + scrollY, copyBottom = copyTop + r.height;
+        const out = [["room", copyTop - (vh - hud + 8)], ["read", copyTop - bar - 16]];
+        const more = s.querySelector(".more");
+        if (more) out.push(["story", top(more) - vh * 0.45]);
+        if (r.height > vh - bar - hud - 32) out.push(["end", copyBottom - (vh - hud - 16)]);
+        return out.map(([t, y]) => [t, Math.max(0, Math.round(y))]);
+      }, ch.id);
+      for (const [tag, y] of spots) {
+        if (tag === "room" && !ch.newStage) continue;
+        await page.evaluate((y) => scrollTo(0, y), y);
+        await page.waitForTimeout(1300);
         let broken = await page.evaluate(() =>
           [...document.querySelectorAll("#stage img, main img")]
             .filter((i) => i.getBoundingClientRect().height > 0 && i.complete && i.naturalWidth === 0)
             .map((i) => i.getAttribute("src")));
         // The portrait lives in the fixed stage and is swapped in by script.
         const portrait = ch.hero ? await page.evaluate((id) =>
-          [...document.querySelectorAll("#stage img")].some((i) =>
+          [...document.querySelectorAll("#stage .fig.on img.portrait")].some((i) =>
             i.src.includes(`portrait-${id}.webp`) && i.naturalWidth > 0), ch.id) : true;
         if (!portrait) broken.push(`portrait-${ch.id} not shown`);
-        const file = `${v.name}-${String(shots.length).padStart(2, "0")}-${ch.id}${tag ? "-" + tag : ""}.jpg`;
+        const file = `${v.name}-${String(shots.length).padStart(3, "0")}-${ch.id}-${tag}.jpg`;
         await page.screenshot({ path: path.join(OUT, file), type: "jpeg", quality: 70 });
         shots.push({ file, id: ch.id, beat: tag, broken });
       }
@@ -82,13 +100,13 @@ for (const v of VIEWS) {
     for (const id of ["bat-dau", "cau-doi"]) {
       await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), id);
       await page.waitForTimeout(700);
-      const file = `${v.name}-${String(shots.length).padStart(2, "0")}-${id}.jpg`;
+      const file = `${v.name}-${String(shots.length).padStart(3, "0")}-${id}.jpg`;
       await page.screenshot({ path: path.join(OUT, file), type: "jpeg", quality: 70 });
       shots.push({ file, id, beat: "", broken: [] });
     }
   }
 
-  report.views[v.name] = { info, shots, errors };
+  report.views[v.name] = { info, shots, errors, overflowX };
   await ctx.close();
 }
 await browser.close();
@@ -98,8 +116,8 @@ const problems = [];
 for (const [name, r] of Object.entries(report.views)) {
   for (const ch of r.info) {
     if (!ch.book && ch.id !== "mo-dau") problems.push(`${name} ${ch.id}: missing book/context line`);
-    if (ch.top < -10 && !ch.hero) problems.push(`${name} ${ch.id}: copy overflows by ${-ch.top}px`);
   }
+  if (r.overflowX > 1) problems.push(`${name}: page is ${r.overflowX}px wider than the screen`);
   for (const s of r.shots) if (s.broken.length) problems.push(`${name} ${s.id}: broken image ${s.broken.join(", ")}`);
   for (const e of new Set(r.errors)) problems.push(`${name} console/network: ${e}`);
 }

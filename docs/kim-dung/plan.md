@@ -10,7 +10,7 @@ Góp ý cho bản 1 (25/12/2026), bản 2 phải sửa:
 2. **Nội dung sơ sài.** Bộ truyện hơn hai nghìn trang mà tóm bằng ba câu kiểu "A là con B. C là bang chủ D." Người chưa đọc không thấy gì hấp dẫn.
 3. **Thiếu nhân vật.** Mỗi nhân vật chính một màn riêng, có chân dung thuỷ mạc.
 
-Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); `.impeccable/surfaces/kim-dung-index-html.md`; skill `ink-wash-art`; [design-review.md](design-review.md).
+Tài liệu liên quan: [PRODUCT.md](../../PRODUCT.md); `.impeccable/surfaces/kim-dung-index-html.md`; skill `ink-wash-art` (repo `../paint.biacung.com`); [design-review.md](design-review.md).
 
 ## 1. Mục tiêu (không đổi)
 
@@ -99,11 +99,11 @@ Chỉ kể tới khoảng một phần tư đầu mỗi bộ, hoặc điều mà
 - Dương Quá mất tay; Hoàng Dung làm bang chủ Cái Bang (vì vậy chân dung Hoàng Dung không cầm gậy trúc);
 - kết của Tương Dương; ai cầm Đồ Long đao cuối cùng; bí mật trong đao kiếm.
 
-Mỗi dữ kiện phải đối chiếu thẻ tri thức `../video.biacung.com/knowledge/kim-dung/people/<id>.md` (và `novels/`). Không bịa chi tiết; chỗ nào thẻ không có thì không viết.
+Mỗi dữ kiện phải đối chiếu thẻ tri thức `../knowledge.biacung.com/kim-dung/people/<id>.md` (và `novels/`). Không bịa chi tiết; chỗ nào thẻ không có thì không viết.
 
 ## 6. Chân dung
 
-Theo skill `ink-wash-art`, mục 4 "Chân dung nhân vật" của `references/prompts.md`: vẽ 768×1024, xuất `assets/img/kim-dung/portrait-<id>.webp` 600×800, nền trong suốt. Mỗi người 3 seed, tự xem, chọn một. Không chạy hai tiến trình mflux cùng lúc.
+Theo skill `ink-wash-art` (repo `../paint.biacung.com`), mục 4 "Chân dung nhân vật" của `references/prompts.md`: vẽ 768×1024, xuất `assets/img/kim-dung/portrait-<id>.webp` 600×800, nền trong suốt. Mỗi người 3 seed, tự xem, chọn một. Không chạy hai tiến trình mflux cùng lúc.
 
 - Đã chốt (25/12/2026): mỗi nhân vật vẽ theo **diện mạo phổ biến** mà người đọc đã quen, kể cả khi diện mạo ấy tới giữa truyện mới có. Ví dụ: Dương Quá một tay cầm Huyền thiết trọng kiếm, Trương Vô Kỵ là chàng trai trẻ, Khang Hy mặc long bào. Lời kể vẫn giữ giới hạn lộ truyện ở mục 5; chỉ tranh và dòng tuyệt kỹ, binh khí theo diện mạo phổ biến.
 
@@ -133,7 +133,7 @@ Thêm một tranh cảnh mới `thu-kiem` (l và p, bg + fg): sóng triều sôn
 ## 7. Chia việc
 
 - **Tôi (agent chính):** khung trang (HTML, CSS, JS cho màn nhân vật), ráp lời, chỉnh lời lần cuối, chụp màn hình, kiểm.
-- **Sub-agent vẽ:** thêm chân dung vào `script/kim-dung-art/ink/` (`generate.py`, `compose.py`, `scenes.json`), vẽ, tự xem, chọn seed, xuất webp, vẽ tranh `thu-kiem`. Chỉ đụng các file đó và `assets/img/kim-dung/portrait-*`, `thu-kiem-*`.
+- **Sub-agent vẽ:** thêm chân dung vào `ink/` và `projects/kim-dung/scenes.json` của repo `../paint.biacung.com` (`generate.py`, `compose.py`, `scenes.json`; trước đây ở `script/kim-dung-art/ink/`), vẽ, tự xem, chọn seed, xuất webp, vẽ tranh `thu-kiem`. Chỉ đụng các file đó và `assets/img/kim-dung/portrait-*`, `thu-kiem-*`.
 - **Hai sub-agent viết:** mỗi agent một nửa khung chương, ghi vào `docs/kim-dung/script/<phần>.md` theo mẫu ở mục 8. Không sửa file khác.
 
 ### Độ dài đã kiểm (25/12/2026)
@@ -175,7 +175,7 @@ Chưa commit. Nhánh `claude/project-thread-aplo60`. Xem trang: `npm start`, m�
 
 ### Đang dở (agent chạy nền; nếu phiên đã đóng thì làm lại theo danh sách)
 
-Tranh, theo skill `ink-wash-art`, mỗi tấm 3 seed, không chạy hai mflux cùng lúc:
+Tranh, theo skill `ink-wash-art` (repo `../paint.biacung.com`), mỗi tấm 3 seed, không chạy hai mflux cùng lúc:
 1. Vẽ lại theo diện mạo phổ biến: `dich-van` (cầm Huyết đao đỏ; ba seed đầu ra chắn tay katana và dép tông, đang vẽ lại với áo nông dân, giày vải, chắn tay thẳng). Đã xong: `tieu-long-nu` (dải lụa có chuông vàng), `duong-qua` (một tay, kiếm sắt đen; còn lỗi mũi kiếm nhọn và vạt áo bị lật ngược), `truong-vo-ky` (chàng trai ~20), `khang-hy` (long bào; vẽ tỉ mỉ, nhiều màu hơn cả bộ), `ho-phi` (đao cong).
 2. ~~Cảnh mới `khoang-trong`~~: đã có và đã gắn vào trang (seed 181).
 3. Cảnh `thu-kiem` (sóng triều Tiền Đường): đã ba lượt ra thác nước, chưa có file trên trang (đang 404).
@@ -219,3 +219,41 @@ Người dùng không muốn phải nhắc từng lỗi nhỏ. Sau mỗi đợt 
 - Kiểm toàn trang (`qa_page.mjs`): không ảnh hỏng, không lỗi console, mọi màn có dòng tên bộ; ở 390×844 và 375×667 không màn nào tràn quá 25px. `npm test` 123/123.
 - Người dùng đã chốt: giữ hai chi tiết ở mục Lộc đỉnh ký phần Nhập môn; câu đối có thêm dòng nghĩa tiếng Việt (đại ý).
 - Chưa commit.
+
+### 9.z Phát hành và đóng gói quy trình (25/12/2026)
+
+- Đã merge vào `main` (PR #125), GitHub Pages đã build, trang thật chạy bản `?v=20261225-34`.
+- Quy trình, luật lời, luật chân dung, cách kiểm và nhật ký feedback đã gom thành skill `.claude/skills/story-scroll-page/`, dùng cho Tam Quốc diễn nghĩa, Tây Du ký.
+
+## 10. Độ mượt trên điện thoại và bàn nhân vật (25/12/2026)
+
+Nhánh `feature/home-on-truyen`. Bản trên mạng vẫn là `?v=20261225-34`; bản trong máy là `?v=20261225-35`.
+
+### Góp ý
+
+- Người duyệt xem trên điện thoại: "cuộn nhanh xuống nó tràn qua nhanh quá", "đi giật cục", "nó kì kì sao á". Người dùng yêu cầu "confirm kỹ, fix triệt để", giữ triết lý của hai skill ui-ux-pro-max và impeccable.
+- Người dùng chê bàn nhân vật Thiên Long (thẻ trắng có viền): "nhìn lạc quẻ chưa đẹp".
+
+### Đã làm
+
+- **Đổi mô hình chuyển động** (chi tiết, lý do, thời lượng: skill `story-scroll-page`, `references/motion.md`): chữ trôi theo ngón tay, không ghim; cuộn chỉ chọn chương; đổi tranh, chân dung, trục năm chạy theo thời gian; vuốt nhanh thì sân khấu chờ 90ms rồi hoà một lần; chỉ máy quay bám cuộn (τ = 140ms, chỉ `transform`); kích thước đo bằng `100svh`, `100lvh`; ảnh `decode()` trước khi hiện.
+- **Lỗi bố cục tự rà ra sau khi đổi mô hình, đã sửa:** chữ đè dòng năm của HUD; chữ đè chân dung đậm (giờ chân dung lùi còn 0,26 khi chữ tới); dải giấy cắt đôi cây gậy Cái Bang; chương Hồ Phỉ mất dải giấy; chương thứ tự xếp lại trục quá sớm (vạch riêng 50%); chương bản đồ: HUD biến mất, cung đè chữ (đuôi 55svh, `--rise`).
+- **Quay từng lần đổi cảnh bằng impeccable `motion-capture`:** hình tắt `visibility` bằng hẹn giờ JS biến mất giữa lúc mờ; vào 0,7s ra 0,4s làm sân khấu chớp nhạt (tổng độ mờ 0,79). Sửa: hoà chéo cùng 0,75s, `visibility` tắt bằng transition trễ của CSS.
+- **Bàn nhân vật làm lại thành cuộn tranh ngang** (mẫu ở `workflow.md` của skill, mục Bàn nhân vật phụ): bỏ thẻ, hình lớn đứng trên giấy, tên Hán dọc màu son, hàng chạy tới mép màn và mờ hai đầu, dừng theo từng khung trọn, mũi tên SVG, vạch đỏ son chỉ phần đang xem, câu cho trình đọc màn hình, trao focus khi một nút hết người. Mẫu HTML ở `build_page.py` (`roster_html`, `ARROW`).
+- Dọn mã: bỏ `ramp`, bỏ lớp `.tall` trên `<html>` (không CSS nào dùng); ẩn hàng nút bàn nhân vật khi không có JS.
+- Bộ kiểm: `qa_page.mjs` chụp ở các chỗ người đọc thật sự dừng, 4 khổ; `qa_motion.mjs` (mới) đo vuốt, vị trí dừng, kéo chậm, có `--reduced`; `qa_sheet.py --motion` ghép dải khung hình.
+- Tài liệu: skill `story-scroll-page` (luật 9 "không hộp", `motion.md`, `workflow.md`, `qa.md`, `feedback-log.md`); `page-kit.md` của skill `ink-wash-art` ở repo `../paint.biacung.com` (chưa commit ở repo đó).
+- Đường dẫn đã đổi theo hai lần chuyển của người dùng: thẻ tri thức ở `../knowledge.biacung.com/kim-dung/`, script vẽ ở `../paint.biacung.com`.
+
+### Số đo (390×844, CPU chậm 4 lần)
+
+- Vuốt nhanh, vuốt chậm, vuốt ngược (6 lượt): không khung nào quá 20ms (lớn nhất 16,8ms), 0 khung dài, 1,6–3,4 lần ghi DOM mỗi khung.
+- Dừng ở 60 vị trí: 0 chỗ còn hình hiện dở.
+- Kéo chậm: chữ bị ghim 0%, đi theo tay 93%, không có chữ 7%; trang dài 55,8 màn.
+- Bản giảm chuyển động: 0 ghi DOM khi cuộn, 0/60 trạng thái dở, đi theo tay 97%.
+- Tờ ảnh 4 khổ (375×667, 390×844, 1366×650, 1440×900) và tờ chân dung đã rà hết; `npm test` 123/123.
+
+### Còn lại
+
+- Ảnh xem trước `assets/img/kim-dung/og.jpg` còn chữ "VŨ TRỤ KIM DUNG" cũ (xem mục báo cáo cuối phiên).
+- Bài đăng group Facebook: nháp và ảnh ở `.cache/kim-dung-fb/` (gitignore).

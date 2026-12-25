@@ -1577,3 +1577,152 @@ input:focus-visible {
     transition: none;
   }
 }
+
+/* ---------- Home: "Ôn Truyện" story pages (ink-wash scroll stories) ---------- */
+
+.home-story {
+  /* Ink-wash palette shared with the story pages. */
+  --story-paper: #f3eee3;
+  --story-paper-deep: #e6dcc8;
+  --story-ink: #1c1b19;
+  --story-ink-soft: #57524a;
+}
+
+.home-story-intro {
+  max-inline-size: 40rem;
+  margin-block: 0.5rem 0;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* One story: a wide card. Two or more: cards share the row and switch to the stacked layout. */
+.home-story-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-block-start: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.home-story-card {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--story-paper-deep);
+  border-radius: var(--radius-lg);
+  background: var(--story-paper);
+  color: var(--story-ink);
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.home-story-card:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 1.5rem 3.5rem rgb(28 27 25 / 16%);
+}
+
+.home-story-media {
+  display: block;
+  aspect-ratio: 1200 / 773;
+  overflow: hidden;
+  background: var(--story-paper-deep);
+}
+
+.home-story-image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 60% 60%;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-story-card:hover .home-story-image {
+  transform: scale(1.03);
+}
+
+.home-story-body {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 4cqi, 2rem);
+}
+
+.home-story-meta {
+  color: var(--story-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-story-title {
+  font-family: var(--font-body);
+  font-size: clamp(1.6rem, 6cqi, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.home-story-text {
+  max-inline-size: 26rem;
+  color: var(--story-ink-soft);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.home-story-cta {
+  margin-block-start: 0.5rem;
+  border-color: var(--story-ink);
+  background: var(--story-ink);
+  color: var(--story-paper);
+}
+
+.home-story-cta::after {
+  content: "→";
+  transition: transform 180ms ease;
+}
+
+.home-story-card:hover .home-story-cta {
+  background: color-mix(in oklab, var(--story-ink), white 14%);
+}
+
+.home-story-card:hover .home-story-cta::after {
+  transform: translateX(0.2rem);
+}
+
+/* Wide card: the painting fills the card and the text sits on its empty sky, over a paper wash. */
+@container (min-width: 56rem) {
+  .home-story-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .home-story-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(243 238 227 / 94%) 0%, rgb(243 238 227 / 78%) 34%, rgb(243 238 227 / 0%) 62%);
+  }
+
+  .home-story-body {
+    position: relative;
+    min-block-size: clamp(22rem, 38cqi, 27rem);
+    align-content: center;
+    max-inline-size: 30rem;
+    padding: clamp(2rem, 5cqi, 3.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-story-card,
+  .home-story-image,
+  .home-story-cta::after {
+    transition: none;
+  }
+}

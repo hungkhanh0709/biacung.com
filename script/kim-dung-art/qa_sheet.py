@@ -5,6 +5,7 @@ Reads .cache/kim-dung-qa/report.json (from qa_page.mjs) and docs/kim-dung/script
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -82,13 +83,39 @@ def portrait_sheet(out, cols=7, w=260, h=380):
 
 def main():
     report = json.loads((QA / "report.json").read_text())
-    for view, cols, w in [("m390", 8, 240), ("d1440", 5, 400)]:
-        shots = [s["file"] for s in report["views"].get(view, {}).get("shots", [])]
-        half = (len(shots) + 1) // 2
-        sheet(shots[:half], QA / f"sheet-{view}-1.jpg", cols, w)
-        sheet(shots[half:], QA / f"sheet-{view}-2.jpg", cols, w)
+    for view, r in report["views"].items():
+        shots = [s["file"] for s in r.get("shots", [])]
+        mobile = view.startswith("m")
+        cols, w, per = (8, 240, 40) if mobile else (5, 400, 30)
+        for n in range(0, len(shots), per):
+            sheet(shots[n:n + per], QA / f"sheet-{view}-{n // per + 1}.jpg", cols, w)
     portrait_sheet(QA / "sheet-portraits.jpg")
 
 
+def motion_strip(label, n=24, cols=8, w=200):
+    """Filmstrip of one fling from qa_motion.mjs: n frames spread evenly, first to settled."""
+    frames = sorted((QA / f"motion-{label}" / "frames").glob("*.jpg"))
+    if not frames:
+        print("no frames for", label)
+        return
+    pick = [frames[round(k * (len(frames) - 1) / (n - 1))] for k in range(n)]
+    ims = [Image.open(f) for f in pick]
+    h = int(ims[0].height * w / ims[0].width)
+    rows = (len(ims) + cols - 1) // cols
+    canvas = Image.new("RGB", (cols * w, rows * (h + 16)), "white")
+    d = ImageDraw.Draw(canvas)
+    f = font(12)
+    for k, (im, path) in enumerate(zip(ims, pick)):
+        x, y = (k % cols) * w, (k // cols) * (h + 16)
+        canvas.paste(im.resize((w, h)), (x, y + 16))
+        d.text((x + 3, y + 1), path.stem.split("-", 1)[1], fill="black", font=f)
+    out = QA / f"motion-{label}" / "filmstrip.jpg"
+    canvas.save(out, quality=82)
+    print(out, len(frames), "frames")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--motion":
+        motion_strip(sys.argv[2])
+    else:
+        main()

@@ -24,12 +24,12 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 ## Operating Context
 
 - Người xem bấm link chia sẻ trên Facebook, TikTok, thường bằng điện thoại, mạng di động; ảnh xem trước khi chia sẻ (og:image) là ấn tượng đầu tiên.
-- Dữ kiện Kim Dung nằm ở kho tri thức `../video.biacung.com/knowledge/kim-dung/` (15 bộ, 311 nhân vật, 77 võ công, 32 binh khí, bảo vật, 49 môn phái), viết theo bản tu đính.
+- Dữ kiện Kim Dung nằm ở kho tri thức `../knowledge.biacung.com/kim-dung/` (15 bộ, 311 nhân vật, 77 võ công, 32 binh khí, bảo vật, 49 môn phái), viết theo bản tu đính.
 
 ## Capabilities and Constraints
 
 - Site tĩnh trên GitHub Pages qua Cloudflare; script Node trong `script/`; không framework.
-- Tranh vẽ bằng mô hình ảnh chạy trên máy (mflux, Z-Image-Turbo), theo skill `ink-wash-art`.
+- Tranh vẽ bằng mô hình ảnh chạy trên máy (mflux, Z-Image-Turbo), theo skill `ink-wash-art` ở repo dùng chung `../paint.biacung.com`.
 - Nguyên tác và bản dịch còn bản quyền: không chép nguyên văn truyện; chữ từ Wikipedia, Fandom theo CC BY-SA, phải ghi nguồn.
 - Đã chốt (24/12/2026): trang Kim Dung không giới thiệu hay dẫn tới bán sách; chỉ kể truyện.
 
@@ -42,7 +42,7 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 ## Evidence on Hand
 
 - Kho tri thức Kim Dung (đường dẫn trên), `data/kim-dung/cards.json` (469 thẻ).
-- 14 tranh cảnh, 8 tranh binh khí thuỷ mạc trong `assets/img/kim-dung/`; ảnh thử chân dung, phân đoạn trong `.cache/kim-dung-ink/trial-20261224/` (chưa commit).
+- 14 tranh cảnh, 8 tranh binh khí thuỷ mạc trong `assets/img/kim-dung/`; ảnh thử chân dung, phân đoạn trong `../paint.biacung.com/.cache/kim-dung-ink/trial-20261224/` (chưa commit).
 - Không có số liệu lượt xem, lượt chia sẻ, lời nhận xét của người đọc: không bịa.
 
 ## Product Principles
