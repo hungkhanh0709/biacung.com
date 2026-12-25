@@ -99,7 +99,7 @@ Chỉ kể tới khoảng một phần tư đầu mỗi bộ, hoặc điều mà
 - Dương Quá mất tay; Hoàng Dung làm bang chủ Cái Bang (vì vậy chân dung Hoàng Dung không cầm gậy trúc);
 - kết của Tương Dương; ai cầm Đồ Long đao cuối cùng; bí mật trong đao kiếm.
 
-Mỗi dữ kiện phải đối chiếu thẻ tri thức `../video.biacung.com/knowledge/kim-dung/people/<id>.md` (và `novels/`). Không bịa chi tiết; chỗ nào thẻ không có thì không viết.
+Mỗi dữ kiện phải đối chiếu thẻ tri thức `../knowledge.biacung.com/kim-dung/people/<id>.md` (và `novels/`). Không bịa chi tiết; chỗ nào thẻ không có thì không viết.
 
 ## 6. Chân dung
 

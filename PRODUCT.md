@@ -24,7 +24,7 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 ## Operating Context
 
 - Người xem bấm link chia sẻ trên Facebook, TikTok, thường bằng điện thoại, mạng di động; ảnh xem trước khi chia sẻ (og:image) là ấn tượng đầu tiên.
-- Dữ kiện Kim Dung nằm ở kho tri thức `../video.biacung.com/knowledge/kim-dung/` (15 bộ, 311 nhân vật, 77 võ công, 32 binh khí, bảo vật, 49 môn phái), viết theo bản tu đính.
+- Dữ kiện Kim Dung nằm ở kho tri thức `../knowledge.biacung.com/kim-dung/` (15 bộ, 311 nhân vật, 77 võ công, 32 binh khí, bảo vật, 49 môn phái), viết theo bản tu đính.
 
 ## Capabilities and Constraints
 

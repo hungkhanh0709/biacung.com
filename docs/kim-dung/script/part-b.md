@@ -1,6 +1,6 @@
 # Lời trang Kim Dung, phần B (màn 20–35 và Bắt đầu từ đâu)
 
-Bản nháp lời cho bản 2. Mỗi màn một khối theo mẫu ở mục 8 của [plan.md](../plan.md), màn nhân vật thêm hai dòng `tuyệt kỹ`, `binh khí`. Dữ kiện chỉ lấy từ thẻ tri thức trong `../video.biacung.com/knowledge/kim-dung/`.
+Bản nháp lời cho bản 2. Mỗi màn một khối theo mẫu ở mục 8 của [plan.md](../plan.md), màn nhân vật thêm hai dòng `tuyệt kỹ`, `binh khí`. Dữ kiện chỉ lấy từ thẻ tri thức trong `../knowledge.biacung.com/kim-dung/`.
 
 ## hiep-khach
 - loại: cảnh
