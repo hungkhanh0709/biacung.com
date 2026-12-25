@@ -290,101 +290,6 @@
 
 /* ---------- Stage scenes specific to the home page ---------- */
 
-/* The shelf: spines cut from each book's own cover, standing on one board. */
-.shelf {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1.25rem;
-  inline-size: 100%;
-  block-size: 100%;
-  box-sizing: border-box;
-  padding: clamp(1rem, 6%, 3rem);
-}
-
-.shelf__row {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  inline-size: 100%;
-  block-size: min(15rem, 34svh);
-  padding-inline: 4%;
-  box-sizing: border-box;
-  border-block-end: 0.5rem solid var(--cloth-raised);
-  box-shadow: 0 1px 0 rgb(201 191 230 / 25%);
-}
-
-.shelf__spine {
-  position: relative;
-  flex: 1 1 0;
-  min-inline-size: 0;
-  max-inline-size: 1.5rem;
-  block-size: 94%;
-  border-radius: 2px 2px 1px 1px;
-  /* A vertical slice through the middle of the book's own cover, shaded like a rounded spine. */
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 45%), rgb(255 255 255 / 14%) 28%, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 50%)),
-    var(--cover) center 55% / auto 130% no-repeat,
-    var(--cloth-raised);
-  box-shadow: 1px 0 0 rgb(0 0 0 / 35%);
-  filter: grayscale(1) brightness(0.38);
-  transition: filter var(--fade-scene) var(--ease-out);
-}
-
-/* Books are not all the same size: a few heights and widths, in a fixed pattern. */
-.shelf__spine:nth-child(5n + 1) { block-size: 100%; max-inline-size: 1.65rem; }
-.shelf__spine:nth-child(5n + 2) { block-size: 90%; max-inline-size: 1.3rem; }
-.shelf__spine:nth-child(5n + 3) { block-size: 97%; max-inline-size: 1.5rem; }
-.shelf__spine:nth-child(5n + 4) { block-size: 86%; max-inline-size: 1.2rem; }
-.shelf__spine:nth-child(7n) { block-size: 92%; max-inline-size: 1.75rem; }
-
-/* Headband at the top and tail band at the foot, like the cloth ends of a bound book. */
-.shelf__spine::before,
-.shelf__spine::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  block-size: 3px;
-  background: rgb(246 241 231 / 55%);
-}
-
-.shelf__spine::before {
-  inset-block-start: 0;
-  border-radius: 2px 2px 0 0;
-}
-
-.shelf__spine::after {
-  inset-block-end: 0;
-}
-
-.shelf__spine.is-lit {
-  filter: none;
-}
-
-.shelf__spine.is-upcoming {
-  background: transparent;
-  box-shadow: none;
-  outline: 1px dashed rgb(201 191 230 / 70%);
-  outline-offset: -1px;
-  filter: none;
-}
-
-.shelf__spine.is-upcoming::before,
-.shelf__spine.is-upcoming::after {
-  display: none;
-}
-
-.shelf__year {
-  margin: 0;
-  color: var(--foil);
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 600;
-  font-variation-settings: "opsz" 72;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Four series covers laid on the cloth. */
 .home-mosaic {
   display: grid;
@@ -432,10 +337,6 @@
     font-size: 3rem;
   }
 
-  .shelf__row {
-    block-size: 22svh;
-    gap: 2px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

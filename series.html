@@ -49,11 +49,18 @@
   <!-- site-head:end -->
 
   <link rel="stylesheet" href="/assets/css/search.css?v=368c13f3" />
+
+  <link rel="stylesheet" href="/assets/css/story.css?v=39ae892a" />
+
+  <link rel="stylesheet" href="/assets/css/shelf.css?v=d1532670" />
+
+  <link rel="stylesheet" href="/assets/css/series.css?v=ea0d5426" />
   <script src="/assets/js/page-loader.js?v=c11b7a18" defer></script>
   <script src="/assets/js/seo.js?v=9b8af969" defer></script>
   <script src="/assets/js/publication-date.js?v=7b3a872c" defer></script>
   <script src="/assets/js/book-format.js?v=971d35a9" defer></script>
-  <script src="/assets/js/series.js?v=6b4f8689" defer></script>
+  <script src="/assets/js/story.js?v=d857cc0c" defer></script>
+  <script src="/assets/js/series.js?v=1df95d16" defer></script>
   <script id="series-structured-data" type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -168,6 +175,12 @@
             <h1 class="section-heading search-results-title" id="series-results-title">Danh sách series</h1>
           </div>
         </div>
+
+        <!-- One series: the shelf fills up year by year (drawn by series.js, 4 works or more). -->
+        <section class="story series-shelf" data-series-shelf aria-labelledby="series-results-title" hidden>
+          <div class="story__stage" data-stage aria-hidden="true"></div>
+          <div class="story__steps" data-series-steps></div>
+        </section>
 
         <p class="search-summary" data-series-summary>
           Khám phá các series hiện có và danh sách tác phẩm thuộc từng bộ sách trên Bìa Cứng.
