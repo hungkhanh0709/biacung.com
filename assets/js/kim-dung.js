@@ -532,30 +532,36 @@
     // Wait for the painting to be decoded, but not for long.
     Promise.race([s.ready, new Promise((r) => setTimeout(r, 600))]).then(apply);
   }
-  // A figure on plain paper (phone layout) steps back for its words only after it has been seen
-  // whole for a moment, so a fling into a portrait does not flash it: on, then gone at once.
-  // On the way back up it steps forward only once the reader pauses in the gap above the words,
-  // so scrolling back through the gap does not flash it either. A figure that comes on with its
-  // words already in view (a jump, or arriving from below) comes on stepped back: one change.
-  const SEEN = 1200, PAUSE = 450;
+  // A figure on plain paper (phone layout) steps back to a pale ghost while its words are over it.
+  // Two rules keep that from flashing when the reader moves fast, the same both ways:
+  // - Each time the figure comes on whole (arriving from above or from below, or stepping forward
+  //   again), it stays whole for a moment before it steps back, even if its words are already there.
+  // - When its words leave (scrolling back up), it steps forward at once if the reader will stay
+  //   in the gap long enough to see it (slow, or still). A fast fling up crosses the gap with the
+  //   figure still pale, instead of brightening it just before the chapter above takes over.
+  const SEEN = 1200, STAY = 900;
   const lead = { el: null, at: 0, t: 0, fwd: false };
+  function whole(el) { el.classList.remove("back"); lead.at = performance.now(); }
   function stepBack(el, beat) {
     clearTimeout(lead.t); lead.fwd = false;
-    if (el !== lead.el) {
-      lead.el = el; lead.at = performance.now();
-      el?.classList.toggle("back", beat);
-      return;
-    }
-    if (!el || el.classList.contains("back") === beat) return;
-    if (!beat) { lead.fwd = true; pause(); return; }
+    if (el !== lead.el) { lead.el = el; if (el) whole(el); }
+    if (!el) return;
+    const back = el.classList.contains("back");
+    if (!beat) { if (back) { lead.fwd = true; forward(); } return; }
+    if (back) return;
     const wait = lead.at + SEEN - performance.now();
     if (wait <= 0) el.classList.add("back");
     else lead.t = setTimeout(() => el.classList.add("back"), wait);
   }
-  // Called again on every scroll while a step forward waits: it runs once the page is still.
-  function pause() {
-    clearTimeout(lead.t);
-    lead.t = setTimeout(() => { lead.fwd = false; lead.el?.classList.remove("back"); }, PAUSE);
+  // A step forward waits until the reader would see it: checked on every scroll frame while it
+  // waits, and once more when the scroll stops.
+  function forward() {
+    if (!lead.fwd || !lead.el || !marks[at.i]) return;
+    const up = Math.max(0, -speed); // px per ms, scrolling up
+    const left = scrollY - (marks[at.i].top - vh * LINE_BACK); // px before the chapter above takes over
+    if (up > 0.05 && left / up < STAY) return;
+    lead.fwd = false;
+    whole(lead.el);
   }
   function stageTo(i, beat) {
     const c = C[i];
@@ -593,6 +599,8 @@
   /* ---------- state: which chapter is on the reading line, and its beat */
   let at = { i: -1, beat: false, done: false };
   let ticking = false, stageT = 0, lastHash = "", hashTimer = 0, scrolled = false, jump = false;
+  // Scroll speed in px per ms (negative going up), smoothed over a few frames; 0 once it stops.
+  let speed = 0, lastY = null, lastT = 0, stillT = 0;
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   function prefetch(i) {
     // The chapter before, this one and the next; two ahead only after the first scroll (light first load).
@@ -601,6 +609,8 @@
   function update(now = performance.now()) {
     ticking = false;
     const y = scrollY;
+    if (lastY !== null && now > lastT) speed += ((y - lastY) / (now - lastT) - speed) * Math.min(1, (now - lastT) / 80);
+    lastY = y; lastT = now;
     let i = Math.max(0, at.i);
     while (i < marks.length - 1 && y + vh * LINE >= marks[i + 1].top) i++;
     while (i > 0 && y + vh * LINE_BACK < marks[i].top) i--;
@@ -610,6 +620,7 @@
     const done = y + vh - hudH + (at.done ? 40 : 0) > afterTop;
     if (!scrolled && y > 0) { scrolled = true; prefetch(i); }
     if (i !== at.i || beat !== at.beat || done !== at.done) setState(i, beat, done);
+    forward();
     follow(y, now);
   }
   function setState(i, beat, done) {
@@ -667,7 +678,11 @@
   // Preload the opening painting right away; the rest load around the reader.
   loadScene(scene("hoa-son"));
   update();
-  addEventListener("scroll", () => { if (lead.fwd) pause(); request(); }, { passive: true });
+  addEventListener("scroll", () => {
+    clearTimeout(stillT);
+    stillT = setTimeout(() => { speed = 0; forward(); }, 120);
+    request();
+  }, { passive: true });
   // Only a real change of width or of the small screen height lays the stage out again;
   // the address bar sliding in and out changes neither.
   addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => relayout(false), 150); });
