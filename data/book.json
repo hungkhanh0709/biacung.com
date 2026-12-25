@@ -78,6 +78,13 @@
     "is_upcoming": true
   },
   {
+    "detail": "data/book/antoine-de-saint-exupery-le-petit-prince.json",
+    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb hoi nha van nxb dan tri thai ha dong a nha nam tran kim thanh vinh lac trac phong dong a classics bia vai nha nam 20 nam an ban gioi han ban chu a s100 s500 bia cung bia vai bia cung ao om bia da bo bia da microfiber",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-25 15:22",
+    "last_pub_date": "2026-12-25"
+  },
+  {
     "detail": "data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json",
     "search_text": "do am son thanh cat tu han y chi chinh phuc the gioi nxb dan tri dong a tran hoai thu bia mem",
     "last_pub_year": 2026,
@@ -328,13 +335,6 @@
     "last_pub_year": 2026,
     "last_pub_date": "2026-09-04",
     "updated_at": "2026-12-01 17:40"
-  },
-  {
-    "detail": "data/book/antoine-de-saint-exupery-le-petit-prince.json",
-    "search_text": "antoine de saintexupery le petit prince hoang tu be nxb van hoc nxb hoi nha van nxb dan tri dong a nha nam vinh lac trac phong dong a classics bia vai nha nam 20 nam an ban gioi han ban chu a s100 s500 bia vai bia cung ao om bia da bo bia da microfiber bia cung",
-    "last_pub_year": 2026,
-    "updated_at": "2026-12-04 16:39",
-    "last_pub_date": "2026-08-28"
   },
   {
     "detail": "data/book/jack-london-the-call-of-the-wild.json",

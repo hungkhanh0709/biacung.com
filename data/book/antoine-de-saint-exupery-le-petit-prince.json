@@ -12,6 +12,42 @@
   ],
   "editions": [
     {
+      "id": "antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k",
+      "isbn": "978-632-647-006-2",
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-25",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Thái Hà"
+      ],
+      "translators": [
+        "Trần Kim Thanh"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "259k",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "13 x 19",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-cover-standing.jpg",
+      "gellery_imgs": [
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-front-back.jpg",
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-pair-spine.jpg",
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-back-barcode.jpg",
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-endpapers.jpg",
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-printed-edges.jpg",
+        "/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-page-footers.jpg"
+      ],
+      "detail": "- Bìa cứng lăn vân, bế chìm hình ảnh hoa hồng.\n- Ba cạnh sách in màu nghệ thuật.\n- Tờ gác đồng bộ với thiết kế cạnh sách.\n- Chân trang minh họa và barcode sáng tạo."
+    },
+    {
       "id": "antoine-de-saint-exupery-le-petit-prince-2026-dong-a-bia-vai-190k",
       "isbn": "978-632-631-952-1",
       "series_ids": [
