@@ -222,13 +222,28 @@ Phản hồi lúc 13:45 (ảnh trong `feedback/`):
 
 ### Các bước
 
-- [ ] S1. Menu `"Nhà" Sách` ở mọi trang.
-- [ ] S2. `/search` bỏ ô tìm trong trang, dùng ô trên menu (điền sẵn từ khoá đang tìm).
-- [ ] S3. Chi tiết: ảnh phiên bản đang chọn lớn hơn hẳn.
-- [ ] S4. Lưới sách: số cột 5 / 4 / 2, mỗi lượt 20 kết quả, dòng nào cũng đầy (trừ lượt cuối).
-- [ ] S5. Cách hiển thị ảnh danh sách cho đều, không hoà màu, không lọc màu.
-- [ ] S6. Rà toàn site, `npm test`, `release:check`, báo lại.
+- [x] S1. Menu `"Nhà" Sách` ở mọi trang.
+- [x] S2. `/search` bỏ ô tìm trong trang, dùng ô trên menu (điền sẵn từ khoá đang tìm).
+- [x] S3. Chi tiết: ảnh phiên bản đang chọn lớn hơn hẳn.
+- [x] S4. Lưới sách: số cột 5 / 4 / 2, mỗi lượt 20 kết quả, dòng nào cũng đầy (trừ lượt cuối).
+- [x] S5. Cách hiển thị ảnh danh sách cho đều, không hoà màu, không lọc màu.
+- [x] S6. Rà toàn site, `npm test`, `release:check`, báo lại.
 
 ### Nhật ký vòng 3
 
 - 13:50 · Nhận phản hồi, ghi các bước. Có thể chạm giới hạn token; đặt lịch tự quay lại sau 15:10.
+- 14:08 · Bạn tạm commit (`feat: tmp commit`) và chuyển sang nhánh nhập sách; phiên làm việc dừng giữa S5.
+- 20:16 · Về lại nhánh `feature/site-upgrade`, làm tiếp. S1–S6 xong.
+  - S1: menu `"Nhà" sách` (chữ in hoa trên menu: `"NHÀ" SÁCH`), sửa ở `partials/header.html`, có ở cả 139 trang.
+  - S2: `/search` chỉ còn ô tìm trên menu. Ô đó điền sẵn từ khoá đang tìm; mở ra thì chữ được chọn sẵn để gõ đè. Dòng kết quả ghi rõ từ khoá: "Tìm thấy 39 phiên bản sách phù hợp “NXB Trẻ”".
+  - S3: thẻ "Phiên bản đang xem" chia 11/9, ảnh bên trái cao tới 68% màn hình (34rem), chữ một cột bên phải. Ảnh trên máy tính từ 208 × 278 px lên 380 × 507 px. Trên điện thoại ảnh rộng hết thẻ (336 × 448 px, trước là 204 × 271 px). Khung ảnh cao cố định nên đổi ảnh phụ không làm trang giật.
+  - S4: mọi lưới sách (Tìm kiếm, Series, Tác phẩm) có 5 cột trên máy tính, 4 cột trên máy tính bảng, 2 cột trên điện thoại; mỗi lượt 20 kết quả. Trang Tác phẩm có đúng 16 bìa nên dùng 4 cột, dòng nào cũng đầy.
+  - S5, ảnh danh sách cho đều, bằng ba cách. Bìa không bị hoà màu, lọc màu hay làm mờ:
+    - `assets/js/picture-trim.js` (mọi trang): ảnh sách vuông hoặc ngang có lề nền một màu (trắng, xám, đen) được bỏ phần lề, chỉ giữ cuốn sách và một đường viền mỏng của nền. Ảnh dọc để nguyên, vì bìa scan thẳng có thể có lề của chính nó. Chỉ áp dụng trong khung cố định, nên không làm trang giật. Trên dữ liệu hiện có, 363/706 ảnh đại diện có lề một màu. Ví dụ: bộ "Khái lược những tư tưởng lớn" 35/35 ảnh, "Đông A Classic (hoa văn)" 37/41.
+    - Khung ảnh trong lưới đổi từ 4:5 (hoặc 3:4) sang 6:7. Đo trên 706 ảnh, tỉ lệ ảnh bị thấp hẳn giảm từ 36% xuống 23%, ảnh bị hẹp chỉ 7%.
+    - Series đa số là ảnh chụp ngang (Việt Nam Danh Tác – Thơ, Đông A Classics bìa vải) dùng khung 4:3 cho cả lưới, nên mọi ảnh cùng chiều cao. Danh sách series này do `script/generate-picture-shapes.js` tính sẵn lúc `npm run build`, từ kích thước ghi ở phần đầu file ảnh (khớp với PIL trên 1972/1972 ảnh), ghi vào `data/picture-shapes.json`; audit báo nếu file cũ. Thêm 2 test.
+  - Series: CLS 0,29 khi mạng chậm (footer hiện dưới tiêu đề rồi bị đẩy xuống) → 0,01, nhờ đặt chiều cao tối thiểu bằng CSS ngay từ đầu.
+  - Kiểm tra:
+    - `npm test` 147/147; `release:check` qua, không đổi file dữ liệu;
+    - chụp 16 trang ở 1440 và 390: không tràn ngang, không lỗi console (trừ API bình chọn chưa chạy và trang 404);
+    - tắt và bật `picture-trim.js` cho kết quả CLS, LCP như nhau.

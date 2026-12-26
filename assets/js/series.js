@@ -2,6 +2,8 @@ const publication = window.BiaCungPublication;
 const bookFormat = window.BiaCungBookFormat;
 const bookData = window.BiaCungBookData;
 const SERIES_INDEX_URL = "data/series.json";
+// Series shown mostly as wide photos (made by script/generate-picture-shapes.js).
+const PICTURE_SHAPES_URL = "data/picture-shapes.json";
 const BOOK_FALLBACK_COVER = "assets/img/core/book-cover.png.avif";
 // 20 fills whole rows of 5, 4 and 2 covers.
 const SEARCH_PAGE_SIZE = 20;
@@ -742,7 +744,10 @@ async function renderSeriesDetailPage() {
     empty: "Không thể tải series này."
   });
 
-  const { series, works, books } = await loadSeriesBooks(seriesId);
+  const [{ series, works, books }, pictureShapes] = await Promise.all([
+    loadSeriesBooks(seriesId),
+    fetchOptionalJson(PICTURE_SHAPES_URL)
+  ]);
   const workCount = Array.isArray(series.work_ids) ? series.work_ids.length : 0;
 
   document.title = `${normalizeText(series.name || series.id)} | Bìa Cứng`;
@@ -762,6 +767,9 @@ async function renderSeriesDetailPage() {
     return;
   }
 
+  // Known before the grid is drawn, so its places never change shape on screen.
+  const wideSeries = Array.isArray(pictureShapes?.wide_series) ? pictureShapes.wide_series : [];
+  resultsNode.dataset.shape = wideSeries.includes(seriesId) ? "wide" : "auto";
   setResults(books);
   setPageState("results");
   renderSeriesShelf(works);

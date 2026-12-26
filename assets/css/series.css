@@ -135,6 +135,9 @@
   display: none !important;
 }
 
+/* A screen of height from the first paint (not only once series.js runs), so on a slow line the
+   footer is never seen under the title and then pushed away. The list of series is longer anyway. */
+.series-page .search-main,
 .search-main.is-series-loading {
   min-block-size: 100svh;
 }

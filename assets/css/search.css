@@ -67,7 +67,7 @@ a.search-results-kicker:hover {
   aspect-ratio: 6 / 7;
 }
 
-/* A grid of mostly wide photos (picture-trim.js decides): a wide place for each. */
+/* A series of mostly wide photos (data/picture-shapes.json, set by series.js): a wide place for each. */
 .search-page .search-results-grid.book-grid[data-shape="wide"] .book-media {
   aspect-ratio: 4 / 3;
 }

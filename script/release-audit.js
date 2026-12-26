@@ -6,6 +6,7 @@ const { buildYearPage, getPublishedYears, isCollectedAwardYear } = require("./ge
 const { resolveRequestPath } = require("./static-server");
 const { buildBookCatalog, serializeBookCatalog, CATALOG_PATH: BOOK_CATALOG_PATH } = require("./generate-book-catalog");
 const { buildSiteStats, serializeSiteStats, STATS_PATH: SITE_STATS_PATH } = require("./generate-site-stats");
+const { buildPictureShapes, serializePictureShapes, SHAPES_PATH: PICTURE_SHAPES_PATH } = require("./generate-picture-shapes");
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
@@ -244,6 +245,13 @@ function auditStaticPages(rootDir, errors) {
     errors,
     siteStats === serializeSiteStats(buildSiteStats(rootDir)),
     `${SITE_STATS_PATH} is stale. Run npm run build.`
+  );
+
+  const pictureShapes = readFileSafe(path.join(rootDir, PICTURE_SHAPES_PATH));
+  pushIfMissing(
+    errors,
+    pictureShapes === serializePictureShapes(buildPictureShapes(rootDir)),
+    `${PICTURE_SHAPES_PATH} is stale. Run npm run build.`
   );
 }
 

@@ -124,31 +124,9 @@
     }, type, 0.95);
   }
 
-  // A grid marked data-picture-shape takes the shape most of its pictures have. When most are wide
-  // photos (a book on a table, in a garden), a wide place shows them whole and even, instead of
-  // small strips in tall boxes. Decided once, from the first pictures, and only while the grid is
-  // still below the screen, so nothing the reader is looking at moves.
-  const WIDE_RATIO = 1.15;
-  const WIDE_SHARE = 0.6;
-  const SHAPE_SAMPLE = 10;
-
-  function decideShape(grid) {
-    if (grid.dataset.shape) return;
-    const pictures = Array.from(grid.querySelectorAll(".book-media img")).slice(0, SHAPE_SAMPLE);
-    if (pictures.length < 3) return;
-    // Wait until each sampled picture is loaded; a trimmed shop picture counts as not wide.
-    if (pictures.some((img) => !img.dataset.trimmedFrom && !img.naturalWidth)) return;
-    const wide = pictures.filter((img) => !img.dataset.trimmedFrom && img.naturalWidth / img.naturalHeight >= WIDE_RATIO);
-    const belowScreen = grid.getBoundingClientRect().top > window.innerHeight;
-    grid.dataset.shape = wide.length / pictures.length >= WIDE_SHARE && belowScreen ? "wide" : "auto";
-  }
-
   // Capture runs before each picture's own load handler, so it is hidden before it is shown.
   document.addEventListener("load", (event) => {
-    if (!(event.target instanceof HTMLImageElement)) return;
-    trim(event.target);
-    const grid = event.target.closest("[data-picture-shape]");
-    if (grid) decideShape(grid);
+    if (event.target instanceof HTMLImageElement) trim(event.target);
   }, true);
 
   // Pictures that finished loading before this script ran.
