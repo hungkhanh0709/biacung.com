@@ -1,23 +1,23 @@
 [
   {
-    "detail": "data/book/dan-brown-angels-demons.json",
-    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
+    "detail": "data/book/grazia-deledda-canne-al-vento.json",
+    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
     "last_pub_year": "",
-    "updated_at": "2026-12-19 08:35",
+    "updated_at": "2026-12-26 12:43",
     "is_upcoming": true
   },
   {
     "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
     "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
     "last_pub_year": "",
-    "updated_at": "2026-12-19 06:24",
+    "updated_at": "2026-12-26 12:43",
     "is_upcoming": true
   },
   {
-    "detail": "data/book/grazia-deledda-canne-al-vento.json",
-    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
+    "detail": "data/book/dan-brown-angels-demons.json",
+    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
     "last_pub_year": "",
-    "updated_at": "2026-12-19 06:24",
+    "updated_at": "2026-12-19 08:35",
     "is_upcoming": true
   },
   {
