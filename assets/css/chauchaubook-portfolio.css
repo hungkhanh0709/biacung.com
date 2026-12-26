@@ -41,8 +41,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(22rem, 0.88fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
 
@@ -76,9 +76,9 @@
   margin-block: 1.1rem 1.25rem;
   color: var(--color-ink);
   font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 5.5vw, 4.9rem);
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
   font-weight: 600;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   line-height: 1.2;
 }
 
@@ -119,6 +119,7 @@
   display: inline-flex;
   gap: 0.45rem;
   align-items: center;
+  min-block-size: var(--tap);
   color: var(--color-primary-dark);
   font-weight: 800;
 }
@@ -128,47 +129,28 @@
 }
 
 .chauchaubook-hero-art {
-  box-sizing: border-box;
-  position: relative;
-  inline-size: min(100%, 36rem);
-  justify-self: end;
+  /* The painting at its own shape: no frame, no tilt, nothing cut. */
+  --hero-art-height: min(42rem, calc(100svh - var(--header-height) - 8rem));
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
   margin: 0;
-  padding: clamp(0.8rem, 2vw, 1.25rem);
-  border: 1px solid rgb(79 94 63 / 16%);
-  border-radius: var(--radius-lg);
-  background: rgb(255 255 255 / 65%);
-  box-shadow: 0 2rem 5rem rgb(79 94 63 / 16%);
-  transform: rotate(1.5deg);
-}
-
-.chauchaubook-hero-art::before {
-  content: "";
-  position: absolute;
-  inset: -0.75rem auto auto 8%;
-  inline-size: 5rem;
-  block-size: 1.6rem;
-  background: rgb(232 213 175 / 66%);
-  transform: rotate(-5deg);
-}
-
-.chauchaubook-hero-art-media {
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: calc(var(--radius-lg) - 0.5rem);
 }
 
 .chauchaubook-hero-art img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: center 63%;
+  display: block;
+  /* Width from the height cap and the 2:3 photo, so its room is known before the file loads. */
+  inline-size: min(100%, calc(var(--hero-art-height) * 2 / 3));
+  block-size: auto;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
 .chauchaubook-hero-art figcaption {
-  padding: 0.85rem 0.25rem 0.1rem;
-  color: var(--color-muted);
-  font-size: 0.78rem;
+  color: var(--chauchaubook-moss-dark);
+  font-size: 0.8rem;
   line-height: 1.5;
+  text-align: center;
 }
 
 .chauchaubook-intro,
@@ -201,33 +183,20 @@
 }
 
 .chauchaubook-story-portrait {
-  overflow: hidden;
   inline-size: min(100%, 22rem);
   margin: 2rem 0 0;
-  border: 1px solid rgb(79 94 63 / 16%);
-  border-radius: var(--radius-lg);
-  background: var(--chauchaubook-neutral-soft);
-  box-shadow: 0 1.4rem 3.5rem rgb(79 94 63 / 10%);
-}
-
-.chauchaubook-story-portrait-media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 2 / 3;
 }
 
 .chauchaubook-story-portrait img {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  inline-size: 145%;
-  max-inline-size: none;
+  display: block;
+  inline-size: 100%;
   block-size: auto;
-  transform: translateX(-50%);
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
 .chauchaubook-story-portrait figcaption {
-  padding: 0.8rem 1rem 0.9rem;
+  padding-block-start: 0.7rem;
   color: var(--chauchaubook-moss-dark);
   font-size: 0.78rem;
   font-weight: 700;
@@ -246,17 +215,9 @@
 }
 
 .chauchaubook-process {
+  --stage-ground: var(--chauchaubook-moss-pale);
   scroll-margin-block-start: 5rem;
-  background: #24212b;
-  color: #f8f4ec;
-}
-
-.chauchaubook-process .chauchaubook-section-number {
-  color: #cdbdff;
-}
-
-.chauchaubook-process .chauchaubook-section-heading h2 {
-  color: #fff;
+  background: var(--chauchaubook-moss-pale);
 }
 
 .chauchaubook-section-heading {
@@ -270,41 +231,41 @@
 .chauchaubook-section-heading > p {
   max-inline-size: 31rem;
   margin: 0;
-  color: #c8c2cf;
+  color: var(--chauchaubook-moss-dark);
   line-height: 1.75;
 }
 
+/* Without JS: every step is a card with its own photo. */
 .chauchaubook-process-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .chauchaubook-process-list li {
-  min-block-size: 18rem;
-  padding: clamp(1.35rem, 2.5vw, 2rem);
-  border-block-start: 1px solid rgb(255 255 255 / 18%);
-  border-inline-start: 1px solid rgb(255 255 255 / 18%);
-}
-
-.chauchaubook-process-list li:last-child {
-  border-inline-end: 1px solid rgb(255 255 255 / 18%);
+  box-sizing: border-box;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid rgb(53 65 41 / 16%);
+  border-radius: var(--radius-lg);
+  background: var(--chauchaubook-neutral);
 }
 
 .chauchaubook-step {
   display: block;
-  margin-block-end: 2.5rem;
-  color: #a18acb;
+  margin-block-end: 0.75rem;
+  color: var(--chauchaubook-moss-dark);
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 1.5rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
 }
 
 .chauchaubook-process-list h3 {
-  margin-block-end: 0.75rem;
-  color: #fff;
+  margin-block: 0 0.6rem;
+  color: var(--color-ink);
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 600;
@@ -312,55 +273,36 @@
 
 .chauchaubook-process-list p {
   margin: 0;
-  color: #c8c2cf;
-  font-size: 0.92rem;
+  color: var(--chauchaubook-moss-dark);
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
 .chauchaubook-workshop-photos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.8rem, 2vw, 1.25rem);
   margin-block-start: clamp(1.75rem, 4vw, 3rem);
 }
 
 .chauchaubook-workshop-photos figure {
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  aspect-ratio: 1;
   margin: 0;
-  border: 1px solid rgb(79 94 63 / 16%);
-  border-radius: var(--radius-lg);
-  background: var(--chauchaubook-moss-pale);
-  box-shadow: 0 1.1rem 2.8rem rgb(79 94 63 / 9%);
 }
 
-.chauchaubook-workshop-photo-media {
-  overflow: hidden;
-  background: var(--chauchaubook-moss-dark);
+.chauchaubook-workshop-photos figure:first-child {
+  grid-column: 1 / -1;
 }
 
-.chauchaubook-workshop-photo-media img {
+.chauchaubook-workshop-photos img {
+  display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.chauchaubook-workshop-photo-media.is-painting img {
-  object-position: 50% center;
-}
-
-.chauchaubook-workshop-photo-media.is-binding img {
-  object-position: 68% center;
-}
-
-.chauchaubook-workshop-photo-media.is-repairing img {
-  object-position: 38% center;
+  block-size: auto;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
 .chauchaubook-workshop-photos figcaption {
-  padding: 0.8rem 1rem 0.9rem;
+  padding-block-start: 0.6rem;
   color: var(--chauchaubook-moss-dark);
   font-size: 0.78rem;
   font-weight: 700;
@@ -396,56 +338,11 @@
 }
 
 .chauchaubook-material-card-media {
-  overflow: hidden;
+  --pic-ratio: 2 / 3;
   display: grid;
-  block-size: clamp(13rem, 24vw, 18rem);
-  margin-block-end: 1.5rem;
-  border-radius: calc(var(--radius-lg) - 0.55rem);
-  background: var(--chauchaubook-moss-pale);
-}
-
-.chauchaubook-material-card-media.is-split {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem;
-}
-
-.chauchaubook-material-media-frame {
-  position: relative;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.chauchaubook-material-card-media:not(.is-split) {
-  position: relative;
-}
-
-.chauchaubook-material-card-media img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.chauchaubook-material-media-frame:first-child img {
-  object-position: center bottom;
-}
-
-.chauchaubook-material-media-frame:last-child img {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  inline-size: 170%;
-  block-size: auto;
-  max-inline-size: none;
-}
-
-.chauchaubook-material-card-media:not(.is-split) img {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 100%;
-  block-size: auto;
-  max-inline-size: none;
-  transform: translate(-50%, -56%);
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
 }
 
 .chauchaubook-material-label {
@@ -494,67 +391,50 @@
   background: var(--chauchaubook-neutral);
 }
 
-.chauchaubook-showcase .chauchaubook-section-heading > .chauchaubook-text-link {
-  flex: 0 0 auto;
-}
-
 .chauchaubook-showcase-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  grid-template-rows: repeat(2, minmax(14rem, 20rem));
-  gap: clamp(0.9rem, 2vw, 1.5rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .chauchaubook-showcase-card {
-  position: relative;
-  overflow: hidden;
-  display: block;
-  border-radius: var(--radius-lg);
-  background: #2c2931;
-  color: #fff;
-  box-shadow: var(--shadow-card);
-}
-
-.chauchaubook-showcase-card.is-tall {
-  grid-row: 1 / 3;
-}
-
-.chauchaubook-showcase-card::after {
-  content: "";
-  position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, rgb(15 12 20 / 78%));
-}
-
-.chauchaubook-showcase-card img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  transition: transform 500ms ease;
-}
-
-.chauchaubook-showcase-card:hover img,
-.chauchaubook-showcase-card:focus-visible img {
-  transform: scale(1.035);
-}
-
-.chauchaubook-showcase-card > span {
-  position: absolute;
-  inset: auto 1.35rem 1.25rem;
-  z-index: 1;
   display: grid;
+  align-content: start;
   gap: 0.2rem;
+  color: var(--color-ink);
+}
+
+.chauchaubook-showcase-card .pic-box {
+  margin-block-end: 0.6rem;
 }
 
 .chauchaubook-showcase-card strong {
-  color: #fff;
   font-family: var(--font-heading);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .chauchaubook-showcase-card small {
-  color: rgb(255 255 255 / 76%);
-  font-size: 0.8rem;
+  color: var(--chauchaubook-moss-dark);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.chauchaubook-showcase-card:hover,
+.chauchaubook-showcase-card:focus-visible {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.chauchaubook-showcase-card:hover strong,
+.chauchaubook-showcase-card:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.chauchaubook-showcase-more {
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
 }
 
 .chauchaubook-press {
@@ -792,25 +672,8 @@
     grid-column: 1 / -1;
   }
 
-  .chauchaubook-process-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .chauchaubook-process-list li:nth-child(2) {
-    border-inline-end: 1px solid rgb(255 255 255 / 18%);
-  }
-
-  .chauchaubook-process-list li:last-child {
-    grid-column: 1 / -1;
-    min-block-size: 0;
-  }
-
-  .chauchaubook-process-list li:last-child .chauchaubook-step {
-    margin-block-end: 1.5rem;
-  }
-
-  .chauchaubook-step {
-    margin-block-end: 2.5rem;
+  .chauchaubook-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -860,13 +723,15 @@
     grid-template-columns: 1fr;
   }
 
+  /* The buttons stay in the first screen with the words; the painting follows. The wireframe puts
+     the painting before the buttons, but then they fall below the fold and the painting, still
+     loading, becomes the page's largest paint (LCP over 4 s on a slow phone). */
   .chauchaubook-hero-copy {
     max-inline-size: none;
   }
 
   .chauchaubook-hero-art {
-    inline-size: min(100%, 31rem);
-    justify-self: center;
+    --hero-art-height: 26rem;
   }
 
   .chauchaubook-intro-layout {
@@ -892,13 +757,6 @@
     padding-block-start: 1.5rem;
   }
 
-  .chauchaubook-hero-art {
-    inline-size: min(100%, 20rem);
-    margin-inline: auto;
-    padding: 0.8rem;
-    transform: rotate(0.6deg);
-  }
-
   .chauchaubook-hero h1 {
     font-size: clamp(2.15rem, 12vw, 3.15rem);
   }
@@ -918,7 +776,7 @@
     line-height: 1;
   }
 
-  .chauchaubook-showcase .chauchaubook-section-heading > .chauchaubook-text-link {
+  .chauchaubook-showcase-more > .chauchaubook-text-link {
     box-sizing: border-box;
     inline-size: 100%;
     min-block-size: 3.35rem;
@@ -927,7 +785,7 @@
     border-block: 1px solid rgb(75 39 170 / 18%);
   }
 
-  .chauchaubook-showcase .chauchaubook-section-heading > .chauchaubook-text-link > span {
+  .chauchaubook-showcase-more > .chauchaubook-text-link > span {
     margin-inline-start: auto;
     font-size: 1.15em;
     line-height: 1;
@@ -937,24 +795,6 @@
     display: grid;
     gap: 1.35rem;
     align-items: start;
-  }
-
-  .chauchaubook-process-list {
-    grid-template-columns: 1fr;
-  }
-
-  .chauchaubook-process-list li,
-  .chauchaubook-process-list li:nth-child(2) {
-    min-block-size: 0;
-    border-inline-end: 1px solid rgb(255 255 255 / 18%);
-  }
-
-  .chauchaubook-process-list li:last-child {
-    grid-column: auto;
-  }
-
-  .chauchaubook-step {
-    margin-block-end: 1.8rem;
   }
 
   .chauchaubook-workshop-photos {
@@ -970,17 +810,20 @@
     scroll-snap-align: start;
   }
 
+  .chauchaubook-workshop-photos figure:first-child {
+    grid-column: auto;
+  }
+
   .chauchaubook-showcase-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(3, minmax(18rem, 72vw));
+    gap: 1rem 0.75rem;
   }
 
-  .chauchaubook-showcase-card.is-tall {
-    grid-row: auto;
+  .chauchaubook-showcase-card strong {
+    font-size: 0.9rem;
   }
 
-  .chauchaubook-showcase-card > span {
-    inset-inline: var(--chauchaubook-cta-rail);
+  .chauchaubook-showcase-card small {
+    font-size: 0.75rem;
   }
 
   .chauchaubook-closing-panel {
@@ -1000,24 +843,28 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chauchaubook-showcase-card img,
   .chauchaubook-press-card,
   .chauchaubook-contact-card {
     transition: none;
   }
 }
 
-/* ---------- "02 · Quy trình" as a scroll story ----------
-   The photo of each step stays beside the words on a moss board (story.js, story.css).
-   Without JS the five columns stay as before and each step shows its own photo. */
-
-.js .chauchaubook-process-story .story__stage {
-  background: var(--chauchaubook-moss-dark);
-}
+/* ---------- "02 · Quy trình" as a scroll story (wireframe 09) ----------
+   The photo of the step being read stays beside the steps (story.js, story.css), on the section's
+   light moss ground. The steps are cards; the current one carries a dark moss rule on its left.
+   Without JS every card shows its own photo. */
 
 .chauchaubook-process-stage .story__scene {
-  padding: clamp(1rem, 3vw, 2rem);
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: start center;
+}
+
+/* Each photo at its own shape, nothing cut. */
+.chauchaubook-process-stage img,
+.chauchaubook-process-list .story__step-media img {
+  display: block;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
 .chauchaubook-process-stage img {
@@ -1025,56 +872,79 @@
   block-size: auto;
   max-inline-size: 100%;
   max-block-size: 100%;
-  border-radius: var(--radius-md);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 30%), 0 18px 36px -14px rgb(0 0 0 / 60%);
+}
+
+.chauchaubook-process-list .story__step-media {
+  margin: 0 0 1rem;
 }
 
 .chauchaubook-process-list .story__step-media img {
   inline-size: 100%;
   block-size: auto;
-  border-radius: var(--radius-md);
 }
 
 .js .chauchaubook-process-story .chauchaubook-process-list {
-  display: block;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.js .chauchaubook-process-story .chauchaubook-process-list li,
-.js .chauchaubook-process-story .chauchaubook-process-list li:nth-child(2),
-.js .chauchaubook-process-story .chauchaubook-process-list li:last-child {
-  padding-inline: 0;
-  border-inline: 0;
-  border-block-start: 1px solid rgb(255 255 255 / 18%);
+.js .chauchaubook-process-story .story__step {
+  display: block;
+  min-block-size: 0;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.js .chauchaubook-process-story .story__step.is-current {
+  border-color: rgb(53 65 41 / 34%);
+  box-shadow: inset 0.2rem 0 0 var(--chauchaubook-moss-dark), 0 1rem 2.4rem rgb(79 94 63 / 12%);
 }
 
 .js .chauchaubook-process-story .chauchaubook-step {
-  margin-block-end: 1rem;
-  font-size: 2.25rem;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
   transition: color 180ms ease;
 }
 
 .js .chauchaubook-process-story .story__step.is-current .chauchaubook-step {
-  color: var(--chauchaubook-moss);
+  color: var(--chauchaubook-purple-on-moss);
 }
 
 .js .chauchaubook-process-story .chauchaubook-process-list h3 {
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
 }
 
 .js .chauchaubook-process-story .chauchaubook-process-list p {
-  max-inline-size: 30rem;
+  max-inline-size: 36rem;
   font-size: 1rem;
 }
 
-@media (max-width: 56.24rem) {
-  /* The page sits in .container (1rem sides): the stage spans the screen. */
-  .js .chauchaubook-process-story .story__stage {
-    margin-inline: -1rem;
+@media (min-width: 56.25rem) {
+  /* Photo 4 parts, steps 6 parts; the first card starts level with the photo. */
+  .js .chauchaubook-process-story {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   }
 
-  .js .chauchaubook-process-story .chauchaubook-process-list li {
-    min-block-size: 46svh;
+  .js .chauchaubook-process-story .story__steps {
+    padding-block: 0 30svh;
+  }
+}
+
+@media (max-width: 56.24rem) {
+  /* The stage spans the screen, whatever the container's sides. */
+  .js .chauchaubook-process-story .story__stage {
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .chauchaubook-process-stage .story__scene {
+    padding: 0.75rem var(--gutter);
+  }
+
+  .js .chauchaubook-process-story .story__steps {
+    padding-block: 1rem 24svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .chauchaubook-process-story .story__step,
+  .js .chauchaubook-process-story .chauchaubook-step {
+    transition: none;
   }
 }

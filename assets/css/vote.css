@@ -1,4 +1,6 @@
-/* Vote page. Colors are taken from the Andersen cover (deep teal, copper, cream) and scoped to .vote-page. */
+/* Vote page (wireframe 08). Colors are taken from the Andersen cover (deep teal, copper, cream) and
+   scoped to .vote-page; the Chauchaubook poll swaps them for moss green at the end of this file.
+   Pictures follow the site rule: shown whole, at their own shape, never cropped, dimmed or covered. */
 
 .vote-page {
   --vote-teal-deep: #0f2f2b;
@@ -14,7 +16,7 @@
   background: var(--vote-cream-soft);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: picture 4, words 6 ---------- */
 
 .vote-hero {
   position: relative;
@@ -30,33 +32,37 @@
 
 .vote-hero-inner {
   display: grid;
-  grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   gap: clamp(1.75rem, 5vw, 4rem);
   align-items: center;
 }
 
 .vote-hero-media {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
   margin: 0;
-  position: relative;
 }
 
-.vote-hero-media img {
-  inline-size: 100%;
+/* One photo of the book: its own shape, a hairline, nothing else. */
+.vote-hero-media > img {
+  display: block;
+  inline-size: min(100%, 26rem);
   block-size: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  background: var(--vote-cream);
-  box-shadow: 0 2rem 4rem rgb(0 0 0 / 35%);
-  outline: 1px solid rgb(231 189 119 / 45%);
-  outline-offset: 0.55rem;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
 .vote-hero-media figcaption {
-  margin-block-start: 1.1rem;
   color: var(--vote-sage);
   font-size: 0.85rem;
   text-align: center;
+  text-wrap: balance;
+}
+
+/* Three hand-painted covers laid over one another (.fan.fan--peak in base.css). */
+.vote-hero-fan .fan {
+  inline-size: min(100%, 27rem);
 }
 
 .vote-eyebrow {
@@ -74,6 +80,7 @@
 
 .vote-eyebrow::before {
   content: "";
+  flex: none;
   inline-size: 2rem;
   block-size: 0.12rem;
   border-radius: 999rem;
@@ -97,25 +104,24 @@
 
 .vote-lede {
   max-inline-size: 36rem;
-  margin-block-end: 1.75rem;
+  margin-block-end: 1.5rem;
   color: rgb(247 240 227 / 86%);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.7;
 }
 
+/* Figures in one row: the number first, its name under it (the last one is the live vote count). */
 .vote-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  max-inline-size: 34rem;
-  margin: 0 0 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 0.85rem;
 }
 
 .vote-facts > div {
-  padding: 0.75rem 0.85rem;
-  border: 1px solid rgb(247 240 227 / 14%);
-  border-radius: var(--radius-md);
-  background: rgb(255 255 255 / 4%);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
 }
 
 .vote-facts dt {
@@ -127,43 +133,41 @@
 }
 
 .vote-facts dd {
-  margin: 0.15rem 0 0;
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
   font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+/* "đến hết 20/01 · cập nhật 12:01:45", with a small live light. */
 .vote-live {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.2rem 0.45rem;
-  margin-block-end: 1.75rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999rem;
-  background: rgb(0 0 0 / 22%);
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 1.75rem;
+  color: var(--vote-sage);
   font-size: 0.92rem;
 }
 
-.vote-live strong {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums;
+.vote-live [data-vote-deadline] {
+  color: var(--vote-cream);
+  font-weight: 600;
 }
 
 .vote-live-sep {
-  opacity: 0.5;
-}
-
-.vote-live [data-vote-updated] {
-  color: var(--vote-sage);
+  opacity: 0.6;
 }
 
 .vote-live-dot {
   position: relative;
+  flex: none;
   inline-size: 0.55rem;
   block-size: 0.55rem;
+  margin-inline-end: 0.2rem;
   border-radius: 50%;
   background: var(--vote-live);
 }
@@ -202,25 +206,18 @@
   }
 }
 
-/* Two equal-width buttons side by side; full-width and stacked on phones. */
 .vote-hero-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
-  max-inline-size: 32rem;
 }
 
 .vote-hero-actions > .button {
-  /* .button-primary in home.css sets a min width that would make the two columns uneven. */
-  min-inline-size: 0;
-  padding-inline: 0.75rem;
+  /* .button-primary sets a min width; here both buttons size to their words. */
+  flex: 0 1 auto;
+  min-inline-size: 11rem;
+  padding-inline: 1.25rem;
   text-align: center;
-}
-
-@media (max-width: 36rem) {
-  .vote-hero-actions {
-    grid-template-columns: 1fr;
-  }
 }
 
 .vote-page .vote-cta {
@@ -230,15 +227,14 @@
 }
 
 .vote-page .vote-cta:hover {
+  border-color: var(--vote-copper-dark);
   background: var(--vote-copper-dark);
+  color: #fff;
 }
 
 .vote-page .vote-ghost {
   border-color: rgb(247 240 227 / 45%);
   color: var(--vote-cream);
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-size: 0.95rem;
 }
 
 .vote-page .vote-ghost:hover {
@@ -247,48 +243,31 @@
   color: var(--vote-teal);
 }
 
-/* ---------- Board: options + results ---------- */
+/* ---------- Board: the covers, then the ranking on the right ---------- */
 
 .vote-board {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
   padding-block: clamp(2.5rem, 5vw, 4rem) 0;
-  scroll-margin-block-start: 6rem;
 }
 
 .vote-form,
 .vote-results {
-  scroll-margin-block-start: 6.5rem;
+  scroll-margin-block-start: calc(var(--header-height) + 1.5rem);
 }
 
 .vote-fieldset {
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  min-inline-size: 0;
 }
 
 .vote-legend {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  margin-block-end: 1.5rem;
+  margin-block-end: 1.25rem;
   padding: 0;
-}
-
-.vote-step {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  inline-size: 2.6rem;
-  block-size: 2.6rem;
-  border-radius: 50%;
-  background: var(--vote-teal);
-  color: var(--vote-gold);
-  font-family: var(--font-heading);
-  font-weight: 700;
 }
 
 .vote-legend-title {
@@ -302,9 +281,11 @@
 
 .vote-legend-note {
   display: block;
+  max-inline-size: 44rem;
   margin-block-start: 0.35rem;
   color: var(--color-muted);
   font-size: 0.95rem;
+  text-wrap: pretty;
 }
 
 .vote-options {
@@ -313,22 +294,22 @@
   gap: 1rem;
 }
 
+/* The whole card is the tap area (a label around a hidden radio). */
 .vote-option {
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 0.7rem;
+  padding: 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: 0 0.4rem 1rem rgb(18 58 53 / 6%);
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, opacity 180ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .vote-option:hover {
-  transform: translateY(-0.2rem);
-  box-shadow: var(--shadow-card);
+  border-color: var(--vote-teal-soft);
 }
 
 .vote-option input {
@@ -338,36 +319,27 @@
 }
 
 .vote-option:has(input:focus-visible) {
-  outline: 0.18rem solid var(--vote-copper);
-  outline-offset: 0.2rem;
+  outline: 3px solid var(--vote-copper);
+  outline-offset: 2px;
 }
 
 .vote-option:has(input:checked) {
-  border-color: var(--vote-copper);
-  box-shadow: 0 0 0 2px var(--vote-copper), var(--shadow-card);
+  border-color: var(--vote-teal);
+  box-shadow: inset 0 0 0 1px var(--vote-teal);
 }
 
+/* The picture: whole, at its own shape, standing in a box of one shape (.pic-box in base.css). */
 .vote-option-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--vote-cream);
+  --pic-ratio: 4 / 3;
 }
 
-.vote-option-media img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-
-.vote-option:hover .vote-option-media img {
-  transform: scale(1.04);
+.vote-options--covers .vote-option-media {
+  --pic-ratio: 3 / 4;
 }
 
 .vote-option-media--other {
-  display: grid;
   place-items: center;
+  border-radius: var(--radius-md);
   background:
     repeating-linear-gradient(45deg, rgb(196 135 76 / 10%) 0 0.6rem, transparent 0.6rem 1.2rem),
     linear-gradient(160deg, var(--vote-cream), #efe4cf);
@@ -377,38 +349,162 @@
   font-weight: 700;
 }
 
+.vote-option-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0.2rem;
+}
+
+.vote-option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--vote-teal);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Polls that are not about covers: a round mark next to the name. */
 .vote-option-check {
-  position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-end: 0.75rem;
+  flex: none;
   display: grid;
   place-items: center;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
-  border: 2px solid #fff;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  margin-block-start: 0.05rem;
+  border: 2px solid var(--vote-teal-soft);
   border-radius: 50%;
-  background: rgb(15 47 43 / 45%);
   color: transparent;
-  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 25%);
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .vote-option-check svg {
-  inline-size: 1rem;
-  block-size: 1rem;
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
 }
 
 .vote-option:has(input:checked) .vote-option-check {
+  border-color: var(--vote-copper);
   background: var(--vote-copper);
   color: #fff;
-  transform: scale(1.08);
 }
 
+.vote-option-summary {
+  color: #4d4f5c;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.vote-option-example {
+  margin-block-start: auto;
+  padding-block-start: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.vote-option-example a,
+.vote-option-more {
+  color: var(--vote-copper-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(196 135 76 / 40%);
+  text-underline-offset: 0.18em;
+}
+
+/* Cover cards: "Xem chi tiết ↗" and the zoom button share one line under the name. */
+.vote-option-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: auto;
+}
+
+.vote-option-more {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-size: 0.85rem;
+}
+
+.vote-option-zoom {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vote-teal);
+  cursor: zoom-in;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.vote-option-zoom svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+.vote-option-zoom:hover {
+  border-color: var(--vote-teal);
+  background: var(--vote-cream);
+}
+
+.vote-option-zoom:focus-visible {
+  outline: 3px solid var(--vote-copper);
+  outline-offset: 2px;
+}
+
+/* "Chọn bìa này" / "Đã chọn bìa này": a look only; the hidden radio is the real control. */
+.vote-option-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--tap);
+  padding-inline: 0.5rem;
+  border: 1px solid var(--vote-teal);
+  border-radius: var(--radius-md);
+  color: var(--vote-teal);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.vote-option-pick-on {
+  display: none;
+}
+
+.vote-option:hover .vote-option-pick {
+  background: var(--vote-cream);
+}
+
+.vote-option:has(input:checked) .vote-option-pick {
+  background: var(--vote-teal);
+  color: #fff;
+}
+
+.vote-option:has(input:checked) .vote-option-pick-off {
+  display: none;
+}
+
+.vote-option:has(input:checked) .vote-option-pick-on {
+  display: inline;
+}
+
+/* After voting: "Phiếu của bạn" in place of the button (covers) or under the name. */
 .vote-option-mine {
-  position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  padding: 0.25rem 0.65rem;
+  align-self: flex-start;
+  margin-block-start: 0.35rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999rem;
   background: var(--vote-teal);
   color: var(--vote-gold);
@@ -417,49 +513,29 @@
   letter-spacing: 0.04em;
 }
 
-.vote-option-body {
+.vote-options--covers .vote-option-mine {
+  align-self: stretch;
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 1.1rem 1.1rem;
-}
-
-.vote-option-label {
-  color: var(--vote-teal);
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.vote-option-summary {
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--tap);
   margin: 0;
-  color: #4d4f5c;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.vote-option-example {
-  margin-block-start: auto;
-  padding-block-start: 0.5rem;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-}
-
-.vote-option-example a {
-  color: var(--vote-copper-dark);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgb(196 135 76 / 40%);
-  text-underline-offset: 0.18em;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  letter-spacing: 0;
 }
 
 .vote-option--skeleton {
   min-block-size: 18rem;
+  padding: 0;
   cursor: default;
   background: linear-gradient(100deg, #f1ece3 30%, #f8f4ec 50%, #f1ece3 70%) 0 0 / 200% 100%;
   animation: vote-shimmer 1.4s linear infinite;
+}
+
+.vote-options--covers .vote-option--skeleton {
+  min-block-size: 0;
+  aspect-ratio: 3 / 5.4;
 }
 
 @keyframes vote-shimmer {
@@ -468,18 +544,22 @@
   }
 }
 
-/* Locked state after voting: keep the chosen card bright, dim the rest. */
+/* Voted or closed: the choice stays marked; every picture keeps its full colour. */
 .vote-form.is-locked .vote-option {
   cursor: default;
 }
 
 .vote-form.is-locked .vote-option:hover {
-  transform: none;
+  border-color: var(--color-border);
 }
 
-.vote-form.is-locked .vote-option:not(:has(input:checked)) {
-  opacity: 0.55;
-  filter: saturate(0.6);
+.vote-form.is-locked .vote-option:has(input:checked) {
+  border-color: var(--vote-teal);
+}
+
+.vote-form.is-locked .vote-option-pick,
+.vote-form.is-locked .vote-option-check {
+  display: none;
 }
 
 .vote-other {
@@ -519,41 +599,65 @@
   outline-offset: 0.1rem;
 }
 
+/* ---------- Submit: under the covers; once a cover is chosen it stays at the bottom of the
+   screen with the cover's name, and after the vote it keeps the thank-you line there ---------- */
+
 .vote-submit {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem 1rem;
   margin-block-start: 1.5rem;
-  text-align: center;
 }
 
-.vote-turnstile[hidden] {
-  display: none;
+.vote-turnstile,
+.vote-status {
+  flex: 1 1 100%;
 }
 
+.vote-turnstile[hidden],
 .vote-turnstile:empty {
   display: none;
 }
 
+.vote-choice {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vote-choice[hidden] {
+  display: none;
+}
+
 .vote-page .vote-submit-button {
+  flex: none;
   min-inline-size: 13rem;
   border-color: var(--vote-teal);
   background: var(--vote-teal);
+  color: #fff;
 }
 
 .vote-page .vote-submit-button:hover:not(:disabled) {
+  border-color: var(--vote-teal-deep);
   background: var(--vote-teal-deep);
+  color: #fff;
 }
 
 .vote-page .vote-submit-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
-.vote-form.is-locked .vote-submit-button {
+.vote-form.is-locked .vote-submit-button,
+.vote-form.is-locked .vote-choice {
   display: none;
 }
 
@@ -561,6 +665,11 @@
   margin: 0;
   color: var(--color-muted);
   font-size: 0.95rem;
+}
+
+/* Empty: take back the row gap, but stay in the page so screen readers hear the next message. */
+.vote-status:empty {
+  margin-block-start: -0.6rem;
 }
 
 .vote-status.is-success {
@@ -573,19 +682,44 @@
   font-weight: 600;
 }
 
+.vote-page .vote-to-results {
+  display: none;
+  border-color: var(--vote-teal);
+  color: var(--vote-teal);
+}
+
+.vote-page .vote-to-results:hover {
+  background: var(--vote-cream);
+  color: var(--vote-teal);
+}
+
+.vote-form:not(.is-locked):has(.vote-options input:checked) .vote-submit,
+.vote-form.is-just-voted .vote-submit {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  margin-inline: -1rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border);
+  background: var(--vote-cream-soft);
+}
+
+.vote-form.is-just-voted .vote-status {
+  flex: 1 1 12rem;
+}
+
 /* ---------- Results ---------- */
 
 .vote-results {
   position: sticky;
-  inset-block-start: 6.5rem;
+  inset-block-start: calc(var(--header-height) + 1.5rem);
 }
 
 .vote-results-card {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding: clamp(1.25rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-soft);
 }
 
 .vote-results-head {
@@ -593,7 +727,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1.25rem;
 }
 
 .vote-results-title {
@@ -617,12 +750,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.vote-results-foot {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
 .vote-results-list {
   display: grid;
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.vote-results-list .vote-result[hidden] {
+  display: none;
 }
 
 .vote-result-row {
@@ -639,8 +782,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 600;
   color: var(--color-ink);
+  font-weight: 600;
 }
 
 .vote-result-tag {
@@ -669,6 +812,7 @@
 }
 
 .vote-result-value strong {
+  display: inline-block;
   color: var(--color-ink);
   font-size: 1rem;
 }
@@ -703,14 +847,43 @@
   }
 }
 
-.vote-result-value strong {
-  display: inline-block;
+/* A small cover beside each row, whole and at its own shape, in a slot of fixed height so rows
+   do not move when the pictures arrive. */
+.vote-result--thumb {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  min-block-size: 3.75rem;
 }
 
-.vote-results-foot {
-  margin: 1.25rem 0 0;
-  color: var(--color-muted);
-  font-size: 0.82rem;
+.vote-result-thumb {
+  display: block;
+  justify-self: center;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 3.75rem;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
+}
+
+.vote-results-more {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  margin-block-start: 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--vote-teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vote-results-more:hover {
+  border-color: var(--vote-copper);
+  color: var(--vote-copper-dark);
 }
 
 .vote-share-box {
@@ -732,7 +905,7 @@
 
 .vote-share-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   gap: 0.6rem;
 }
 
@@ -747,13 +920,14 @@
   justify-content: center;
   gap: 0.5rem;
   inline-size: 100%;
-  min-block-size: 2.9rem;
-  padding-inline: 0.75rem;
+  min-block-size: var(--tap);
+  padding-inline: 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--vote-cream-soft);
   color: var(--vote-teal);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -793,214 +967,7 @@
   margin-block-end: 0;
 }
 
-/* ---------- Responsive ---------- */
-
-@media (max-width: 62rem) {
-  .vote-hero-inner,
-  .vote-board {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vote-hero-media {
-    max-inline-size: 22rem;
-    margin-inline: auto;
-  }
-
-  .vote-results {
-    position: static;
-  }
-}
-
-@media (max-width: 36rem) {
-  .vote-hero-media {
-    max-inline-size: 15rem;
-  }
-
-  .vote-hero-media img {
-    outline-offset: 0.35rem;
-  }
-
-  .vote-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .vote-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* On phones, cards become rows: picture left, text right. */
-  .vote-option {
-    flex-direction: row;
-  }
-
-  .vote-option-media {
-    flex: 0 0 7.5rem;
-    aspect-ratio: auto;
-  }
-
-  .vote-option-media--other {
-    font-size: 2.6rem;
-  }
-
-  .vote-option-check {
-    inset-block-start: 0.5rem;
-    inset-inline-end: auto;
-    inset-inline-start: 0.5rem;
-    inline-size: 1.6rem;
-    block-size: 1.6rem;
-  }
-
-  .vote-option-mine {
-    inset-block-start: auto;
-    inset-block-end: 0.5rem;
-    inset-inline-start: 0.5rem;
-  }
-
-  .vote-option-body {
-    padding: 0.85rem 0.95rem;
-  }
-
-  .vote-option--skeleton {
-    min-block-size: 8rem;
-  }
-
-  .vote-page .vote-submit-button {
-    inline-size: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vote-live-dot::after,
-  .vote-option--skeleton,
-  .vote-result.is-bumped .vote-result-value strong {
-    animation: none;
-  }
-
-  .vote-option,
-  .vote-option-media img,
-  .vote-result-fill {
-    transition: none;
-  }
-}
-
-/* ---------- Cover polls (option_layout "cover"): portrait cards, zoom, lightbox ---------- */
-
-.vote-options--covers {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.vote-options--covers .vote-option-media {
-  aspect-ratio: 3 / 4;
-}
-
-.vote-options--covers .vote-option-body {
-  gap: 0.2rem;
-  padding: 0.8rem 0.95rem 0.95rem;
-}
-
-.vote-options--covers .vote-option-label {
-  font-size: 1.02rem;
-}
-
-.vote-options--covers .vote-option-summary {
-  color: var(--color-muted);
-  font-size: 0.84rem;
-}
-
-.vote-options--covers .vote-option-example {
-  padding-block-start: 0.4rem;
-}
-
-.vote-options--covers .vote-option--skeleton {
-  min-block-size: 0;
-  aspect-ratio: 3 / 4.9;
-}
-
-.vote-option-zoom {
-  position: absolute;
-  inset-block-end: 0.6rem;
-  inset-inline-end: 0.6rem;
-  display: grid;
-  place-items: center;
-  inline-size: 2.3rem;
-  block-size: 2.3rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 90%);
-  color: var(--vote-teal);
-  box-shadow: 0 0.2rem 0.7rem rgb(0 0 0 / 22%);
-  cursor: zoom-in;
-  transition: transform 180ms ease, background-color 180ms ease;
-}
-
-.vote-option-zoom svg {
-  inline-size: 1.2rem;
-  block-size: 1.2rem;
-}
-
-.vote-option-zoom:hover {
-  background: #fff;
-  transform: scale(1.08);
-}
-
-.vote-option-zoom:focus-visible {
-  outline: 0.18rem solid var(--vote-copper);
-  outline-offset: 0.15rem;
-}
-
-/* After voting people keep browsing the artwork, so dim the other covers only a little. */
-.vote-form--covers.is-locked .vote-option:not(:has(input:checked)) {
-  opacity: 0.8;
-  filter: none;
-}
-
-/* Many cards: keep the submit button in reach while scrolling through them. */
-.vote-form--covers:not(.is-locked) .vote-submit {
-  position: sticky;
-  inset-block-end: 0;
-  z-index: 5;
-  margin-inline: -0.75rem;
-  padding: 1.6rem 0.75rem calc(0.9rem + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, transparent, var(--vote-cream-soft) 1.4rem);
-}
-
-.vote-results-list .vote-result[hidden] {
-  display: none;
-}
-
-.vote-result--thumb {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  gap: 0.8rem;
-  align-items: center;
-}
-
-.vote-result-thumb {
-  inline-size: 2.4rem;
-  block-size: 3.2rem;
-  object-fit: cover;
-  border-radius: 0.35rem;
-  background: var(--vote-cream);
-  box-shadow: 0 0.15rem 0.45rem rgb(0 0 0 / 14%);
-}
-
-.vote-results-more {
-  inline-size: 100%;
-  min-block-size: 2.6rem;
-  margin-block-start: 1rem;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--vote-teal);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.vote-results-more:hover {
-  border-color: var(--vote-copper);
-  color: var(--vote-copper-dark);
-}
+/* ---------- Lightbox (zoom): the cover large, whole, on a dark stage ---------- */
 
 .vote-lightbox-open {
   overflow: hidden;
@@ -1046,7 +1013,6 @@
   block-size: auto;
   max-inline-size: 100%;
   max-block-size: 100%;
-  object-fit: contain;
 }
 
 .vote-lightbox-close,
@@ -1165,7 +1131,27 @@
   background: var(--vote-copper-dark);
 }
 
-@media (min-width: 40rem) and (max-width: 62rem) {
+/* ---------- Sizes ---------- */
+
+/* Cover polls: 2 a row on phones, 3 or 4 beside the ranking (wireframe 08: 4 at 1440). */
+.vote-options--covers {
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .vote-options--covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 62rem) {
+  .vote-options--covers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
   .vote-options--covers {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1173,57 +1159,103 @@
 
 @media (min-width: 62.01rem) {
   /* Expanded results can be taller than the screen: scroll inside the sticky column. */
-  .vote-page--chauchaubook .vote-results {
-    max-block-size: calc(100vh - 7.5rem);
+  .vote-results {
+    max-block-size: calc(100vh - var(--header-height) - 2.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
+
+  /* The ranking is beside the covers, so no jump button is needed there. */
+  .vote-page .vote-form.is-just-voted .vote-to-results {
+    display: none;
+  }
+}
+
+@media (max-width: 62rem) {
+  .vote-hero-inner,
+  .vote-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vote-hero-media {
+    max-inline-size: 22rem;
+    margin-inline: auto;
+  }
+
+  .vote-results {
+    position: static;
+  }
+
+  /* The bottom bar runs edge to edge; its words stay in line with the covers. */
+  .vote-form:not(.is-locked):has(.vote-options input:checked) .vote-submit,
+  .vote-form.is-just-voted .vote-submit {
+    margin-inline: calc((100% - 100vw) / 2);
+    padding-inline: calc((100vw - 100%) / 2);
+  }
+
+  .vote-page .vote-form.is-just-voted .vote-to-results {
+    display: inline-flex;
+    flex: none;
+  }
 }
 
 @media (max-width: 36rem) {
-  .vote-options--covers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  .vote-hero-media {
+    max-inline-size: 20rem;
+  }
+
+  .vote-facts {
+    gap: 0.85rem 1.5rem;
+  }
+
+  .vote-hero-actions > .button {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  /* Polls that are not about covers: one per row, picture left, words right. */
+  .vote-options:not(.vote-options--covers) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vote-options:not(.vote-options--covers) .vote-option {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .vote-options:not(.vote-options--covers) .vote-option-media {
+    flex: 0 0 7rem;
+  }
+
+  .vote-option-media--other {
+    font-size: 2.6rem;
+  }
+
+  .vote-options:not(.vote-options--covers) .vote-option--skeleton {
+    min-block-size: 8rem;
   }
 
   .vote-options--covers .vote-option {
-    flex-direction: column;
-  }
-
-  .vote-options--covers .vote-option-media {
-    flex: none;
-    aspect-ratio: 3 / 4;
-  }
-
-  .vote-options--covers .vote-option-check {
-    inset-block-start: 0.5rem;
-    inset-inline-start: auto;
-    inset-inline-end: 0.5rem;
-  }
-
-  .vote-options--covers .vote-option-mine {
-    inset-block-start: 0.5rem;
-    inset-block-end: auto;
-    inset-inline-start: 0.5rem;
-    font-size: 0.68rem;
-  }
-
-  .vote-options--covers .vote-option-zoom {
-    inset-block-end: 0.45rem;
-    inset-inline-end: 0.45rem;
-  }
-
-  .vote-options--covers .vote-option-body {
-    padding: 0.65rem 0.7rem 0.75rem;
+    gap: 0.55rem;
+    padding: 0.5rem;
   }
 
   .vote-options--covers .vote-option-label {
-    font-size: 0.95rem;
+    font-size: 0.98rem;
   }
 
-  .vote-options--covers .vote-option--skeleton {
-    min-block-size: 0;
+  .vote-options--covers .vote-option-summary {
+    font-size: 0.84rem;
+  }
+
+  .vote-option-pick,
+  .vote-options--covers .vote-option-mine {
+    font-size: 0.88rem;
+  }
+
+  .vote-page .vote-submit-button {
+    min-inline-size: 0;
   }
 
   .vote-lightbox {
@@ -1253,6 +1285,22 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .vote-live-dot::after,
+  .vote-option--skeleton,
+  .vote-result.is-bumped .vote-result-value strong {
+    animation: none;
+  }
+
+  .vote-option,
+  .vote-option-pick,
+  .vote-option-check,
+  .vote-option-zoom,
+  .vote-result-fill {
+    transition: none;
+  }
+}
+
 /* ---------- Theme: Chauchaubook (moss green, from /chauchaubook) ---------- */
 
 .vote-page--chauchaubook {
@@ -1278,6 +1326,7 @@
   border-block-end: 1px solid rgb(79 94 63 / 14%);
 }
 
+/* The paper pattern sits under the hero's content, never over a picture. */
 .vote-page--chauchaubook .vote-hero::after {
   content: "";
   position: absolute;
@@ -1293,7 +1342,8 @@
   z-index: 1;
 }
 
-.vote-page--chauchaubook .vote-eyebrow {
+.vote-page--chauchaubook .vote-eyebrow,
+.vote-page--chauchaubook .vote-title em {
   color: var(--vote-copper-dark);
 }
 
@@ -1301,27 +1351,18 @@
   color: var(--color-ink);
 }
 
-.vote-page--chauchaubook .vote-title em {
-  color: var(--vote-copper-dark);
-}
-
 .vote-page--chauchaubook .vote-lede {
   color: #3d4434;
 }
 
-.vote-page--chauchaubook .vote-facts > div {
-  border-color: rgb(79 94 63 / 18%);
-  background: rgb(255 255 255 / 55%);
-}
-
 .vote-page--chauchaubook .vote-facts dt,
-.vote-page--chauchaubook .vote-live [data-vote-updated],
+.vote-page--chauchaubook .vote-live,
 .vote-page--chauchaubook .vote-hero-media figcaption {
   color: var(--vote-moss-text);
 }
 
-.vote-page--chauchaubook .vote-live {
-  background: rgb(53 65 41 / 9%);
+.vote-page--chauchaubook .vote-live [data-vote-deadline] {
+  color: var(--color-ink);
 }
 
 .vote-page--chauchaubook .vote-ghost {
@@ -1333,6 +1374,10 @@
   border-color: var(--vote-teal);
   background: var(--vote-teal);
   color: #fff;
+}
+
+.vote-page--chauchaubook .vote-option-more {
+  text-decoration-color: rgb(75 39 170 / 35%);
 }
 
 .vote-page--chauchaubook .vote-result-track {
@@ -1350,95 +1395,4 @@
 
 .vote-page--chauchaubook .vote-option--skeleton {
   background: linear-gradient(100deg, #e9eddf 30%, #f4f6ee 50%, #e9eddf 70%) 0 0 / 200% 100%;
-}
-
-/* Hero: three covers fanned out instead of one square photo. */
-.vote-hero-fan {
-  display: grid;
-  place-items: center;
-}
-
-.vote-hero-fan-stack {
-  position: relative;
-  inline-size: min(100%, 27rem);
-  aspect-ratio: 1 / 0.8;
-}
-
-.vote-hero-fan .vote-hero-fan-stack img {
-  position: absolute;
-  inset-block-start: 9%;
-  inline-size: 47%;
-  block-size: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border: 0.4rem solid #fff;
-  border-radius: 0.6rem;
-  outline: 0;
-  background: var(--vote-cream);
-  box-shadow: 0 1.4rem 2.8rem rgb(53 65 41 / 28%);
-  transition: transform 300ms ease;
-}
-
-.vote-hero-fan .vote-hero-fan-stack img:nth-child(1) {
-  inset-inline-start: 0;
-  transform: rotate(-8deg);
-}
-
-.vote-hero-fan .vote-hero-fan-stack img:nth-child(2) {
-  z-index: 2;
-  inset-block-start: 0;
-  inset-inline-start: 24%;
-  inline-size: 52%;
-}
-
-.vote-hero-fan .vote-hero-fan-stack img:nth-child(3) {
-  inset-inline-end: 0;
-  transform: rotate(8deg);
-}
-
-.vote-hero-fan:hover .vote-hero-fan-stack img:nth-child(1) {
-  transform: rotate(-11deg) translateX(-0.4rem);
-}
-
-.vote-hero-fan:hover .vote-hero-fan-stack img:nth-child(3) {
-  transform: rotate(11deg) translateX(0.4rem);
-}
-
-@media (max-width: 62rem) {
-  .vote-hero-fan-stack {
-    inline-size: min(100%, 22rem);
-  }
-
-  .vote-page--chauchaubook .vote-hero-media {
-    max-inline-size: none;
-  }
-}
-
-@media (max-width: 36rem) {
-  .vote-hero-fan-stack {
-    inline-size: min(100%, 17rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vote-option-zoom,
-  .vote-hero-fan .vote-hero-fan-stack img {
-    transition: none;
-  }
-}
-
-/* The chosen cover's name, shown with the submit button while it stays at the bottom. */
-.vote-choice {
-  margin: 0 0 0.5rem;
-  overflow: hidden;
-  color: var(--ink);
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vote-form.is-locked .vote-choice {
-  display: none;
 }

@@ -78,3 +78,157 @@ Hết lượt dùng thì có cron mỗi giờ (phút 07) gọi lại phiên này
   - `/chauchaubook`: LCP 0,65 s, ngang `main` (lần đo 4,1 s trước là do font dự phòng lệch số đo làm ảnh thành LCP);
   - `/series` (danh sách) và `/search`: 4 bìa đầu tải ngay, 2 bìa đầu ưu tiên cao. `/series` vẫn 3,9 s vì chuỗi JSON trước khi vẽ thẻ, giống `main`; ghi đề xuất dựng sẵn lúc build vào PR.
   - QA toàn site chạy lại: không tràn, không lỗi console, không ảnh hỏng. `npm test` 138 pass, `release:check` qua. Cập nhật mô tả PR #133.
+
+## Vòng 2 (26/12/2026, sáng): sửa theo phản hồi
+
+Phản hồi lúc 10:15 (ảnh trong `feedback/`):
+
+1. Ảnh lấy từ internet có nền không như ý, đặt lên khung vải tím trông lạc lõng.
+2. Nhiều lỗi giao diện:
+   - sân khấu tím trống hoặc ảnh lệch ở chi tiết sách, danh sách series;
+   - khối "Phiên bản đang xem" đè lên sân khấu.
+3. Hero trống: đưa lại câu cũ "Mỗi bìa sách là một tác phẩm nghệ thuật." và dòng "Nơi tụ lại của những cuốn sách không chỉ để đọc, mà còn để giữ." (bạn chọn lúc 10:40).
+4. Khối Sách Bộ ở trang chủ cố định một bộ (Đông A Classic hoa văn). Bạn muốn khối này đổi bộ, hoặc dùng cách trình bày khác.
+5. Bình Chọn và Vinh Danh chưa đúng wireframe đã chốt. Cần rà mọi trang với wireframe.
+
+Rà lại thì thấy đêm qua có trang mới đổi khung chung, phần thân vẫn bố cục cũ: Vinh danh, trang năm, trang từng cuộc bình chọn, Chauchaubook. Có trang lệch wireframe ở từng phần, ghi ở các bước dưới.
+
+### Các bước
+
+- [ ] R1. Cách đặt ảnh dùng chung, cho ảnh nền nào cũng hợp trang. Bìa là tác phẩm, luôn hiện đúng như file gốc:
+  - không hoà màu (`mix-blend-mode`), không lọc màu, không làm mờ, không cắt;
+  - bỏ khung vải và khung trắng có bóng sau ảnh;
+  - mỗi ảnh giữ đúng hình dạng của nó trong một ô cố định, có đường viền mảnh (`--picture-edge`) để nền trắng vẫn có mép gọn trên giấy;
+  - riêng tranh thuỷ mạc của site (Ôn truyện, Kim Dung) vẫn hoà vào giấy như trang `/kim-dung/` đã duyệt.
+- [x] R2. Trang chủ:
+  - hero nền giấy, có câu cũ;
+  - sân khấu không khung;
+  - khối Sách Bộ: mỗi nhịp một bộ, bộ nào vừa có sách mới thì đứng trước (tự đổi khi build);
+  - nhịp Bình Chọn đủ chữ như wireframe;
+  - hàng 12 bìa không bị cắt.
+- [x] R3. Chi tiết sách (wireframe 02):
+  - phần đầu không khung hộp;
+  - phiên bản xếp 2 cột trên máy tính;
+  - "Phiên bản đang xem" mở ngay dưới dòng đang chọn, không đè sân khấu.
+- [x] R4. Danh sách series (wireframe 03):
+  - bỏ sân khấu trống;
+  - thẻ 3 bìa xếp chồng, bìa lấy từ file sinh lúc build;
+  - giữ câu giới thiệu.
+- [x] R5. Một series (wireframe 04):
+  - kệ có trục năm;
+  - mỗi nhịp hiện bìa các cuốn mới của năm đó;
+  - lưới 6 cột.
+- [x] R6. Tìm kiếm (wireframe 05): tiêu đề và ô tìm cùng hàng, lưới 6 cột.
+- [x] R7. Vinh danh `/award/` (wireframe 06):
+  - mỗi năm một hàng 5 thẻ;
+  - trục thập niên dính bên trái, điện thoại là dải ngang;
+  - giữ chữ.
+- [x] R8. 126 trang năm `/award/<năm>/` (wireframe 07):
+  - tiêu đề "Giải thưởng sách và văn học <năm>", nút năm trước và sau;
+  - mục lục giải dính bên trái;
+  - Nobel một khối lớn, các giải khác thành ô.
+- [x] R9. Trang từng cuộc bình chọn (wireframe 08):
+  - lưới 4 cột, nút "Chọn bìa này" / "Đã chọn bìa này" trong thẻ;
+  - "Bảng xếp hạng" bên phải;
+  - điện thoại có thanh gửi dính đáy.
+- [x] R10. `/vote/` (wireframe 08b):
+  - cuộc đang mở thành khối lớn, có dòng nhỏ, số bìa, số phiếu, hạn chót;
+  - cuộc đã đóng thành ô, có "Dẫn đầu".
+- [x] R11. Chauchaubook (wireframe 09): "02 · Quy trình" nền sáng xanh rêu, ảnh dính bên trái, các bước thành thẻ bên phải.
+- [x] R12. Giới thiệu, Ôn truyện, Tác phẩm, 404: so lại với wireframe từng chi tiết.
+- [x] R13. Rà toàn site bằng ảnh chụp từng nhịp cuộn (390, 375, 1366, 1440), so từng trang với wireframe; `npm test`, `release:check`.
+
+### Nhật ký vòng 2
+
+- 10:15 · Nhận phản hồi. Chụp từng nhịp cuộn của 16 trang ở 390 và 1440, chụp wireframe từng mục để so.
+- 10:50 · R2 xong. Hero nền giấy có lại câu cũ, ảnh bìa lớn bên phải (cách đặt ảnh sửa lại ở dòng 11:19). Sách Bộ: ba kệ của ba bộ vừa có sách mới (lúc này 50 Năm Fahasa, Dấu Ấn 10 Năm Omega+, Văn Mới Đông A), gáy mang màu chính của bìa, cuốn mới nhất quay mặt ra, có dải ruy băng; nhịp cuối là tủ ghép ba kệ, bên cạnh là 4 bộ chọn sẵn dạng 3 bìa xếp chồng. Bình Chọn có hạn chót ngay cả khi API không trả lời; dòng nhỏ "15 bộ · Xuân Thu → Càn Long" lên trên tựa; "Bình chọn ngay", "Xem thêm" thành nút viền như wireframe.
+- 11:05 · R3 xong. Chi tiết sách: phần đầu bỏ khung hộp, bìa 3 phần, chữ 7 phần. Mỗi năm là một nhịp, sân khấu hiện bìa mới nhất của năm. Dòng phiên bản xếp 2 cột, khối "Phiên bản đang xem" mở dưới cặp dòng đang chọn, nằm trong cột danh sách nên không đè sân khấu. Ảnh trong dòng và ảnh phụ bỏ khung trắng. Danh sách chỉ vẽ lại khi đổi giữa bố cục điện thoại và máy tính, không vẽ lại mỗi lần thanh địa chỉ điện thoại ẩn hiện.
+- 11:10 · Bạn báo bìa bị tối và nhoè (ảnh Bố Già). Nguyên nhân: cách đặt ảnh ở R1 dùng `multiply` để nền trắng hoà vào giấy, lại thêm một bản sao ảnh làm mờ phía sau, nên bìa bị nhân với chính bản mờ của nó. Lỗi của cách làm, không phải của skill. Lúc kiểm chỉ xem bố cục, không so màu với ảnh gốc.
+- 11:19 · Sửa toàn site. Bỏ `multiply` và bản sao làm mờ khỏi mọi bìa và ảnh chụp. Lưới Tìm kiếm và Series thôi cắt bìa (`object-fit: cover`) và bỏ khung có bóng; hàng 12 bìa bỏ dải mờ ở mép phải. Kiểm bằng script: trang chủ, Chi tiết, Tìm kiếm, Series, Vinh danh, Tác phẩm không còn ảnh bìa nào bị hoà màu, lọc, làm mờ hay cắt. Còn các trang Bình chọn cắt bìa, sẽ sửa ở R9 và R10. So điểm ảnh chụp trên trang với file gốc: chênh trung bình 1 đến 3 trên 255, chỉ là sai số khi thu nhỏ; ảnh có hồ sơ màu Display P3 cũng hiện đúng.
+- 11:39 · R4 và R5 xong.
+  - Danh sách series: sân khấu tím trống là do `.js .story { display: grid }` đè thuộc tính `hidden`, đã sửa cho mọi trang dùng story. Câu giới thiệu đứng riêng, dòng "Hiển thị tất cả 20 series" nhạt hơn ngay trên lưới. Thẻ bộ là 3 bìa xếp chồng của 3 tác phẩm đầu bộ, lấy từ `data/book-catalog.json` như trang chủ. Lưới 5 cột trên máy tính, 2 cột trên điện thoại. Hiện đủ 20 bộ, bỏ nút "Xem thêm" vì câu đã nói "tất cả".
+  - Một series: mô tả bộ (dữ liệu) dưới tên bộ; mô tả nhiều đoạn (Trăm năm Nobel) hiện đoạn đầu, còn lại mở bằng "Xem thêm". Kệ 6 phần, các nhịp 4 phần như wireframe; gáy mang màu bìa như trang chủ; dưới kệ là trục năm, năm đang chiếu in đậm. Mỗi nhịp là một thẻ: năm, "(N tác phẩm)", bìa các cuốn mới của năm đó (tối đa 4, điện thoại 3); thẻ ở vạch đọc có vạch tím bên trái. Lưới phiên bản 6 cột trên máy tính, 3 cột trên điện thoại.
+  - Bộ 0 tác phẩm chỉ còn câu "Series này hiện chưa có tác phẩm nào.", bỏ hộp lộ chữ kỹ thuật `work_ids`.
+  - Thẻ sách trên điện thoại (Tìm kiếm, Series, Tác phẩm) thôi là tấm nền trắng có bóng, thành lưới bìa đứng trên giấy như máy tính. Nhãn "Sắp phát hành" canh giữa theo chữ.
+  - Kiểm bằng script: /series và các trang một series không có bìa nào bị hoà màu, lọc, làm mờ hay cắt, ở cả 1440 và 390.
+- 12:29 · R6 đến R10 xong.
+  - Tìm kiếm: tiêu đề và ô tìm cùng hàng; chưa nhập gì thì hiện câu gợi ý cũ; lưới 5 cột (6 cột từ 1200px), điện thoại 2 cột. Nhãn "Sắp phát hành" thôi đè lên góc bìa, nằm dưới chữ.
+  - Vinh danh `/award/`: phần đầu theo wireframe, bỏ biểu tượng lớn và kiểu bấm mở từng năm. Mỗi năm một hàng, mỗi giải một thẻ nhỏ (ảnh, tên giải, người hoặc sách đoạt giải); các năm xưa chỉ có Nobel thì xếp cạnh nhau theo thứ tự, không còn hàng trống. Trục thập niên dính bên trái, điện thoại là dải ngang; bấm thập niên thì cuộn tới. Link cũ `/award/#year-2025` tự mở `/award/2025/`.
+  - 126 trang năm: tiêu đề "Giải thưởng sách và văn học <năm>", nút "‹ 2024" "2026 ›", mục lục giải dính bên trái. Nobel một khối lớn (chân dung 3 phần, chữ 7 phần); Pulitzer, Booker, Goncourt thành ô cạnh nhau; Goodreads Choice Awards đủ các hạng mục ở dưới. Điện thoại: mỗi giải một chương như cũ. Giữ đủ nhãn và câu.
+  - Từng cuộc bình chọn: lưới 4 cột cạnh "Bảng xếp hạng" (điện thoại 2 cột). Cả thẻ là vùng chạm; trong thẻ có nút "Chọn bìa này", chọn rồi thành "Đã chọn bìa này". Kính lúp và "Xem chi tiết ↗" chuyển xuống dưới tên, không đè lên ảnh. Chọn xong thì thanh "Gửi bình chọn" dính đáy kèm tên bìa; gửi xong thanh giữ câu "Cảm ơn bạn!..." và trên điện thoại có nút "Xem kết quả". Thẻ đã bầu hiện "Phiếu của bạn" ở chỗ nút. Ảnh đầu trang thôi viền trắng, thôi xoay; cuộc đã đóng không còn làm mờ các bìa. Số liệu đầu trang theo wireframe: số trên, tên dưới, có thêm số phiếu. Cuộc Chauchaubook giữ màu xanh rêu.
+  - `/vote/`: cuộc đang mở thành khối lớn với chính ảnh đầu trang của cuộc (3 bìa xếp chồng), dòng nhỏ "Bình chọn cộng đồng · ...", số bìa, số phiếu, "đến hết 20/01", nút "Bình chọn ngay". Cuộc đã đóng thành ô: ảnh nhỏ, "Dẫn đầu" và tên lựa chọn thắng, số phiếu, "Xem kết quả". API lỗi thì vẫn hiện danh sách, chỉ ẩn số. Thêm test cho phần sinh trang này (6 test).
+  - Sửa chung: khung ảnh `.pic-box` bị ảnh dọc kéo cao quá tỉ lệ; đã khoá đúng tỉ lệ. Đo 231 khung trên trang chủ, Vinh danh, Series, hai trang bình chọn: đều đúng tỉ lệ, ảnh nằm trọn, giữ dạng file.
+  - Kiểm bằng script: Vinh danh (183 ảnh), Tìm kiếm, Tác phẩm không có ảnh nào bị hoà màu, lọc, làm mờ hay cắt; không tràn ngang, không lỗi console ở 1440 và 390.
+- 13:22 · R11, R12 xong.
+  - `/chauchaubook`:
+    - hero: ảnh Không Gia Đình hiện trọn hình như file, bỏ khung polaroid, bỏ xoay, bỏ băng dính; chữ 4 phần, ảnh 6 phần;
+    - ảnh chân dung, 3 ảnh xưởng, ảnh nguyên phụ liệu thôi bị phóng to và cắt;
+    - "02 · Quy trình" chuyển sang nền xanh rêu nhạt. Ảnh bước đang đọc dính bên trái, 5 bước thành thẻ bên phải, thẻ đang đọc có vạch rêu đậm bên trái. Ảnh sân khấu tải sau trang (`data-src`);
+    - "04 · Tuyển chọn": lưới 6 bìa (điện thoại 3 cột), chữ dưới ảnh, không chữ đè lên ảnh. Giữ Babel, Namiya, Giết con chim nhại, thêm Anna Karenina, My Cousin Rachel, Khu Vườn Ngôn Từ (3 bìa ở đầu trang bình chọn). Ảnh là ảnh chính của từng edition. "Xem toàn bộ tác phẩm →" đặt dưới lưới;
+    - lệch wireframe một chỗ: trên điện thoại hai nút vẫn ở ngay dưới chữ, ảnh ở sau. Nếu ảnh đứng trước như wireframe thì nút rơi xuống dưới màn đầu, và ảnh (256 KB, còn đang tải) thành LCP: 4,1 s so với 0,74 s.
+  - `/chauchaubook/works/`:
+    - nền xanh rêu;
+    - bấm ảnh thì xem ảnh lớn ngay trên trang, gồm mọi ảnh của edition. Nút ‹ › ✕ có nhãn "Ảnh trước", "Ảnh sau", "Đóng" như trang bình chọn, kèm link "Xem chi tiết ↗". Dùng được bằng bàn phím: Enter mở, mũi tên chuyển ảnh, Esc đóng và trả focus về ảnh;
+    - tên sách vẫn là link sang trang chi tiết;
+    - bỏ màn loader, chỉ còn khung xương.
+  - `/about`:
+    - câu chào "Xin chào, (chúng) tôi là biacung.com – sách bìa cứng." thành tiêu đề lớn, bỏ tiêu đề "Bìa Cứng" (wireframe 11 không có);
+    - 3 đoạn thành 3 thẻ, thẻ đang đọc có vạch tím;
+    - tranh vuông, dính bên trái.
+  - `/on-truyen/`: dòng "15 bộ · Xuân Thu → Càn Long" lên trên tên truyện.
+  - 404: nút "Mở trang tìm kiếm" xuống dưới ô tìm.
+  - Trang năm Vinh danh:
+    - CLS 0,195 → 0, vì ảnh chân dung không còn để khung cao 0 trước khi tải;
+    - chân dung dùng bản 480 px của Cloudflare (trên biacung.com) và được preload từ lúc mở trang. LCP 3,2–4,5 s → 2,0–2,6 s (đo kiểu điện thoại, giả lập Cloudflare);
+    - `main` cùng cách đo: LCP 0,7 s (ảnh tải lười nên chưa được tính), CLS 0,11–0,17.
+  - Sửa `detail.js` cho Safari cũ: dùng `addListener` khi không có `addEventListener` (test `publication-date` bắt được).
+  - Thêm test: tác phẩm đã phát hành nhưng không rõ ngày đứng đầu kệ.
+- 13:41 · R13 xong.
+  - Trang series: CLS 0,73 → 0–0,046. Trước đây kệ hiện lên ở trên đẩy lưới khung xương xuống. Nay trong lúc tải ẩn dòng tóm tắt, thông báo trống và lưới; `main` giữ cao tối thiểu một màn nên series ngắn không làm footer nhảy.
+  - `/chauchaubook/works/`: 4 bìa đầu tải ngay, 2 bìa đầu ưu tiên cao.
+  - Kiểm tra:
+    - `npm test`: 145/145;
+    - `release:check`: qua, chỉ còn 16 cảnh báo "missing publisher" có từ trước, không đổi file dữ liệu;
+    - chụp từng nhịp cuộn 16 trang ở 390, 375, 1366, 1440: không tràn ngang, không lỗi console (trừ trang 404 trả mã 404 như mong đợi);
+    - ảnh bìa và ảnh chụp trên cả 16 trang: không blend, filter, mờ, cắt hay đè chữ. Chỉ hình gấu nét vẽ ở `/about` giữ `invert` như `main` vì đó là tranh của site;
+    - tắt JS (390 và 1440, 10 trang): đọc được hết nội dung;
+    - LCP / CLS (điện thoại, Slow 4G, CPU ×4, giả lập Cloudflare):
+
+      | Trang | LCP | CLS |
+      |---|---|---|
+      | `/` | 1,76 s | 0 |
+      | `/award/` | 0,72 s | 0,008 |
+      | `/award/2026/` | 2,27 s | 0 |
+      | `/about` | 0,74 s | 0,001 |
+      | `/chauchaubook` | 0,76 s | 0,002 |
+      | `/vote/` | 2,28 s | 0,04 |
+      | `/vote/chauchaubook/` | 0,72 s | — |
+      | `/on-truyen/` | 1,3 s | 0 |
+      | `/detail` (Bố Già) | 5,85 s (`main` 5,99 s) | 0,035 |
+      | `/search?q=kim` | 3,95 s (`main` 4,02 s) | 0,019 |
+      | `/chauchaubook/works/` | 3,9 s (`main` 0,73 s vì tiêu đề là LCP) | 0 |
+
+    - còn trên 2,5 s: `/detail` và `/search` (bằng `main`, do chuỗi tải JSON), `/chauchaubook/works/` (bìa chỉ có sau 16 file JSON), `/award/1904/` 2,59 s.
+
+## Vòng 3 (26/12/2026, chiều): sửa theo phản hồi
+
+Phản hồi lúc 13:45 (ảnh trong `feedback/`):
+
+1. Menu "Nhà Sách" đổi thành `"Nhà" Sách`, chữ "Nhà" nằm trong ngoặc kép.
+2. Trang `/search` có hai ô tìm kiếm. Chỉ giữ ô trên menu.
+3. Trang chi tiết: ảnh của phiên bản đang chọn quá nhỏ, chưa xứng với "nơi trưng bày tác phẩm nghệ thuật".
+4. Mỗi lần tìm ra 16 kết quả, 6 cột nên dòng cuối trống 2 ô. Trang khác (`/search?q=NXB Trẻ`) lại ra 20. Cần số kết quả mỗi lượt chia hết cho số cột: 5 cột × 3 dòng = 15, hoặc 5 × 4 = 20. Áp dụng cho mọi lưới sách.
+5. Ảnh trong danh sách cao thấp không đều, ở nhiều trang và nhiều danh sách. Nguồn ảnh lấy từ internet nên không kiểm soát được, nhưng cần cách hiển thị để giảm tối đa sự lệch này.
+
+### Các bước
+
+- [ ] S1. Menu `"Nhà" Sách` ở mọi trang.
+- [ ] S2. `/search` bỏ ô tìm trong trang, dùng ô trên menu (điền sẵn từ khoá đang tìm).
+- [ ] S3. Chi tiết: ảnh phiên bản đang chọn lớn hơn hẳn.
+- [ ] S4. Lưới sách: số cột 5 / 4 / 2, mỗi lượt 20 kết quả, dòng nào cũng đầy (trừ lượt cuối).
+- [ ] S5. Cách hiển thị ảnh danh sách cho đều, không hoà màu, không lọc màu.
+- [ ] S6. Rà toàn site, `npm test`, `release:check`, báo lại.
+
+### Nhật ký vòng 3
+
+- 13:50 · Nhận phản hồi, ghi các bước. Có thể chạm giới hạn token; đặt lịch tự quay lại sau 15:10.

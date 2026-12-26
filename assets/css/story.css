@@ -8,6 +8,13 @@
   position: relative;
 }
 
+/* A story a page has not filled yet (the series shelf before its data) stays out of the page:
+   the desktop grid below must not bring it back as an empty stage. */
+.story[hidden],
+.js .story[hidden] {
+  display: none;
+}
+
 .story__stage {
   display: none;
 }
@@ -20,24 +27,29 @@
   margin-block-end: 1.25rem;
 }
 
+/* No board behind the pictures: the stage is the page itself (as on /kim-dung/), so pictures stand
+   on the paper. --stage-ground is the colour of the section behind it (paper unless a page says). */
 .js .story__stage {
   display: block;
   position: sticky;
   z-index: 2;
   overflow: hidden;
-  background: var(--cloth);
-  color: var(--foil);
+  background: var(--stage-ground, var(--paper));
+  color: var(--ink);
 }
 
 .js .story__step-media {
   display: none;
 }
 
+/* Each scene has the page colour as its ground, so a painting melts into the page the same way
+   while two scenes cross-fade (a fading scene is its own group). */
 .story__scene {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  background: var(--stage-ground, var(--paper));
   opacity: 0;
   visibility: hidden;
   /* Same length and curve both ways: the two scenes always add up to one, no dim flash. */
@@ -50,29 +62,16 @@
   transition: opacity var(--fade-scene) var(--ease-out), visibility 0s;
 }
 
-/* A book cover placed on the cloth like a plate set into the board. */
+/* A book picture on the stage: an .art frame (base.css) that fills the stage; the picture is shown
+   exactly as its file, at its own shape. */
 .story-cover {
-  position: relative;
+  position: absolute;
+  inset: 0;
   margin: 0;
-  display: grid;
-  place-items: center;
-  block-size: 100%;
-  inline-size: 100%;
-  box-sizing: border-box;
-  padding: clamp(1.25rem, 5%, 3rem);
 }
 
-.story-cover img {
-  max-block-size: 100%;
-  max-inline-size: 100%;
-  inline-size: auto;
-  block-size: auto;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 30%), 0 24px 48px -16px rgb(0 0 0 / 60%);
-  object-fit: contain;
-}
-
-/* A painting fills the stage. */
+/* A painting fills the stage. These are the site's own ink paintings, made on paper like the page
+   (as on /kim-dung/): their paper melts into the page. Book covers never blend (base.css). */
 .story-painting {
   position: absolute;
   inset: 0;
@@ -83,6 +82,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  mix-blend-mode: multiply;
 }
 
 /* Chapter strip: sticky under the header, the current chapter carries the ribbon. */
@@ -166,7 +166,6 @@
   .js .story__stage {
     inset-block-start: calc(var(--header-height) + var(--strip-height) + 1.5rem);
     block-size: calc(100svh - var(--header-height) - var(--strip-height) - 3rem);
-    border-radius: var(--radius-lg);
   }
 
   .js .story__steps {
@@ -197,6 +196,8 @@
     inset-block-start: calc(var(--header-height) + var(--strip-height));
     block-size: 42svh;
     margin-inline: calc(-1 * var(--gutter));
+    /* The words fade out as they pass under the stage, instead of being cut by a line. */
+    box-shadow: 0 0.6rem 0.9rem -0.1rem var(--stage-ground, var(--paper));
   }
 
   .js .story__steps {

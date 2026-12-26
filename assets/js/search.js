@@ -22,7 +22,8 @@ const params = new URLSearchParams(window.location.search);
 const keyword = sanitizeQueryParam(decodeSharedQuery(params.get("q")));
 
 const page = document.querySelector(".search-page");
-const headerInput = document.querySelector("#site-search");
+// The header search box is the only one on the page.
+const headerInput = document.querySelector("[data-quick-search-input]");
 const summaryNode = document.querySelector("[data-search-summary]");
 const emptyNode = document.querySelector("[data-search-empty]");
 const resultsNode = document.querySelector("[data-search-results]");
@@ -290,12 +291,6 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
   heading.className = "book-title";
   heading.textContent = title || "Không có tiêu đề";
   content.appendChild(heading);
-  if (isUpcoming) {
-    const badge = document.createElement("span");
-    badge.className = "publication-ribbon";
-    badge.textContent = "Sắp phát hành";
-    media.appendChild(badge);
-  }
 
   if (subtitle) {
     const subtitleNode = document.createElement("p");
@@ -309,6 +304,14 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
     metaNode.className = "book-meta";
     metaNode.textContent = meta;
     content.appendChild(metaNode);
+  }
+
+  // Not out yet: a label under the words. Nothing is laid over the cover (wireframe 05).
+  if (isUpcoming) {
+    const badge = document.createElement("span");
+    badge.className = "publication-badge";
+    badge.textContent = "Sắp phát hành";
+    content.appendChild(badge);
   }
 
   link.append(media, content);
@@ -501,8 +504,11 @@ async function renderResults() {
     }
 
     setResults(results);
-    // Without a keyword there is no search condition, and each result is a book instead of an edition.
-    updateSummary(hasKeyword ? `Tìm thấy ${results.length} phiên bản sách phù hợp điều kiện tìm kiếm` : "");
+    // Without a keyword there is no search condition, and each result is a book instead of an edition:
+    // the page's own hint stays above the grid (wireframe 05).
+    updateSummary(hasKeyword
+      ? `Tìm thấy ${results.length} phiên bản sách phù hợp “${keyword}”`
+      : "Nhập từ khóa vào ô tìm kiếm để xem những bìa sách, series và tác phẩm phù hợp trong kho dữ liệu.");
     setPageState("results");
   } catch (error) {
     resultsNode?.replaceChildren();

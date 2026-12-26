@@ -1,4 +1,5 @@
-/* /vote/: open polls first, then closed ones. Card parts come from poll-card.css. */
+/* /vote/ (wireframe 08b): open polls large, with the poll page's own picture; closed polls as small
+   tiles with the winner. Pictures are whole, at their own shape, with only the hairline edge. */
 
 .vote-hub {
   box-sizing: border-box;
@@ -39,60 +40,238 @@
   text-transform: uppercase;
 }
 
-.vote-card {
-  display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  gap: clamp(1.25rem, 4vw, 2.5rem);
-  align-items: center;
-  padding-block: 0.5rem;
+/* "Bình chọn cộng đồng · ...", the poll page's own small heading. */
+.vote-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--violet-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
-.vote-card + .vote-card {
-  padding-block-start: 1.75rem;
+/* ---------- Open poll: picture 4, words 6 ---------- */
+
+.vote-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.vote-feature + .vote-feature {
+  padding-block-start: 2rem;
   border-block-start: 1px solid var(--rule);
 }
 
-.vote-card__media {
+.vote-feature__media {
+  display: grid;
+  place-items: center;
+}
+
+.vote-feature__media > img {
   display: block;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--cloth);
-  box-shadow: var(--shadow-book);
-}
-
-.vote-card__media img {
-  inline-size: 100%;
+  inline-size: min(100%, 24rem);
   block-size: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
 }
 
-.vote-card__title {
-  margin: 0;
+.vote-feature__media .fan {
+  inline-size: min(100%, 27rem);
+}
+
+.vote-feature__title {
+  margin: 0 0 1rem;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 1vw + 1.1rem, 1.75rem);
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 2.4rem);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
-.vote-card__title a:hover {
+.vote-feature__title a:hover,
+.vote-tile__title a:hover {
   color: var(--violet-deep);
 }
 
-.vote-card .home-vote__badge.is-closed {
-  color: var(--ink-soft);
+/* Figures as on the poll page: the number first, its name under it. */
+.vote-feature__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 0.6rem;
 }
 
-@media (max-width: 40rem) {
-  .vote-card {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    align-items: start;
+.vote-feature__facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.vote-feature__facts > div[hidden] {
+  display: none;
+}
+
+.vote-feature__facts dt {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vote-feature__facts dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-feature__deadline {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Closed polls: small tiles, three a row ---------- */
+
+.vote-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.vote-tile {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.vote-tile__media,
+.vote-tile__media img {
+  display: block;
+}
+
+.vote-tile__media img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
+}
+
+.vote-tile__title {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.vote-tile__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.vote-tile__lead[hidden],
+.vote-tile__count[hidden] {
+  display: none;
+}
+
+.vote-tile__chip {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999rem;
+  background: var(--violet-wash);
+  color: var(--violet-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.vote-tile__count {
+  margin: 0.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.vote-tile__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  color: var(--violet-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(75 39 170 / 35%);
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 62rem) {
+  .vote-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Closed polls already sit under "Đã đóng bình chọn": no need to repeat it on each card. */
-.vote-group .home-vote__badge.is-closed {
-  display: none;
+/* Phones: the open poll in one card, picture on top; closed polls as rows. */
+@media (max-width: 44rem) {
+  .vote-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--paper-raised);
+  }
+
+  .vote-feature + .vote-feature {
+    padding-block-start: 1rem;
+  }
+
+  .vote-feature__media .fan {
+    inline-size: min(100%, 20rem);
+  }
+
+  .vote-feature__media > img {
+    inline-size: min(100%, 16rem);
+  }
+
+  .vote-feature__title {
+    font-size: 1.5rem;
+  }
+
+  .vote-feature__cta {
+    box-sizing: border-box;
+    inline-size: 100%;
+  }
+
+  .vote-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .vote-tile {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    padding: 1rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+  }
 }

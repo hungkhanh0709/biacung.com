@@ -1,6 +1,9 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { pickHeroEdition, priceValue, spread } = require("./generate-home.js");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { pickHeroEdition, pickShelves, priceValue } = require("./generate-home.js");
 
 function book(id, editions) {
   return { id, title: id, editions };
@@ -66,7 +69,50 @@ test("hero: không có gì trong 5 ngày thì lấy bản phát hành gần nh�
   assert.equal(pickHeroEdition([], "2026-12-26"), null);
 });
 
-test("chia đều mốc kệ sách, giữ phần tử đầu và cuối", () => {
-  assert.deepEqual(spread([1, 2, 3, 4, 5, 6, 7], 4), [1, 3, 5, 7]);
-  assert.deepEqual(spread([1, 2], 4), [1, 2]);
+// A small archive on disk: each series has works whose editions carry the series id and a date.
+function writeArchive(series) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "home-shelves-"));
+  fs.mkdirSync(path.join(root, "data/series"), { recursive: true });
+  fs.mkdirSync(path.join(root, "data/book"), { recursive: true });
+  fs.writeFileSync(path.join(root, "data/series.json"), JSON.stringify(series.map(({ id }) => ({ id }))));
+  series.forEach(({ id, dates }) => {
+    const workIds = dates.map((date, index) => `${id}-${index}`);
+    fs.writeFileSync(path.join(root, `data/series/${id}.json`), JSON.stringify({ id, name: id, work_ids: workIds }));
+    workIds.forEach((workId, index) => {
+      const edition = { id: `${workId}-e`, series_ids: [id], thumbnail: "/x.jpg" };
+      // "undated": out, but no date known.
+      if (dates[index] === "undated") edition.pub_date = "";
+      else if (dates[index]) edition.pub_date = dates[index];
+      else edition.is_upcoming = true;
+      fs.writeFileSync(path.join(root, `data/book/${workId}.json`), JSON.stringify({ id: workId, title: workId, editions: [edition] }));
+    });
+  });
+  return root;
+}
+
+test("Sách Bộ: bộ vừa có sách mới đứng trước, bỏ Chauchaubook và bộ dưới 4 tác phẩm", () => {
+  const root = writeArchive([
+    { id: "old-series", dates: ["2019-01-01", "2020-01-01", "2021-01-01", "2022-05-01"] },
+    { id: "fresh-series", dates: ["2024-01-01", "2025-01-01", "2026-03-01", "2026-11-20", null] },
+    { id: "chauchaubook", dates: ["2026-01-01", "2026-02-01", "2026-03-01", "2026-12-01"] },
+    { id: "short-series", dates: ["2026-12-20", "2026-12-21"] },
+    { id: "mid-series", dates: ["2023-01-01", "2023-02-01", "2024-01-01", "2025-06-01"] },
+    { id: "fourth-series", dates: ["2010-01-01", "2011-01-01", "2012-01-01", "2013-01-01"] },
+  ]);
+  const shelves = pickShelves(root, new Map());
+  assert.deepEqual(shelves.map((shelf) => shelf.series.id), ["fresh-series", "mid-series", "old-series"]);
+  assert.equal(shelves[0].count, 5);
+  assert.equal(shelves[0].upcoming.length, 1);
+  assert.equal(shelves[0].released.at(-1).first, "2026-11-20");
+});
+
+test("Sách Bộ: tác phẩm đã phát hành nhưng không rõ ngày đứng đầu kệ, rồi theo ngày", () => {
+  const root = writeArchive([
+    { id: "mixed-series", dates: ["2021-01-01", "undated", "2019-06-01", "2020-03-01", null] },
+  ]);
+  const [shelf] = pickShelves(root, new Map());
+  assert.deepEqual(shelf.released.map((work) => work.first), [null, "2019-06-01", "2020-03-01", "2021-01-01"]);
+  assert.equal(shelf.released[0].book.id, "mixed-series-1");
+  assert.equal(shelf.upcoming.length, 1);
+  assert.equal(shelf.last, "2021-01-01");
 });

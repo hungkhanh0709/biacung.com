@@ -747,9 +747,6 @@ function createEditionCard(book, edition, index) {
   const article = document.createElement("article");
   article.className = `detail-edition-card${index === activeEditionIndex ? " is-active" : ""}`;
   article.dataset.editionIndex = String(index);
-  // Each row is a step of the cover stage beside the list.
-  article.dataset.step = "";
-  article.dataset.scene = `edition-${index}`;
 
   const button = document.createElement("button");
   button.className = "detail-edition-button";
@@ -832,14 +829,15 @@ function createEditionCard(book, edition, index) {
   return article;
 }
 
-function createEditionScene(edition, index) {
+// One scene per year: the year's newest cover, exactly as its file (base.css .art).
+function createEditionScene(edition, groupIndex) {
   const scene = document.createElement("figure");
   scene.className = "story__scene detail-edition-scene";
-  scene.dataset.scene = `edition-${index}`;
+  scene.dataset.scene = `year-${groupIndex}`;
   scene.setAttribute("aria-hidden", "true");
 
   const frame = document.createElement("div");
-  frame.className = "detail-edition-scene-frame";
+  frame.className = "detail-edition-scene-frame art";
 
   const image = document.createElement("img");
   image.width = 480;
@@ -858,6 +856,10 @@ function createEditionScene(edition, index) {
   scene.appendChild(frame);
   return scene;
 }
+
+// Desktop rows sit two by two (wireframe 02): the "Phiên bản đang xem" block opens under the pair
+// of the chosen row, so the pair is never split.
+const DESKTOP_ROW_COLUMNS = 2;
 
 function renderEditions(book) {
   if (!editionsGridNode || !editionsHeadingNode || !focusCardNode) {
@@ -881,22 +883,24 @@ function renderEditions(book) {
     return;
   }
 
-  // A cover stage that stays beside the list (on phones: above it) and shows the row at the reading line.
+  // A cover stage beside the list (on phones: above it). Each year is one step: when its rows reach
+  // the reading line, the stage shows the year's newest cover (story.js).
   editionsGridNode.dataset.story = "";
   const stage = document.createElement("div");
   stage.className = "detail-edition-stage";
   stage.dataset.stage = "";
   stage.setAttribute("aria-hidden", "true");
-  editions.forEach((edition, index) => {
-    stage.appendChild(createEditionScene(edition, index));
-  });
 
   const list = document.createElement("div");
   list.className = "detail-edition-list";
 
-  groupEditions(editions).forEach((group) => {
+  groupEditions(editions).forEach((group, groupIndex) => {
+    stage.appendChild(createEditionScene(group.items[0].edition, groupIndex));
+
     const section = document.createElement("section");
     section.className = `detail-edition-year${group.key === "upcoming" ? " detail-edition-year--upcoming" : ""}`;
+    section.dataset.step = "";
+    section.dataset.scene = `year-${groupIndex}`;
 
     if (group.key) {
       const heading = document.createElement("h3");
@@ -905,10 +909,14 @@ function renderEditions(book) {
       section.appendChild(heading);
     }
 
-    group.items.forEach(({ edition, index }) => {
+    const activePosition = group.items.findIndex(({ index }) => index === activeEditionIndex);
+    const focusAfter = activePosition < 0
+      ? -1
+      : Math.min(group.items.length - 1, activePosition - (activePosition % DESKTOP_ROW_COLUMNS) + DESKTOP_ROW_COLUMNS - 1);
+    group.items.forEach(({ edition, index }, position) => {
       section.appendChild(createEditionCard(book, edition, index));
-      // Desktop: the "Phiên bản đang xem" block opens right under the chosen row, as before.
-      if (!isMobile && index === activeEditionIndex) {
+      // Desktop: the block opens right under the pair of the chosen row, inside the list.
+      if (!isMobile && position === focusAfter) {
         section.appendChild(focusCardNode);
       }
     });
@@ -1201,7 +1209,9 @@ async function main() {
   }
 }
 
-window.addEventListener("resize", () => {
+// Redraw the list only when the layout changes (phone ↔ desktop), not on every resize: phones fire
+// resize while the address bar hides, and a redraw there would reload every picture mid-scroll.
+function onDetailLayoutChange() {
   if (!currentBook) {
     return;
   }
@@ -1209,6 +1219,13 @@ window.addEventListener("resize", () => {
   preserveEditionViewport(activeEditionIndex, () => {
     renderEditions(currentBook);
   });
-});
+}
+
+// Safari before 14 only has addListener.
+if (typeof mobileDetailLayoutQuery.addEventListener === "function") {
+  mobileDetailLayoutQuery.addEventListener("change", onDetailLayoutChange);
+} else if (typeof mobileDetailLayoutQuery.addListener === "function") {
+  mobileDetailLayoutQuery.addListener(onDetailLayoutChange);
+}
 
 main();

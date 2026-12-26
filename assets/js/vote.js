@@ -199,7 +199,11 @@
 
   // ---------- Options ----------
 
+  // A card is one big tap area (the label). Nothing is laid over the picture: it is shown whole, at its
+  // own shape, in a box of one fixed shape (.pic-box). Cover polls end with a "Chọn bìa này" button;
+  // other polls keep a round mark next to the name.
   function buildOptionCard(option) {
+    const cover = isCoverLayout();
     const card = document.createElement("label");
     card.className = "vote-option";
     card.dataset.optionId = option.id;
@@ -210,7 +214,7 @@
     input.value = option.id;
 
     const media = document.createElement("span");
-    media.className = "vote-option-media";
+    media.className = "vote-option-media pic-box";
     const imageSrc = getOptionImage(option);
     if (imageSrc) {
       const image = document.createElement("img");
@@ -218,9 +222,6 @@
       image.alt = "";
       image.loading = "lazy";
       image.decoding = "async";
-      if (option.image_position) {
-        image.style.objectPosition = option.image_position;
-      }
       setImage(image, imageSrc, "card");
       media.appendChild(image);
     } else {
@@ -229,28 +230,18 @@
       media.append("?");
     }
 
-    const check = document.createElement("span");
-    check.className = "vote-option-check";
-    check.innerHTML = CHECK_ICON;
-    media.appendChild(check);
-
-    // A button inside the label does not toggle the radio, so zooming never casts a choice by accident.
-    if (isCoverLayout() && imageSrc) {
-      const zoom = document.createElement("button");
-      zoom.type = "button";
-      zoom.className = "vote-option-zoom";
-      zoom.dataset.voteZoom = option.id;
-      zoom.innerHTML = ZOOM_ICON;
-      zoom.setAttribute("aria-label", `Xem ảnh lớn bìa ${option.label}`);
-      media.appendChild(zoom);
-    }
-
     const body = document.createElement("span");
     body.className = "vote-option-body";
 
     const label = document.createElement("span");
     label.className = "vote-option-label";
     label.textContent = option.label;
+    if (!cover) {
+      const check = document.createElement("span");
+      check.className = "vote-option-check";
+      check.innerHTML = CHECK_ICON;
+      label.prepend(check);
+    }
 
     const summary = document.createElement("span");
     summary.className = "vote-option-summary";
@@ -258,17 +249,30 @@
 
     body.append(label, summary);
 
-    if (isCoverLayout() && option.book_id) {
-      const more = document.createElement("span");
-      more.className = "vote-option-example";
-      const link = document.createElement("a");
-      link.href = getOptionLink(option);
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Xem chi tiết ↗";
-      link.setAttribute("aria-label", `Xem chi tiết bìa ${option.label} (mở tab mới)`);
-      more.appendChild(link);
-      body.appendChild(more);
+    if (cover) {
+      const foot = document.createElement("span");
+      foot.className = "vote-option-foot";
+      if (option.book_id) {
+        const link = document.createElement("a");
+        link.className = "vote-option-more";
+        link.href = getOptionLink(option);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Xem chi tiết ↗";
+        link.setAttribute("aria-label", `Xem chi tiết bìa ${option.label} (mở tab mới)`);
+        foot.appendChild(link);
+      }
+      // A button inside the label does not toggle the radio, so zooming never casts a choice by accident.
+      if (imageSrc) {
+        const zoom = document.createElement("button");
+        zoom.type = "button";
+        zoom.className = "vote-option-zoom";
+        zoom.dataset.voteZoom = option.id;
+        zoom.innerHTML = ZOOM_ICON;
+        zoom.setAttribute("aria-label", `Xem ảnh lớn bìa ${option.label}`);
+        foot.appendChild(zoom);
+      }
+      body.appendChild(foot);
     } else if (option.example?.book_id) {
       const example = document.createElement("span");
       example.className = "vote-option-example";
@@ -282,6 +286,15 @@
     }
 
     card.append(input, media, body);
+
+    if (cover) {
+      // Only a look: the radio itself is the control, so screen readers skip this.
+      const pick = document.createElement("span");
+      pick.className = "vote-option-pick";
+      pick.setAttribute("aria-hidden", "true");
+      pick.innerHTML = '<span class="vote-option-pick-off">Chọn bìa này</span><span class="vote-option-pick-on">Đã chọn bìa này</span>';
+      card.appendChild(pick);
+    }
     return card;
   }
 
@@ -357,12 +370,13 @@
       input.disabled = true;
     });
     optionsNode.querySelectorAll(".vote-option-mine").forEach((node) => node.remove());
-    const chosenMedia = optionsNode.querySelector(`[data-option-id="${choiceId}"] .vote-option-media`);
-    if (chosenMedia) {
+    const chosenCard = optionsNode.querySelector(`[data-option-id="${choiceId}"]`);
+    if (chosenCard) {
       const badge = document.createElement("span");
       badge.className = "vote-option-mine";
       badge.textContent = "Phiếu của bạn";
-      chosenMedia.appendChild(badge);
+      // Covers: in place of the "Chọn bìa này" button. Other polls: under the name.
+      (isCoverLayout() ? chosenCard : chosenCard.querySelector(".vote-option-body")).appendChild(badge);
     }
 
     if (message) {
@@ -372,6 +386,22 @@
     if (state.results) {
       renderResults(state.results);
     }
+  }
+
+  // Right after a vote the bar stays at the bottom of the screen with the thank-you line, and on
+  // phones (results below the covers) a button to the results.
+  function showVotedBar() {
+    formNode.classList.add("is-just-voted");
+    const box = submitButton.closest(".vote-submit");
+    if (!box || box.querySelector("[data-vote-to-results]")) {
+      return;
+    }
+    const link = document.createElement("a");
+    link.className = "button vote-to-results";
+    link.href = "#vote-results";
+    link.dataset.voteToResults = "";
+    link.textContent = "Xem kết quả";
+    box.appendChild(link);
   }
 
   // ---------- Results ----------
@@ -405,9 +435,6 @@
       thumb.alt = "";
       thumb.loading = "lazy";
       thumb.decoding = "async";
-      if (option.image_position) {
-        thumb.style.objectPosition = option.image_position;
-      }
       setImage(thumb, imageSrc, "card");
       item.classList.add("vote-result--thumb");
       item.append(thumb, main);
@@ -710,11 +737,13 @@
       if (response.status === 201) {
         saveChoice(payload.your_choice);
         lockForm(payload.your_choice, `Cảm ơn bạn! Đã ghi nhận phiếu cho “${getOption(payload.your_choice)?.label}”.`, "success");
+        showVotedBar();
         return;
       }
       if (response.status === 409 && payload.your_choice) {
         saveChoice(payload.your_choice);
         lockForm(payload.your_choice, `Thiết bị này đã bình chọn “${getOption(payload.your_choice)?.label}” trước đó.`, "success");
+        showVotedBar();
         return;
       }
       throw Object.assign(new Error(payload.error || `HTTP ${response.status}`), { code: payload.error });

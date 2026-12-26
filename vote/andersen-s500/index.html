@@ -43,14 +43,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/vote.css?v=8763ec77" />
-  <script src="/assets/js/vote.js?v=9442d2d6" defer></script>
+  <link rel="stylesheet" href="/assets/css/vote.css?v=eea8b6a5" />
+  <script src="/assets/js/vote.js?v=860f6991" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -81,7 +82,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -184,14 +185,13 @@
             <div><dt>Minh họa</dt><dd>500+</dd></div>
             <div><dt>Trang</dt><dd>1.460</dd></div>
             <div><dt>Khổ</dt><dd>18,5 × 26,5</dd></div>
+            <div><dt>phiếu</dt><dd data-vote-total>—</dd></div>
           </dl>
 
-          <p class="vote-live" aria-live="polite">
+          <p class="vote-live">
             <span class="vote-live-dot" aria-hidden="true"></span>
-            <strong data-vote-total>—</strong>&nbsp;phiếu
-            <span class="vote-live-sep" aria-hidden="true" data-vote-deadline-sep hidden>·</span>
             <span data-vote-deadline hidden></span>
-            <span class="vote-live-sep" aria-hidden="true">·</span>
+            <span class="vote-live-sep" aria-hidden="true" data-vote-deadline-sep hidden>·</span>
             <span data-vote-updated>đang kết nối…</span>
           </p>
 
@@ -209,7 +209,6 @@
       <form class="vote-form" id="vote-form" novalidate>
         <fieldset class="vote-fieldset">
           <legend class="vote-legend">
-            <span class="vote-step">01</span>
             <span>
               <span class="vote-legend-title">Chọn một chất liệu</span>
               <span class="vote-legend-note">500 bản là 500 cuốn duy nhất, nên mỗi người chỉ chọn 1. Ảnh là ví dụ từ
@@ -250,8 +249,8 @@
             <h2 class="vote-results-title" id="vote-results-title">Kết quả trực tiếp</h2>
             <span class="vote-results-total"><strong data-vote-total>—</strong> phiếu</span>
           </div>
-          <ol class="vote-results-list" data-vote-results></ol>
           <p class="vote-results-foot" data-vote-results-foot>Tự cập nhật khi có phiếu mới.</p>
+          <ol class="vote-results-list" data-vote-results></ol>
           <div class="vote-share-box" role="group" aria-labelledby="vote-share-title">
             <p class="vote-share-title" id="vote-share-title">Rủ bạn cùng bình chọn</p>
             <!-- Phone share sheet (Zalo, Messenger...); shown by vote.js only on touch devices that support it. -->

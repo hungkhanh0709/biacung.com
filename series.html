@@ -42,25 +42,27 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/search.css?v=ab9a4de4" />
+  <link rel="stylesheet" href="/assets/css/search.css?v=902a404b" />
 
-  <link rel="stylesheet" href="/assets/css/story.css?v=39ae892a" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=28b65057" />
 
-  <link rel="stylesheet" href="/assets/css/shelf.css?v=27319017" />
+  <link rel="stylesheet" href="/assets/css/shelf.css?v=df7197b6" />
 
-  <link rel="stylesheet" href="/assets/css/series.css?v=ea0d5426" />
+  <link rel="stylesheet" href="/assets/css/series.css?v=f18c6529" />
   <script src="/assets/js/page-loader.js?v=fa8fafa2" defer></script>
   <script src="/assets/js/seo.js?v=9b8af969" defer></script>
   <script src="/assets/js/publication-date.js?v=7b3a872c" defer></script>
   <script src="/assets/js/book-format.js?v=971d35a9" defer></script>
-  <script src="/assets/js/story.js?v=c4e14551" defer></script>
-  <script src="/assets/js/series.js?v=4a1dba93" defer></script>
+  <script src="/assets/js/story.js?v=dcb8bb69" defer></script>
+  <script src="/assets/js/book-data.js?v=d6bbc3d6" defer></script>
+  <script src="/assets/js/series.js?v=b44de321" defer></script>
   <script id="series-structured-data" type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,7 +87,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -173,6 +175,10 @@
           <div>
             <span class="search-results-kicker" data-series-kicker>Series</span>
             <h1 class="section-heading search-results-title" id="series-results-title">Danh sách series</h1>
+            <!-- The list: this line stays. One series: series.js puts the series description here. -->
+            <div class="series-intro" data-series-intro>
+              <p>Khám phá các series hiện có và danh sách tác phẩm thuộc từng bộ sách trên Bìa Cứng.</p>
+            </div>
           </div>
         </div>
 
@@ -182,11 +188,9 @@
           <div class="story__steps" data-series-steps></div>
         </section>
 
-        <p class="search-summary" data-series-summary>
-          Khám phá các series hiện có và danh sách tác phẩm thuộc từng bộ sách trên Bìa Cứng.
-        </p>
+        <p class="search-summary" data-series-summary></p>
         <p class="empty-state" data-series-empty>Hiện chưa có dữ liệu để hiển thị.</p>
-        <div class="book-grid search-results-grid" data-series-results></div>
+        <div class="book-grid search-results-grid" data-series-results data-picture-shape></div>
         <div class="search-actions" data-series-actions hidden>
           <button class="button button-primary" type="button" data-series-load-more>Xem thêm</button>
         </div>

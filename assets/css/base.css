@@ -19,6 +19,11 @@
   display: none;
 }
 
+/* In a book card the words are centred: so is the badge. */
+.book-card .publication-badge {
+  justify-self: center;
+}
+
 .publication-ribbon {
   position: absolute;
   z-index: 2;
@@ -260,19 +265,19 @@ time {
   gap: 1rem;
 }
 
+/* The cover's place in a card: one box shape for the grid; the cover inside keeps its own shape,
+   standing on the box's foot, shown exactly as its file (see "Book pictures" below). */
 .book-media {
   position: relative;
   inline-size: min(100%, clamp(12rem, 18vw, 14.5rem));
   block-size: clamp(13.5rem, 20vw, 17rem);
   display: grid;
-  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: end center;
   box-sizing: border-box;
   padding: 0;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-book);
-  background: var(--paper-deep);
   overflow: hidden;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .book-media::before {
@@ -298,13 +303,14 @@ time {
 }
 
 .cover {
+  grid-area: 1 / 1;
   display: block;
-  inline-size: 100%;
-  block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
   max-inline-size: 100%;
   max-block-size: 100%;
-  object-fit: cover;
-  object-position: center center;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -418,7 +424,7 @@ time {
 
 @media (max-width: 62rem) {
   .book-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -427,44 +433,22 @@ time {
     inline-size: min(100% - 1.25rem, var(--container));
   }
 
+  /* Phones: two covers a row, the words under each (wireframe 05). No plate behind a card:
+     the covers stand on the paper, as on a computer. */
   .book-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
   }
 
-  .book-card {
-    text-align: start;
-  }
-
-  .book-card a {
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-    align-items: start;
-    gap: 0.95rem;
-    padding: 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: calc(var(--radius-lg) + 0.15rem);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-  }
-
+  .book-card a,
   .book-card-surface {
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-    align-items: start;
-    gap: 0.95rem;
-    padding: 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: calc(var(--radius-lg) + 0.15rem);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
+    gap: 0.75rem;
   }
 
   .book-media {
-    inline-size: 8.5rem;
-    block-size: 11rem;
-    border-radius: var(--radius-md);
-    box-shadow: 0 0.85rem 1.6rem rgb(38 34 54 / 9%);
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 6 / 7;
   }
 
   .publication-ribbon {
@@ -477,26 +461,24 @@ time {
 
   .book-card a:hover .book-media {
     transform: none;
-    box-shadow: 0 0.85rem 1.6rem rgb(38 34 54 / 9%);
   }
 
   .book-card-content {
     inline-size: 100%;
     align-content: start;
-    gap: 0.4rem;
-    padding-block: 0.05rem;
+    gap: 0.35rem;
   }
 
   .book-title {
-    font-size: clamp(1.15rem, 5vw, 1.55rem);
-    line-height: 1.3;
+    font-size: 1rem;
+    line-height: 1.35;
     text-wrap: pretty;
   }
 
   .book-subtitle,
   .book-meta {
-    font-size: 1rem;
-    line-height: 1.28;
+    font-size: 0.875rem;
+    line-height: 1.35;
   }
 
   .book-description {
@@ -504,29 +486,6 @@ time {
     font-size: 0.86rem;
     line-height: 1.4;
     -webkit-line-clamp: 2;
-  }
-}
-
-@media (max-width: 22rem) {
-  .book-card a {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .book-card-surface {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .book-media {
-    inline-size: min(100%, 8.75rem);
-    block-size: 11.35rem;
-  }
-
-  .book-card-content {
-    text-align: center;
   }
 }
 
@@ -558,4 +517,118 @@ time {
   to {
     background-position: -20% 0, 0 0;
   }
+}
+
+/* ---------- Book pictures ----------
+   A cover is the work itself: it is shown exactly as its file, never blended, filtered, faded or cut.
+   Pictures come from publishers and shops on any ground (white, a coloured board, a photo), so the
+   page gives every one the same quiet setting instead: room around it, its own shape, and a hairline
+   edge (--picture-edge) so a white ground still ends cleanly on the paper. No plate, no glow. */
+
+/* A large picture (opening, stage, detail): centred in its frame at its own shape. */
+.art {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--art-pad, 8%);
+}
+
+.art > img {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
+}
+
+/* A picture in a row or grid: a box of one fixed shape, the picture standing on its foot at its own
+   shape, the hairline around the picture itself. */
+.pic-box {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: end center;
+  aspect-ratio: var(--pic-ratio, 6 / 7);
+  /* Without this a tall picture would stretch the box past its shape. */
+  min-block-size: 0;
+}
+
+.pic-box > img {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
+}
+
+/* ---------- A series as three covers fanned out (wireframe 03) ----------
+   Three prints laid over one another, each at its own shape; a soft shadow shows where one lies
+   over the next. Nothing is cut. */
+.fan {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+}
+
+.fan__card {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: 46%;
+}
+
+.fan__card:nth-child(1) { inset-inline-start: 0; }
+.fan__card:nth-child(2) { inset-inline-start: 27%; inset-block-end: 4%; }
+.fan__card:nth-child(3) { inset-inline-start: 54%; inset-block-end: 8%; }
+
+/* One or two covers only: centre what there is. */
+.fan__card:only-child { inset-inline-start: 27%; }
+.fan__card:first-child:nth-last-child(2) { inset-inline-start: 12%; }
+.fan__card:nth-child(2):last-child { inset-inline-start: 42%; }
+
+.fan__card img {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 72cqi;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge), 0 10px 18px -12px rgb(28 27 25 / 45%);
+}
+
+/* Three covers with the middle one raised and on top (vote pages, wireframe 08 and 08b). */
+.fan--peak .fan__card {
+  inline-size: 50%;
+}
+
+.fan--peak .fan__card:nth-child(1) {
+  inset-inline-start: 0;
+  inset-block-end: 0;
+}
+
+.fan--peak .fan__card:nth-child(2) {
+  z-index: 2;
+  inset-inline-start: 25%;
+  inset-block-end: 7%;
+}
+
+.fan--peak .fan__card:nth-child(3) {
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+}
+
+.fan--peak .fan__card:nth-child(2) img {
+  margin-inline: auto;
+}
+
+.fan--peak .fan__card:nth-child(3) img {
+  margin-inline-start: auto;
 }

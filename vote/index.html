@@ -35,14 +35,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
-  <link rel="stylesheet" href="/assets/css/poll-card.css?v=be17d4c6" />
-  <link rel="stylesheet" href="/assets/css/vote-hub.css?v=8d489ccf" />
-  <script src="/assets/js/home-vote.js?v=58f4db40" defer></script>
+  <link rel="stylesheet" href="/assets/css/vote-hub.css?v=e9e79091" />
+  <script src="/assets/js/home-vote.js?v=f9258d0d" defer></script>
 </head>
 
 <body>
@@ -57,7 +57,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -144,43 +144,52 @@
       <!-- vote-list:start -->
       <section class="vote-group" aria-labelledby="vote-open">
         <h2 class="vote-group__title" id="vote-open">Đang mở bình chọn</h2>
-        <article class="vote-card" data-home-vote="chauchaubook">
-          <a class="vote-card__media" href="/vote/chauchaubook/" tabindex="-1" aria-hidden="true">
-            <img src="/assets/img/books/nguyen-du-truyen-kieu/chauchaubook-cover.jpg" alt="" loading="lazy" decoding="async" />
+        <article class="vote-feature" data-home-vote="chauchaubook">
+          <a class="vote-feature__media vote-feature__media--fan" href="/vote/chauchaubook/" tabindex="-1" aria-hidden="true">
+            <span class="fan fan--peak">
+              <span class="fan__card">
+                <img data-home-vote-src="/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover.jpg" width="1143" height="1600" alt="" data-home-vote-eager="" />
+                <noscript><img src="/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover.jpg" width="1143" height="1600" alt="" /></noscript>
+              </span>
+              <span class="fan__card">
+                <img data-home-vote-src="/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg" width="1200" height="1600" alt="" data-home-vote-eager="" />
+                <noscript><img src="/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg" width="1200" height="1600" alt="" /></noscript>
+              </span>
+              <span class="fan__card">
+                <img data-home-vote-src="/assets/img/books/shinkai-makoto-khu-vuon-ngon-tu/chauchaubook-cover.jpg" width="1066" height="1600" alt="" data-home-vote-eager="" />
+                <noscript><img src="/assets/img/books/shinkai-makoto-khu-vuon-ngon-tu/chauchaubook-cover.jpg" width="1066" height="1600" alt="" /></noscript>
+              </span>
+            </span>
           </a>
-          <div class="home-vote vote-card__body">
-            <p class="home-vote__badge" data-home-vote-badge>
-              <span class="home-vote__dot" aria-hidden="true"></span>
-              <span data-home-vote-state>Đang mở bình chọn đến hết 20/01</span>
-            </p>
-            <h3 class="vote-card__title"><a href="/vote/chauchaubook/">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</a></h3>
-            <div class="home-vote__top" data-home-vote-top hidden></div>
-            <p class="home-vote__footer">
-              <a class="button button-primary" href="/vote/chauchaubook/" data-home-vote-cta>Bình chọn ngay</a>
-              <span class="home-vote__total" data-home-vote-total hidden></span>
-            </p>
+          <div class="vote-feature__body">
+            <p class="vote-kicker">Bình chọn cộng đồng · Chauchaubook 2026</p>
+            <h3 class="vote-feature__title"><a href="/vote/chauchaubook/">Bìa vẽ tay nào của Chauchaubook bạn thích nhất?</a></h3>
+            <dl class="vote-feature__facts">
+              <div><dt>Bìa bình chọn</dt><dd>16</dd></div>
+              <div data-home-vote-count-box hidden><dt>phiếu</dt><dd data-home-vote-count></dd></div>
+            </dl>
+            <p class="vote-feature__deadline">đến hết 20/01</p>
+            <a class="button button-primary vote-feature__cta" href="/vote/chauchaubook/" data-home-vote-cta>Bình chọn ngay</a>
           </div>
         </article>
       </section>
       <section class="vote-group" aria-labelledby="vote-closed">
         <h2 class="vote-group__title" id="vote-closed">Đã đóng bình chọn</h2>
-        <article class="vote-card" data-home-vote="andersen-s500">
-          <a class="vote-card__media" href="/vote/andersen-s500/" tabindex="-1" aria-hidden="true">
-            <img src="/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg" alt="" loading="lazy" decoding="async" />
-          </a>
-          <div class="home-vote vote-card__body">
-            <p class="home-vote__badge is-closed" data-home-vote-badge>
-              <span class="home-vote__dot" aria-hidden="true"></span>
-              <span data-home-vote-state>Đã đóng bình chọn</span>
-            </p>
-            <h3 class="vote-card__title"><a href="/vote/andersen-s500/">Bìa nào cho S500 Truyện cổ Andersen?</a></h3>
-            <div class="home-vote__top" data-home-vote-top hidden></div>
-            <p class="home-vote__footer">
-              <a class="button button-primary" href="/vote/andersen-s500/" data-home-vote-cta>Xem kết quả</a>
-              <span class="home-vote__total" data-home-vote-total hidden></span>
-            </p>
-          </div>
-        </article>
+        <div class="vote-tiles">
+          <article class="vote-tile" data-home-vote="andersen-s500">
+            <a class="vote-tile__media" href="/vote/andersen-s500/" tabindex="-1" aria-hidden="true">
+              <img data-home-vote-src="/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg" width="1200" height="1200" alt="" />
+              <noscript><img src="/assets/img/books/hans-christian-andersen-truyen-co-andersen/dong-a-bia-ao-va-postcard.jpeg" width="1200" height="1200" alt="" /></noscript>
+            </a>
+            <div class="vote-tile__body">
+              <p class="vote-kicker">Bình chọn cộng đồng · Đông A S500</p>
+              <h3 class="vote-tile__title"><a href="/vote/andersen-s500/">Bìa nào cho S500 Truyện cổ Andersen?</a></h3>
+              <p class="vote-tile__lead" data-home-vote-lead-box hidden><span class="vote-tile__chip">Dẫn đầu</span> <span data-home-vote-lead></span></p>
+              <p class="vote-tile__count" data-home-vote-count-box hidden><span data-home-vote-count></span> phiếu</p>
+              <a class="vote-tile__link" href="/vote/andersen-s500/">Xem kết quả</a>
+            </div>
+          </article>
+        </div>
       </section>
       <!-- vote-list:end -->
     </div>

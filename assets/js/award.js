@@ -31,10 +31,14 @@ const AWARD_DATASETS = [
   }
 ];
 
-const AWARD_DISPLAY_ORDER = [0, 1, 3, 2, 4];
+// Nobel, Pulitzer, Booker, Goncourt, Goodreads Choice Awards (wireframes 06, 07).
+const AWARD_DISPLAY_ORDER = [0, 1, 2, 3, 4];
 
 const statusNode = document.querySelector("[data-award-status]");
 const yearsNode = document.querySelector("[data-award-years]");
+// /award/2025/ is one year, told prize by prize; /award/ lists every year, decade by decade.
+const pageYear = window.location.pathname.match(/^\/award\/(\d{4})\/?$/)?.[1] || "";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
@@ -100,23 +104,26 @@ function renderPortrait(laureate) {
 
   if (src) {
     const image = document.createElement("img");
-    image.src = src;
+    // On biacung.com the 480px copy (nav.js); elsewhere, or if that fails, the original file.
+    const url = typeof window.BiaCungImageUrl === "function" ? window.BiaCungImageUrl(src) : src;
+    if (url !== src) image.addEventListener("error", () => { image.src = src; }, { once: true });
+    image.src = url;
     image.alt = normalizeText(photo.alt) || `Chân dung ${normalizeText(laureate.name)}`;
     image.width = 496;
     image.height = 744;
-    image.loading = "lazy";
+    // The portrait opens the year page: load it at once, first.
+    image.fetchPriority = "high";
+    image.decoding = "async";
     figure.append(image);
   }
 
-  const caption = createElement("figcaption", "laureate-credit");
-  caption.append(`Ảnh: ${normalizeText(photo.creator) || "không rõ"}`);
-
-  if (photo.license) {
-    caption.append(` · ${normalizeText(photo.license)}`);
-  }
-
-  figure.append(caption);
+  figure.append(createElement("figcaption", "laureate-credit", photoCredit(photo)));
   return figure;
+}
+
+function photoCredit(photo) {
+  const credit = `Ảnh: ${normalizeText(photo?.creator) || "không rõ"}`;
+  return photo?.license ? `${credit} · ${normalizeText(photo.license)}` : credit;
 }
 
 function renderPersonWinner(laureate) {
@@ -176,6 +183,49 @@ function getInternalWorkUrl(work, internalBookIds) {
   return "";
 }
 
+// A work the site has: its title links to the book page, with the site's own small cover
+// (wireframe 06: no extra label).
+const siteCovers = new Map();
+
+function renderWorkTitle(node, work, internalBookIds) {
+  const workUrl = getInternalWorkUrl(work, internalBookIds);
+  if (!workUrl) {
+    node.textContent = normalizeText(work.title);
+    return node;
+  }
+
+  const link = createElement("a", "award-work-link");
+  link.href = workUrl;
+  const cover = siteCovers.get(normalizeText(work.id));
+  if (cover) {
+    const image = document.createElement("img");
+    image.className = "award-site-cover";
+    image.src = cover;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    link.append(image);
+  }
+  link.append(normalizeText(work.title));
+  node.append(link);
+  return node;
+}
+
+async function loadSiteCovers(works, internalBookIds) {
+  const ids = [...new Set(works.map((work) => normalizeText(work?.id)))]
+    .filter((id) => /^[a-z0-9-]+$/.test(id) && internalBookIds.has(id) && !siteCovers.has(id));
+  await Promise.all(ids.map(async (id) => {
+    try {
+      const book = await fetchJson(`/data/book/${id}.json`);
+      const editions = Array.isArray(book?.editions) ? book.editions : [];
+      const src = getSafeAssetUrl(editions.find((edition) => edition?.thumbnail)?.thumbnail || book?.thumbnail);
+      if (src) siteCovers.set(id, src);
+    } catch (error) {
+      // No small cover: the title link stays.
+    }
+  }));
+}
+
 function renderBookCover(work) {
   const figure = createElement("figure", "prize-book-cover");
   const cover = work?.cover || {};
@@ -197,21 +247,15 @@ function renderBookCover(work) {
 function renderBookWinner(laureate, internalBookIds) {
   const work = laureate?.work || {};
   const article = createElement("article", "prize-book-card");
-  article.append(renderBookCover(work));
+  const cover = renderBookCover(work);
+  // Many older works have no cover in the data: the words then take the whole width.
+  if (!cover.querySelector("img")) article.classList.add("has-no-cover");
+  article.append(cover);
 
   const content = createElement("div", "prize-book-content");
   content.append(createElement("p", "laureate-label", "Tác phẩm đoạt giải"));
 
-  const title = createElement("h3", "prize-book-title");
-  const workUrl = getInternalWorkUrl(work, internalBookIds);
-  if (workUrl) {
-    const link = createElement("a", "", normalizeText(work.title));
-    link.href = workUrl;
-    title.append(link);
-  } else {
-    title.textContent = normalizeText(work.title);
-  }
-  content.append(title);
+  content.append(renderWorkTitle(createElement("h3", "prize-book-title"), work, internalBookIds));
   content.append(createElement("p", "prize-book-author", normalizeText(laureate.name)));
 
   const meta = createElement("dl", "laureate-meta prize-book-meta");
@@ -258,18 +302,8 @@ function renderReaderChoiceWinner(laureate, internalBookIds) {
     normalizeText(laureate.category_name_vi || laureate.category_name)
   ));
 
-  const title = createElement("h4", "reader-choice-title");
-  const workUrl = getInternalWorkUrl(work, internalBookIds);
-  if (workUrl) {
-    const link = createElement("a", "", normalizeText(work.title));
-    link.href = workUrl;
-    title.append(link);
-  } else {
-    title.textContent = normalizeText(work.title);
-  }
-
   content.append(
-    title,
+    renderWorkTitle(createElement("h4", "reader-choice-title"), work, internalBookIds),
     createElement("p", "reader-choice-author", normalizeText(laureate.name))
   );
 
@@ -345,7 +379,7 @@ function renderAwardGroup(dataset, payload, yearKey, internalBookIds) {
   section.setAttribute("aria-labelledby", `${dataset.id}-${yearKey}-title`);
 
   const header = createElement("header", "award-group-header");
-  const name = createElement("h3", "award-name");
+  const name = createElement("h2", "award-name");
   name.id = `${dataset.id}-${yearKey}-title`;
   name.textContent = dataset.shortName;
   header.append(name);
@@ -380,96 +414,28 @@ function renderAwardGroup(dataset, payload, yearKey, internalBookIds) {
   return section;
 }
 
+// Wireframe 07: Nobel as one large block; the prizes for one book (Pulitzer, Booker, Goncourt) side by
+// side as tiles; Goodreads Choice Awards after them with every category. Phones stack them all.
 function renderAwardYearContent(yearKey, payloads, internalBookIds) {
   const groups = createElement("div", "award-groups");
-  groups.append(...AWARD_DISPLAY_ORDER.flatMap((index) => (
-    isCollectedAwardYear(payloads[index]?.laureates_by_year?.[yearKey])
-      ? [renderAwardGroup(AWARD_DATASETS[index], payloads[index], yearKey, internalBookIds)]
-      : []
-  )));
+  let tiles = null;
+  AWARD_DISPLAY_ORDER.forEach((index) => {
+    if (!isCollectedAwardYear(payloads[index]?.laureates_by_year?.[yearKey])) return;
+    const dataset = AWARD_DATASETS[index];
+    const section = renderAwardGroup(dataset, payloads[index], yearKey, internalBookIds);
+    if (dataset.kind !== "book") {
+      tiles = null;
+      groups.append(section);
+      return;
+    }
+    if (!tiles) {
+      tiles = createElement("div", "award-tiles");
+      groups.append(tiles);
+    }
+    section.classList.add("award-group--tile");
+    tiles.append(section);
+  });
   return groups;
-}
-
-function renderDisclosureIcon() {
-  const icon = createElement("span", "award-disclosure-icon");
-  icon.setAttribute("aria-hidden", "true");
-  return icon;
-}
-
-// Older and newer year, as arrows with the year number only (no new words).
-function renderYearSteps(yearKey, publishedYears) {
-  const index = publishedYears.indexOf(yearKey);
-  const older = publishedYears[index + 1];
-  const newer = publishedYears[index - 1];
-  if (!older && !newer) return null;
-
-  const nav = createElement("div", "award-year-steps");
-  if (older) {
-    const link = createElement("a", "award-year-step award-year-step--older", `‹ ${older}`);
-    link.href = `/award/${older}/`;
-    nav.append(link);
-  }
-  if (newer) {
-    const link = createElement("a", "award-year-step award-year-step--newer", `${newer} ›`);
-    link.href = `/award/${newer}/`;
-    nav.append(link);
-  }
-  return nav;
-}
-
-function renderAwardYear(yearKey, payloads, internalBookIds, isInitial, publishedYears) {
-  const details = createElement("details", "award-year");
-  const summary = createElement("summary", "award-year-summary");
-  const heading = createElement("h2", "", yearKey);
-  heading.id = `year-${yearKey}`;
-  summary.append(renderDisclosureIcon(), heading);
-
-  const panel = createElement("div", "award-year-panel");
-  let isRendered = false;
-  const renderContent = () => {
-    if (isRendered) return;
-    const steps = renderYearSteps(yearKey, publishedYears);
-    if (steps) panel.append(steps);
-    panel.append(renderAwardYearContent(yearKey, payloads, internalBookIds));
-    isRendered = true;
-  };
-
-  details.append(summary, panel);
-  details.open = isInitial;
-  if (isInitial) renderContent();
-
-  details.addEventListener("toggle", () => {
-    if (!details.open) return;
-    yearsNode.querySelectorAll(".award-year[open]").forEach((year) => {
-      if (year !== details) year.open = false;
-    });
-    renderContent();
-    updateYearLocation(yearKey);
-  });
-  return details;
-}
-
-function renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear, publishedYears) {
-  const details = createElement("details", "award-decade");
-  details.id = `decade-${decade}`;
-  details.dataset.decade = String(decade);
-  const summary = createElement("summary", "award-decade-summary");
-  summary.append(renderDisclosureIcon(), createElement("span", "", `${decade}s`));
-
-  const list = createElement("div", "award-decade-years");
-  list.append(...yearKeys.map((yearKey) => (
-    renderAwardYear(yearKey, payloads, internalBookIds, yearKey === initialYear, publishedYears)
-  )));
-  details.append(summary, list);
-  details.open = yearKeys.includes(initialYear);
-
-  details.addEventListener("toggle", () => {
-    if (!details.open) return;
-    yearsNode.querySelectorAll(".award-decade[open]").forEach((item) => {
-      if (item !== details) item.open = false;
-    });
-  });
-  return details;
 }
 
 function getPublishedYears(payloads) {
@@ -492,35 +458,137 @@ function groupYearsByDecade(yearKeys) {
   return groups;
 }
 
-function getRequestedYear(publishedYears) {
-  const pathYear = window.location.pathname.match(/^\/award\/(\d{4})\/?$/)?.[1];
-  const hashYear = window.location.hash.match(/^#year-(\d{4})$/)?.[1];
-  const requestedYear = pathYear || hashYear;
-  return publishedYears.includes(requestedYear) ? requestedYear : "";
+function getYearEntry(payload, yearKey) {
+  const entry = payload?.laureates_by_year?.[yearKey];
+  return isCollectedAwardYear(entry) ? entry : null;
 }
 
-function updateYearLocation(yearKey) {
-  const path = `/award/${yearKey}/`;
-  window.history.replaceState(null, "", path);
-  document.title = `Giải thưởng sách và văn học ${yearKey} | Bìa Cứng`;
+// ---------- /award/: every year as a row of small cards (wireframe 06) ----------
 
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = `https://biacung.com${path}`;
+function renderCardPicture(dataset, entry, yearKey) {
+  const laureate = entry.laureates[0];
+  const asset = dataset.kind === "person" ? laureate?.photo : laureate?.work?.cover;
+  const src = getSafeAssetUrl(asset?.src);
+  // The picture opens the prize on the year page; the year heading is the link for keyboards.
+  const link = createElement("a", "award-card-picture pic-box");
+  link.href = `/award/${yearKey}/#${dataset.id}-${yearKey}`;
+  link.tabIndex = -1;
+  link.setAttribute("aria-hidden", "true");
+  if (src) {
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = "";
+    image.width = dataset.kind === "person" ? 496 : 400;
+    image.height = dataset.kind === "person" ? 744 : 600;
+    image.loading = "lazy";
+    image.decoding = "async";
+    link.append(image);
+  } else {
+    link.classList.add("is-blank");
+  }
+  return link;
 }
 
-// The decades as a sticky axis: left column on desktop, a strip under the header on phones.
-// It lights the decade being read and opens a decade on click.
-function renderDecadeAxis(decades) {
-  if (!decades.length || !yearsNode.parentElement) return;
+function renderAwardCard(dataset, entry, yearKey, internalBookIds) {
+  const card = createElement("li", "award-card");
+  const laureates = entry.laureates;
+  const names = laureates.map((laureate) => normalizeText(laureate.name)).filter(Boolean).join(", ");
+  const body = createElement("div", "award-card-body");
+  body.append(createElement("p", "award-card-prize", dataset.shortName));
+
+  if (entry.status === "pending") {
+    const waitsForSchedule = !normalizeText(entry.announcement_date)
+      && normalizeText(entry.eligibility_start) && normalizeText(entry.eligibility_end);
+    body.append(createElement("p", "award-card-label", waitsForSchedule ? "Đang chờ lịch bình chọn" : "Chưa công bố"));
+  } else if (entry.status === "not_awarded") {
+    body.append(createElement("p", "award-card-label", "Không trao giải"));
+  } else if (dataset.kind === "person") {
+    body.append(
+      createElement("p", "award-card-label award-card-label--kind", "Người đoạt giải"),
+      createElement("p", "award-card-name", names)
+    );
+  } else {
+    // Goodreads names one winner a category: the card shows the first; the year page shows all.
+    const shown = dataset.kind === "reader-choice" ? laureates.slice(0, 1) : laureates;
+    const title = createElement("p", "award-card-name");
+    shown.forEach((laureate, index) => {
+      if (index) title.append(", ");
+      renderWorkTitle(title, laureate.work || {}, internalBookIds);
+    });
+    body.append(
+      createElement("p", "award-card-label award-card-label--kind", "Tác phẩm đoạt giải"),
+      title,
+      createElement("p", "award-card-author", shown.map((laureate) => normalizeText(laureate.name)).filter(Boolean).join(", "))
+    );
+  }
+
+  const photo = dataset.kind === "person" ? laureates[0]?.photo : null;
+  if (photo && getSafeAssetUrl(photo.src)) {
+    body.append(createElement("p", "award-card-credit", photoCredit(photo)));
+  }
+
+  card.append(laureates.length ? renderCardPicture(dataset, entry, yearKey) : renderCardBlank(), body);
+  return card;
+}
+
+// A prize still to be announced, or not given: an empty place with a dashed edge.
+function renderCardBlank() {
+  const blank = createElement("span", "award-card-picture pic-box is-waiting");
+  blank.setAttribute("aria-hidden", "true");
+  return blank;
+}
+
+function renderAwardRow(yearKey, payloads, internalBookIds) {
+  const row = createElement("article", "award-row");
+  row.id = `year-${yearKey}`;
+  row.setAttribute("aria-labelledby", `year-${yearKey}-title`);
+  const heading = createElement("h3", "award-row-title");
+  heading.id = `year-${yearKey}-title`;
+  const link = createElement("a", "", yearKey);
+  link.href = `/award/${yearKey}/`;
+  heading.append(link);
+
+  const cards = createElement("ol", "award-cards");
+  AWARD_DISPLAY_ORDER.forEach((index) => {
+    const entry = getYearEntry(payloads[index], yearKey);
+    if (entry) cards.append(renderAwardCard(AWARD_DATASETS[index], entry, yearKey, internalBookIds));
+  });
+  // A year takes as many columns as it has prizes, so years with one prize sit side by side.
+  const count = Math.max(1, cards.children.length);
+  row.style.setProperty("--cards", String(count));
+  row.style.setProperty("--cards-narrow", String(Math.min(count, 3)));
+  row.append(heading, cards);
+  return row;
+}
+
+function renderDecade(decade, yearKeys, payloads, internalBookIds) {
+  const section = createElement("section", "award-decade");
+  section.id = `decade-${decade}`;
+  section.dataset.axisLabel = `${decade}s`;
+  section.setAttribute("aria-labelledby", `decade-${decade}-title`);
+  const title = createElement("h2", "award-decade-title", `${decade}s`);
+  title.id = `decade-${decade}-title`;
+  section.append(title, ...yearKeys.map((yearKey) => renderAwardRow(yearKey, payloads, internalBookIds)));
+  return section;
+}
+
+// ---------- The sticky axis: decades on /award/, prizes on a year page ----------
+// Left column on a computer, a strip under the header on a phone. It lights the part being read.
+function renderAxis(sections) {
+  if (!sections.length || !yearsNode.parentElement) return;
   const axis = createElement("ol", "award-axis");
-  const links = decades.map((details) => {
+  // Tiles share a row: the one clicked stays lit while its row is the one being read.
+  let chosen = -1;
+  const links = sections.map((section, index) => {
     const item = createElement("li");
-    const link = createElement("a", "award-axis-link", `${details.dataset.decade}s`);
-    link.href = `#${details.id}`;
+    const link = createElement("a", "award-axis-link", section.dataset.axisLabel);
+    link.href = `#${section.id}`;
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      details.open = true;
-      details.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      chosen = index;
+      section.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
+      history.replaceState(null, "", `#${section.id}`);
+      request();
     });
     item.append(link);
     axis.append(item);
@@ -534,17 +602,20 @@ function renderDecadeAxis(decades) {
   const update = () => {
     ticking = false;
     const line = window.innerHeight * 0.3;
+    const tops = sections.map((section) => section.getBoundingClientRect().top);
+    // The last row that has reached the reading line; in a row, its first part.
     let current = 0;
-    decades.forEach((details, index) => {
-      if (details.getBoundingClientRect().top <= line) current = index;
+    tops.forEach((top, index) => {
+      if (top <= line && (index === 0 || Math.abs(top - tops[current]) > 2)) current = index;
     });
+    if (chosen >= 0 && Math.abs(tops[chosen] - tops[current]) <= 2) current = chosen;
     if (current === lit) return;
     lit = current;
     links.forEach((link, index) => {
       const on = index === current;
       if (on) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
-      // Phones: keep the lit decade in view inside the sideways strip.
+      // Phones: keep the lit item in view inside the sideways strip.
       if (on && axis.scrollWidth > axis.clientWidth) {
         axis.scrollTo({ left: link.offsetLeft - (axis.clientWidth - link.offsetWidth) / 2 });
       }
@@ -557,8 +628,13 @@ function renderDecadeAxis(decades) {
   };
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
-  decades.forEach((details) => details.addEventListener("toggle", request));
   update();
+}
+
+// The page was drawn after load: go to the part the address names (#decade-1990, #booker-prize-2025).
+function scrollToHash() {
+  const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+  target?.scrollIntoView({ block: "start" });
 }
 
 async function fetchJson(url) {
@@ -568,6 +644,13 @@ async function fetchJson(url) {
 }
 
 async function loadAwards() {
+  // Old links to one year on the overview (/award/#year-2025) open that year's page.
+  const hashYear = window.location.hash.match(/^#year-(\d{4})$/)?.[1];
+  if (!pageYear && hashYear) {
+    window.location.replace(`/award/${hashYear}/`);
+    return;
+  }
+
   try {
     const [payloads, bookIndex] = await Promise.all([
       Promise.all(AWARD_DATASETS.map((dataset) => fetchJson(dataset.url))),
@@ -576,19 +659,33 @@ async function loadAwards() {
     const internalBookIds = getInternalBookIds(bookIndex);
     const publishedYears = getPublishedYears(payloads);
     if (!publishedYears.length) throw new Error("Không có năm nào đủ dữ liệu giải thưởng");
+    const shownYears = pageYear ? [pageYear] : publishedYears;
+    if (pageYear && !publishedYears.includes(pageYear)) throw new Error(`Không có dữ liệu năm ${pageYear}`);
 
-    const requestedYear = getRequestedYear(publishedYears);
-    const initialYear = requestedYear || publishedYears[0];
-    const decades = [...groupYearsByDecade(publishedYears)].map(([decade, yearKeys]) => (
-      renderAwardDecade(decade, yearKeys, payloads, internalBookIds, initialYear, publishedYears)
-    ));
+    const works = shownYears.flatMap((yearKey) => payloads.flatMap((payload) => (
+      getYearEntry(payload, yearKey)?.laureates || []
+    ).map((laureate) => laureate.work).filter(Boolean)));
+    await loadSiteCovers(works, internalBookIds);
 
-    yearsNode.replaceChildren(...decades);
+    let sections;
+    if (pageYear) {
+      const groups = renderAwardYearContent(pageYear, payloads, internalBookIds);
+      sections = [...groups.querySelectorAll(".award-group")];
+      sections.forEach((section) => {
+        section.dataset.axisLabel = section.querySelector(".award-name")?.textContent || "";
+      });
+      yearsNode.replaceChildren(groups);
+    } else {
+      sections = [...groupYearsByDecade(publishedYears)].map(([decade, yearKeys]) => (
+        renderDecade(decade, yearKeys, payloads, internalBookIds)
+      ));
+      yearsNode.replaceChildren(...sections);
+    }
+
     yearsNode.hidden = false;
     statusNode.hidden = true;
-    renderDecadeAxis(decades);
-
-    if (window.location.hash && requestedYear) updateYearLocation(initialYear);
+    renderAxis(sections);
+    scrollToHash();
   } catch (error) {
     statusNode.className = "award-data-error";
     statusNode.textContent = "Chưa thể tải đầy đủ hồ sơ giải thưởng. Vui lòng thử tải lại trang.";

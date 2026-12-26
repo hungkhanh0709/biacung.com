@@ -42,15 +42,16 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/about.css?v=728ca1ff" />
+  <link rel="stylesheet" href="/assets/css/about.css?v=4f93293a" />
   <script src="/assets/js/page-loader.js?v=fa8fafa2" defer></script>
-  <script src="/assets/js/about.js?v=8e429467" defer></script>
+  <script src="/assets/js/about.js?v=e50b6ed3" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,7 +86,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -174,21 +175,20 @@
 
       <section class="about-copy-panel" aria-labelledby="about-title">
         <span class="about-eyebrow">Giới thiệu</span>
-        <h1 class="about-title" id="about-title">Bìa Cứng</h1>
+        <!-- The greeting is the title; the three paragraphs are three beats (wireframe 11). -->
+        <h1 class="about-title" id="about-title">Xin chào, (chúng) tôi là <em>biacung.com</em> – <a class="about-link"
+            href="https://www.facebook.com/biacungchamcom/" target="_blank" rel="noopener noreferrer">sách bìa
+            cứng</a>.</h1>
         <div class="about-copy">
-          <p>Xin chào, (chúng) tôi là <em>biacung.com</em> – <a class="about-link"
-              href="https://www.facebook.com/biacungchamcom/" target="_blank" rel="noopener noreferrer">sách bìa
-              cứng</a>.
-          </p>
-          <p>
+          <p class="about-beat" data-about-beat>
             Một website do ông Khánh Tô khơi mào, ổng định làm trong lúc rảnh rỗi, vì ổng thích trưng sách
             bìa cứng chắc mọi người cũng biết.
           </p>
-          <p>
+          <p class="about-beat" data-about-beat>
             Nội dung sẽ được cập nhật dần trong tương lai xa - gần chưa rõ, do ổng vừa đi làm, vừa đi mua
             sách, lại vừa làm video <a class="about-link" href="https://www.tiktok.com/@dimuasachhong">tóp tóp</a>.
           </p>
-          <p>
+          <p class="about-beat" data-about-beat>
             Đại khái là vậy, cũng không có gì wow lắm. Chỉ là một ngách nhỏ, hy vọng sẽ hữu ích cho mí anh
             chị em cùng đam mê sách bìa cứng, ghé xem có cái gì đó hay ho, hoặc không.
           </p>

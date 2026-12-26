@@ -190,20 +190,13 @@
   inline-size: 72%;
 }
 
-.detail-hero-card,
-.detail-focus-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-soft);
-}
-
+/* The head of the title, laid on the page like the home opening: the cover on the left (3), the
+   words on the right (7), no box around them (wireframe 02). */
 .detail-hero-card {
   display: grid;
-  grid-template-columns: minmax(12.5rem, 0.48fr) minmax(0, 1.52fr);
-  gap: clamp(1rem, 2.4vw, 2rem);
-  padding: clamp(0.9rem, 2vw, 1.35rem);
-  background: var(--color-surface);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .detail-hero-media {
@@ -211,26 +204,14 @@
   align-content: start;
 }
 
+/* The cover: an .art frame (base.css), the picture exactly as its file, at its own shape. */
 .detail-cover-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-block-size: clamp(15rem, 26vw, 19.5rem);
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-lg) - 0.2rem);
-  background: #fff;
-  box-shadow: 0 1rem 2.25rem rgb(38 34 54 / 10%);
-  overflow: hidden;
+  --art-pad: 4%;
+  aspect-ratio: 4 / 5;
 }
 
 .detail-cover-stage img,
 .detail-focus-cover img {
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  object-fit: cover;
   opacity: 0;
   transition: opacity 180ms ease;
 }
@@ -248,30 +229,40 @@
   gap: 0.7rem;
 }
 
+/* Each picture keeps its own shape inside the button; the chosen one gets a frame. */
 .detail-thumb {
   position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   inline-size: clamp(4rem, 10vw, 5.3rem);
-  aspect-ratio: 0.73;
-  padding: 0.35rem;
-  border: 1px solid var(--color-border);
+  min-block-size: var(--tap);
+  aspect-ratio: 3 / 4;
+  padding: 0.2rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: #fff;
-  box-shadow: 0 0.55rem 1rem rgb(38 34 54 / 8%);
+  background: transparent;
   cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease;
 }
 
-.detail-thumb:hover,
+.detail-thumb:hover {
+  border-color: var(--rule);
+}
+
 .detail-thumb:focus-visible,
 .detail-thumb.is-active {
-  border-color: var(--color-primary);
-  box-shadow: 0 0.85rem 1.45rem rgb(111 79 200 / 18%);
+  border-color: var(--violet-deep);
 }
 
 .detail-thumb img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
+  grid-area: 1 / 1;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
 }
 
 .detail-hero-copy {
@@ -467,59 +458,46 @@ a.detail-pill:focus-visible {
   line-height: 1.35;
 }
 
+/* "Phiên bản đang xem": one light frame, nothing boxed inside it. */
 .detail-focus-card {
   grid-column: 1 / -1;
   margin-block-start: 0.35rem;
-  padding: clamp(0.95rem, 2vw, 1.25rem);
-  scroll-margin-top: clamp(0.85rem, 6vh, 3.5rem);
-  transition: box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .detail-focus-card.is-updating {
-  border-color: color-mix(in oklab, var(--color-primary), white 30%);
-  background:
-    linear-gradient(180deg, rgb(111 79 200 / 7%), transparent 22%),
-    var(--color-surface);
-  box-shadow:
-    0 1.25rem 2.5rem rgb(38 34 54 / 12%),
-    0 0 0 0.2rem rgb(111 79 200 / 10%);
+  border-color: var(--violet);
+  box-shadow: 0 0 0 0.2rem rgb(111 79 200 / 12%);
 }
 
 .detail-focus-header {
   margin-block-end: 1rem;
 }
 
+/* The edition's picture is the show: more than half the block, the facts beside it. */
 .detail-focus-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1rem, 2.4vw, 1.75rem);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: clamp(1.25rem, 2.4vw, 2rem);
   align-items: start;
 }
 
 .detail-focus-media {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.6rem;
   align-content: start;
-  position: sticky;
-  top: 1.1rem;
 }
 
+/* The edition's picture: an .art frame of fixed height, so a change of picture never moves the
+   page; the picture keeps its own shape inside it. */
 .detail-focus-cover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  min-block-size: clamp(22rem, 38vw, 34rem);
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-lg) + 0.15rem);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 98%), rgb(255 255 255 / 100%)),
-    #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 80%),
-    0 1.5rem 3rem rgb(38 34 54 / 10%);
+  --art-pad: 0;
+  block-size: min(68svh, 34rem);
 }
 
 .detail-cover-stage::after,
@@ -546,78 +524,35 @@ a.detail-pill:focus-visible {
   opacity: 1;
 }
 
-.detail-focus-cover::before {
-  content: "";
-  position: absolute;
-  inset: auto 12% 6% 12%;
-  block-size: 18%;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgb(32 33 42 / 18%), transparent 72%);
-  filter: blur(18px);
-  opacity: 0.7;
-  z-index: -1;
-}
-
-.detail-focus-cover img {
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  max-block-size: none;
-  object-fit: cover;
-  filter: drop-shadow(0 1.5rem 2rem rgb(24 19 42 / 16%));
-}
-
+/* The edition's other pictures, a row of small ones under the picture. */
 .detail-focus-gallery {
-  justify-content: flex-start;
-  gap: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.4rem;
 }
 
 .detail-focus-gallery .detail-thumb {
-  inline-size: clamp(4.2rem, 9vw, 5.75rem);
-  padding: 0.4rem;
+  inline-size: auto;
 }
 
 .detail-focus-copy {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 0.9rem;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-content: start;
 }
 
 .detail-panel {
   display: grid;
-  gap: 0.28rem;
+  gap: 0.4rem;
   align-content: start;
-  min-block-size: 5.2rem;
   min-inline-size: 0;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--rule);
 }
 
 .detail-panel[hidden] {
   display: none;
-}
-
-.detail-panel--distribution {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.detail-panel--contributors {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.detail-panel--summary {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.detail-panel--description {
-  grid-column: 2;
-  grid-row: 2;
 }
 
 .detail-panel--span-2 {
@@ -733,15 +668,8 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 @media (max-width: 62rem) {
-  .detail-skeleton-hero,
-  .detail-hero-card,
-  .detail-focus-body {
+  .detail-skeleton-hero {
     grid-template-columns: 1fr;
-  }
-
-  .detail-focus-media {
-    position: static;
-    top: auto;
   }
 
   .detail-hero-copy {
@@ -753,10 +681,9 @@ a.detail-meta-contributor-link:focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .detail-focus-cover {
-    min-block-size: 18rem;
+  .detail-focus-copy {
+    grid-template-columns: minmax(0, 1fr);
   }
-
 }
 
 @media (max-width: 44rem) {
@@ -772,17 +699,23 @@ a.detail-meta-contributor-link:focus-visible {
     min-block-size: 0;
   }
 
-  .detail-skeleton-hero,
-  .detail-hero-card,
-  .detail-focus-card {
+  .detail-skeleton-hero {
     border-radius: calc(var(--radius-lg) - 0.1rem);
     box-shadow: 0 1rem 2rem rgb(38 34 54 / 8%);
   }
 
-  .detail-skeleton-hero,
-  .detail-hero-card {
+  .detail-skeleton-hero {
     gap: 0.9rem;
     padding: 0.9rem;
+  }
+
+  .detail-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .detail-focus-card {
+    border-radius: var(--radius-md);
   }
 
   .detail-skeleton-hero-media,
@@ -790,10 +723,15 @@ a.detail-meta-contributor-link:focus-visible {
     justify-items: center;
   }
 
-  .detail-skeleton-cover,
-  .detail-cover-stage {
+  .detail-skeleton-cover {
     inline-size: min(100%, 15.5rem);
     min-block-size: auto;
+    margin-inline: auto;
+  }
+
+  /* Wireframe 02, phone: the cover at 70% of the width, centred. */
+  .detail-cover-stage {
+    inline-size: min(70%, 18rem);
     margin-inline: auto;
   }
 
@@ -915,6 +853,7 @@ a.detail-meta-contributor-link:focus-visible {
   }
 
   .detail-focus-body {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
 
@@ -922,26 +861,13 @@ a.detail-meta-contributor-link:focus-visible {
     gap: 0.75rem;
   }
 
+  /* Phone: the edition's picture across the whole block, its other pictures in a row under it. */
   .detail-focus-cover {
-    min-block-size: auto;
+    block-size: min(62svh, 28rem);
   }
 
-  .detail-focus-cover img {
-    block-size: auto;
-  }
-
-  .detail-thumb-row,
   .detail-focus-gallery {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-block-end: 0.25rem;
-    scrollbar-width: thin;
-  }
-
-  .detail-focus-gallery .detail-thumb {
-    flex: 0 0 auto;
-    inline-size: 4.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr));
   }
 
   .detail-focus-copy {
@@ -950,8 +876,7 @@ a.detail-meta-contributor-link:focus-visible {
   }
 
   .detail-panel {
-    min-block-size: 0;
-    padding: 0.7rem 0.8rem;
+    padding-block-start: 0.65rem;
   }
 
   .detail-panel--distribution,
@@ -1025,13 +950,8 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 @media (max-width: 22rem) {
-  .detail-hero-card,
   .detail-focus-card {
     padding-inline: 0.75rem;
-  }
-
-  .detail-cover-stage {
-    inline-size: min(100%, 14rem);
   }
 
   .detail-title {
@@ -1048,10 +968,6 @@ a.detail-meta-contributor-link:focus-visible {
     text-align: center;
   }
 
-  .detail-focus-cover img {
-    block-size: auto;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1061,15 +977,15 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 /* ---------------------------------------------------------------
-   "N Phiên Bản Bìa" as a scroll story (two or more editions).
-   Same list, same order (newest first), grouped by year, with a
-   cover stage that shows the row at the reading line (story.js).
+   "N Phiên Bản Bìa" as a scroll story (two or more editions), wireframe 02.
+   Same list, same order (newest first), grouped by year. Desktop: the cover
+   stage (3) stays beside the list (7); rows sit two by two; the "Phiên bản
+   đang xem" block opens under the pair of the chosen row, inside the list.
+   Each year is one step: the stage shows the year's newest cover.
    --------------------------------------------------------------- */
 .detail-edition-grid.is-story {
-  --ed-stage: clamp(15rem, 30vw, 23rem);
-  --ed-gap: clamp(1.5rem, 3.5vw, 3rem);
-  grid-template-columns: var(--ed-stage) minmax(0, 1fr);
-  column-gap: var(--ed-gap);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  column-gap: clamp(1.5rem, 3.5vw, 3rem);
   row-gap: 0;
   align-items: start;
 }
@@ -1078,36 +994,20 @@ a.detail-meta-contributor-link:focus-visible {
   position: sticky;
   inset-block-start: calc(var(--header-height) + 1.25rem);
   z-index: 1;
-  block-size: min(calc(100svh - var(--header-height) - 2.5rem), 38rem);
-  border-radius: var(--radius-lg);
-  background: var(--cloth);
-  box-shadow: var(--shadow-panel);
+  block-size: min(calc(100svh - var(--header-height) - 2.5rem), 36rem);
+  background: var(--paper);
   overflow: hidden;
 }
 
-/* Fixed tracks, so the cover can shrink to the stage height (auto tracks would grow with it). */
 .detail-edition-scene {
   margin: 0;
-  padding: clamp(1.25rem, 2.6vw, 2.25rem);
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
+/* The cover fills the stage as an .art frame (base.css), exactly as its file. */
 .detail-edition-scene-frame {
-  inline-size: 100%;
-  block-size: 100%;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-}
-
-/* The cover keeps its own shape: the shadow hugs the image, not a box around it. */
-.detail-edition-scene-frame img {
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  border-radius: 2px;
-  box-shadow: var(--shadow-book);
+  --art-pad: 6%;
+  position: absolute;
+  inset: 0;
 }
 
 .detail-edition-list {
@@ -1118,7 +1018,13 @@ a.detail-meta-contributor-link:focus-visible {
 
 .detail-edition-year {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+}
+
+.detail-edition-year > .detail-edition-year-title,
+.detail-edition-year > .detail-focus-card {
+  grid-column: 1 / -1;
 }
 
 .detail-edition-year-title {
@@ -1146,20 +1052,25 @@ a.detail-meta-contributor-link:focus-visible {
   display: none;
 }
 
+/* Rows of one pair keep the same height. */
 .detail-edition-grid.is-story .detail-edition-card {
+  display: grid;
   container-type: normal;
 }
 
 .detail-edition-grid.is-story .detail-edition-button {
+  block-size: 100%;
   text-align: start;
 }
 
 .detail-edition-grid.is-story .detail-edition-card-inner {
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr);
   justify-items: start;
   align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 0.9rem;
+  gap: 0.9rem;
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--paper-raised);
@@ -1178,21 +1089,32 @@ a.detail-meta-contributor-link:focus-visible {
 /* The chosen edition: a full frame, drawn without moving the row. */
 .detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-card-inner {
   border-color: var(--violet-deep);
-  background: var(--paper-raised);
   box-shadow: inset 0 0 0 1px var(--violet-deep);
-  transform: none;
 }
 
 .detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-card-inner::after {
   display: none;
 }
 
+/* The row's cover: no plate; the picture keeps its own shape, nothing is cut. */
 .detail-edition-grid.is-story .detail-edition-media {
-  inline-size: 4.5rem;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  inline-size: 4rem;
   border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.detail-edition-grid.is-story .detail-edition-media img {
+  grid-area: 1 / 1;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
   border-radius: 2px;
-  background: var(--paper-deep);
-  box-shadow: 0 0.4rem 0.9rem rgb(28 27 25 / 14%);
+  box-shadow: var(--picture-edge);
 }
 
 .detail-edition-grid.is-story .detail-edition-content {
@@ -1208,7 +1130,6 @@ a.detail-meta-contributor-link:focus-visible {
   transition: color 180ms ease;
 }
 
-.detail-edition-grid.is-story .detail-edition-card.is-current .detail-edition-title,
 .detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-title {
   color: var(--violet-deep);
 }
@@ -1227,17 +1148,20 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 .detail-edition-grid.is-story .detail-edition-meta {
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-/* Desktop: the "Phiên bản đang xem" block opens under the chosen row at full width
-   and slides over the stage while it passes. */
-.detail-edition-grid.is-story[data-layout="desktop"] .detail-focus-card {
-  position: relative;
-  z-index: 2;
-  margin-block: 0.5rem;
-  margin-inline-start: calc(-1 * (var(--ed-stage) + var(--ed-gap)));
-  box-shadow: var(--shadow-panel);
+/* Inside the list the block needs no extra lift: it is part of the page. */
+.detail-edition-grid.is-story .detail-focus-card {
+  margin-block: 0.25rem 0.5rem;
+}
+
+/* Tablets: one row per line beside the stage. */
+@media (max-width: 62rem) {
+  .detail-edition-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Phones: the block stays first, then the stage sits on top while the rows pass under it. */
@@ -1249,21 +1173,29 @@ a.detail-meta-contributor-link:focus-visible {
 .detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-stage {
   inset-block-start: var(--header-height);
   block-size: 40svh;
-  border-radius: var(--radius-md);
+  /* The rows fade out as they pass under the stage, instead of being cut by a line. */
+  box-shadow: 0 0.6rem 0.9rem -0.1rem var(--paper);
 }
 
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-scene {
-  padding: 1rem;
+.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-scene-frame {
+  --art-pad: 1rem;
+}
+
+.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-year {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-card-inner {
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: 0.85rem;
   padding: 0.7rem 0.8rem;
+  background: var(--paper-raised);
+  box-shadow: none;
 }
 
 .detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-media {
   inline-size: 4rem;
+  box-shadow: none;
 }
 
 /* "Phiên bản đang xem": a bookmark mark, not a kicker line. */
@@ -1290,26 +1222,3 @@ a.detail-meta-contributor-link:focus-visible {
   }
 }
 
-/* Wide rows: year and price sit at the right edge like a table column. */
-@media (min-width: 44.0625rem) {
-  .detail-edition-grid.is-story .detail-edition-content {
-    inline-size: 100%;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1.5rem;
-  }
-
-  .detail-edition-grid.is-story .detail-edition-content > * {
-    grid-column: 1;
-  }
-
-  .detail-edition-grid.is-story .detail-edition-content > .detail-edition-meta {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: center;
-    color: var(--ink);
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    text-align: end;
-    white-space: nowrap;
-  }
-}

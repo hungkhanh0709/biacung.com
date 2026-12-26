@@ -314,13 +314,12 @@
   background: var(--violet-wash);
 }
 
+/* Quick search: the cover at its own shape in a small box, never cut. */
 .bc-quick__thumb {
   inline-size: 2.5rem;
   block-size: 3.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--paper-deep);
-  object-fit: cover;
-  box-shadow: 0 1px 2px rgb(28 27 25 / 20%);
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .bc-quick__title {

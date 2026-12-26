@@ -1,8 +1,10 @@
 const publication = window.BiaCungPublication;
 const bookFormat = window.BiaCungBookFormat;
+const bookData = window.BiaCungBookData;
 const SERIES_INDEX_URL = "data/series.json";
 const BOOK_FALLBACK_COVER = "assets/img/core/book-cover.png.avif";
-const SEARCH_PAGE_SIZE = 16;
+// 20 fills whole rows of 5, 4 and 2 covers.
+const SEARCH_PAGE_SIZE = 20;
 const MAX_SERIES_ID_LENGTH = 120;
 const SAFE_SERIES_ID = /^[a-z0-9-]+$/;
 const SAFE_BOOK_ID = /^[a-z0-9-]+$/;
@@ -15,6 +17,7 @@ const seriesId = sanitizeSlugParam(params.get("id"));
 const page = document.querySelector(".series-page");
 const headerInput = document.querySelector("#site-search");
 const titleNode = document.querySelector("#series-results-title");
+const introNode = document.querySelector("[data-series-intro]");
 const summaryNode = document.querySelector("[data-series-summary]");
 const emptyNode = document.querySelector("[data-series-empty]");
 const resultsNode = document.querySelector("[data-series-results]");
@@ -243,12 +246,6 @@ function createCard({ title, subtitle, description, image, href, meta, isUpcomin
   heading.className = "book-title";
   heading.textContent = title || "Không có tiêu đề";
   content.appendChild(heading);
-  if (isUpcoming) {
-    const badge = document.createElement("span");
-    badge.className = "publication-badge";
-    badge.textContent = "Sắp phát hành";
-    content.appendChild(badge);
-  }
 
   if (subtitle) {
     const subtitleNode = document.createElement("p");
@@ -271,8 +268,80 @@ function createCard({ title, subtitle, description, image, href, meta, isUpcomin
     content.appendChild(metaNode);
   }
 
+  // Not out yet: a label under the words, as on the search page.
+  if (isUpcoming) {
+    const badge = document.createElement("span");
+    badge.className = "publication-badge";
+    badge.textContent = "Sắp phát hành";
+    content.appendChild(badge);
+  }
+
   link.append(media, content);
   article.appendChild(link);
+  return article;
+}
+
+// One series in the list: its stack of covers, then its name and how many works it has.
+function createSeriesCard({ title, subtitle, covers, href }, index = Infinity) {
+  const article = document.createElement("article");
+  article.className = "series-card";
+
+  const link = document.createElement("a");
+  link.href = href;
+
+  const fan = document.createElement("span");
+  fan.className = "fan series-card__fan";
+  covers.forEach((cover, coverIndex) => {
+    const card = document.createElement("span");
+    card.className = "fan__card";
+    const img = document.createElement("img");
+    img.width = 300;
+    img.height = 400;
+    managedImageLoader?.mount({
+      imageNode: img,
+      frameNode: card,
+      src: cover,
+      size: "card",
+      alt: "",
+      fallbackSrc: BOOK_FALLBACK_COVER,
+      // The first row is the page's main picture: it loads first.
+      loading: index < 5 ? "eager" : "lazy",
+      fetchPriority: index < 5 && coverIndex === covers.length - 1 ? "high" : ""
+    });
+    card.appendChild(img);
+    fan.appendChild(card);
+  });
+
+  const name = document.createElement("h2");
+  name.className = "series-card__name";
+  name.textContent = title;
+
+  const count = document.createElement("p");
+  count.className = "series-card__count";
+  count.textContent = subtitle;
+
+  link.append(fan, name, count);
+  article.appendChild(link);
+  return article;
+}
+
+function createSeriesCardSkeleton() {
+  const article = document.createElement("article");
+  article.className = "series-card series-card--skeleton";
+  article.setAttribute("aria-hidden", "true");
+  const fan = document.createElement("span");
+  fan.className = "fan series-card__fan";
+  for (let index = 0; index < SERIES_FAN_SIZE; index += 1) {
+    const card = document.createElement("span");
+    card.className = "fan__card";
+    const blank = document.createElement("span");
+    blank.className = "skeleton-block series-card__blank";
+    card.appendChild(blank);
+    fan.appendChild(card);
+  }
+  const line = document.createElement("span");
+  line.className = "skeleton-block skeleton-line skeleton-line--title";
+  article.append(fan, line);
   return article;
 }
 
@@ -289,11 +358,14 @@ function appendVisibleResults() {
     return;
   }
 
-  const nextVisibleCount = Math.min(visibleCount + SEARCH_PAGE_SIZE, currentResults.length);
+  // The list of series is short and its line says "all": show every series at once.
+  const pageSize = seriesId ? SEARCH_PAGE_SIZE : currentResults.length;
+  const nextVisibleCount = Math.min(visibleCount + pageSize, currentResults.length);
   const nextItems = currentResults.slice(visibleCount, nextVisibleCount);
 
   nextItems.forEach((result, offset) => {
-    resultsNode.appendChild(createCard(result, visibleCount + offset));
+    const index = visibleCount + offset;
+    resultsNode.appendChild(result.covers ? createSeriesCard(result, index) : createCard(result, index));
   });
 
   visibleCount = nextVisibleCount;
@@ -308,19 +380,99 @@ function setResults(results) {
 }
 
 function renderLoadingSkeletons(count = SEARCH_PAGE_SIZE) {
+  if (!seriesId && resultsNode) {
+    resultsNode.replaceChildren(...Array.from({ length: 10 }, createSeriesCardSkeleton));
+    return;
+  }
+
   skeletonRenderer?.renderBookCardGrid(resultsNode, count);
 }
 
+// Under the title: the page's own line on the list of series, the series description on one series.
+// A long description shows its first paragraph; "Xem thêm" opens the rest, so the shelf stays near.
+function setIntro(text) {
+  if (!introNode) {
+    return;
+  }
+
+  const paragraphs = normalizeText(text).split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  const nodes = paragraphs.map((line, index) => {
+    const node = document.createElement("p");
+    node.textContent = line;
+    node.hidden = index > 0;
+    return node;
+  });
+
+  if (nodes.length > 1) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "series-intro__more";
+    more.textContent = "Xem thêm";
+    more.addEventListener("click", () => {
+      nodes.forEach((node) => {
+        node.hidden = false;
+      });
+      more.remove();
+      // The shelf story below moved down: let it measure again.
+      window.dispatchEvent(new Event("resize"));
+    });
+    nodes.push(more);
+  }
+
+  introNode.replaceChildren(...nodes);
+  introNode.hidden = !paragraphs.length;
+}
+
+// A series card shows its first works as a small stack of covers (as on the home page):
+// for each work the newest edition that belongs to the series, from the book catalog.
+const SERIES_FAN_SIZE = 3;
+
+function getSeriesFanCovers(series, catalog) {
+  const covers = [];
+  const workIds = Array.isArray(series.work_ids) ? series.work_ids : [];
+
+  for (const workId of workIds) {
+    if (covers.length >= SERIES_FAN_SIZE) {
+      break;
+    }
+
+    const book = catalog.get(`data/book/${normalizeText(workId)}.json`)?.book;
+    if (!book) {
+      continue;
+    }
+
+    const editions = publication.sortEditions(book.editions);
+    const ownEditions = getMatchingSeriesEditions(editions, series.id);
+    const edition = (ownEditions.length ? ownEditions : editions)[0];
+    const cover = normalizeUrl(edition?.thumbnail || book.thumbnail);
+    if (cover) {
+      covers.push(cover);
+    }
+  }
+
+  // A series with no works yet keeps its own picture.
+  if (!covers.length) {
+    covers.push(normalizeUrl(series.thumbnail) || BOOK_FALLBACK_COVER);
+  }
+
+  return covers;
+}
+
 async function loadAllSeriesCards() {
+  // The catalog loads while the series files do; without it the cards keep each series' own picture.
+  const catalogPromise = bookData?.loadCatalog ? bookData.loadCatalog() : Promise.resolve(new Map());
   const seriesIndex = await fetchJson(SERIES_INDEX_URL);
   const detailEntries = getNormalizedSeriesItems(seriesIndex);
 
-  const seriesDetails = await Promise.all(
-    detailEntries.map((entry) => {
-      const detailPath = normalizeText(entry?.detail);
-      return isSafeDetailPath(detailPath, SAFE_SERIES_DETAIL_PATH) ? fetchOptionalJson(detailPath) : null;
-    })
-  );
+  const [seriesDetails, catalog] = await Promise.all([
+    Promise.all(
+      detailEntries.map((entry) => {
+        const detailPath = normalizeText(entry?.detail);
+        return isSafeDetailPath(detailPath, SAFE_SERIES_DETAIL_PATH) ? fetchOptionalJson(detailPath) : null;
+      })
+    ),
+    catalogPromise
+  ]);
 
   return seriesDetails
     .map((series) => normalizeSeriesDetailPayload(series))
@@ -328,11 +480,9 @@ async function loadAllSeriesCards() {
     .sort((a, b) => normalizeText(a.name || a.id).localeCompare(normalizeText(b.name || b.id), "vi"))
     .map((series) => ({
       title: normalizeText(series.name || series.id),
-      subtitle: Array.isArray(series.work_ids) ? `(${series.work_ids.length} tác phẩm)` : "",
-      // description: normalizeText(series.description).split("\n")[0],
-      image: series.thumbnail,
-      href: buildSeriesDetailUrl(series.id),
-      meta: ""
+      subtitle: `(${Array.isArray(series.work_ids) ? series.work_ids.length : 0} tác phẩm)`,
+      covers: getSeriesFanCovers(series, catalog),
+      href: buildSeriesDetailUrl(series.id)
     }));
 }
 
@@ -388,8 +538,10 @@ async function loadSeriesBooks(seriesSlug) {
 }
 
 // The shelf: one spine per work, lit from the year its first edition in this series came out.
+// story.js colours each spine from its cover (data-cover), as on the home page: no new images.
 const SHELF_MIN_WORKS = 4;
 const SHELF_MAX_STEPS = 6;
+const STEP_COVER_COUNT = 4;
 
 function createShelfWork(book, editions) {
   const dated = editions.filter((edition) => !publication.isUpcoming(edition) && publication.getEditionYear(edition));
@@ -413,19 +565,14 @@ function spreadYears(years, count) {
   return Array.from({ length: count }, (item, index) => years[Math.round((index * (years.length - 1)) / (count - 1))]);
 }
 
-function cssUrl(value) {
-  const src = managedImageLoader?.getOptimizedUrl?.(value, "card") || value;
-  return `url("${String(src).replace(/["\\]/g, "\\$&")}")`;
-}
-
-function createShelfScene(works, beat) {
+function createShelfScene(works, beat, beatYears) {
   const scene = document.createElement("div");
   scene.className = "story__scene";
   scene.dataset.scene = `shelf-${beat.key}`;
   scene.setAttribute("aria-hidden", "true");
 
   const shelf = document.createElement("div");
-  shelf.className = "shelf";
+  shelf.className = "shelf shelf--grow";
   const row = document.createElement("div");
   row.className = "shelf__row";
 
@@ -442,16 +589,75 @@ function createShelfScene(works, beat) {
     spine.title = work.title;
     // The same books are listed below as cards: keep the spines out of the tab order.
     spine.tabIndex = -1;
-    spine.style.setProperty("--cover", cssUrl(work.cover));
+    if (work.year) {
+      spine.dataset.cover = work.cover;
+    }
     row.appendChild(spine);
   });
 
-  const year = document.createElement("p");
-  year.className = `shelf__year${beat.key === "upcoming" ? " is-word" : ""}`;
-  year.textContent = beat.label;
-  shelf.append(row, year);
+  // Under the board, the years of the story; the year of this scene is marked.
+  const ruler = document.createElement("p");
+  ruler.className = "shelf__ruler";
+  beatYears.forEach((year) => {
+    const mark = document.createElement("span");
+    mark.textContent = String(year);
+    if (year === beat.year) {
+      mark.className = "is-on";
+    }
+    ruler.appendChild(mark);
+  });
+
+  shelf.append(row, ruler);
   scene.appendChild(shelf);
   return scene;
+}
+
+// One beat of the story: its year, how many works the series has by then, and the covers of the
+// works that came out in it (shown as their files, at their own shape).
+function createShelfStep(beat, total, newWorks) {
+  const step = document.createElement("article");
+  step.className = "story__step series-step";
+  step.dataset.step = "";
+  step.dataset.scene = `shelf-${beat.key}`;
+
+  const box = document.createElement("div");
+  box.className = "series-step__box";
+
+  const label = document.createElement(beat.key === "upcoming" ? "span" : "p");
+  label.className = beat.key === "upcoming" ? "publication-badge series-step__badge" : "series-step__year";
+  label.textContent = beat.label;
+
+  const count = document.createElement("p");
+  count.className = "series-step__count";
+  count.textContent = `(${total} tác phẩm)`;
+  box.append(label, count);
+
+  if (newWorks.length) {
+    const covers = document.createElement("div");
+    covers.className = "series-step__covers";
+    newWorks.slice(0, STEP_COVER_COUNT).forEach((work) => {
+      const frame = document.createElement("span");
+      frame.className = "pic-box series-step__cover";
+      const img = document.createElement("img");
+      img.width = 300;
+      img.height = 400;
+      managedImageLoader?.mount({
+        imageNode: img,
+        frameNode: frame,
+        src: work.cover,
+        size: "card",
+        alt: "",
+        fallbackSrc: BOOK_FALLBACK_COVER,
+        loading: "lazy"
+      });
+      frame.appendChild(img);
+      covers.appendChild(frame);
+    });
+    box.appendChild(covers);
+  }
+
+  step.appendChild(box);
+  return step;
 }
 
 function renderSeriesShelf(works) {
@@ -464,7 +670,8 @@ function renderSeriesShelf(works) {
 
   const ordered = [...works].sort((left, right) => (left.year || 9999) - (right.year || 9999));
   const years = Array.from(new Set(ordered.filter((work) => work.year).map((work) => work.year))).sort((a, b) => a - b);
-  const beats = spreadYears(years, SHELF_MAX_STEPS).map((year) => ({ key: String(year), label: String(year), year }));
+  const beatYears = spreadYears(years, SHELF_MAX_STEPS);
+  const beats = beatYears.map((year) => ({ key: String(year), label: String(year), year }));
   if (ordered.some((work) => !work.year)) {
     beats.push({ key: "upcoming", label: "Sắp phát hành", year: Infinity });
   }
@@ -478,27 +685,18 @@ function renderSeriesShelf(works) {
 
   stageNode.replaceChildren();
   stepsNode.replaceChildren();
-  beats.forEach((beat) => {
-    stageNode.appendChild(createShelfScene(ordered, beat));
+  beats.forEach((beat, beatIndex) => {
+    stageNode.appendChild(createShelfScene(ordered, beat, beatYears));
 
-    const step = document.createElement("article");
-    step.className = "story__step series-step";
-    step.dataset.step = "";
-    step.dataset.scene = `shelf-${beat.key}`;
-
-    const label = document.createElement("p");
-    label.className = `series-step__year${beat.key === "upcoming" ? " is-word" : ""}`;
-    label.textContent = beat.label;
-
-    const count = document.createElement("p");
-    count.className = "series-step__count";
+    // The works new in this beat: out after the year of the beat before, up to this year.
+    const after = beatIndex > 0 ? beats[beatIndex - 1].year : -Infinity;
+    const newWorks = beat.key === "upcoming"
+      ? ordered.filter((work) => !work.year)
+      : ordered.filter((work) => work.year && work.year > after && work.year <= beat.year);
     const total = beat.key === "upcoming"
       ? ordered.length
       : ordered.filter((work) => work.year && work.year <= beat.year).length;
-    count.textContent = `(${total} tác phẩm)`;
-
-    step.append(label, count);
-    stepsNode.appendChild(step);
+    stepsNode.appendChild(createShelfStep(beat, total, newWorks));
   });
 
   shelfNode.hidden = false;
@@ -548,6 +746,7 @@ async function renderSeriesDetailPage() {
   const workCount = Array.isArray(series.work_ids) ? series.work_ids.length : 0;
 
   document.title = `${normalizeText(series.name || series.id)} | Bìa Cứng`;
+  setIntro(series.description);
 
   if (!books.length) {
     resultsNode?.replaceChildren();
@@ -557,9 +756,8 @@ async function renderSeriesDetailPage() {
       summary: workCount
         ? `Series này có ${workCount} tác phẩm trong dữ liệu gốc, nhưng hiện chưa tải được danh sách hiển thị.`
         : "Series này hiện chưa có tác phẩm nào.",
-      empty: workCount
-        ? "Có lỗi khi tải danh sách sách thuộc series này."
-        : "Series này hiện chưa có `work_ids` để hiển thị."
+      // No works yet: the line above says so, no box under it.
+      empty: workCount ? "Có lỗi khi tải danh sách sách thuộc series này." : ""
     });
     return;
   }
@@ -734,10 +932,25 @@ async function main() {
     kickerNode.replaceWith(link);
   }
 
+  if (seriesId) {
+    setIntro("");
+  }
+
   syncSearchInput();
   resetRenderedResults();
   setPageState("loading");
+  // The list of series is a grid of cover stacks, not of single books (see series.css).
+  if (!seriesId) {
+    resultsNode.classList.replace("book-grid", "series-grid");
+  }
   renderLoadingSkeletons();
+  // One series: nothing waits under the title while the data loads. The description and the shelf
+  // come above the list, so a skeleton list shown now would be pushed down (layout shift).
+  const waitingNodes = seriesId ? [summaryNode, emptyNode, resultsNode].filter(Boolean) : [];
+  waitingNodes.forEach((node) => node.classList.add("is-waiting"));
+  // The page keeps a screen of height (also after, for a short series), so the footer is never seen
+  // first and then pushed away.
+  if (seriesId) document.querySelector(".search-main")?.classList.add("is-series-loading");
   updateCopy({
     title: seriesId ? "Đang tải series" : "Danh sách series",
     summary: seriesId
@@ -765,6 +978,7 @@ async function main() {
       empty: "Vui lòng thử lại sau."
     });
   } finally {
+    waitingNodes.forEach((node) => node.classList.remove("is-waiting"));
     window.BiaCungPageLoader?.hide();
   }
 }

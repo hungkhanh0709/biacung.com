@@ -1,5 +1,6 @@
-/* About page: the picture stays beside the words (on phones: above them),
-   each paragraph reads as one beat, then the three counts. Same words as before. */
+/* About page (wireframe 11): the picture stays beside the words (on phones: above them), the
+   greeting is the title, each paragraph is a card read as one beat, then the three counts.
+   Same words as before. */
 
 .about-main {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
@@ -7,7 +8,7 @@
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
@@ -18,7 +19,10 @@
   inset-block-start: calc(var(--header-height) + 1.5rem);
   display: grid;
   place-items: center;
-  block-size: min(calc(100svh - var(--header-height) - 3rem), 40rem);
+  box-sizing: border-box;
+  /* A square, as large as the screen allows. */
+  inline-size: min(100%, calc(100svh - var(--header-height) - 3rem));
+  aspect-ratio: 1;
   padding: clamp(1.5rem, 4vw, 3rem);
   border-radius: var(--radius-lg);
   background: var(--cloth);
@@ -49,39 +53,46 @@
 }
 
 .about-title {
-  margin: 0.25rem 0 0;
+  margin: 0.5rem 0 clamp(1.25rem, 3vw, 2rem);
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: var(--text-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-variation-settings: "opsz" 72;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* Each paragraph is a beat: large reading type, with room to breathe. */
+.about-title em {
+  font-style: italic;
+}
+
+/* Each paragraph is a beat: a card in large reading type. The one being read carries the
+   violet rule on its left (about.js); without JS the cards simply stand in a row. */
 .about-copy {
   display: grid;
+  gap: 1rem;
 }
 
-/* Block, not grid or flex: the links and <em> must stay inside the line. */
+/* Block, not grid or flex: the links must stay inside the line. */
 .about-copy p {
   margin: 0;
-  padding-block: clamp(1.5rem, 9svh, 5rem);
-  max-inline-size: 34rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
   font-variation-settings: "opsz" 24;
   line-height: 1.55;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.about-copy p + p {
-  border-block-start: 1px solid var(--rule);
-}
-
-.about-copy em {
-  font-style: italic;
+.about-copy p.is-current {
+  border-color: rgb(75 39 170 / 30%);
+  box-shadow: inset 0.2rem 0 0 var(--violet-deep);
 }
 
 .about-link {
@@ -142,7 +153,8 @@
 
   .about-visual {
     position: static;
-    block-size: auto;
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
     max-block-size: 42svh;
     padding: 1.25rem;
   }
@@ -152,8 +164,14 @@
   }
 
   .about-copy p {
-    padding-block: 1.25rem;
-    font-size: 1.1875rem;
+    padding: 1.1rem 1.25rem;
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-copy p {
+    transition: none;
   }
 }
 

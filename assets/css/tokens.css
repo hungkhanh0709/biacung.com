@@ -37,6 +37,8 @@
   --shadow-panel: 0 2px 4px rgb(28 27 25 / 6%), 0 18px 36px -18px rgb(28 27 25 / 30%);
   --shadow-soft: var(--shadow-panel);
   --shadow-card: var(--shadow-book);
+  /* A hairline around a book picture, so a white ground still ends cleanly on the paper */
+  --picture-edge: 0 0 0 1px rgb(28 27 25 / 9%);
 
   /* Type */
   --font-heading: "Literata", "Literata Fallback", Georgia, serif;

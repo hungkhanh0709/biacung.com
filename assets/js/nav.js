@@ -220,7 +220,11 @@
       openButton.setAttribute("aria-expanded", "true");
       input.focus();
       loadData();
-      if (input.value) update();
+      // On /search the box already holds the current words: select them so typing replaces them.
+      if (input.value) {
+        input.select();
+        update();
+      }
     }
 
     function close(returnFocus) {

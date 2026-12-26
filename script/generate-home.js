@@ -2,7 +2,8 @@
 // Builds the data-driven parts of the home page (index.html), between marker comments:
 // - home-hero: the newest release, picked by the agreed rule (see pickHeroEdition);
 // - home-new-*: "Bìa Mới", the 3 newest titles plus a row of 12 covers;
-// - home-series-*: "Sách Bộ", a shelf that fills up year by year, then the series from data/home.json.
+// - home-series-*: "Sách Bộ", one shelf per series that got a new book most recently, then the series
+//   hand-picked in data/home.json.
 // The vote and "Ôn Truyện" steps are written by hand in index.html.
 
 "use strict";
@@ -15,8 +16,15 @@ const ROOT_DIR = path.join(__dirname, "..");
 const HERO_WINDOW_DAYS = 5;
 const NEW_STEP_COUNT = 3;
 const NEW_ROW_COUNT = 12;
-const SHELF_SERIES_ID = "dong-a-classic-hoa-van";
-const SHELF_STEP_COUNT = 4;
+// Sách Bộ: the series with the newest releases lead, so the shelves change as books come out.
+const SHELF_STEP_COUNT = 3;
+const SHELF_MIN_WORKS = 4;
+const SHELF_FACE_COUNT = 1;
+const SHELF_MAX_SPINES = 18;
+// Chauchaubook is not shown on the home page (DoD); it has its own pages.
+const SHELF_SKIP_IDS = new Set(["chauchaubook"]);
+const HERO_SLOGAN = "Mỗi bìa sách là một tác phẩm nghệ thuật.";
+const HERO_LEAD = "Nơi tụ lại của những cuốn sách không chỉ để đọc, mà còn để giữ.";
 const FALLBACK_COVER = "/assets/img/core/book-cover.png.avif";
 
 function escapeHtml(value) {
@@ -162,6 +170,15 @@ function renderHeroPreload(pick) {
   return `<link rel="preload" as="image" href="${escapeHtml(cover)}" fetchpriority="high" />`;
 }
 
+// A picture for an .art frame (base.css): shown exactly as its file. With lazy=true it waits in
+// data-src for story.js.
+function artImage(rootDir, src, alt, { lazy = false, extra = "" } = {}) {
+  const attr = lazy ? "data-src" : "src";
+  return `<img ${attr}="${escapeHtml(src)}"${imageAttributes(rootDir, src)} alt="${escapeHtml(alt)}"${extra} decoding="async" />`;
+}
+
+// The opening: the site's own line (kept from the old home page), and the newest release shown like a
+// work on a wall, with a small label: edition tag, title, author, "Xem chi tiết".
 function renderHero(rootDir, pick) {
   if (!pick) return "";
   const { book, edition } = pick;
@@ -169,17 +186,22 @@ function renderHero(rootDir, pick) {
   const cover = text(edition.thumbnail) || FALLBACK_COVER;
   const title = text(edition.title) || text(book.title);
   const authors = (book.authors || []).map(text).filter(Boolean).join(", ");
+  const pic = artImage(rootDir, cover, `Bìa sách ${title}`, { extra: ' fetchpriority="high"' });
   return [
     '<section class="home-hero" aria-labelledby="home-hero-title">',
     '      <div class="home-hero__inner">',
-    `        <a class="home-hero__plate" href="${escapeHtml(url)}">`,
-    `          <img src="${escapeHtml(cover)}"${imageAttributes(rootDir, cover)} alt="Bìa sách ${escapeHtml(title)}" fetchpriority="high" decoding="async" />`,
+    '        <div class="home-hero__words">',
+    `          <h1 class="home-hero__title" id="home-hero-title">${escapeHtml(HERO_SLOGAN)}</h1>`,
+    `          <p class="home-hero__lead">${escapeHtml(HERO_LEAD)}</p>`,
+    "        </div>",
+    `        <a class="art home-hero__art" href="${escapeHtml(url)}" tabindex="-1">`,
+    `          ${pic}`,
     "        </a>",
-    '        <div class="home-hero__copy">',
-    `          <h1 class="home-hero__title" id="home-hero-title">${escapeHtml(title)}</h1>`,
-    authors ? `          <p class="home-hero__author">${escapeHtml(authors)}</p>` : "",
+    '        <div class="home-hero__label">',
     `          <p class="home-hero__tag">${escapeHtml(editionTag(book, edition))}</p>`,
-    `          <a class="button button-on-cloth home-hero__cta" href="${escapeHtml(url)}">Xem chi tiết</a>`,
+    `          <h2 class="home-hero__book"><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></h2>`,
+    authors ? `          <p class="home-hero__author">${escapeHtml(authors)}</p>` : "",
+    `          <a class="button button-primary home-hero__cta" href="${escapeHtml(url)}">Xem chi tiết</a>`,
     "        </div>",
     "      </div>",
     "    </section>"
@@ -189,10 +211,11 @@ function renderHero(rootDir, pick) {
 // Stage pictures use data-src (and spines data-cover): story.js loads a scene's pictures only when
 // one of its steps comes near, so the first visit does not download the whole story at once.
 function coverScene(rootDir, id, src) {
+  const pic = artImage(rootDir, src, "", { lazy: true });
   return [
     `<div class="story__scene" data-scene="${id}" aria-hidden="true">`,
-    '          <figure class="story-cover">',
-    `            <img data-src="${escapeHtml(src)}"${imageAttributes(rootDir, src)} alt="" decoding="async" />`,
+    '          <figure class="art story-cover">',
+    `            ${pic}`,
     "          </figure>",
     "        </div>"
   ].join("\n");
@@ -209,7 +232,7 @@ function renderNewParts(rootDir, books) {
     return [
       '              <li class="home-row__item">',
       `                <a class="home-row__link" href="${escapeHtml(detailUrl(book.id))}">`,
-      `                  <img class="home-row__cover" src="${escapeHtml(cover)}"${imageAttributes(rootDir, cover)} alt="" loading="lazy" decoding="async" />`,
+      `                  <span class="pic-box home-row__cover"><img src="${escapeHtml(cover)}"${imageAttributes(rootDir, cover)} alt="" loading="lazy" decoding="async" /></span>`,
       `                  <span class="home-row__title">${escapeHtml(title)}</span>`,
       "                </a>",
       "              </li>"
@@ -228,15 +251,15 @@ function renderNewParts(rootDir, books) {
       '          <div class="story__step-media">',
       `            <img src="${escapeHtml(cover)}"${imageAttributes(rootDir, cover)} alt="Bìa sách ${escapeHtml(title)}" loading="lazy" decoding="async" />`,
       "          </div>",
-      publication.isUpcoming(edition) ? '          <span class="publication-badge">Sắp phát hành</span>' : "",
       `          <h3 class="home-step__title"><a href="${escapeHtml(detailUrl(book.id))}">${escapeHtml(title)}</a></h3>`,
       authors ? `          <p class="home-step__author">${escapeHtml(authors)}</p>` : "",
+      publication.isUpcoming(edition) ? '          <span class="publication-badge">Sắp phát hành</span>' : "",
       editions.length ? `          <p class="home-step__meta">(${editions.length} phiên bản)</p>` : "",
       isLast ? [
         '          <ul class="home-row">',
         row,
         "          </ul>",
-        '          <a class="button button-primary home-step__more" href="/search">Xem thêm</a>'
+        '          <a class="button home-step__more" href="/search">Xem thêm</a>'
       ].join("\n") : "",
       "        </article>"
     ].filter(Boolean).join("\n");
@@ -244,83 +267,164 @@ function renderNewParts(rootDir, books) {
   return { scenes: scenes.join("\n        "), steps: steps.join("\n        ") };
 }
 
-// Spread `count` picks over a list, always keeping the first and the last.
-function spread(list, count) {
-  if (list.length <= count) return list;
-  return Array.from({ length: count }, (item, index) => list[Math.round((index * (list.length - 1)) / (count - 1))]);
+function loadSeries(rootDir, id) {
+  try {
+    return readJson(rootDir, `data/series/${id}.json`);
+  } catch (error) {
+    return null;
+  }
+}
+
+// One series as a shelf: its works in the order they came out, each with the date of its first
+// release in this series. Works not out yet (only "Sắp phát hành" editions) come last.
+function shelfOf(rootDir, series, bookCache) {
+  const works = (series.work_ids || []).map((bookId) => {
+    if (!bookCache.has(bookId)) {
+      try {
+        bookCache.set(bookId, publication.normalizeBookDetail(readJson(rootDir, `data/book/${bookId}.json`)));
+      } catch (error) {
+        bookCache.set(bookId, null);
+      }
+    }
+    const book = bookCache.get(bookId);
+    if (!book) return null;
+    const editions = (book.editions || []).filter((edition) => (edition.series_ids || []).includes(series.id));
+    if (!editions.length) return null;
+    const out = editions.filter((edition) => !publication.isUpcoming(edition));
+    const dates = out.map((edition) => publication.normalizePubDate(edition.pub_date)).filter(Boolean).sort();
+    // The newest edition of the series is the picture people know today.
+    const edition = publication.sortEditions(editions)[0] || editions[0];
+    return { book, edition, isOut: out.length > 0, first: dates[0] || null, last: dates.at(-1) || null };
+  }).filter(Boolean);
+  // Out but undated works go first (older than any dated one), then by date.
+  const byDate = (left, right) => (left.first || "") < (right.first || "") ? -1 : (left.first || "") > (right.first || "") ? 1 : 0;
+  const released = works.filter((work) => work.isOut).sort(byDate);
+  const upcoming = works.filter((work) => !work.isOut);
+  const last = released.map((work) => work.last).filter(Boolean).sort().at(-1) || null;
+  return { series, released, upcoming, count: works.length, last };
+}
+
+// The series that got a new book most recently come first (ties: the larger series).
+function pickShelves(rootDir, bookCache) {
+  return readJson(rootDir, "data/series.json")
+    .map((entry) => loadSeries(rootDir, entry.id))
+    .filter((series) => series && !SHELF_SKIP_IDS.has(series.id))
+    .map((series) => shelfOf(rootDir, series, bookCache))
+    .filter((shelf) => shelf.last && shelf.released.length >= SHELF_MIN_WORKS)
+    .sort((left, right) => (left.last === right.last ? right.count - left.count : left.last < right.last ? 1 : -1))
+    .slice(0, SHELF_STEP_COUNT);
+}
+
+// A series card shows the first three covers of the series fanned out (wireframe 03), not a poster.
+function seriesFan(rootDir, series, bookCache, { lazy = false } = {}) {
+  const covers = (series.work_ids || []).map((bookId) => {
+    if (!bookCache.has(bookId)) {
+      try {
+        bookCache.set(bookId, publication.normalizeBookDetail(readJson(rootDir, `data/book/${bookId}.json`)));
+      } catch (error) {
+        bookCache.set(bookId, null);
+      }
+    }
+    const book = bookCache.get(bookId);
+    if (!book) return "";
+    const own = (book.editions || []).filter((edition) => (edition.series_ids || []).includes(series.id));
+    const edition = publication.sortEditions(own.length ? own : book.editions || [])[0];
+    return text(edition?.thumbnail) || text(book.thumbnail);
+  }).filter(Boolean).slice(0, 3);
+  if (!covers.length) covers.push(text(series.thumbnail) || FALLBACK_COVER);
+  const attr = lazy ? "data-src" : "src";
+  const loading = lazy ? "" : ' loading="lazy"';
+  return `<span class="fan">${covers.map((src) => `<span class="fan__card"><img ${attr}="${escapeHtml(src)}"${imageAttributes(rootDir, src)} alt=""${loading} decoding="async" /></span>`).join("")}</span>`;
+}
+
+function seriesUrl(id) {
+  return id === "chauchaubook" ? "/chauchaubook/works/" : `/series?id=${encodeURIComponent(id)}`;
+}
+
+// The shelf: spines for the older works (story.js colours each spine from its cover), the newest
+// work standing face out with the red ribbon, then empty places for books to come.
+function shelfRow(rootDir, shelf) {
+  const faces = shelf.released.slice(-SHELF_FACE_COUNT);
+  const spines = shelf.released.slice(0, -SHELF_FACE_COUNT).slice(-SHELF_MAX_SPINES);
+  const cover = (work) => text(work.edition.thumbnail) || FALLBACK_COVER;
+  const parts = [
+    ...spines.map((work) => `<span class="shelf__spine" data-cover="${escapeHtml(cover(work))}"></span>`),
+    ...faces.map((work, index) => `<span class="shelf__face${index === faces.length - 1 ? " is-newest" : ""}"><img data-src="${escapeHtml(cover(work))}"${imageAttributes(rootDir, cover(work))} alt="" decoding="async" /></span>`),
+    ...shelf.upcoming.slice(0, 4).map(() => '<span class="shelf__spine is-upcoming"></span>')
+  ];
+  return `<div class="shelf__row">${parts.join("")}</div>`;
+}
+
+function shelfScene(rootDir, shelf) {
+  return [
+    `<div class="story__scene" data-scene="shelf-${escapeHtml(shelf.series.id)}" aria-hidden="true">`,
+    '          <div class="shelf shelf--home">',
+    `            ${shelfRow(rootDir, shelf)}`,
+    "          </div>",
+    "        </div>"
+  ].join("\n");
+}
+
+// "2018 → 2026": the years the series has been coming out.
+function shelfYears(shelf) {
+  const first = shelf.released.find((work) => work.first)?.first?.slice(0, 4);
+  const last = shelf.last?.slice(0, 4);
+  if (!first || !last) return "";
+  return first === last ? first : `${first} → ${last}`;
 }
 
 function renderSeriesParts(rootDir, homeConfig) {
-  const series = readJson(rootDir, `data/series/${SHELF_SERIES_ID}.json`);
-  const works = (series.work_ids || []).map((bookId) => {
-    let book;
-    try {
-      book = publication.normalizeBookDetail(readJson(rootDir, `data/book/${bookId}.json`));
-    } catch (error) {
-      return null;
-    }
-    const editions = (book.editions || []).filter((edition) => (edition.series_ids || []).includes(series.id));
-    const dated = editions.filter((edition) => !publication.isUpcoming(edition) && publication.getEditionYear(edition));
-    const edition = publication.sortEditions(editions).at(-1) || editions[0] || firstEdition(book);
-    const year = dated.map((item) => publication.getEditionYear(item)).sort()[0] || null;
-    return { book, edition, year };
-  }).filter(Boolean).sort((left, right) => (left.year || 9999) - (right.year || 9999));
-
-  const years = Array.from(new Set(works.filter((work) => work.year).map((work) => work.year))).sort();
-  const stepYears = spread(years, SHELF_STEP_COUNT);
-  const countUntil = (year) => works.filter((work) => work.year && work.year <= year).length;
-  const seriesUrl = `/series?id=${encodeURIComponent(series.id)}`;
-
-  // One spine per work, cut from its own cover by CSS. Each step's scene lights the works out by then;
-  // scenes cross-fade, so the shelf seems to fill up. Works without a year yet keep a dashed outline.
-  const spinesUntil = (year) => works.map((work) => {
-    const cover = text(work.edition.thumbnail) || FALLBACK_COVER;
-    const state = !work.year ? " is-upcoming" : work.year <= year ? " is-lit" : "";
-    return `<span class="shelf__spine${state}" data-cover="${escapeHtml(cover)}"></span>`;
-  }).join("");
-  const scenes = stepYears.map((year) => [
-    `<div class="story__scene" data-scene="shelf-${year}" aria-hidden="true">`,
-    `          <div class="shelf">`,
-    `            <div class="shelf__row">${spinesUntil(year)}</div>`,
-    `            <p class="shelf__year">${year}</p>`,
-    "          </div>",
-    "        </div>"
-  ].join("\n"));
+  const bookCache = new Map();
+  const shelves = pickShelves(rootDir, bookCache);
+  const scenes = shelves.map((shelf) => shelfScene(rootDir, shelf));
 
   const focusIds = (homeConfig.find((section) => section.id === "series-focus")?.item_ids || []);
-  const focus = focusIds.map((id) => {
-    try {
-      return readJson(rootDir, `data/series/${id}.json`);
-    } catch (error) {
-      return null;
-    }
-  }).filter(Boolean);
-  scenes.push([
-    '<div class="story__scene" data-scene="series-all" aria-hidden="true">',
-    '          <div class="home-mosaic">',
-    focus.map((item) => `            <img data-src="${escapeHtml(text(item.thumbnail) || FALLBACK_COVER)}"${imageAttributes(rootDir, item.thumbnail)} alt="" decoding="async" />`).join("\n"),
-    "          </div>",
-    "        </div>"
-  ].join("\n"));
+  const focus = focusIds.map((id) => loadSeries(rootDir, id)).filter(Boolean);
+  // Last scene: the shelves above, one over another, as a bookcase. The cards beside it lead to more series.
+  if (shelves.length) {
+    scenes.push([
+      '<div class="story__scene" data-scene="series-all" aria-hidden="true">',
+      '          <div class="shelf shelf--home shelf--case">',
+      shelves.map((shelf) => `            ${shelfRow(rootDir, shelf)}`).join("\n"),
+      "          </div>",
+      "        </div>"
+    ].join("\n"));
+  } else {
+    scenes.push([
+      '<div class="story__scene" data-scene="series-all" aria-hidden="true">',
+      '          <div class="home-mosaic">',
+      focus.map((item) => `            ${seriesFan(rootDir, item, bookCache, { lazy: true })}`).join("\n"),
+      "          </div>",
+      "        </div>"
+    ].join("\n"));
+  }
 
-  const steps = stepYears.map((year, index) => [
-    `<article class="story__step home-step home-step--shelf" ${index === 0 ? 'id="series-focus" ' : `id="sach-bo-${year}" `}data-step data-scene="shelf-${year}" data-chapter="series">`,
-    index === 0 ? '          <h2 class="home-step__heading">Sách Bộ</h2>' : "",
-    index === 0 ? `          <h3 class="home-step__title"><a href="${escapeHtml(seriesUrl)}">${escapeHtml(series.name)}</a></h3>` : "",
-    `          <p class="home-step__year">${year}</p>`,
-    `          <p class="home-step__meta">${countUntil(year)} tác phẩm</p>`,
-    "        </article>"
-  ].filter(Boolean).join("\n"));
+  const steps = shelves.map((shelf, index) => {
+    const newest = shelf.released.at(-1);
+    const newestTitle = text(newest.edition.title) || text(newest.book.title);
+    return [
+      `<article class="story__step home-step home-step--shelf" ${index === 0 ? 'id="series-focus" ' : `id="sach-bo-${index + 1}" `}data-step data-scene="shelf-${escapeHtml(shelf.series.id)}" data-chapter="series">`,
+      index === 0 ? '          <h2 class="home-step__heading">Sách Bộ</h2>' : "",
+      `          <h3 class="home-step__title"><a href="${escapeHtml(seriesUrl(shelf.series.id))}">${escapeHtml(shelf.series.name || shelf.series.id)}</a></h3>`,
+      '          <div class="story__step-media">',
+      `            <img src="${escapeHtml(text(newest.edition.thumbnail) || FALLBACK_COVER)}"${imageAttributes(rootDir, newest.edition.thumbnail)} alt="" loading="lazy" decoding="async" />`,
+      "          </div>",
+      `          <p class="home-step__meta">(${shelf.count} tác phẩm)${shelfYears(shelf) ? ` · ${shelfYears(shelf)}` : ""}</p>`,
+      `          <p class="home-step__newest"><span>Bìa Mới</span> <a href="${escapeHtml(detailUrl(newest.book.id, newest.edition.id))}">${escapeHtml(newestTitle)}</a></p>`,
+      "        </article>"
+    ].filter(Boolean).join("\n");
+  });
 
   steps.push([
     '<article class="story__step home-step" id="sach-bo" data-step data-scene="series-all" data-chapter="series">',
+    shelves.length ? "" : '          <h2 class="home-step__heading">Sách Bộ</h2>',
     '          <ul class="home-series">',
     focus.map((item) => {
       const count = Array.isArray(item.work_ids) ? item.work_ids.length : 0;
       return [
         "            <li>",
-        `              <a class="home-series__link" href="${escapeHtml(item.id === "chauchaubook" ? "/chauchaubook/works/" : `/series?id=${encodeURIComponent(item.id)}`)}">`,
-        `                <img class="home-series__cover" src="${escapeHtml(text(item.thumbnail) || FALLBACK_COVER)}"${imageAttributes(rootDir, item.thumbnail)} alt="" loading="lazy" decoding="async" />`,
+        `              <a class="home-series__link" href="${escapeHtml(seriesUrl(item.id))}">`,
+        `                ${seriesFan(rootDir, item, bookCache)}`,
         `                <span class="home-series__name">${escapeHtml(item.name || item.id)}</span>`,
         `                <span class="home-series__count">${count ? `${count} tác phẩm` : "Series tuyển chọn"}</span>`,
         "              </a>",
@@ -328,9 +432,9 @@ function renderSeriesParts(rootDir, homeConfig) {
       ].join("\n");
     }).join("\n"),
     "          </ul>",
-    '          <a class="button button-primary home-step__more" href="/series">Xem thêm</a>',
+    '          <a class="button home-step__more" href="/series">Xem thêm</a>',
     "        </article>"
-  ].join("\n"));
+  ].filter(Boolean).join("\n"));
 
   return { scenes: scenes.join("\n        "), steps: steps.join("\n        ") };
 }
@@ -364,4 +468,4 @@ if (require.main === module) {
   generateHome();
 }
 
-module.exports = { generateHome, pickHeroEdition, priceValue, editionTag, todayInVietnam, readImageSize, spread };
+module.exports = { generateHome, pickHeroEdition, pickShelves, priceValue, editionTag, todayInVietnam, readImageSize };

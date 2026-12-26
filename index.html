@@ -51,19 +51,20 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/story.css?v=39ae892a" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=28b65057" />
 
-  <link rel="stylesheet" href="/assets/css/shelf.css?v=27319017" />
+  <link rel="stylesheet" href="/assets/css/shelf.css?v=df7197b6" />
   <link rel="stylesheet" href="/assets/css/poll-card.css?v=be17d4c6" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=70a2c176" />
-  <script src="/assets/js/story.js?v=c4e14551" defer></script>
-  <script src="/assets/js/home-vote.js?v=58f4db40" defer></script>
+  <link rel="stylesheet" href="/assets/css/home.css?v=f0060f54" />
+  <script src="/assets/js/story.js?v=dcb8bb69" defer></script>
+  <script src="/assets/js/home-vote.js?v=f9258d0d" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -113,7 +114,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -198,14 +199,18 @@
     <!-- home-hero:start -->
         <section class="home-hero" aria-labelledby="home-hero-title">
       <div class="home-hero__inner">
-        <a class="home-hero__plate" href="/detail?id=antoine-de-saint-exupery-le-petit-prince&amp;edition=antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k">
+        <div class="home-hero__words">
+          <h1 class="home-hero__title" id="home-hero-title">Mỗi bìa sách là một tác phẩm nghệ thuật.</h1>
+          <p class="home-hero__lead">Nơi tụ lại của những cuốn sách không chỉ để đọc, mà còn để giữ.</p>
+        </div>
+        <a class="art home-hero__art" href="/detail?id=antoine-de-saint-exupery-le-petit-prince&amp;edition=antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k" tabindex="-1">
           <img src="/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-cover-standing.jpg" width="1200" height="898" alt="Bìa sách Hoàng Tử Bé" fetchpriority="high" decoding="async" />
         </a>
-        <div class="home-hero__copy">
-          <h1 class="home-hero__title" id="home-hero-title">Hoàng Tử Bé</h1>
-          <p class="home-hero__author">Antoine De Saint-Exupéry</p>
+        <div class="home-hero__label">
           <p class="home-hero__tag">Thái Hà</p>
-          <a class="button button-on-cloth home-hero__cta" href="/detail?id=antoine-de-saint-exupery-le-petit-prince&amp;edition=antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k">Xem chi tiết</a>
+          <h2 class="home-hero__book"><a href="/detail?id=antoine-de-saint-exupery-le-petit-prince&amp;edition=antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k">Hoàng Tử Bé</a></h2>
+          <p class="home-hero__author">Antoine De Saint-Exupéry</p>
+          <a class="button button-primary home-hero__cta" href="/detail?id=antoine-de-saint-exupery-le-petit-prince&amp;edition=antoine-de-saint-exupery-le-petit-prince-2026-thai-ha-bia-cung-259k">Xem chi tiết</a>
         </div>
       </div>
     </section>
@@ -225,9 +230,9 @@
         <div class="story__stage" data-stage aria-hidden="true">
           <!-- Vote scene: one per open poll, written by hand with its step below. -->
           <div class="story__scene" data-scene="vote" aria-hidden="true">
-            <figure class="story-cover">
-              <img src="/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg" width="1200" height="1600"
-                alt="" loading="lazy" decoding="async" />
+            <figure class="art story-cover">
+              <img data-src="/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg"
+                width="1200" height="1600" alt="" decoding="async" />
             </figure>
           </div>
           <div class="story__scene story__scene--painting" data-scene="story" aria-hidden="true">
@@ -239,52 +244,42 @@
           </div>
           <!-- home-new-scenes:start -->
         <div class="story__scene" data-scene="new-1" aria-hidden="true">
-          <figure class="story-cover">
+          <figure class="art story-cover">
             <img data-src="/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover.jpeg" width="1200" height="1200" alt="" decoding="async" />
           </figure>
         </div>
         <div class="story__scene" data-scene="new-2" aria-hidden="true">
-          <figure class="story-cover">
+          <figure class="art story-cover">
             <img data-src="/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" decoding="async" />
           </figure>
         </div>
         <div class="story__scene" data-scene="new-3" aria-hidden="true">
-          <figure class="story-cover">
+          <figure class="art story-cover">
             <img data-src="/assets/img/books/grazia-deledda-canne-al-vento/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" decoding="async" />
           </figure>
         </div>
         <!-- home-new-scenes:end -->
           <!-- home-series-scenes:start -->
-        <div class="story__scene" data-scene="shelf-2018" aria-hidden="true">
-          <div class="shelf">
-            <div class="shelf__row"><span class="shelf__spine is-lit" data-cover="/assets/img/books/lazar-lagin-ong-gia-khottabych/2018-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-the-call-of-the-wild/2018-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/edmondo-de-amicis-cuore/dong-a-classic-hoa-van-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/gavriil-troyepolsky-con-bim-trang-tai-den/2020-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/e-nesbit-the-railway-children/2020-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/henryk-sienkiewicz-w-pustyni-i-w-puszczy/2020-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jack-london-white-fang/2021-dong-a-bia-mem-80k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/charles-dickens-oliver-twist/2021-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/harriet-beecher-stowe-uncle-toms-cabin/2021-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/robert-louis-stevenson-treasure-island/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/johanna-spyri-heidi/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-sans-famille/2023-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/lewis-carroll-alices-adventures-in-wonderland/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/rudyard-kipling-just-so-stories/2023-dong-a-bia-mem-70k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/frances-hodgson-burnett-a-little-princess/2023-dong-a-bia-mem-ao-om-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jules-verne-vingt-mille-lieues-sous-les-mers/2023-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/ernest-seton-thompson-wild-animals-i-have-known/2023-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/anna-sewell-black-beauty/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/antoine-galland-nghin-le-mot-dem/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jacob-ludwig-karl-grimm-kinder-und-hausmarchen/2024-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/kenneth-grahame-the-wind-in-the-willows/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/mark-twain-the-adventures-of-tom-sawyer/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/johann-david-wyss-der-schweizerische-robinson/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/frances-hodgson-burnett-the-secret-garden/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-en-famille/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-romain-kalbris/2025-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-upcoming" data-cover="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg"></span></div>
-            <p class="shelf__year">2018</p>
+        <div class="story__scene" data-scene="shelf-50-nam-fahasa" aria-hidden="true">
+          <div class="shelf shelf--home">
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-boxset-bo-sach-dau-an-10-nam-omega/dau-an-10-nam-omega.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-nhat-anh-boxset-nguyen-nhat-anh-da-chuyen-the-thanh-phim/2026-boxset-bia-cung-1490k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/lucy-maud-montgomery-anne-of-green-gables/2026-nha-nam-boxset-bia-mem-1360k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jose-mauro-de-vasconcelos-boxset-cay-cam-ngot-cua-toi-suoi-am-mat-troi/2026-nha-nam-boxset-bia-cung-568k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hoang-nam-tien-sach-thu-cho-em/2026-nha-nam-bia-cung-270k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jk-rowling-harry-potter/2026-boxset-bia-cung-4tr150k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/mario-puzo-the-godfather/dong-a-2026-fahasa-50th-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered/dong-a-2026-s500-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-dinh-chieu-luc-van-tien/dong-a-2026-s500-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-du-truyen-kieu/dong-a-s500-book-and-box-angle.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/masashi-kishimoto-naruto/kim-dong-2026-fahasa-50th-boxes-1-3-back-artwork.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/niccolo-machiavelli-il-principe/omega-plus-fahasa-bia-cung-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc/dong-a-s365-fahasa-bia-vai-mockup.webp" width="1200" height="1200" alt="" decoding="async" /></span></div>
           </div>
         </div>
-        <div class="story__scene" data-scene="shelf-2021" aria-hidden="true">
-          <div class="shelf">
-            <div class="shelf__row"><span class="shelf__spine is-lit" data-cover="/assets/img/books/lazar-lagin-ong-gia-khottabych/2018-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-the-call-of-the-wild/2018-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/edmondo-de-amicis-cuore/dong-a-classic-hoa-van-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/gavriil-troyepolsky-con-bim-trang-tai-den/2020-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/e-nesbit-the-railway-children/2020-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/henryk-sienkiewicz-w-pustyni-i-w-puszczy/2020-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-white-fang/2021-dong-a-bia-mem-80k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/charles-dickens-oliver-twist/2021-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/harriet-beecher-stowe-uncle-toms-cabin/2021-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/robert-louis-stevenson-treasure-island/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/johanna-spyri-heidi/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-sans-famille/2023-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/lewis-carroll-alices-adventures-in-wonderland/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/rudyard-kipling-just-so-stories/2023-dong-a-bia-mem-70k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/frances-hodgson-burnett-a-little-princess/2023-dong-a-bia-mem-ao-om-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jules-verne-vingt-mille-lieues-sous-les-mers/2023-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/ernest-seton-thompson-wild-animals-i-have-known/2023-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/anna-sewell-black-beauty/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/antoine-galland-nghin-le-mot-dem/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jacob-ludwig-karl-grimm-kinder-und-hausmarchen/2024-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/kenneth-grahame-the-wind-in-the-willows/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/mark-twain-the-adventures-of-tom-sawyer/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/johann-david-wyss-der-schweizerische-robinson/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/frances-hodgson-burnett-the-secret-garden/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-en-famille/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-romain-kalbris/2025-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-upcoming" data-cover="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg"></span></div>
-            <p class="shelf__year">2021</p>
+        <div class="story__scene" data-scene="shelf-dau-an-10-nam-omega" aria-hidden="true">
+          <div class="shelf shelf--home">
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-boxset-bo-sach-dau-an-10-nam-omega/dau-an-10-nam-omega.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/dao-duy-anh-dat-nuoc-viet-nam-qua-cac-doi/10-nam-omega-thumbnail.jpeg.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/yuval-noah-harari-sapiens-a-brief-history-of-mankind/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/jared-diamond-guns-germs-and-steel/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/siddhartha-mukherjee-the-gene-an-intimate-history/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/pham-thi-kieu-ly-lich-su-chu-quoc-ngu-1615-1919/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/paul-kalanithi-when-breath-becomes-air/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/carl-gustav-jung-erinnerungen-traume-gedanken/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/paul-doumer-lindo-chine-francaise/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/lao-tu-dao-duc-kinh/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/plato-cong-hoa/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/niccolo-machiavelli-il-principe/omega-plus-fahasa-bia-cung-cover.jpeg"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg" width="1200" height="1200" alt="" decoding="async" /></span></div>
           </div>
         </div>
-        <div class="story__scene" data-scene="shelf-2023" aria-hidden="true">
-          <div class="shelf">
-            <div class="shelf__row"><span class="shelf__spine is-lit" data-cover="/assets/img/books/lazar-lagin-ong-gia-khottabych/2018-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-the-call-of-the-wild/2018-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/edmondo-de-amicis-cuore/dong-a-classic-hoa-van-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/gavriil-troyepolsky-con-bim-trang-tai-den/2020-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/e-nesbit-the-railway-children/2020-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/henryk-sienkiewicz-w-pustyni-i-w-puszczy/2020-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-white-fang/2021-dong-a-bia-mem-80k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/charles-dickens-oliver-twist/2021-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/harriet-beecher-stowe-uncle-toms-cabin/2021-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/robert-louis-stevenson-treasure-island/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/johanna-spyri-heidi/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/hector-malot-sans-famille/2023-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/lewis-carroll-alices-adventures-in-wonderland/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/rudyard-kipling-just-so-stories/2023-dong-a-bia-mem-70k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/frances-hodgson-burnett-a-little-princess/2023-dong-a-bia-mem-ao-om-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jules-verne-vingt-mille-lieues-sous-les-mers/2023-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/ernest-seton-thompson-wild-animals-i-have-known/2023-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/anna-sewell-black-beauty/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/antoine-galland-nghin-le-mot-dem/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jacob-ludwig-karl-grimm-kinder-und-hausmarchen/2024-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/kenneth-grahame-the-wind-in-the-willows/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/mark-twain-the-adventures-of-tom-sawyer/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/johann-david-wyss-der-schweizerische-robinson/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/frances-hodgson-burnett-the-secret-garden/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-en-famille/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hector-malot-romain-kalbris/2025-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-upcoming" data-cover="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg"></span></div>
-            <p class="shelf__year">2023</p>
-          </div>
-        </div>
-        <div class="story__scene" data-scene="shelf-2025" aria-hidden="true">
-          <div class="shelf">
-            <div class="shelf__row"><span class="shelf__spine is-lit" data-cover="/assets/img/books/lazar-lagin-ong-gia-khottabych/2018-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-the-call-of-the-wild/2018-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/edmondo-de-amicis-cuore/dong-a-classic-hoa-van-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/gavriil-troyepolsky-con-bim-trang-tai-den/2020-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/e-nesbit-the-railway-children/2020-dong-a-bia-mem-90k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/henryk-sienkiewicz-w-pustyni-i-w-puszczy/2020-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jack-london-white-fang/2021-dong-a-bia-mem-80k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/charles-dickens-oliver-twist/2021-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/harriet-beecher-stowe-uncle-toms-cabin/2021-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/robert-louis-stevenson-treasure-island/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/johanna-spyri-heidi/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/hector-malot-sans-famille/2023-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/lewis-carroll-alices-adventures-in-wonderland/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/rudyard-kipling-just-so-stories/2023-dong-a-bia-mem-70k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/frances-hodgson-burnett-a-little-princess/2023-dong-a-bia-mem-ao-om-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jules-verne-vingt-mille-lieues-sous-les-mers/2023-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/ernest-seton-thompson-wild-animals-i-have-known/2023-dong-a-bia-mem-150k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/anna-sewell-black-beauty/2023-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/antoine-galland-nghin-le-mot-dem/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/jacob-ludwig-karl-grimm-kinder-und-hausmarchen/2024-dong-a-bia-mem-180k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/kenneth-grahame-the-wind-in-the-willows/2024-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/mark-twain-the-adventures-of-tom-sawyer/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/johann-david-wyss-der-schweizerische-robinson/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/frances-hodgson-burnett-the-secret-garden/2025-dong-a-bia-mem-110k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/hector-malot-en-famille/2025-dong-a-bia-mem-120k-cover.jpg"></span><span class="shelf__spine is-lit" data-cover="/assets/img/books/hector-malot-romain-kalbris/2025-dong-a-bia-mem-100k-cover.jpg"></span><span class="shelf__spine is-upcoming" data-cover="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg"></span></div>
-            <p class="shelf__year">2025</p>
+        <div class="story__scene" data-scene="shelf-van-moi-dong-a" aria-hidden="true">
+          <div class="shelf shelf--home">
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/bui-ngoc-tan-viet-ve-be-ban/dong-a-s100-bia-truoc.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hoa-vang-hat-bui-nguoi-bay-nguoc/dong-a-s100-bia-truoc.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2009-2010/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2010-2011/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2012-2013/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2013-2014/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-5-nam-dau-the-ky/dong-a-van-moi-numbered-41-and-13-half-binding.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-5-nam-dau-the-ky/dong-a-van-moi-numbered-41-and-13-half-binding.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/van-moi-10-nam-2015-2025-dong-a/dong-a-s100-dust-jacket-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hao-nguyen-bo-suu-tap-mu-suong/van-moi-dong-a-cover.webp"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/y-nhi-con-ngua-tren-bai-bien/2026-dong-a-bia-mem-170k-cover.jpg" width="1200" height="1200" alt="" decoding="async" /></span></div>
           </div>
         </div>
         <div class="story__scene" data-scene="series-all" aria-hidden="true">
-          <div class="home-mosaic">
-            <img data-src="/assets/img/series/50-nam-fahasa.jpeg" width="1200" height="1200" alt="" decoding="async" />
-            <img data-src="/assets/img/series/canh-cua-mo-rong.jpg" width="1680" height="934" alt="" decoding="async" />
-            <img data-src="/assets/img/series/dong-a-classic-hoa-van.webp" width="1200" height="1200" alt="" decoding="async" />
-            <img data-src="/assets/img/series/khai-luoc-nhung-tu-tuong-lon.jpg" width="1200" height="1200" alt="" decoding="async" />
+          <div class="shelf shelf--home shelf--case">
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-boxset-bo-sach-dau-an-10-nam-omega/dau-an-10-nam-omega.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-nhat-anh-boxset-nguyen-nhat-anh-da-chuyen-the-thanh-phim/2026-boxset-bia-cung-1490k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/lucy-maud-montgomery-anne-of-green-gables/2026-nha-nam-boxset-bia-mem-1360k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jose-mauro-de-vasconcelos-boxset-cay-cam-ngot-cua-toi-suoi-am-mat-troi/2026-nha-nam-boxset-bia-cung-568k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hoang-nam-tien-sach-thu-cho-em/2026-nha-nam-bia-cung-270k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/jk-rowling-harry-potter/2026-boxset-bia-cung-4tr150k-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/mario-puzo-the-godfather/dong-a-2026-fahasa-50th-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nikolai-alekseyevich-ostrovsky-how-the-steel-was-tempered/dong-a-2026-s500-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-dinh-chieu-luc-van-tien/dong-a-2026-s500-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/nguyen-du-truyen-kieu/dong-a-s500-book-and-box-angle.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/masashi-kishimoto-naruto/kim-dong-2026-fahasa-50th-boxes-1-3-back-artwork.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/niccolo-machiavelli-il-principe/omega-plus-fahasa-bia-cung-cover.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc/dong-a-s365-fahasa-bia-vai-mockup.webp" width="1200" height="1200" alt="" decoding="async" /></span></div>
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-boxset-bo-sach-dau-an-10-nam-omega/dau-an-10-nam-omega.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/dao-duy-anh-dat-nuoc-viet-nam-qua-cac-doi/10-nam-omega-thumbnail.jpeg.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/yuval-noah-harari-sapiens-a-brief-history-of-mankind/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/jared-diamond-guns-germs-and-steel/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/siddhartha-mukherjee-the-gene-an-intimate-history/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/pham-thi-kieu-ly-lich-su-chu-quoc-ngu-1615-1919/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/paul-kalanithi-when-breath-becomes-air/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/carl-gustav-jung-erinnerungen-traume-gedanken/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/paul-doumer-lindo-chine-francaise/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/lao-tu-dao-duc-kinh/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/plato-cong-hoa/10-nam-omega-thumbnail.jpeg"></span><span class="shelf__spine" data-cover="/assets/img/books/niccolo-machiavelli-il-principe/omega-plus-fahasa-bia-cung-cover.jpeg"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg" width="1200" height="1200" alt="" decoding="async" /></span></div>
+            <div class="shelf__row"><span class="shelf__spine" data-cover="/assets/img/books/bui-ngoc-tan-viet-ve-be-ban/dong-a-s100-bia-truoc.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hoa-vang-hat-bui-nguoi-bay-nguoc/dong-a-s100-bia-truoc.webp"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2009-2010/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2010-2011/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2012-2013/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-2013-2014/dong-a-bia-mem-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-5-nam-dau-the-ky/dong-a-van-moi-numbered-41-and-13-half-binding.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/nhieu-tac-gia-van-moi-5-nam-dau-the-ky/dong-a-van-moi-numbered-41-and-13-half-binding.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/van-moi-10-nam-2015-2025-dong-a/dong-a-s100-dust-jacket-cover.jpg"></span><span class="shelf__spine" data-cover="/assets/img/books/hao-nguyen-bo-suu-tap-mu-suong/van-moi-dong-a-cover.webp"></span><span class="shelf__face is-newest"><img data-src="/assets/img/books/y-nhi-con-ngua-tren-bai-bien/2026-dong-a-bia-mem-170k-cover.jpg" width="1200" height="1200" alt="" decoding="async" /></span></div>
           </div>
         </div>
         <!-- home-series-scenes:end -->
@@ -308,7 +303,7 @@
                 biacung.com lưu trữ được và chọn chiếc bìa bạn yêu thích nhất.</p>
               <div class="home-vote__top" data-home-vote-top hidden></div>
               <p class="home-vote__footer">
-                <a class="button button-primary" href="/vote/chauchaubook/" data-home-vote-cta>Bình chọn ngay</a>
+                <a class="button" href="/vote/chauchaubook/" data-home-vote-cta>Bình chọn ngay</a>
                 <span class="home-vote__total" data-home-vote-total hidden></span>
               </p>
             </div>
@@ -323,8 +318,8 @@
                 sizes="(max-width: 56rem) 100vw, 50vw" width="1200" height="773" loading="lazy" decoding="async"
                 alt="Tranh thuỷ mạc: núi Hoa Sơn, một người ngồi dưới gốc tùng." />
             </div>
+            <p class="home-step__kicker">15 bộ · Xuân Thu → Càn Long</p>
             <h3 class="home-step__title"><a href="/kim-dung/">Kiếm hiệp Kim Dung</a></h3>
-            <p class="home-step__meta">15 bộ · Xuân Thu → Càn Long</p>
             <p class="home-step__text">Mười lăm bộ truyện, xếp theo dòng thời gian, liền mạch như một cuộn tranh.</p>
             <a class="button button-primary" href="/kim-dung/">Mở cuộn tranh</a>
           </article>
@@ -335,156 +330,163 @@
           <div class="story__step-media">
             <img src="/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover.jpeg" width="1200" height="1200" alt="Bìa sách Thiên Thần Và Ác Quỷ" loading="lazy" decoding="async" />
           </div>
-          <span class="publication-badge">Sắp phát hành</span>
           <h3 class="home-step__title"><a href="/detail?id=dan-brown-angels-demons">Thiên Thần Và Ác Quỷ</a></h3>
           <p class="home-step__author">Dan Brown</p>
+          <span class="publication-badge">Sắp phát hành</span>
           <p class="home-step__meta">(1 phiên bản)</p>
         </article>
         <article class="story__step home-step" id="bia-moi-2" data-step data-scene="new-2" data-chapter="new">
           <div class="story__step-media">
             <img src="/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="Bìa sách Tụng ca man dã" loading="lazy" decoding="async" />
           </div>
-          <span class="publication-badge">Sắp phát hành</span>
           <h3 class="home-step__title"><a href="/detail?id=giosue-carducci-tung-ca-man-da">Tụng ca man dã</a></h3>
           <p class="home-step__author">Giosuè Carducci</p>
+          <span class="publication-badge">Sắp phát hành</span>
           <p class="home-step__meta">(1 phiên bản)</p>
         </article>
         <article class="story__step home-step" id="bia-moi-3" data-step data-scene="new-3" data-chapter="new">
           <div class="story__step-media">
             <img src="/assets/img/books/grazia-deledda-canne-al-vento/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="Bìa sách Cành sậy trước gió" loading="lazy" decoding="async" />
           </div>
-          <span class="publication-badge">Sắp phát hành</span>
           <h3 class="home-step__title"><a href="/detail?id=grazia-deledda-canne-al-vento">Cành sậy trước gió</a></h3>
           <p class="home-step__author">Grazia Deledda</p>
+          <span class="publication-badge">Sắp phát hành</span>
           <p class="home-step__meta">(1 phiên bản)</p>
           <ul class="home-row">
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=dan-brown-angels-demons">
-                  <img class="home-row__cover" src="/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/dan-brown-angels-demons/bach-viet-gioi-han-cover.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Thiên Thần Và Ác Quỷ</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=giosue-carducci-tung-ca-man-da">
-                  <img class="home-row__cover" src="/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Tụng ca man dã</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=grazia-deledda-canne-al-vento">
-                  <img class="home-row__cover" src="/assets/img/books/grazia-deledda-canne-al-vento/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/grazia-deledda-canne-al-vento/dong-a-bia-buckram-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Cành sậy trước gió</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=james-clavell-shogun">
-                  <img class="home-row__cover" src="/assets/img/books/james-clavell-shogun/rubik-boxset-hop-sach.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/james-clavell-shogun/rubik-boxset-hop-sach.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Shōgun - Tướng Quân</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=kim-dung-thien-long-bat-bo">
-                  <img class="home-row__cover" src="/assets/img/books/kim-dung-thien-long-bat-bo/dong-a-bia-mem-bo-5-tap-bia-5-va-gay-sach.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/kim-dung-thien-long-bat-bo/dong-a-bia-mem-bo-5-tap-bia-5-va-gay-sach.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Thiên Long Bát Bộ</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=ho-anh-thai-sach-tet-dinh-mui-2027">
-                  <img class="home-row__cover" src="/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-mem-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-mem-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Sách Tết Đinh Mùi 2027</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=hermann-hesse-der-steppenwolf">
-                  <img class="home-row__cover" src="/assets/img/books/hermann-hesse-der-steppenwolf/nha-nam-bia-cung-ao-om-420k-cover.jpg" width="720" height="960" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/hermann-hesse-der-steppenwolf/nha-nam-bia-cung-ao-om-420k-cover.jpg" width="720" height="960" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Sói Thảo Nguyên</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=r-f-kuang-katabasis">
-                  <img class="home-row__cover" src="/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-cover.jpg" width="1276" height="956" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-cover.jpg" width="1276" height="956" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Katabasis - Cuộc Giải Cứu Linh Hồn</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=mark-twain-the-adventures-of-huckleberry-finn">
-                  <img class="home-row__cover" src="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Những cuộc phiêu lưu của Huck Finn</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=jack-london-white-fang">
-                  <img class="home-row__cover" src="/assets/img/books/jack-london-white-fang/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/jack-london-white-fang/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Nanh Trắng</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=robert-louis-stevenson-treasure-island">
-                  <img class="home-row__cover" src="/assets/img/books/robert-louis-stevenson-treasure-island/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/robert-louis-stevenson-treasure-island/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Đảo giấu vàng</span>
                 </a>
               </li>
               <li class="home-row__item">
                 <a class="home-row__link" href="/detail?id=antoine-de-saint-exupery-le-petit-prince">
-                  <img class="home-row__cover" src="/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-cover-standing.jpg" width="1200" height="898" alt="" loading="lazy" decoding="async" />
+                  <span class="pic-box home-row__cover"><img src="/assets/img/books/antoine-de-saint-exupery-le-petit-prince/thai-ha-bia-cung-cover-standing.jpg" width="1200" height="898" alt="" loading="lazy" decoding="async" /></span>
                   <span class="home-row__title">Hoàng Tử Bé</span>
                 </a>
               </li>
           </ul>
-          <a class="button button-primary home-step__more" href="/search">Xem thêm</a>
+          <a class="button home-step__more" href="/search">Xem thêm</a>
         </article>
         <!-- home-new-steps:end -->
           <!-- home-series-steps:start -->
-        <article class="story__step home-step home-step--shelf" id="series-focus" data-step data-scene="shelf-2018" data-chapter="series">
+        <article class="story__step home-step home-step--shelf" id="series-focus" data-step data-scene="shelf-50-nam-fahasa" data-chapter="series">
           <h2 class="home-step__heading">Sách Bộ</h2>
-          <h3 class="home-step__title"><a href="/series?id=dong-a-classic-hoa-van">Đông A Classic (hoa văn)</a></h3>
-          <p class="home-step__year">2018</p>
-          <p class="home-step__meta">2 tác phẩm</p>
+          <h3 class="home-step__title"><a href="/series?id=50-nam-fahasa">50 Năm Fahasa</a></h3>
+          <div class="story__step-media">
+            <img src="/assets/img/books/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc/dong-a-s365-fahasa-bia-vai-mockup.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+          </div>
+          <p class="home-step__meta">(14 tác phẩm) · 2026</p>
+          <p class="home-step__newest"><span>Bìa Mới</span> <a href="/detail?id=quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc&amp;edition=quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc-2026-dong-a-bia-buckram-3tr900k">Khâm định Việt sử thông giám cương mục</a></p>
         </article>
-        <article class="story__step home-step home-step--shelf" id="sach-bo-2021" data-step data-scene="shelf-2021" data-chapter="series">
-          <p class="home-step__year">2021</p>
-          <p class="home-step__meta">9 tác phẩm</p>
+        <article class="story__step home-step home-step--shelf" id="sach-bo-2" data-step data-scene="shelf-dau-an-10-nam-omega" data-chapter="series">
+          <h3 class="home-step__title"><a href="/series?id=dau-an-10-nam-omega">Dấu Ấn 10 Năm Omega+</a></h3>
+          <div class="story__step-media">
+            <img src="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+          </div>
+          <p class="home-step__meta">(13 tác phẩm) · 2026</p>
+          <p class="home-step__newest"><span>Bìa Mới</span> <a href="/detail?id=jared-diamond-upheaval-turning-points-for-nations-in-crisis&amp;edition=jared-diamond-upheaval-turning-points-for-nations-in-crisis-2026-omega-plus-bia-cung-458k">Biến động - Các quốc gia ứng phó với khủng hoảng và thay đổi như thế nào</a></p>
         </article>
-        <article class="story__step home-step home-step--shelf" id="sach-bo-2023" data-step data-scene="shelf-2023" data-chapter="series">
-          <p class="home-step__year">2023</p>
-          <p class="home-step__meta">18 tác phẩm</p>
-        </article>
-        <article class="story__step home-step home-step--shelf" id="sach-bo-2025" data-step data-scene="shelf-2025" data-chapter="series">
-          <p class="home-step__year">2025</p>
-          <p class="home-step__meta">26 tác phẩm</p>
+        <article class="story__step home-step home-step--shelf" id="sach-bo-3" data-step data-scene="shelf-van-moi-dong-a" data-chapter="series">
+          <h3 class="home-step__title"><a href="/series?id=van-moi-dong-a">Văn Mới Đông A</a></h3>
+          <div class="story__step-media">
+            <img src="/assets/img/books/y-nhi-con-ngua-tren-bai-bien/2026-dong-a-bia-mem-170k-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+          </div>
+          <p class="home-step__meta">(11 tác phẩm) · 2015 → 2026</p>
+          <p class="home-step__newest"><span>Bìa Mới</span> <a href="/detail?id=y-nhi-con-ngua-tren-bai-bien&amp;edition=y-nhi-con-ngua-tren-bai-bien-2026-dong-a-bia-mem-170k">Con ngựa trên bãi biển</a></p>
         </article>
         <article class="story__step home-step" id="sach-bo" data-step data-scene="series-all" data-chapter="series">
           <ul class="home-series">
             <li>
               <a class="home-series__link" href="/series?id=50-nam-fahasa">
-                <img class="home-series__cover" src="/assets/img/series/50-nam-fahasa.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                <span class="fan"><span class="fan__card"><img src="/assets/img/books/quoc-su-quan-trieu-nguyen-kham-dinh-viet-su-thong-giam-cuong-muc/dong-a-s365-fahasa-bia-vai-mockup.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/jared-diamond-upheaval-turning-points-for-nations-in-crisis/omega-plus-bia-cung-cover.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/niccolo-machiavelli-il-principe/omega-plus-fahasa-bia-cung-cover.jpeg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span></span>
                 <span class="home-series__name">50 Năm Fahasa</span>
                 <span class="home-series__count">14 tác phẩm</span>
               </a>
             </li>
             <li>
               <a class="home-series__link" href="/series?id=canh-cua-mo-rong">
-                <img class="home-series__cover" src="/assets/img/series/canh-cua-mo-rong.jpg" width="1680" height="934" alt="" loading="lazy" decoding="async" />
+                <span class="fan"><span class="fan__card"><img src="/assets/img/books/ian-stewart-in-pursuit-of-the-unknown-17-equations-that-changed-the-world/2019-bia-mem-250k-cover.jpg" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/selma-lagerlof-the-wonderful-adventures-of-nils-and-further-adventures-of-nils-holgersson/2023-bia-mem-180k-cover.jpg" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/emile-chartlier-alain-noi-ve-hanh-phuc/2017-bia-mem-129k-cover.jpg" width="600" height="600" alt="" loading="lazy" decoding="async" /></span></span>
                 <span class="home-series__name">Cánh Cửa Mở Rộng</span>
                 <span class="home-series__count">24 tác phẩm</span>
               </a>
             </li>
             <li>
               <a class="home-series__link" href="/series?id=dong-a-classic-hoa-van">
-                <img class="home-series__cover" src="/assets/img/series/dong-a-classic-hoa-van.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                <span class="fan"><span class="fan__card"><img src="/assets/img/books/jack-london-white-fang/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/robert-louis-stevenson-treasure-island/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/mark-twain-the-adventures-of-huckleberry-finn/2026-dong-a-cover.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" /></span></span>
                 <span class="home-series__name">Đông A Classic (hoa văn)</span>
                 <span class="home-series__count">27 tác phẩm</span>
               </a>
             </li>
             <li>
               <a class="home-series__link" href="/series?id=khai-luoc-nhung-tu-tuong-lon">
-                <img class="home-series__cover" src="/assets/img/series/khai-luoc-nhung-tu-tuong-lon.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+                <span class="fan"><span class="fan__card"><img src="/assets/img/books/dk-kinh-doanh-khai-luoc-nhung-tu-tuong-lon/2023-dong-a-bia-cung-450k-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/dk-kinh-te-hoc-khai-luoc-nhung-tu-tuong-lon/2023-dong-a-bia-cung-450k-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span><span class="fan__card"><img src="/assets/img/books/dk-ton-giao-khai-luoc-nhung-tu-tuong-lon/2019-dong-a-bia-cung-390k-cover.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></span></span>
                 <span class="home-series__name">Khái lược những tư tưởng lớn</span>
                 <span class="home-series__count">18 tác phẩm</span>
               </a>
             </li>
           </ul>
-          <a class="button button-primary home-step__more" href="/series">Xem thêm</a>
+          <a class="button home-step__more" href="/series">Xem thêm</a>
         </article>
         <!-- home-series-steps:end -->
         </div>

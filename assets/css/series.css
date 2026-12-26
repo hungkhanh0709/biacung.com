@@ -1,72 +1,319 @@
-/* One series page: a short shelf story above the list (see series.js, shelf.css, story.css). */
+/* Series pages (series.js). The list of series: a grid of cover stacks (wireframe 03).
+   One series: its description, a short shelf story that fills year by year, then its editions
+   (wireframe 04). Shared parts: shelf.css (the shelf), story.css (the scroll story). */
 
-.series-shelf {
-  margin-block: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.series-step {
+/* Under the title: the page's own line on the list, the series description on one series. */
+.series-intro {
   display: grid;
-  align-content: start;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  max-inline-size: 46rem;
+  text-wrap: pretty;
+  margin-block-start: 0.85rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
-/* The year: a large numeral, the beat's only headline. */
-.series-step__year {
+.series-intro p {
+  margin: 0;
+}
+
+.series-intro[hidden],
+.series-intro p[hidden] {
+  display: none;
+}
+
+/* "Xem thêm" under a long description: a quiet text button, still a full tap target. */
+.series-intro__more {
+  justify-self: start;
+  min-block-size: var(--tap);
+  margin-block-start: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--violet-deep);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.series-intro__more:hover {
+  color: var(--ink);
+}
+
+.series-intro__more:focus-visible {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* A series with no works: only the line "Series này hiện chưa có tác phẩm nào.", no empty box. */
+.series-page .empty-state:empty {
+  display: none;
+}
+
+/* "Hiển thị tất cả 20 series", "Hiển thị 27 phiên bản…": a quiet line just above the list. */
+.series-page .search-summary {
+  margin-block: clamp(1.25rem, 3vw, 1.75rem) 1rem;
+  color: var(--ink-soft);
+}
+
+.series-page .search-summary:empty {
+  display: none;
+}
+
+/* ---------- The list of series ---------- */
+
+.search-page .search-results-grid.series-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: start;
+}
+
+.series-card a {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.series-card__fan {
+  margin-block-end: 0.75rem;
+  transition: transform 180ms var(--ease-out);
+}
+
+.series-card__name {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-size: 1.0625rem;
   font-weight: 600;
-  font-variation-settings: "opsz" 72;
+  line-height: 1.35;
+  text-wrap: balance;
+  transition: color 180ms var(--ease-out);
+}
+
+.series-card__count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-card a:hover .series-card__fan {
+  transform: translateY(-0.25rem);
+}
+
+.series-card a:hover .series-card__name {
+  color: var(--violet-deep);
+}
+
+.series-card a:focus-visible {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+/* While the list loads: three blank covers and a line, in the same places. */
+.series-card__blank {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+}
+
+.series-card--skeleton .skeleton-line {
+  inline-size: 72%;
+}
+
+/* ---------- One series: the shelf story ---------- */
+
+/* One series while its data loads: the parts under the title wait (series.js). */
+.is-waiting {
+  display: none !important;
+}
+
+.search-main.is-series-loading {
+  min-block-size: 100svh;
+}
+
+.series-shelf {
+  margin-block: clamp(1.5rem, 3.5vw, 2.5rem) 0;
+}
+
+/* Under the board, the years of the story; the year on stage is marked. */
+.shelf__ruler {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  inline-size: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding-inline: 5%;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
   font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
+  line-height: 1.4;
 }
 
-/* "Sắp phát hành" is a phrase, not a year: smaller, with room for its descenders. */
-.series-step__year.is-word {
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  line-height: 1.15;
+.shelf__ruler .is-on {
+  color: var(--ink);
+  font-weight: 700;
 }
 
-.series-shelf .shelf__year.is-word {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  line-height: 1.15;
+/* One beat: the year, the number of works by then (as on the series cards), the new covers. */
+.series-step__box {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  border-inline-start: 3px solid var(--rule);
+  padding-inline-start: 1rem;
+  transition: border-color 300ms var(--ease-out);
+}
+
+.series-step.is-current .series-step__box {
+  border-inline-start-color: var(--violet-deep);
+}
+
+.series-step__year {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.series-step__badge {
+  margin-block-end: 0.2rem;
 }
 
 .series-step__count {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Same 6:7 place as the grids of books (see search.css). */
+.series-step__covers {
+  --pic-ratio: 6 / 7;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  inline-size: 100%;
+  margin-block-start: 0.6rem;
 }
 
 @media (min-width: 56.25rem) {
-  /* A Read page: a short passage, then the list. */
-  .js .series-shelf .story__step {
-    min-block-size: 42svh;
-    align-content: center;
+  /* Wireframe 04: the shelf takes six parts, the beats four. */
+  .js .series-shelf {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
   }
 
+  .js .series-shelf .story__stage {
+    block-size: min(27rem, calc(100svh - var(--header-height) - 3rem));
+  }
+
+  /* The beats are short cards read one after another; the one at the reading line is marked. */
   .js .series-shelf .story__steps {
-    padding-block: 8svh 22svh;
+    display: grid;
+    gap: 0.85rem;
+    padding-block: 0 2rem;
+  }
+
+  .js .series-shelf .story__step {
+    min-block-size: 0;
+    display: block;
+  }
+
+  .series-step__box {
+    padding: 1rem 1.25rem 1.15rem;
+    border: 1px solid var(--rule);
+    border-inline-start-width: 3px;
+    border-radius: var(--radius-md);
+    background: var(--paper-raised);
   }
 }
 
 @media (max-width: 56.24rem) {
-  /* The list sits in .container (1rem sides): the stage spans the screen. */
+  /* The list sits in .container: the stage spans the screen. */
   .js .series-shelf .story__stage {
-    margin-inline: -1rem;
+    margin-inline: calc((100vw - 100%) / -2);
+    block-size: 36svh;
+  }
+
+  .series-shelf .shelf__row {
+    --shelf-height: 21svh;
   }
 
   .js .series-shelf .story__step {
-    min-block-size: 40svh;
+    min-block-size: 34svh;
+    padding-block: 3svh;
   }
 
-  .series-step__year {
-    font-size: 2.75rem;
+  .series-step__count {
+    font-size: 1.25rem;
   }
 
-  .series-step__year.is-word {
-    font-size: 2rem;
+  /* Three covers a beat on a phone. */
+  .series-step__covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .series-step__cover:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* One series: its editions in the shared grid of search.css (six covers a row on a computer). */
+
+@media (max-width: 62rem) {
+  .search-page .search-results-grid.series-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .search-page .search-results-grid.series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  .series-card__name {
+    font-size: 1rem;
+  }
+
+  .series-card__count {
+    font-size: 0.875rem;
+  }
+
+  .series-intro {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .series-page .book-title {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .series-page .book-subtitle,
+  .series-page .book-meta {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .series-card__fan,
+  .series-card__name,
+  .series-step__box {
+    transition: none;
   }
 }

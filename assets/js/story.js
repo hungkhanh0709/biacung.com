@@ -23,8 +23,8 @@
   document.body.append(probe);
   const screenHeight = () => probe.offsetHeight || window.innerHeight;
 
-  // Stage pictures written as <img data-src> or [data-cover] (a CSS --cover background, such as a
-  // shelf spine) load only when one of their steps comes within a screen, or when their scene shows.
+  // Stage pictures written as <img data-src> or [data-cover] (a shelf spine, coloured from its cover)
+  // load only when one of their steps comes within a screen, or when their scene shows.
   // nav.js gives the resized URL on biacung.com; elsewhere the original file is used.
   const imageUrl = (src) => (typeof window.BiaCungImageUrl === "function" ? window.BiaCungImageUrl(src) : src);
   const LAZY_MEDIA = "img[data-src], [data-cover]";
@@ -52,9 +52,83 @@
       img.src = url;
     });
     scene.querySelectorAll("[data-cover]").forEach((node) => {
-      node.style.setProperty("--cover", `url("${imageUrl(node.dataset.cover)}")`);
+      const original = node.dataset.cover;
       node.removeAttribute("data-cover");
+      coverColor(original).then((rgb) => {
+        if (rgb) paintSpine(node, rgb);
+      });
     });
+  }
+
+  // A shelf spine takes the main colour of its book's cover. Each picture is read once, small.
+  const colors = new Map();
+
+  function coverColor(original) {
+    if (colors.has(original)) return colors.get(original);
+    const promise = new Promise((resolve) => {
+      const img = new Image();
+      const url = imageUrl(original);
+      img.decoding = "async";
+      img.fetchPriority = "low";
+      img.onload = () => resolve(readColor(img));
+      img.onerror = () => {
+        if (img.src.endsWith(original) || url === original) resolve(null);
+        else img.src = original;
+      };
+      img.src = url;
+    });
+    colors.set(original, promise);
+    return promise;
+  }
+
+  function readColor(img) {
+    try {
+      const size = 36;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      // Most photos have the book in the middle: read the middle part only.
+      const width = img.naturalWidth;
+      const height = img.naturalHeight;
+      context.drawImage(img, width * 0.18, height * 0.14, width * 0.64, height * 0.72, 0, 0, size, size);
+      const data = context.getImageData(0, 0, size, size).data;
+      const buckets = new Map();
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const chroma = (max - min) / 255;
+        // A white or near white ground is the photo, not the book.
+        if (data[i + 3] < 200 || (min > 222 && chroma < 0.1)) continue;
+        // Colour counts more than grey, so a red cloth wins over its grey shadow.
+        const weight = 0.3 + chroma * 2;
+        const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+        const bucket = buckets.get(key) || { weight: 0, r: 0, g: 0, b: 0 };
+        bucket.weight += weight;
+        bucket.r += r * weight;
+        bucket.g += g * weight;
+        bucket.b += b * weight;
+        buckets.set(key, bucket);
+      }
+      let best = null;
+      buckets.forEach((bucket) => {
+        if (!best || bucket.weight > best.weight) best = bucket;
+      });
+      return best ? [best.r, best.g, best.b].map((sum) => Math.round(sum / best.weight)) : null;
+    } catch (error) {
+      // A picture served from another site cannot be read: keep the plain spine.
+      return null;
+    }
+  }
+
+  function paintSpine(node, [r, g, b]) {
+    const light = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    node.style.setProperty("--spine", `rgb(${r} ${g} ${b})`);
+    // Gold bands stay visible: dark on a light spine, light on a dark one.
+    node.style.setProperty("--spine-foil", light > 0.62 ? "rgb(28 27 25 / 40%)" : "rgb(246 241 231 / 62%)");
   }
 
   function createStory(root) {

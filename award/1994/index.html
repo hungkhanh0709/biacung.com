@@ -41,14 +41,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=b659f957" />
-  <link rel="stylesheet" href="/assets/css/base.css?v=70a7d20b" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=58cdee43" />
-  <script src="/assets/js/nav.js?v=3547bf75" defer></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=d24af2d6" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=62b9156e" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/award.css?v=67b004a9" />
-  <script src="/assets/js/award.js?v=705efe1f" defer></script>
+  <link rel="stylesheet" href="/assets/css/award.css?v=4c032ffe" />
+  <script src="/assets/js/award.js?v=4ac10038" defer></script>
 
   <script type="application/ld+json">
     {
@@ -66,9 +67,17 @@
           ]
     }
   </script>
+  <script>
+    (function (src) {
+      var url = location.hostname === "biacung.com" ? "/cdn-cgi/image/width=480,fit=scale-down,format=auto,onerror=redirect" + src : src;
+      var link = document.createElement("link");
+      link.rel = "preload"; link.as = "image"; link.href = url; link.fetchPriority = "high";
+      document.head.appendChild(link);
+    })("/assets/img/awards/1994-kenzaburo-oe.jpg");
+  </script>
 </head>
 
-<body class="award-page">
+<body class="award-page award-year-page">
   <!-- site-header:start -->
   <header class="bc-header" data-site-header>
     <div class="bc-header__bar">
@@ -80,7 +89,7 @@
         <ul class="bc-nav__list">
           <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
             <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
-              <span>Nhà sách</span>
+              <span>"Nhà" sách</span>
               <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             <div class="bc-menu bc-menu--houses" id="nav-houses">
@@ -162,21 +171,13 @@
   <!-- site-header:end -->
 
   <main class="award-main">
-    <section class="hero award-hero" aria-labelledby="award-title">
-      <div class="container hero-inner award-hero-inner">
-        <div class="hero-copy award-hero-copy">
-          <span class="eyebrow">Sách · Tác giả · Giải thưởng</span>
-          <h1 id="award-title">Vinh danh</h1>
-          <p class="award-lede">Mỗi mùa giải là một dịp văn chương thế giới đọc lại chính mình. Bìa Cứng lưu dấu
-            những tác giả và tác phẩm được vinh danh — những tiếng nói làm nên diện mạo của một năm.</p>
+    <section class="award-hero" aria-labelledby="award-title">
+      <div class="container award-hero-inner">
+        <div class="award-hero-copy">
+          <span class="award-kicker">Sách · Tác giả · Giải thưởng</span>
+          <h1 class="section-heading award-title" id="award-title">Giải thưởng sách và văn học 1994</h1>
         </div>
-        <div class="award-mark" aria-hidden="true">
-          <svg viewBox="0 0 96 96">
-            <circle cx="48" cy="39" r="27"></circle>
-            <path d="M32 61v25l16-10 16 10V61"></path>
-            <path d="M39 38h18M48 29v18"></path>
-          </svg>
-        </div>
+        <div class="award-year-steps"><a class="award-year-step award-year-step--older" href="/award/1993/">‹ 1993</a><a class="award-year-step award-year-step--newer" href="/award/1995/">1995 ›</a></div>
       </div>
     </section>
 
