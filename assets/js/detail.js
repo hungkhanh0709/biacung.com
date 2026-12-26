@@ -27,6 +27,20 @@ const editionStatusNode = document.querySelector("[data-edition-status]");
 const editionCoverNode = document.querySelector("[data-edition-cover]");
 const editionGalleryNode = document.querySelector("[data-edition-gallery]");
 const focusCopyNode = document.querySelector("[data-detail-focus-copy]");
+// The chosen edition's picture and its other pictures. On a computer they move into the showcase
+// beside the list; on a phone (or with one edition) they stay in the "Phiên bản đang xem" block.
+const focusBodyNode = focusCardNode?.querySelector(".detail-focus-body") || null;
+const focusMediaNode = focusCardNode?.querySelector(".detail-focus-media") || null;
+let showcaseCaptionNode = null;
+
+// The chosen edition's name under the showcase picture, made the first time it is needed.
+function getShowcaseCaption() {
+  if (!showcaseCaptionNode) {
+    showcaseCaptionNode = document.createElement("p");
+    showcaseCaptionNode.className = "detail-showcase-caption";
+  }
+  return showcaseCaptionNode;
+}
 const editionDistributionNode = document.querySelector("[data-edition-distribution]");
 const editionContributorsNode = document.querySelector("[data-edition-contributors]");
 const editionSummaryNode = document.querySelector("[data-edition-summary]");
@@ -829,37 +843,35 @@ function createEditionCard(book, edition, index) {
   return article;
 }
 
-// One scene per year: the year's newest cover, exactly as its file (base.css .art).
-function createEditionScene(edition, groupIndex) {
-  const scene = document.createElement("figure");
-  scene.className = "story__scene detail-edition-scene";
-  scene.dataset.scene = `year-${groupIndex}`;
-  scene.setAttribute("aria-hidden", "true");
-
-  const frame = document.createElement("div");
-  frame.className = "detail-edition-scene-frame art";
-
-  const image = document.createElement("img");
-  image.width = 480;
-  image.height = 680;
-  // Same size as the row thumbnail, so the browser reuses the image it already has.
-  managedImageLoader?.mount({
-    imageNode: image,
-    frameNode: frame,
-    src: normalizeUrl(edition.thumbnail),
-    size: "card",
-    alt: "",
-    fallbackSrc: BOOK_FALLBACK_COVER
-  });
-
-  frame.appendChild(image);
-  scene.appendChild(frame);
-  return scene;
-}
-
 // Desktop rows sit two by two (wireframe 02): the "Phiên bản đang xem" block opens under the pair
 // of the chosen row, so the pair is never split.
 const DESKTOP_ROW_COLUMNS = 2;
+
+function syncShowcaseCaption() {
+  const editions = Array.isArray(currentBook?.editions) ? currentBook.editions : [];
+  const edition = editions[activeEditionIndex] || editions[0];
+  if (!showcaseCaptionNode || !edition) {
+    return;
+  }
+
+  showcaseCaptionNode.textContent = [getEditionTitle(currentBook, edition), getEditionCaption(currentBook, edition)]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+// The picture goes back into the block (before the facts), or into the given showcase.
+function placeFocusMedia(showcase) {
+  if (!focusMediaNode) {
+    return;
+  }
+
+  if (showcase) {
+    showcase.append(focusMediaNode, getShowcaseCaption());
+    return;
+  }
+
+  focusBodyNode?.prepend(focusMediaNode);
+}
 
 function renderEditions(book) {
   if (!editionsGridNode || !editionsHeadingNode || !focusCardNode) {
@@ -871,36 +883,25 @@ function renderEditions(book) {
   editionsGridNode.replaceChildren();
   editionsGridNode.dataset.layout = isMobile ? "mobile" : "desktop";
   const hasEditionChoices = editions.length > 1;
+  const hasShowcase = hasEditionChoices && !isMobile;
 
   editionsHeadingNode.textContent = hasEditionChoices ? `${editions.length} Phiên Bản Bìa` : "";
   editionsHeadingNode.hidden = !hasEditionChoices;
-  editionsGridNode.classList.toggle("is-story", hasEditionChoices);
+  editionsGridNode.classList.toggle("has-choices", hasEditionChoices);
+  editionsGridNode.classList.toggle("has-showcase", hasShowcase);
+  placeFocusMedia(null);
 
   if (!hasEditionChoices) {
-    delete editionsGridNode.dataset.story;
     editionsGridNode.appendChild(focusCardNode);
-    window.BiaCungStory?.mount(editionsGridNode);
     return;
   }
-
-  // A cover stage beside the list (on phones: above it). Each year is one step: when its rows reach
-  // the reading line, the stage shows the year's newest cover (story.js).
-  editionsGridNode.dataset.story = "";
-  const stage = document.createElement("div");
-  stage.className = "detail-edition-stage";
-  stage.dataset.stage = "";
-  stage.setAttribute("aria-hidden", "true");
 
   const list = document.createElement("div");
   list.className = "detail-edition-list";
 
-  groupEditions(editions).forEach((group, groupIndex) => {
-    stage.appendChild(createEditionScene(group.items[0].edition, groupIndex));
-
+  groupEditions(editions).forEach((group) => {
     const section = document.createElement("section");
     section.className = `detail-edition-year${group.key === "upcoming" ? " detail-edition-year--upcoming" : ""}`;
-    section.dataset.step = "";
-    section.dataset.scene = `year-${groupIndex}`;
 
     if (group.key) {
       const heading = document.createElement("h3");
@@ -924,12 +925,19 @@ function renderEditions(book) {
     list.appendChild(section);
   });
 
-  // Phones: the block stays at the top of the list, as before.
+  // Phones: the block, with its picture, stays at the top of the list.
   if (isMobile) {
-    editionsGridNode.appendChild(focusCardNode);
+    editionsGridNode.append(focusCardNode, list);
+    return;
   }
-  editionsGridNode.append(stage, list);
-  window.BiaCungStory?.mount(editionsGridNode);
+
+  // Computers: the showcase beside the list always shows the chosen edition (the first one until
+  // the reader picks another), so the big picture and the block never speak of two editions.
+  const showcase = document.createElement("div");
+  showcase.className = "detail-edition-showcase";
+  placeFocusMedia(showcase);
+  syncShowcaseCaption();
+  editionsGridNode.append(showcase, list);
 }
 
 function renderActiveEdition() {
@@ -943,6 +951,7 @@ function renderActiveEdition() {
   const editionTitle = getEditionTitle(currentBook, edition);
   const editionCaption = getEditionCaption(currentBook, edition);
   editionTitleNode.textContent = editionTitle;
+  syncShowcaseCaption();
   if (editionStatusNode) editionStatusNode.hidden = !publication.isUpcoming(edition);
   if (editionKickerNode) {
     editionKickerNode.textContent = editionCaption

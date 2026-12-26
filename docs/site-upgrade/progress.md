@@ -247,3 +247,8 @@ Phản hồi lúc 13:45 (ảnh trong `feedback/`):
     - `npm test` 147/147; `release:check` qua, không đổi file dữ liệu;
     - chụp 16 trang ở 1440 và 390: không tràn ngang, không lỗi console (trừ API bình chọn chưa chạy và trang 404);
     - tắt và bật `picture-trim.js` cho kết quả CLS, LCP như nhau.
+- 20:45 · Bạn thấy khó hiểu vì sân khấu bên trái trang chi tiết hiện bìa mới nhất của năm (Bố Già bìa mềm) trong khi đang chọn S500: hai ảnh lớn của hai phiên bản khác nhau đứng cạnh nhau. Bạn chọn: sân khấu hiện đúng phiên bản đang chọn, chưa chọn thì hiện bản đầu tiên.
+  - Máy tính: cột trái (9 phần, danh sách 11 phần) thành tủ kính dính trên màn hình: ảnh lớn của phiên bản đang chọn, dải ảnh phụ, dòng tên lấy từ dữ liệu ("Bố Già · S500"). Bấm phiên bản khác hoặc ảnh phụ thì tủ kính đổi theo; ảnh đứng sát đáy, ngay trên dải ảnh phụ. Thẻ "Phiên bản đang xem" chỉ còn thông tin, hai cột (máy tính bảng một cột).
+  - Điện thoại: bỏ sân khấu; ảnh lớn và ảnh phụ nằm trong thẻ ở đầu danh sách. Đổi khổ màn hình thì ảnh chuyển chỗ, không tải lại.
+  - Không còn đổi ảnh theo năm khi cuộn: lệch wireframe 02 (bạn đã chọn). Trang chi tiết thôi tải `story.js`, `story.css`.
+  - Kiểm tra: `npm test` 147/147; Bố Già chọn bản đầu, S500, ảnh phụ, cuộn xuống, đổi sang điện thoại rồi về: tủ kính luôn đúng phiên bản trên URL, không lỗi console; CLS 0 (điện thoại có giới hạn mạng, máy tính khi cuộn).

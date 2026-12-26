@@ -977,37 +977,59 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 /* ---------------------------------------------------------------
-   "N Phiên Bản Bìa" as a scroll story (two or more editions), wireframe 02.
-   Same list, same order (newest first), grouped by year. Desktop: the cover
-   stage (3) stays beside the list (7); rows sit two by two; the "Phiên bản
-   đang xem" block opens under the pair of the chosen row, inside the list.
-   Each year is one step: the stage shows the year's newest cover.
+   "N Phiên Bản Bìa" (two or more editions), wireframe 02. Same list, same
+   order (newest first), grouped by year. Computer: a showcase (9) stays
+   beside the list (11) and always shows the chosen edition, the first one
+   until the reader picks another: its picture, its other pictures, its
+   name. Rows sit two by two; the "Phiên bản đang xem" block (facts only)
+   opens under the pair of the chosen row. Phone: no showcase, the block
+   with its picture comes first.
    --------------------------------------------------------------- */
-.detail-edition-grid.is-story {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+.detail-edition-grid.has-choices {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   column-gap: clamp(1.5rem, 3.5vw, 3rem);
   row-gap: 0;
   align-items: start;
 }
 
-.detail-edition-stage {
+.detail-edition-showcase {
   position: sticky;
   inset-block-start: calc(var(--header-height) + 1.25rem);
-  z-index: 1;
-  block-size: min(calc(100svh - var(--header-height) - 2.5rem), 36rem);
-  background: var(--paper);
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  block-size: min(calc(100svh - var(--header-height) - 2.5rem), 46rem);
 }
 
-.detail-edition-scene {
+/* The picture takes the height the other pictures and the name leave. */
+.detail-edition-showcase .detail-focus-media {
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: 0;
+}
+
+/* The picture stands on the foot of its place, right above its other pictures. */
+.detail-edition-showcase .detail-focus-cover {
+  block-size: auto;
+  min-block-size: 0;
+  place-items: end center;
+}
+
+.detail-showcase-caption {
   margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
 }
 
-/* The cover fills the stage as an .art frame (base.css), exactly as its file. */
-.detail-edition-scene-frame {
-  --art-pad: 6%;
-  position: absolute;
-  inset: 0;
+/* The block beside the showcase holds the facts only, in two columns. */
+.detail-edition-grid.has-showcase .detail-focus-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.detail-edition-grid.has-showcase .detail-focus-copy {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .detail-edition-list {
@@ -1053,17 +1075,17 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 /* Rows of one pair keep the same height. */
-.detail-edition-grid.is-story .detail-edition-card {
+.detail-edition-grid.has-choices .detail-edition-card {
   display: grid;
   container-type: normal;
 }
 
-.detail-edition-grid.is-story .detail-edition-button {
+.detail-edition-grid.has-choices .detail-edition-button {
   block-size: 100%;
   text-align: start;
 }
 
-.detail-edition-grid.is-story .detail-edition-card-inner {
+.detail-edition-grid.has-choices .detail-edition-card-inner {
   grid-template-columns: 4rem minmax(0, 1fr);
   justify-items: start;
   align-items: center;
@@ -1078,8 +1100,8 @@ a.detail-meta-contributor-link:focus-visible {
   transform: none;
 }
 
-.detail-edition-grid.is-story .detail-edition-button:hover .detail-edition-card-inner,
-.detail-edition-grid.is-story .detail-edition-button:focus-visible .detail-edition-card-inner {
+.detail-edition-grid.has-choices .detail-edition-button:hover .detail-edition-card-inner,
+.detail-edition-grid.has-choices .detail-edition-button:focus-visible .detail-edition-card-inner {
   border-color: var(--violet);
   background: var(--paper-raised);
   box-shadow: none;
@@ -1087,17 +1109,17 @@ a.detail-meta-contributor-link:focus-visible {
 }
 
 /* The chosen edition: a full frame, drawn without moving the row. */
-.detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-card-inner {
+.detail-edition-grid.has-choices .detail-edition-card.is-active .detail-edition-card-inner {
   border-color: var(--violet-deep);
   box-shadow: inset 0 0 0 1px var(--violet-deep);
 }
 
-.detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-card-inner::after {
+.detail-edition-grid.has-choices .detail-edition-card.is-active .detail-edition-card-inner::after {
   display: none;
 }
 
 /* The row's cover: no plate; the picture keeps its own shape, nothing is cut. */
-.detail-edition-grid.is-story .detail-edition-media {
+.detail-edition-grid.has-choices .detail-edition-media {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   inline-size: 4rem;
   border: 0;
@@ -1107,7 +1129,7 @@ a.detail-meta-contributor-link:focus-visible {
   overflow: visible;
 }
 
-.detail-edition-grid.is-story .detail-edition-media img {
+.detail-edition-grid.has-choices .detail-edition-media img {
   grid-area: 1 / 1;
   inline-size: auto;
   block-size: auto;
@@ -1117,12 +1139,12 @@ a.detail-meta-contributor-link:focus-visible {
   box-shadow: var(--picture-edge);
 }
 
-.detail-edition-grid.is-story .detail-edition-content {
+.detail-edition-grid.has-choices .detail-edition-content {
   gap: 0.2rem;
   text-align: start;
 }
 
-.detail-edition-grid.is-story .detail-edition-title {
+.detail-edition-grid.has-choices .detail-edition-title {
   color: var(--ink);
   font-size: 1.05rem;
   font-weight: 600;
@@ -1130,62 +1152,55 @@ a.detail-meta-contributor-link:focus-visible {
   transition: color 180ms ease;
 }
 
-.detail-edition-grid.is-story .detail-edition-card.is-active .detail-edition-title {
+.detail-edition-grid.has-choices .detail-edition-card.is-active .detail-edition-title {
   color: var(--violet-deep);
 }
 
-.detail-edition-grid.is-story .detail-edition-subtitle,
-.detail-edition-grid.is-story .detail-edition-format,
-.detail-edition-grid.is-story .detail-edition-meta {
+.detail-edition-grid.has-choices .detail-edition-subtitle,
+.detail-edition-grid.has-choices .detail-edition-format,
+.detail-edition-grid.has-choices .detail-edition-meta {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.86rem;
   line-height: 1.4;
 }
 
-.detail-edition-grid.is-story .detail-edition-format {
+.detail-edition-grid.has-choices .detail-edition-format {
   color: var(--ink);
 }
 
-.detail-edition-grid.is-story .detail-edition-meta {
+.detail-edition-grid.has-choices .detail-edition-meta {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 /* Inside the list the block needs no extra lift: it is part of the page. */
-.detail-edition-grid.is-story .detail-focus-card {
+.detail-edition-grid.has-choices .detail-focus-card {
   margin-block: 0.25rem 0.5rem;
 }
 
-/* Tablets: one row per line beside the stage. */
+/* Tablets: one row per line beside the showcase, the facts in one column. */
 @media (max-width: 62rem) {
   .detail-edition-year {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .detail-edition-grid.has-showcase .detail-focus-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-/* Phones: the block stays first, then the stage sits on top while the rows pass under it. */
-.detail-edition-grid.is-story[data-layout="mobile"] {
+/* Phones: the block, with its picture, comes first; the rows follow. */
+.detail-edition-grid.has-choices[data-layout="mobile"] {
   grid-template-columns: minmax(0, 1fr);
   row-gap: 1.25rem;
 }
 
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-stage {
-  inset-block-start: var(--header-height);
-  block-size: 40svh;
-  /* The rows fade out as they pass under the stage, instead of being cut by a line. */
-  box-shadow: 0 0.6rem 0.9rem -0.1rem var(--paper);
-}
-
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-scene-frame {
-  --art-pad: 1rem;
-}
-
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-year {
+.detail-edition-grid.has-choices[data-layout="mobile"] .detail-edition-year {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-card-inner {
+.detail-edition-grid.has-choices[data-layout="mobile"] .detail-edition-card-inner {
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: 0.85rem;
   padding: 0.7rem 0.8rem;
@@ -1193,7 +1208,7 @@ a.detail-meta-contributor-link:focus-visible {
   box-shadow: none;
 }
 
-.detail-edition-grid.is-story[data-layout="mobile"] .detail-edition-media {
+.detail-edition-grid.has-choices[data-layout="mobile"] .detail-edition-media {
   inline-size: 4rem;
   box-shadow: none;
 }
