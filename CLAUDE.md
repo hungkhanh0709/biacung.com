@@ -7,6 +7,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - Chạy site + form nhập sách (cùng một server): `npm start`
 - Tạo lại dữ liệu sinh tự động (sort index, trang award, sitemap, catalog, thống kê about): `npm run build`
 - Trước khi phát hành: `npm run release:check` (= `build` + audit)
+- Site trên Cloudflare (Worker `biacung-site`, chưa gắn tên miền): `npm run build:site` dựng `dist/`, `npm run site:dev` chạy thử, `npm run site:check` kiểm URL; xem `worker/README.md`
 - API bình chọn local (trang `/vote/<poll>`): `npm run vote:dev`; Worker + D1 và cách deploy ở `worker/README.md`
 - Ảnh xem trước khi chia sẻ link `/detail`, `/series?id=` (og:image theo sách/series): Worker `biacung-og` (`worker/src/og.js`), deploy `cd worker && npm run deploy:og`, xem `worker/README.md`
 

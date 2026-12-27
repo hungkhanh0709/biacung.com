@@ -1,0 +1,13 @@
+// Static site Worker for biacung.com (replaces GitHub Pages).
+// Build dist/ first: npm run build && npm run build:site
+// The domain is attached only at cutover, see worker/README.md.
+{
+  "$schema": "./worker/node_modules/wrangler/config-schema.json",
+  "name": "biacung-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
