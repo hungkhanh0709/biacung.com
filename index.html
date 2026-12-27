@@ -58,11 +58,11 @@
   <script src="/assets/js/picture-trim.js?v=593c6887" defer></script>
   <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/story.css?v=0e78c961" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=efbee2a1" />
 
   <link rel="stylesheet" href="/assets/css/shelf.css?v=df7197b6" />
   <link rel="stylesheet" href="/assets/css/poll-card.css?v=be17d4c6" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=f0060f54" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=8ccd96bd" />
   <script src="/assets/js/story.js?v=44b70eb0" defer></script>
   <script src="/assets/js/home-vote.js?v=f9258d0d" defer></script>
   <script type="application/ld+json">
@@ -219,7 +219,7 @@
     <nav class="story-strip home-strip" aria-label="Mục lục">
       <ol class="story-strip__list">
         <li><a class="story-strip__link" href="#home-vote" data-chapter-link="vote">Bình Chọn</a></li>
-        <li><a class="story-strip__link" href="#on-truyen" data-chapter-link="story">Ôn Truyện</a></li>
+        <li><a class="story-strip__link" href="#story" data-chapter-link="story">Ôn Truyện</a></li>
         <li><a class="story-strip__link" href="#recently-archived" data-chapter-link="new">Bìa Mới</a></li>
         <li><a class="story-strip__link" href="#series-focus" data-chapter-link="series">Sách Bộ</a></li>
       </ol>
@@ -236,10 +236,16 @@
             </figure>
           </div>
           <div class="story__scene story__scene--painting" data-scene="story" aria-hidden="true">
-            <figure class="story-painting">
-              <img src="/assets/img/on-truyen/kim-dung-1200.webp"
-                srcset="/assets/img/on-truyen/kim-dung-640.webp 640w, /assets/img/on-truyen/kim-dung-1200.webp 1200w"
-                sizes="(max-width: 56rem) 100vw, 50vw" width="1200" height="773" alt="" loading="lazy" decoding="async" />
+            <!-- The desktop stage is a tall column: the upright cut of the same painting
+                 (the opening scene of /story/kim-dung/). The phone stage is wide: the wide cut. -->
+            <figure class="story-painting story-painting--upright">
+              <picture>
+                <source media="(min-width: 56.25rem)" width="900" height="1900" sizes="50vw"
+                  srcset="/assets/img/story/kim-dung-p-600.webp 600w, /assets/img/story/kim-dung-p-900.webp 900w" />
+                <img src="/assets/img/story/kim-dung-1200.webp"
+                  srcset="/assets/img/story/kim-dung-640.webp 640w, /assets/img/story/kim-dung-1200.webp 1200w"
+                  sizes="100vw" width="1200" height="773" alt="" loading="lazy" decoding="async" />
+              </picture>
             </figure>
           </div>
           <!-- home-new-scenes:start -->
@@ -310,11 +316,11 @@
           </article>
 
           <!-- Story pages (ink-wash scroll stories): one step per story, e.g. /tam-quoc/ later. -->
-          <article class="story__step home-step" id="on-truyen" data-step data-scene="story" data-chapter="story">
+          <article class="story__step home-step" id="story" data-step data-scene="story" data-chapter="story">
             <h2 class="home-step__heading">Ôn Truyện</h2>
             <div class="story__step-media">
-              <img src="/assets/img/on-truyen/kim-dung-1200.webp"
-                srcset="/assets/img/on-truyen/kim-dung-640.webp 640w, /assets/img/on-truyen/kim-dung-1200.webp 1200w"
+              <img src="/assets/img/story/kim-dung-1200.webp"
+                srcset="/assets/img/story/kim-dung-640.webp 640w, /assets/img/story/kim-dung-1200.webp 1200w"
                 sizes="(max-width: 56rem) 100vw, 50vw" width="1200" height="773" loading="lazy" decoding="async"
                 alt="Tranh thuỷ mạc: núi Hoa Sơn, một người ngồi dưới gốc tùng." />
             </div>

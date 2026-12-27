@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the lists of two hub pages from data, between marker comments:
-// - /story/ from data/on-truyen.json (one entry per finished story page);
+// - /story/ from data/stories.json (one entry per finished story page);
 // - /vote/ from data/vote/*.json (wireframe 08b): open polls first (closing soonest first), each with
 //   the poll page's own picture, then closed ones (newest first) as small tiles.
 // Words and pictures come from each poll's file and page; live totals and the leading choice come
@@ -191,8 +191,8 @@ function renderPolls(polls, now) {
 
 function generateIndexPages({ rootDir = ROOT_DIR, now = new Date(), log = console.log } = {}) {
   const storyFile = path.join(rootDir, "story", "index.html");
-  const stories = readJson(path.join(rootDir, "data", "on-truyen.json"));
-  fs.writeFileSync(storyFile, replaceBetween(fs.readFileSync(storyFile, "utf8"), "on-truyen-list", renderStories(stories), storyFile));
+  const stories = readJson(path.join(rootDir, "data", "stories.json"));
+  fs.writeFileSync(storyFile, replaceBetween(fs.readFileSync(storyFile, "utf8"), "story-list", renderStories(stories), storyFile));
 
   const voteFile = path.join(rootDir, "vote", "index.html");
   const polls = loadPolls(rootDir);

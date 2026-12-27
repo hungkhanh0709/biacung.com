@@ -6,7 +6,7 @@ Dưới đây `<slug>` là tên trang (ví dụ `kim-dung`, `tam-quoc`, `tay-du`
 
 | Đường dẫn | Nội dung | Sửa bằng |
 |---|---|---|
-| `story/<slug>/index.html` | Trang (URL `/story/<slug>/`, thêm một mục vào `data/on-truyen.json` để hiện ở `/story/`). `<main>` do builder dựng; phần còn lại sửa tay | builder + tay |
+| `story/<slug>/index.html` | Trang (URL `/story/<slug>/`, thêm một mục vào `data/stories.json` để hiện ở `/story/`). `<main>` do builder dựng; phần còn lại sửa tay | builder + tay |
 | `assets/css/<slug>.css`, `assets/js/<slug>.js` | Kiểu và chuyển động | tay |
 | `assets/img/<slug>/` | Tranh cảnh `<id>-{bg,mid,fg}-{l,p}.webp`, chân dung `portrait-<id>.webp`, binh khí `arm-<id>.webp` | skill `ink-wash-art` (repo `../paint.biacung.com`) |
 | `assets/font/<slug>/` | Font chữ Hán đã cắt (Yuji Boku) | lệnh tải ở mục Font |

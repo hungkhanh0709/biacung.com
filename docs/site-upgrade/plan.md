@@ -446,6 +446,29 @@ Build: push lên GitHub → Workers Builds → npm run build + build-site → de
 | Web Analytics tự chèn, Image Transformations | Cùng zone nên vẫn chạy; vẫn kiểm sau khi đổi |
 | Workers Builds cần quyền đọc repo | Cài GitHub App của Cloudflare cho riêng repo này |
 
+### 6.5 Làm sau khi chuyển: 126 trang năm giải thưởng thành 1 khuôn
+
+Ghi ngày 27/12/2026, bạn đã đồng ý. Chỉ làm khi `biacung.com` đã chạy trên Worker `biacung-site`, vì GitHub Pages không chạy được code ở server; làm sớm thì trang năm trên GitHub Pages sẽ hỏng.
+
+- **Hiện trạng:**
+  - `/award/` và `/award/<năm>/` đều đọc `data/awards/*.json` rồi mới vẽ nội dung bằng JS; `/award/#decade-2010` đã chạy.
+  - 126 file `award/<năm>/index.html` chỉ là khung, khoảng 11 KB mỗi file, do `script/generate-award-pages.js` sinh. Giữa các năm chỉ khác `title`, `description`, `canonical`, `og:*`, `twitter:*` (cả ảnh chân dung người đoạt giải), JSON-LD, tiêu đề h1, nút ‹ năm trước / năm sau › và ảnh preload.
+  - Mỗi lần sửa header, footer hay `?v=`, cả 126 file đổi theo. Ví dụ: commit dời `/kim-dung/` có 166 file.
+- **Không làm:** gộp về một trang `/award/#2010`. Google không lập chỉ mục phần sau `#`, nên 126 URL năm sẽ rơi khỏi kết quả tìm kiếm, và link chia sẻ mất ảnh xem trước riêng.
+- **Cách làm:**
+  - Một khuôn `award/year.html`: header, footer chung, chỗ trống cho các thẻ riêng từng năm.
+  - `wrangler.jsonc` thêm `main` và `assets.run_worker_first: ["/award/*"]`. Worker đọc dữ liệu năm đó qua `env.ASSETS`, rồi dùng `HTMLRewriter` điền các thẻ khác nhau kể trên, giống cách `biacung-og` làm cho `/detail`.
+  - Năm không có dữ liệu thì trả trang 404, mã 404. `/award/` và `/award/<năm>` (thiếu `/` cuối) giữ cách xử lý hiện nay.
+  - Cách chọn chữ mô tả và ảnh chân dung chuyển từ `generate-award-pages.js` sang một module dùng chung cho cả Worker và test, để không viết hai lần.
+- **Sửa theo:** `build-partials.js` (bỏ `award/<năm>/`), `build-site.js`, `generate-sitemap.js` (vẫn đủ 126 URL), `release-audit.js`, `check-site-urls.js`, test, `worker/README.md`, README.
+- **Kiểm trước khi báo xong:**
+  - so thẻ `<head>` và h1 của cả 126 năm do Worker trả với file đang có: phải giống hệt;
+  - `site:check` qua mọi URL trong sitemap;
+  - curl giả làm crawler Facebook với vài năm, phải thấy đúng `og:image`;
+  - chụp vài năm ở 390 và 1440;
+  - số lượt Worker dự kiến nằm trong gói miễn phí (100.000 lượt/ngày).
+- **Kết quả mong đợi:** repo bớt 125 file HTML. Mỗi lần sửa menu hay footer chỉ còn khoảng 40 file đổi.
+
 ## 7. Lộ trình
 
 | Giai đoạn | Việc | Kết quả |

@@ -410,3 +410,11 @@
 .home-step .button:not(.button-primary) {
   min-inline-size: 10rem;
 }
+
+/* Desktop stage, upright cut of the painting: its top is empty sky, so when the column is
+   wider than the painting, keep the sun, the pine and the man in view. */
+@media (min-width: 56.25rem) {
+  .story-painting--upright img {
+    object-position: 50% 62%;
+  }
+}

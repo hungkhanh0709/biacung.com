@@ -85,6 +85,11 @@
   mix-blend-mode: multiply;
 }
 
+/* A <picture> (a different cut per screen) must not add a box of its own. */
+.story-painting picture {
+  display: contents;
+}
+
 /* Chapter strip: sticky under the header, the current chapter carries the ribbon. */
 .story-strip {
   position: sticky;
