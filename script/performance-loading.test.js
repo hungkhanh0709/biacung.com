@@ -211,3 +211,29 @@ test('generate-site-stats đếm tác giả, sách và edition như trang about'
     assert.deepEqual(stats, { authors: 2, books: 2, editions: 3 });
     assert.deepEqual(JSON.parse(serializeSiteStats(stats)), stats);
 });
+
+// nav.js (shared header) gives story.js its stage picture URLs. Read only that function, without a page.
+function loadNavImageUrl(hostname) {
+    const source = fs.readFileSync(path.join(__dirname, '../assets/js/nav.js'), 'utf8');
+    const host = source.match(/const IMAGE_CDN_HOSTNAME = [^;]+;/)[0];
+    const fn = source.match(/function getOptimizedImageUrl\(src, width\) \{[\s\S]*?\n  \}\n/)[0];
+    const page = vm.createContext({ window: { location: { hostname } } });
+    vm.runInContext(`${host}\n${fn}\nthis.getUrl = getOptimizedImageUrl;`, page);
+    return page.getUrl;
+}
+
+test('ảnh bìa lấp sân khấu lấy bản 1200, ảnh khác giữ 480, chỉ hai cỡ trong hạn mức', () => {
+    const getUrl = loadNavImageUrl('biacung.com');
+    const src = '/assets/img/books/x/cover.jpg';
+    assert.equal(getUrl(src), `/cdn-cgi/image/width=480,fit=scale-down,format=auto,onerror=redirect${src}`);
+    assert.equal(getUrl(src, 1200), `/cdn-cgi/image/width=1200,fit=scale-down,format=auto,onerror=redirect${src}`);
+    assert.equal(getUrl(src, 800), `/cdn-cgi/image/width=480,fit=scale-down,format=auto,onerror=redirect${src}`);
+    assert.equal(loadNavImageUrl('site-upgrade-biacung-site.biacung-com.workers.dev')(src, 1200), src);
+
+    // story.js asks for 1200 for every picture inside .story-cover, and the home stage covers are .story-cover.
+    const story = fs.readFileSync(path.join(__dirname, '../assets/js/story.js'), 'utf8');
+    assert.match(story, /const STAGE_COVER = "\.story-cover";/);
+    assert.match(story, /imageUrl\(original, img\.closest\(STAGE_COVER\) \? 1200 : undefined\)/);
+    const home = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+    assert.ok((home.match(/<figure class="art story-cover">\s*<img data-src=/g) || []).length >= 4);
+});

@@ -1,0 +1,68 @@
+{
+  "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1",
+  "title": "Sách Chơi Xuân Đinh Mùi 2027 - Nhã Tập 1",
+  "title_original": "",
+  "authors": [
+    "Nhiều Tác Giả"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1-nha-nam-bia-cung",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "Ấn Bản Giới Hạn",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "",
+      "print_run": 365,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1/nha-nam-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản đặc biệt, bìa cứng, giới hạn 365 bản.\n- Gần 400 trang.\n- Tặng kèm 01 bookmark in hai mặt, mẫu riêng cho bản đặc biệt."
+    },
+    {
+      "id": "nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1-nha-nam-bia-mem",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa mềm"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1/nha-nam-bia-mem-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản phổ thông, bìa mềm, in màu toàn bộ.\n- Gần 400 trang.\n- Tặng kèm 01 bookmark in hai mặt."
+    }
+  ]
+}

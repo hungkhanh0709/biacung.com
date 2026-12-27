@@ -67,14 +67,16 @@
     });
   }
 
-  function getOptimizedImageUrl(src) {
+  // Only the two widths the free quota covers: 480 (card) and 1200 (cover).
+  function getOptimizedImageUrl(src, width) {
     const value = String(src || "").trim();
     if (!value || window.location.hostname !== IMAGE_CDN_HOSTNAME) return value;
     if (!/^\/assets\/img\/.+\.(?:jpe?g|png|webp)$/i.test(value)) return value;
-    return `/cdn-cgi/image/width=480,fit=scale-down,format=auto,onerror=redirect${value}`;
+    const size = width === 1200 ? 1200 : 480;
+    return `/cdn-cgi/image/width=${size},fit=scale-down,format=auto,onerror=redirect${value}`;
   }
 
-  // Shared with story.js for stage pictures on static pages (the "card" width, 480px).
+  // Shared with story.js for stage pictures on static pages (480px unless asked for 1200).
   window.BiaCungImageUrl = getOptimizedImageUrl;
 
   function setupMenus(header) {

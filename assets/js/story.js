@@ -26,7 +26,11 @@
   // Stage pictures written as <img data-src> or [data-cover] (a shelf spine, coloured from its cover)
   // load only when one of their steps comes within a screen, or when their scene shows.
   // nav.js gives the resized URL on biacung.com; elsewhere the original file is used.
-  const imageUrl = (src) => (typeof window.BiaCungImageUrl === "function" ? window.BiaCungImageUrl(src) : src);
+  const imageUrl = (src, width) => (typeof window.BiaCungImageUrl === "function" ? window.BiaCungImageUrl(src, width) : src);
+  // A book cover that fills the stage (.story-cover) takes the 1200px copy. picture-trim.js cuts the
+  // plain ground off many covers, and the picture never grows past its own pixels (base.css .art):
+  // from a 480px copy the book was left far smaller than the stage on desktop.
+  const STAGE_COVER = ".story-cover";
   const LAZY_MEDIA = "img[data-src], [data-cover]";
 
   // Stage pictures also wait for the page's own load (hero, fonts), so they never slow its first picture.
@@ -44,7 +48,7 @@
   function loadSceneMedia(scene) {
     scene.querySelectorAll("img[data-src]").forEach((img) => {
       const original = img.dataset.src;
-      const url = imageUrl(original);
+      const url = imageUrl(original, img.closest(STAGE_COVER) ? 1200 : undefined);
       img.removeAttribute("data-src");
       // Stage pictures never compete with the page's main picture (the hero).
       img.fetchPriority = "low";

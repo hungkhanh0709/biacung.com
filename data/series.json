@@ -78,5 +78,9 @@
   {
     "id": "nha-nam-20-nam",
     "detail": "data/series/nha-nam-20-nam.json"
+  },
+  {
+    "id": "dune",
+    "detail": "data/series/dune.json"
   }
 ]

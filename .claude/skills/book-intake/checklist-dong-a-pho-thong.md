@@ -16,8 +16,8 @@
 | --- | --- | --- | ---: | :---: | --- |
 | 1 | [Truyện cổ Andersen](../../../data/book/hans-christian-andersen-truyen-co-andersen.json) | Sắp phát hành | 1tr250k |  |  |
 | 2 | [Bằng lửa và gươm](../../../data/book/henryk-sienkiewicz-ogniem-i-mieczem.json) | Sắp phát hành | 390k |  |  |
-| 3 | [Sách Tết Đinh Mùi 2027](../../../data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json) | Sắp phát hành | 439k | - |  |
-| 4 | [Thiên Long Bát Bộ](../../../data/book/kim-dung-thien-long-bat-bo.json) | Sắp phát hành | - |  |  |
+| 3 | [Sách Tết Đinh Mùi 2027](../../../data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json) | 25/12/2026 | 439k |  |  |
+| 4 | [Thiên Long Bát Bộ](../../../data/book/kim-dung-thien-long-bat-bo.json) | 25/12/2026 | 840k |  |  |
 | 5 | [Bà Bovary](../../../data/book/gustave-flaubert-madame-bovary.json) | 23/12/2026 | 180k |  |  |
 | 6 | [Thành Cát Tư Hãn – Ý chí chinh phục thế giới](../../../data/book/do-am-son-thanh-cat-tu-han-y-chi-chinh-phuc-the-gioi.json) | 23/12/2026 | 250k | - |  |
 | 7 | [Kiêu hãnh và định kiến](../../../data/book/jane-austen-pride-and-prejudice.json) | 27/11/2026 | 150k |  |  |

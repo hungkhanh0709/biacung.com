@@ -13,9 +13,8 @@
       "isbn": "978-632-03-2306-7",
       "series_ids": [],
       "caption": "",
-      "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2026,
+      "pub_date": "2026-12-27",
       "publisher": "NXB Lao Động",
       "issuers": [
         "Rainbow"
@@ -36,7 +35,8 @@
       "weight_g": null,
       "thumbnail": "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-cover.jpg",
       "gellery_imgs": [
-        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-ao-boc.jpg"
+        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-chong-sach.jpg",
+        "/assets/img/books/r-f-kuang-katabasis/rainbow-bia-cung-ao-om-530k-mat-truoc.jpg"
       ],
       "detail": "- Bìa cứng có áo bọc, đựng trong hộp."
     }

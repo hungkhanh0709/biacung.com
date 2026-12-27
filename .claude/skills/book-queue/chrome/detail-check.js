@@ -10,7 +10,9 @@ async () => {
     edition.page_count && String(edition.page_count)].filter(Boolean);
   const missing = expect.filter((w) => !text.includes(w));
   const folder = `/assets/img/books/${draft.id}/`;
-  const images = [...main.querySelectorAll('img')].filter((i) => i.src.includes(folder) || i.src === edition.thumbnail);
+  // picture-trim.js swaps a picture with a plain border for a trimmed blob: copy; its own URL stays in data-trimmed-from.
+  const imageSrc = (i) => i.dataset.trimmedFrom || i.src;
+  const images = [...main.querySelectorAll('img')].filter((i) => imageSrc(i).includes(folder) || imageSrc(i) === edition.thumbnail);
   // Ảnh lazy ngoài khung nhìn chưa tải: ép tải và chờ tối đa 8 giây trước khi kết luận.
   images.forEach((i) => { i.loading = 'eager'; });
   await Promise.race([Promise.all(images.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 8000))]);
