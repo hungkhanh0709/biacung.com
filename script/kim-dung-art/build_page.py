@@ -1,4 +1,4 @@
-"""Rebuild <main> of kim-dung/index.html from the chapter frame and the copy files.
+"""Rebuild <main> of story/kim-dung/index.html from the chapter frame and the copy files.
 
   python3 script/kim-dung-art/build_page.py            # uses docs/kim-dung/script/*.md when present, else the current page copy
 """
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path("/Users/khanhto/Documents/Projects/biacung.com")
-PAGE = ROOT / "kim-dung" / "index.html"
+PAGE = ROOT / "story" / "kim-dung" / "index.html"
 SCRIPT = ROOT / "docs" / "kim-dung" / "script"
 IMG = "/assets/img/kim-dung/"
 

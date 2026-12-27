@@ -20,7 +20,8 @@
 - `/chauchaubook/works`: Chauchaubook works collection (`chauchaubook/works/index.html`)
 - `/award/`: awards page (`award/index.html`)
 - `/award/<year>/`: generated award archive for a specific year, such as `/award/2025/`
-- `/kim-dung/`: scroll story of the Kim Dung universe (`kim-dung/index.html`, ink wash art painted by a local image model in the shared repo `../paint.biacung.com`, see its README; cards from `script/kim-dung-data.js`)
+- `/story/`: "Ôn truyện", the list of story pages (`story/index.html`, from `data/on-truyen.json`)
+- `/story/kim-dung/`: scroll story of the Kim Dung universe (`story/kim-dung/index.html`; the old `/kim-dung/` sends visitors here; ink wash art painted by a local image model in the shared repo `../paint.biacung.com`, see its README; cards from `script/kim-dung-data.js`)
 - `/vote/<poll>`: community poll page, such as `/vote/andersen-s500` or `/vote/chauchaubook` (votes go to the Cloudflare Worker in `worker/`, see `worker/README.md`)
 
 ## Project structure

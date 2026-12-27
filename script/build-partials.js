@@ -13,8 +13,9 @@ const crypto = require("node:crypto");
 const ROOT_DIR = path.join(__dirname, "..");
 const PARTS = ["head", "header", "footer"];
 // Pages with their own chrome or kept as they are.
-const SKIPPED_FILES = new Set(["book-input.html", "kim-dung/index.html"]);
-const PAGE_DIRS = ["award", "chauchaubook", "on-truyen", "vote"];
+// story/kim-dung has its own chrome; kim-dung/ only sends old links to it.
+const SKIPPED_FILES = new Set(["book-input.html", "story/kim-dung/index.html"]);
+const PAGE_DIRS = ["award", "chauchaubook", "story", "vote"];
 
 function readPartials(rootDir) {
   return Object.fromEntries(PARTS.map((name) => [

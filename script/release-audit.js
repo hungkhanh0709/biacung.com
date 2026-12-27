@@ -56,7 +56,7 @@ function auditStaticPages(rootDir, errors) {
     "vote/index.html",
     "vote/andersen-s500/index.html",
     "vote/chauchaubook/index.html",
-    "on-truyen/index.html",
+    "story/index.html",
     "404.html",
     ...awardYearPages
   ];
@@ -201,7 +201,7 @@ function auditStaticPages(rootDir, errors) {
     [
       ['aria-controls="nav-houses"', "Nhà sách menu"],
       ['href="/series">Sách bộ</a>', "series navigation link"],
-      ['href="/on-truyen/">Ôn truyện</a>', "Ôn truyện navigation link"],
+      ['href="/story/">Ôn truyện</a>', "Ôn truyện navigation link"],
       ['href="/vote/">Bình chọn', "vote navigation link"],
       ['aria-controls="nav-chauchaubook"', "Chauchaubook navigation menu"],
       ['href="/chauchaubook/works/">Tác phẩm</a>', "Chauchaubook works submenu link"],

@@ -1,4 +1,4 @@
-// Whole-page QA for /kim-dung/: screenshots of every chapter plus automatic checks.
+// Whole-page QA for /story/kim-dung/: screenshots of every chapter plus automatic checks.
 //   node script/kim-dung-art/qa_page.mjs [baseUrl]
 // Needs the site running (npm start). Output: .cache/kim-dung-qa/ (shots + report.json),
 // then run qa_sheet.py to build the contact sheets.
@@ -33,7 +33,7 @@ for (const v of VIEWS) {
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("response", (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  await page.goto(`${BASE}/kim-dung/?qa=${Date.now()}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/story/kim-dung/?qa=${Date.now()}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
 
   // Static checks, read once per view.

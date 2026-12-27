@@ -27,7 +27,7 @@
   margin-block-end: 1.25rem;
 }
 
-/* No board behind the pictures: the stage is the page itself (as on /kim-dung/), so pictures stand
+/* No board behind the pictures: the stage is the page itself (as on /story/kim-dung/), so pictures stand
    on the paper. --stage-ground is the colour of the section behind it (paper unless a page says). */
 .js .story__stage {
   display: block;
@@ -71,7 +71,7 @@
 }
 
 /* A painting fills the stage. These are the site's own ink paintings, made on paper like the page
-   (as on /kim-dung/): their paper melts into the page. Book covers never blend (base.css). */
+   (as on /story/kim-dung/): their paper melts into the page. Book covers never blend (base.css). */
 .story-painting {
   position: absolute;
   inset: 0;

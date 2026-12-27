@@ -252,3 +252,10 @@ Phản hồi lúc 13:45 (ảnh trong `feedback/`):
   - Điện thoại: bỏ sân khấu; ảnh lớn và ảnh phụ nằm trong thẻ ở đầu danh sách. Đổi khổ màn hình thì ảnh chuyển chỗ, không tải lại.
   - Không còn đổi ảnh theo năm khi cuộn: lệch wireframe 02 (bạn đã chọn). Trang chi tiết thôi tải `story.js`, `story.css`.
   - Kiểm tra: `npm test` 147/147; Bố Già chọn bản đầu, S500, ảnh phụ, cuộn xuống, đổi sang điện thoại rồi về: tủ kính luôn đúng phiên bản trên URL, không lỗi console; CLS 0 (điện thoại có giới hạn mạng, máy tính khi cuộn).
+- 27/12 · Gom các trang truyện về `/story/` để sau này thêm `/story/tam-quoc/`, `/story/54-dan-toc/`...
+  - "Ôn truyện" `/on-truyen/` → `/story/`. Trang này chưa phát hành nên không cần chuyển hướng.
+  - Kim Dung `/kim-dung/` → `/story/kim-dung/`. Link cũ đã chia sẻ nhiều nơi nên vẫn dùng được:
+    - GitHub Pages: `kim-dung/index.html` chỉ còn là trang chuyển hướng (meta refresh, `location.replace` giữ `?` và `#chương`, canonical sang URL mới, `noindex`, giữ thẻ og cho ảnh xem trước);
+    - Worker: `cloudflare/_redirects` trả 301.
+  - Đã đổi canonical, og, JSON-LD, menu, footer, trang chủ, `data/on-truyen.json`, sitemap, các script build, audit, QA, cùng README, DESIGN, PRODUCT, `worker/README.md` và skill `story-scroll-page` (trang mới đặt ở `story/<slug>/`). Ảnh, CSS, JS, `data/kim-dung/` giữ đường cũ.
+  - Kiểm tra: `npm test` 147/147; `release:check` qua; Worker trên máy: `site:check` qua (577 URL sitemap, 15 URL cũ), `/kim-dung`, `/kim-dung/`, `/kim-dung/index.html` → 301 `/story/kim-dung/` (giữ query); Chrome qua `npm start`: `/kim-dung/#a-thanh` tới đúng chương, `?utm=fb#viet-nu` giữ nguyên, tắt JS vẫn chuyển, không lỗi console.

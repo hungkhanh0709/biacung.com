@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, "..");
 const ROOT_FILES = ["sitemap.xml", "robots.txt", "site.webmanifest"];
 const INTERNAL_PAGES = new Set(["book-input.html"]);
 // Folders with public pages or assets. A new page folder must be added here.
-const PUBLIC_DIRS = ["assets", "award", "chauchaubook", "data", "kim-dung", "on-truyen", "vote"];
+const PUBLIC_DIRS = ["assets", "award", "chauchaubook", "data", "kim-dung", "story", "vote"];
 // Never published, even inside a public folder.
 const SKIP_DIRS = new Set(["data/_raw", "data/template"]);
 const SKIP_NAMES = new Set([".DS_Store", ".gitkeep", "Thumbs.db"]);

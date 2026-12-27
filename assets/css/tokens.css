@@ -59,7 +59,7 @@
   --space-section: var(--space-block-gap);
   --header-height: 4.25rem;
 
-  /* Motion: same numbers as the /kim-dung/ story engine */
+  /* Motion: same numbers as the /story/kim-dung/ story engine */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --fade-scene: 0.75s;
   --tap: 44px;

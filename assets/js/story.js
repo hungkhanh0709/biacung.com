@@ -1,4 +1,4 @@
-/* Shared scroll story, using the rules proven on /kim-dung/:
+/* Shared scroll story, using the rules proven on /story/kim-dung/:
    - the words scroll like any page; the scroll only picks the step;
    - a step starts when its top passes 55% of the screen (60% on the way back up);
    - the stage waits 90ms after the last step change, then cross-fades once (CSS, 0.75s);

@@ -83,7 +83,7 @@ components:
 **Thế giới: bìa vải đóng tay, ép nhũ.** Trang web là một cuốn sách bìa cứng mở ra: phần mở màn và sân khấu kể chuyện là mặt vải bọc bìa (tím sẫm lấy từ màu logo), chữ trên vải là chữ ép nhũ trắng; phần đọc là giấy bìa lót; dây đánh dấu đỏ son chỉ chỗ người đọc đang đứng. Ảnh bìa sách thật là nhân vật chính, đặt như tranh dán vào lòng bìa.
 
 - Chế độ theo từng trang (impeccable): trang chủ là Persuade; Ôn truyện, Kim Dung, Chauchaubook là Experience; chi tiết sách, series, Vinh danh, Giới thiệu là Read; tìm kiếm, danh sách series, bình chọn, 404 là Operate.
-- Dùng chung với trang kể chuyện thuỷ mạc (`/kim-dung/`, sau này Tam Quốc, Tây Du): cùng giấy `#f3eee3`, mực `#1c1b19`, đỏ son `#b3332b`. Trang truyện chỉ thêm tranh và phông riêng của nó.
+- Dùng chung với trang kể chuyện thuỷ mạc (`/story/kim-dung/`, sau này `/story/tam-quoc/`, `/story/tay-du/`): cùng giấy `#f3eee3`, mực `#1c1b19`, đỏ son `#b3332b`. Trang truyện chỉ thêm tranh và phông riêng của nó.
 - Chauchaubook (`/chauchaubook`, `/chauchaubook/works`, theme bình chọn Chauchaubook) giữ xanh rêu của nghệ nhân; chỉ khung trang (header, footer) theo hệ này.
 
 ### Vòng chọn diện mạo (26/12/2026, làm khi bạn ngủ)

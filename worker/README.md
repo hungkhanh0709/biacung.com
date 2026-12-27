@@ -177,9 +177,9 @@ Gỡ: Cloudflare dashboard → Workers & Pages → `biacung-og` → xóa route (
 
 Thay GitHub Pages. Cấu hình ở `wrangler.jsonc` (gốc repo), file tĩnh lấy từ `dist/`.
 
-- **Build:** `npm run build && npm run build:site`. `script/build-site.js` chỉ chép file công khai vào `dist/`: các trang `.html` (trừ `book-input.html`), `assets/`, `award/`, `chauchaubook/`, `data/` (trừ `_raw`, `template`), `kim-dung/`, `on-truyen/`, `vote/`, `sitemap.xml`, `robots.txt`, `site.webmanifest`. Thêm thư mục trang mới thì thêm vào `PUBLIC_DIRS` trong script.
+- **Build:** `npm run build && npm run build:site`. `script/build-site.js` chỉ chép file công khai vào `dist/`: các trang `.html` (trừ `book-input.html`), `assets/`, `award/`, `chauchaubook/`, `data/` (trừ `_raw`, `template`), `kim-dung/` (chỉ còn trang chuyển hướng), `story/`, `vote/`, `sitemap.xml`, `robots.txt`, `site.webmanifest`. Thêm thư mục trang mới thì thêm vào `PUBLIC_DIRS` trong script.
 - **Header:** `cloudflare/_headers` (cache ảnh 7 ngày, CSS và JS 1 giờ, dữ liệu 5 phút; `nosniff`, `Referrer-Policy`).
-- **URL cũ:** `html_handling: "auto-trailing-slash"` đã chuyển `/about.html` về `/about`, `/detail.html?id=...` về `/detail?id=...` (giữ query), `/award/2025` về `/award/2025/`. Chưa cần `_redirects`; khi cần thì đặt ở `cloudflare/_redirects`, script tự chép.
+- **URL cũ:** `html_handling: "auto-trailing-slash"` đã chuyển `/about.html` về `/about`, `/detail.html?id=...` về `/detail?id=...` (giữ query), `/award/2025` về `/award/2025/`. `cloudflare/_redirects` (script tự chép) trả 301 từ `/kim-dung`, `/kim-dung/` sang `/story/kim-dung/`; trên GitHub Pages việc này do trang nhỏ `kim-dung/index.html` làm (meta refresh, giữ `?` và `#`).
 - **Trang 404:** chưa có `404.html` ở gốc repo thì script tạo trang tạm từ header, footer của `about.html`.
 - **Chạy thử local:** `npm run site:dev` (cần `cd worker && npm install` một lần), rồi `npm run site:check` để kiểm mọi URL trong sitemap, URL cũ, file nội bộ (phải 404) và header.
 
