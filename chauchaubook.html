@@ -43,16 +43,24 @@
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any" />
   <link rel="manifest" href="/site.webmanifest" />
 
+  <!-- site-head:start -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap"
     rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=6af0df38" />
+  <link rel="stylesheet" href="/assets/css/base.css?v=44ba986c" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=9aa84488" />
+  <script src="/assets/js/nav.js?v=47742f82" defer></script>
+  <script src="/assets/js/picture-trim.js?v=593c6887" defer></script>
+  <!-- site-head:end -->
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20260906-1" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=20261127-3" />
-  <link rel="stylesheet" href="/assets/css/chauchaubook-portfolio.css?v=20260914-8" />
-  <script src="/assets/js/nav.js?v=20260914-1" defer></script>
+  <link rel="stylesheet" href="/assets/css/story.css?v=f269e33e" />
+
+  <link rel="stylesheet" href="/assets/css/chauchaubook-portfolio.css?v=5ec08f5d" />
+  <script src="/assets/js/story.js?v=44b70eb0" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -72,77 +80,97 @@
 </head>
 
 <body class="chauchaubook-story-page">
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Bìa Cứng trang chủ">
-        <img src="/assets/img/core/logo.png" alt="Bìa Cứng Book Blog" width="140" height="48" fetchpriority="high" />
+  <!-- site-header:start -->
+  <header class="bc-header" data-site-header>
+    <div class="bc-header__bar">
+      <a class="bc-brand" href="/" aria-label="Bìa Cứng trang chủ">
+        <img src="/assets/img/core/logo.png" alt="Bìa Cứng Book Blog" width="140" height="46" />
       </a>
 
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span aria-hidden="true"></span>
-        <span class="visually-hidden">Mở menu</span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
-        <ul class="nav-list">
-          <li class="nav-item"><a class="nav-link" href="/award/">Vinh danh</a></li>
-          <li class="nav-item has-submenu">
-            <div class="nav-link-row">
-              <a class="nav-link" href="#" aria-haspopup="true">Nhà Xuất Bản</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-publishers">
-                <span class="visually-hidden">Mở hoặc đóng submenu NXB</span>
-              </button>
+      <nav class="bc-nav" id="site-nav" aria-label="Điều hướng chính" data-site-nav>
+        <ul class="bc-nav__list">
+          <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
+            <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-houses">
+              <span>"Nhà" sách</span>
+              <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="bc-menu bc-menu--houses" id="nav-houses">
+              <section class="bc-menu__group" aria-labelledby="nav-publishers-title">
+                <h2 class="bc-menu__title" id="nav-publishers-title">Nhà Xuất Bản</h2>
+                <ul class="bc-menu__links">
+                  <li><a href="/search?q=NXB Trẻ">NXB Trẻ</a></li>
+                  <li><a href="/search?q=NXB Kim Đồng">NXB Kim Đồng</a></li>
+                  <li><a href="/search?q=NXB Dân Trí">NXB Dân Trí</a></li>
+                  <li><a href="/search?q=NXB Hội Nhà Văn">NXB Hội Nhà Văn</a></li>
+                </ul>
+              </section>
+              <section class="bc-menu__group" aria-labelledby="nav-issuers-title">
+                <h2 class="bc-menu__title" id="nav-issuers-title">Cty phát hành</h2>
+                <ul class="bc-menu__links">
+                  <li><a href="/search?q=Đông A">Đông A</a></li>
+                  <li><a href="/search?q=Đông Tây">Đông Tây</a></li>
+                  <li><a href="/search?q=Nhã Nam">Nhã Nam</a></li>
+                  <li><a href="/search?q=Huy Hoàng">Huy Hoàng</a></li>
+                  <li><a href="/search?q=Bách Việt">Bách Việt</a></li>
+                  <li><a href="/search?q=Tao Đàn">Tao Đàn</a></li>
+                  <li><a href="/search?q=Alpha Books">Alpha Books</a></li>
+                  <li><a href="/search?q=Omega Plus">Omega Plus</a></li>
+                </ul>
+              </section>
             </div>
-            <ul class="submenu" id="submenu-publishers" aria-label="NXB">
-              <li><a href="/search?q=NXB Trẻ">NXB Trẻ</a></li>
-              <li><a href="/search?q=NXB Kim Đồng">NXB Kim Đồng</a></li>
-              <li><a href="/search?q=NXB Dân Trí">NXB Dân Trí</a></li>
-              <li><a href="/search?q=NXB Hội Nhà Văn">NXB Hội Nhà Văn</a></li>
-            </ul>
           </li>
-          <li class="nav-item has-submenu">
-            <div class="nav-link-row">
-              <a class="nav-link" href="#" aria-haspopup="true">Cty phát hành</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-distributors">
-                <span class="visually-hidden">Mở hoặc đóng submenu Cty phát hành</span>
-              </button>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/series">Sách bộ</a></li>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/award/">Vinh danh</a></li>
+          <li class="bc-nav__item"><a class="bc-nav__link" href="/story/">Ôn truyện</a></li>
+          <li class="bc-nav__item">
+            <a class="bc-nav__link" href="/vote/">Bình chọn<span class="bc-nav__dot" data-vote-dot data-closes-at="2027-01-21T00:00:00+07:00" hidden><span class="visually-hidden">Đang mở bình chọn</span></span></a>
+          </li>
+          <li class="bc-nav__item bc-nav__item--menu" data-nav-menu>
+            <button class="bc-nav__link bc-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-chauchaubook">
+              <span>Chauchaubook</span>
+              <svg class="bc-icon bc-icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="bc-menu bc-menu--small" id="nav-chauchaubook">
+              <ul class="bc-menu__links">
+                <li><a href="/chauchaubook">Câu chuyện &amp; Quy trình</a></li>
+                <li><a href="/chauchaubook/works/">Tác phẩm</a></li>
+              </ul>
             </div>
-            <ul class="submenu" id="submenu-distributors" aria-label="Cty phát hành">
-              <li><a href="/search?q=Đông A">Đông A</a></li>
-              <li><a href="/search?q=Đông Tây">Đông Tây</a></li>
-              <li><a href="/search?q=Nhã Nam">Nhã Nam</a></li>
-              <li><a href="/search?q=Huy Hoàng">Huy Hoàng</a></li>
-              <li><a href="/search?q=Bách Việt">Bách Việt</a></li>
-              <li><a href="/search?q=Tao Đàn">Tao Đàn</a></li>
-              <li><a href="/search?q=Alpha Books">Alpha Books</a></li>
-              <li><a href="/search?q=Omega Plus">Omega Plus</a></li>
-            </ul>
           </li>
-          <li class="nav-item has-submenu">
-            <div class="nav-link-row">
-              <a class="nav-link" href="/chauchaubook" aria-haspopup="true">Chauchaubook</a>
-              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-chauchaubook">
-                <span class="visually-hidden">Mở hoặc đóng submenu Chauchaubook</span>
-              </button>
-            </div>
-            <ul class="submenu" id="submenu-chauchaubook" aria-label="Chauchaubook">
-              <li><a href="/chauchaubook">Câu chuyện &amp; Quy trình</a></li>
-              <li><a href="/chauchaubook/works">Tác phẩm</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="/about">Giới thiệu</a></li>
         </ul>
+        <a class="bc-nav__about" href="/about">Giới thiệu</a>
       </nav>
 
-      <search class="search-box">
-        <form action="/search" method="get">
-          <label for="site-search">Tìm kiếm</label>
-          <input id="site-search" type="search" name="q" placeholder="Tìm theo tên sách, tác giả, NXB"
-            autocomplete="off" />
+      <button class="bc-search-button" type="button" aria-expanded="false" aria-controls="quick-search" data-quick-search-open>
+        <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <span class="bc-search-button__label">Tìm kiếm</span>
+        <kbd class="bc-search-button__key" aria-hidden="true">/</kbd>
+      </button>
+
+      <button class="bc-menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="bc-menu-button__top" d="M4 7h16" /><path class="bc-menu-button__mid" d="M4 12h16" /><path class="bc-menu-button__bottom" d="M4 17h16" /></svg>
+        <span class="visually-hidden">Mở menu</span>
+      </button>
+    </div>
+
+    <div class="bc-quick" id="quick-search" hidden data-quick-search>
+      <search class="bc-quick__inner">
+        <form class="bc-quick__form" action="/search" method="get">
+          <label class="visually-hidden" for="quick-search-input">Tìm kiếm</label>
+          <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          <input id="quick-search-input" type="search" name="q" placeholder="Tìm theo tên sách, tác giả, NXB"
+            autocomplete="off" data-quick-search-input />
+          <button class="bc-quick__close" type="button" data-quick-search-close>
+            <svg class="bc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            <span class="visually-hidden">Đóng</span>
+          </button>
         </form>
+        <ul class="bc-quick__results" data-quick-search-results></ul>
+        <a class="button button-primary bc-quick__more" href="/search" data-quick-search-more hidden>Xem thêm</a>
       </search>
     </div>
   </header>
+  <!-- site-header:end -->
 
   <main class="chauchaubook-main">
     <section class="chauchaubook-hero" aria-labelledby="chauchaubook-title">
@@ -161,11 +189,9 @@
           </div>
         </div>
         <figure class="chauchaubook-hero-art">
-          <div class="chauchaubook-hero-art-media">
-            <img src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg"
-              alt="Bìa vẽ tay cuốn Không Gia Đình do Minh Châu, Chauchaubook, thực hiện" width="1080" height="1620"
-              fetchpriority="high" />
-          </div>
+          <img src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg"
+            alt="Bìa vẽ tay cuốn Không Gia Đình do Minh Châu, Chauchaubook, thực hiện" width="1080" height="1620"
+            fetchpriority="high" />
           <figcaption>Không Gia Đình · Bìa vẽ tay trên canvas bằng màu acrylic</figcaption>
         </figure>
       </div>
@@ -177,11 +203,9 @@
           <span class="chauchaubook-section-number">01 · Câu chuyện</span>
           <h2 id="cau-chuyen">Trở lại với giấc mơ họa sĩ thuở bé</h2>
           <figure class="chauchaubook-story-portrait">
-            <div class="chauchaubook-story-portrait-media">
-              <img src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg"
-                alt="Minh Châu, người đứng sau Chauchaubook, cầm sách trước biểu tượng VTV" width="1920" height="2560"
-                loading="lazy" decoding="async" />
-            </div>
+            <img src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg"
+              alt="Minh Châu, người đứng sau Chauchaubook, cầm sách trước biểu tượng VTV" width="1920" height="2560"
+              loading="lazy" decoding="async" />
             <figcaption>Châu · Chauchaubook</figcaption>
           </figure>
         </div>
@@ -199,27 +223,21 @@
             với từng cuốn sách và câu chuyện của người gửi gắm nó.</p>
           <div class="chauchaubook-workshop-photos">
             <figure>
-              <div class="chauchaubook-workshop-photo-media is-painting">
-                <img src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg"
-                  alt="Minh Châu vẽ màu lên bìa sách tại bàn làm việc" width="2778" height="1284" loading="lazy"
-                  decoding="async" />
-              </div>
+              <img src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg"
+                alt="Minh Châu vẽ màu lên bìa sách tại bàn làm việc" width="2778" height="1284" loading="lazy"
+                decoding="async" />
               <figcaption>Vẽ minh họa bìa sách</figcaption>
             </figure>
             <figure>
-              <div class="chauchaubook-workshop-photo-media is-binding">
-                <img src="/assets/img/chauchaubook/chauchaubook-binding-book.jpg"
-                  alt="Minh Châu gia công bìa sách bằng dụng cụ thủ công" width="2778" height="1284" loading="lazy"
-                  decoding="async" />
-              </div>
+              <img src="/assets/img/chauchaubook/chauchaubook-binding-book.jpg"
+                alt="Minh Châu gia công bìa sách bằng dụng cụ thủ công" width="2778" height="1284" loading="lazy"
+                decoding="async" />
               <figcaption>Gia công bìa sách</figcaption>
             </figure>
             <figure>
-              <div class="chauchaubook-workshop-photo-media is-repairing">
-                <img src="/assets/img/chauchaubook/chauchaubook-repairing-old-book.jpg"
-                  alt="Minh Châu sửa chữa một cuốn sách cũ tại bàn làm việc" width="2778" height="1284" loading="lazy"
-                  decoding="async" />
-              </div>
+              <img src="/assets/img/chauchaubook/chauchaubook-repairing-old-book.jpg"
+                alt="Minh Châu sửa chữa một cuốn sách cũ tại bàn làm việc" width="2778" height="1284" loading="lazy"
+                decoding="async" />
               <figcaption>Phục chế sách cũ</figcaption>
             </figure>
           </div>
@@ -236,39 +254,54 @@
           </div>
           <p>Không có một mẫu chung cho mọi cuốn sách. Mỗi thiết kế đều chứa đựng nhiều tâm sức và tình cảm.</p>
         </div>
-        <ol class="chauchaubook-process-list">
-          <li>
-            <span class="chauchaubook-step">01</span>
-            <h3>Trao đổi và thấu hiểu</h3>
-            <p>Mình cùng bạn trò chuyện như hai người bạn, lắng nghe cảm nhận, câu chuyện và kỷ niệm xoay quanh cuốn
-              sách. Từ đó, mình hiểu rõ hơn tình cảm bạn dành cho cuốn sách yêu quý.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">02</span>
-            <h3>Hiểu cuốn sách</h3>
-            <p>Mình nghiên cứu nội dung từ góc nhìn của bản thân, khách hàng và những người viết review để cảm nhận sâu
-              sắc hơn thông điệp tác giả muốn truyền tải.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">03</span>
-            <h3>Ý tưởng và thiết kế demo</h3>
-            <p>Từ hai bước trên, mình phác họa thiết kế phù hợp với câu chuyện của khách hàng và nội dung cuốn sách. Bản
-              demo được gửi để cùng xem lại và điều chỉnh trước khi thực hiện.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">04</span>
-            <h3>Gia công và hoàn thiện</h3>
-            <p>Sau khi thống nhất thiết kế, mình chuẩn bị nguyên phụ liệu, gia công bìa mới và vẽ minh họa thủ công bằng
-              màu acrylic, nắn nót từng chi tiết để bám sát bản demo. Bạn có thể gửi ruột sách qua chuyển phát hoặc nhờ
-              mình đặt mua từ nơi phù hợp.</p>
-          </li>
-          <li>
-            <span class="chauchaubook-step">05</span>
-            <h3>Kiểm tra và trao trả</h3>
-            <p>Mình kiểm tra lại kết cấu và hình ảnh, sau đó gửi ảnh thành phẩm để bạn xác nhận lần cuối. Khi cuốn sách
-              đạt yêu cầu, mình đóng gói và gửi lại qua đơn vị chuyển phát.</p>
-          </li>
-        </ol>
+        <!-- The photo of each step stays beside the words (story.js, same rules as /story/kim-dung/). -->
+        <div class="story chauchaubook-process-story" data-story>
+          <div class="story__stage chauchaubook-process-stage" data-stage aria-hidden="true">
+            <div class="story__scene" data-scene="step-1"><img data-src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg" alt="" width="1920" height="2560" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-2"><img data-src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg" alt="" width="1080" height="1620" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-3"><img data-src="/assets/img/chauchaubook/chauchaubook-acrylic-palette.jpg" alt="" width="1080" height="1620" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-4"><img data-src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg" alt="" width="2778" height="1284" decoding="async" /></div>
+            <div class="story__scene" data-scene="step-5"><img data-src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg" alt="" width="1080" height="1620" decoding="async" /></div>
+          </div>
+          <ol class="chauchaubook-process-list story__steps">
+            <li class="story__step" data-step data-scene="step-1">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/minh-chau-chauchaubook.jpg" alt="" width="1920" height="2560" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">01</span>
+              <h3>Trao đổi và thấu hiểu</h3>
+              <p>Mình cùng bạn trò chuyện như hai người bạn, lắng nghe cảm nhận, câu chuyện và kỷ niệm xoay quanh cuốn
+                sách. Từ đó, mình hiểu rõ hơn tình cảm bạn dành cho cuốn sách yêu quý.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-2">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-khong-gia-dinh-cover.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">02</span>
+              <h3>Hiểu cuốn sách</h3>
+              <p>Mình nghiên cứu nội dung từ góc nhìn của bản thân, khách hàng và những người viết review để cảm nhận sâu
+                sắc hơn thông điệp tác giả muốn truyền tải.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-3">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-acrylic-palette.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">03</span>
+              <h3>Ý tưởng và thiết kế demo</h3>
+              <p>Từ hai bước trên, mình phác họa thiết kế phù hợp với câu chuyện của khách hàng và nội dung cuốn sách. Bản
+                demo được gửi để cùng xem lại và điều chỉnh trước khi thực hiện.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-4">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-painting-cover.jpg" alt="" width="2778" height="1284" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">04</span>
+              <h3>Gia công và hoàn thiện</h3>
+              <p>Sau khi thống nhất thiết kế, mình chuẩn bị nguyên phụ liệu, gia công bìa mới và vẽ minh họa thủ công bằng
+                màu acrylic, nắn nót từng chi tiết để bám sát bản demo. Bạn có thể gửi ruột sách qua chuyển phát hoặc nhờ
+                mình đặt mua từ nơi phù hợp.</p>
+            </li>
+            <li class="story__step" data-step data-scene="step-5">
+              <figure class="story__step-media"><img src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg" alt="" width="1080" height="1620" loading="lazy" decoding="async" /></figure>
+              <span class="chauchaubook-step">05</span>
+              <h3>Kiểm tra và trao trả</h3>
+              <p>Mình kiểm tra lại kết cấu và hình ảnh, sau đó gửi ảnh thành phẩm để bạn xác nhận lần cuối. Khi cuốn sách
+                đạt yêu cầu, mình đóng gói và gửi lại qua đơn vị chuyển phát.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -284,17 +317,17 @@
         </div>
         <div class="chauchaubook-materials-grid">
           <article class="chauchaubook-material-card">
-            <div class="chauchaubook-material-card-media is-split">
-              <div class="chauchaubook-material-media-frame">
+            <div class="chauchaubook-material-card-media">
+              <span class="pic-box">
                 <img src="/assets/img/chauchaubook/chauchaubook-binding-materials.jpg"
                   alt="Giấy và bìa đang được chuẩn bị trên bàn làm việc của Chauchaubook" width="1080" height="1620"
                   loading="lazy" decoding="async" />
-              </div>
-              <div class="chauchaubook-material-media-frame">
+              </span>
+              <span class="pic-box">
                 <img src="/assets/img/chauchaubook/chauchaubook-acrylic-palette.jpg"
                   alt="Bảng pha màu acrylic và dụng cụ vẽ tại góc làm việc của Chauchaubook" width="1080" height="1620"
                   loading="lazy" decoding="async" />
-              </div>
+              </span>
             </div>
             <span class="chauchaubook-material-label">Nguyên phụ liệu</span>
             <h3>Bốn nguyên liệu chính</h3>
@@ -311,9 +344,11 @@
           </article>
           <article class="chauchaubook-material-card">
             <div class="chauchaubook-material-card-media">
-              <img src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg"
-                alt="Một cuốn sách bìa vẽ tay đã hoàn thiện, đặt nằm ngang trên bàn làm việc" width="1080" height="1620"
-                loading="lazy" decoding="async" />
+              <span class="pic-box">
+                <img src="/assets/img/chauchaubook/chauchaubook-finished-book.jpg"
+                  alt="Một cuốn sách bìa vẽ tay đã hoàn thiện, đặt nằm ngang trên bàn làm việc" width="1080" height="1620"
+                  loading="lazy" decoding="async" />
+              </span>
             </div>
             <span class="chauchaubook-material-label">Bảo quản</span>
             <h3>Chăm sóc sau khi hoàn thiện</h3>
@@ -335,30 +370,42 @@
             <span class="chauchaubook-section-number">04 · Tuyển chọn</span>
             <h2 id="tac-pham-noi-bat">Một vài bìa sách đã thực hiện</h2>
           </div>
-          <a class="chauchaubook-text-link" href="/chauchaubook/works">Xem toàn bộ tác phẩm <span
-              aria-hidden="true">→</span></a>
         </div>
+        <!-- Each photo at its own shape, the words under it (wireframe 09). -->
         <div class="chauchaubook-showcase-grid">
-          <a class="chauchaubook-showcase-card is-tall"
-            href="/detail?id=rf-kuang-babel&amp;edition=rf-kuang-babel-2026-rainbow-chauchaubook">
-            <img src="/assets/img/books/rf-kuang-babel/chauchaubook-cover-standing.jpg" alt="Tác phẩm bìa sách Babel"
-              loading="lazy" />
-            <span><strong>Babel</strong><small>R.F. Kuang</small></span>
+          <a class="chauchaubook-showcase-card" href="/detail?id=rf-kuang-babel&amp;edition=rf-kuang-babel-2026-rainbow-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/rf-kuang-babel/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách Babel"
+                width="1200" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>Babel</strong><small>R.F. Kuang</small>
           </a>
-          <a class="chauchaubook-showcase-card"
-            href="/detail?id=keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya&amp;edition=keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya-2026-nha-nam-chauchaubook">
-            <img
-              src="/assets/img/books/keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya/chauchaubook-cover-angle.jpg"
-              alt="Tác phẩm bìa sách Điều kỳ diệu của tiệm tạp hóa Namiya" loading="lazy" />
-            <span><strong>Tiệm tạp hóa Namiya</strong><small>Keigo Higashino</small></span>
+          <a class="chauchaubook-showcase-card" href="/detail?id=keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya&amp;edition=keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya-2026-nha-nam-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/keigo-higashino-dieu-ky-dieu-cua-tiem-tap-hoa-namiya/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách Điều kỳ diệu của tiệm tạp hóa Namiya"
+                width="1066" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>Tiệm tạp hóa Namiya</strong><small>Keigo Higashino</small>
           </a>
-          <a class="chauchaubook-showcase-card"
-            href="/detail?id=harper-lee-to-kill-a-mockingbird&amp;edition=harper-lee-to-kill-a-mockingbird-2026-nha-nam-chauchaubook">
-            <img src="/assets/img/books/harper-lee-to-kill-a-mockingbird/chauchaubook-cover-detail.jpg"
-              alt="Chi tiết tác phẩm bìa sách Giết con chim nhại" loading="lazy" />
-            <span><strong>Giết con chim nhại</strong><small>Harper Lee</small></span>
+          <a class="chauchaubook-showcase-card" href="/detail?id=harper-lee-to-kill-a-mockingbird&amp;edition=harper-lee-to-kill-a-mockingbird-2026-nha-nam-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/harper-lee-to-kill-a-mockingbird/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách Giết con chim nhại"
+                width="1066" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>Giết con chim nhại</strong><small>Harper Lee</small>
+          </a>
+          <a class="chauchaubook-showcase-card" href="/detail?id=lev-tolstoy-anna-karenina&amp;edition=lev-tolstoy-anna-karenina-2026-nha-nam-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/lev-tolstoy-anna-karenina/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách Anna Karenina"
+                width="1200" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>Anna Karenina</strong><small>Lev Tolstoy</small>
+          </a>
+          <a class="chauchaubook-showcase-card" href="/detail?id=daphne-du-maurier-my-cousin-rachel&amp;edition=daphne-du-maurier-my-cousin-rachel-2026-virago-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/daphne-du-maurier-my-cousin-rachel/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách My Cousin Rachel"
+                width="1143" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>My Cousin Rachel</strong><small>Daphne du Maurier</small>
+          </a>
+          <a class="chauchaubook-showcase-card" href="/detail?id=shinkai-makoto-khu-vuon-ngon-tu&amp;edition=shinkai-makoto-khu-vuon-ngon-tu-2026-ipm-chauchaubook">
+            <span class="pic-box"><img src="/assets/img/books/shinkai-makoto-khu-vuon-ngon-tu/chauchaubook-cover.jpg" alt="Tác phẩm bìa sách Khu Vườn Ngôn Từ"
+                width="1066" height="1600" loading="lazy" decoding="async" /></span>
+            <strong>Khu Vườn Ngôn Từ</strong><small>Shinkai Makoto</small>
           </a>
         </div>
+        <p class="chauchaubook-showcase-more"><a class="chauchaubook-text-link" href="/chauchaubook/works">Xem toàn bộ tác phẩm <span
+              aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -486,9 +533,24 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">@BIACUNG.COM <span data-current-year>2026</span></div>
+  <!-- site-footer:start -->
+  <footer class="bc-footer">
+    <div class="bc-footer__inner">
+      <a class="bc-footer__brand" href="/" aria-label="Bìa Cứng trang chủ">
+        <img src="/assets/img/core/logo.png" alt="Bìa Cứng Book Blog" width="140" height="46" loading="lazy" />
+      </a>
+      <ul class="bc-footer__links">
+        <li><a href="/series">Sách bộ</a></li>
+        <li><a href="/award/">Vinh danh</a></li>
+        <li><a href="/story/">Ôn truyện</a></li>
+        <li><a href="/vote/">Bình chọn</a></li>
+        <li><a href="/chauchaubook">Chauchaubook</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+      </ul>
+      <p class="bc-footer__line">@BIACUNG.COM <span data-current-year>2026</span></p>
+    </div>
   </footer>
+  <!-- site-footer:end -->
 </body>
 
 </html>

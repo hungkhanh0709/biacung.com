@@ -9,7 +9,7 @@ web
 ## Users
 
 - **biacung.com nói chung:** người sưu tầm sách bìa cứng, sách bộ, ấn bản đẹp ở Việt Nam (theo trang Giới thiệu). Nhiều người tới từ fanpage Facebook "sách bìa cứng" và TikTok.
-- **Trang Kiếm hiệp Kim Dung (`/kim-dung/`):** người xem chính là **người chưa đọc Kim Dung**. Họ nghe danh, có thể đã thấy phim, nhưng chưa biết Kim Dung viết những bộ nào, các bộ nối nhau ra sao, và nên bắt đầu từ bộ nào. Họ tới qua link được chia sẻ, phần lớn trên điện thoại. (Đã xác nhận ngày 24/12/2026.)
+- **Trang Kiếm hiệp Kim Dung (`/story/kim-dung/`):** người xem chính là **người chưa đọc Kim Dung**. Họ nghe danh, có thể đã thấy phim, nhưng chưa biết Kim Dung viết những bộ nào, các bộ nối nhau ra sao, và nên bắt đầu từ bộ nào. Họ tới qua link được chia sẻ, phần lớn trên điện thoại. (Đã xác nhận ngày 24/12/2026.)
 
 ## Product Purpose
 
@@ -28,7 +28,7 @@ Một website cá nhân, làm lúc rảnh, do người mê sách làm cho ngư�
 
 ## Capabilities and Constraints
 
-- Site tĩnh trên GitHub Pages qua Cloudflare; script Node trong `script/`; không framework.
+- Site tĩnh chạy trên Cloudflare Worker `biacung-site` (từ 27/12/2026, trước đó là GitHub Pages); script Node trong `script/`; không framework.
 - Tranh vẽ bằng mô hình ảnh chạy trên máy (mflux, Z-Image-Turbo), theo skill `ink-wash-art` ở repo dùng chung `../paint.biacung.com`.
 - Nguyên tác và bản dịch còn bản quyền: không chép nguyên văn truyện; chữ từ Wikipedia, Fandom theo CC BY-SA, phải ghi nguồn.
 - Đã chốt (24/12/2026): trang Kim Dung không giới thiệu hay dẫn tới bán sách; chỉ kể truyện.

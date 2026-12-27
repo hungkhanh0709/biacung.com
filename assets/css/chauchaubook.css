@@ -1,11 +1,256 @@
+/* /chauchaubook/works/ (wireframe 10): the moss green of /chauchaubook, a grid of works, and a large
+   view of each work on the page. */
+
+.chauchaubook-works-page {
+  --cb-moss: #a1b283;
+  --cb-moss-dark: #354129;
+  --cb-moss-soft: #d5dcc7;
+  --cb-moss-pale: #f0f3ea;
+  --cb-purple-on-moss: #421f9d;
+
+  background: var(--cb-moss-pale);
+}
+
+.chauchaubook-works-page .search-main {
+  background: linear-gradient(180deg, var(--cb-moss-soft) 0, var(--cb-moss-pale) 26rem);
+}
+
 .chauchaubook-works-page .search-results-header {
-  margin-block-end: 0.8rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.chauchaubook-works-page .search-results-kicker {
+  color: var(--cb-purple-on-moss);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 .chauchaubook-works-intro {
   max-inline-size: 54rem;
   margin-block: 0.75rem 0;
-  color: var(--color-muted);
+  color: var(--cb-moss-dark);
   line-height: 1.7;
   text-wrap: pretty;
+}
+
+.chauchaubook-works-page .empty-state {
+  color: var(--cb-moss-dark);
+}
+
+/* The collection holds 16 hand-painted covers: four a row fills every row, and each photo is larger
+   than in the five-a-row grids. */
+@media (min-width: 62rem) {
+  .search-page.chauchaubook-works-page .search-results-grid.book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2.25rem, 3.5vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+/* A card: the photo is a button for the large view, the words link to the book. */
+.chauchaubook-works-page .book-media--zoom {
+  margin: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.chauchaubook-works-page .book-media--zoom:focus-visible {
+  outline: 3px solid var(--cb-purple-on-moss);
+  outline-offset: 3px;
+}
+
+.chauchaubook-works-page .book-card a.book-card-content {
+  gap: 0.35rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.chauchaubook-works-page .book-card a.book-card-content:hover .book-title {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.chauchaubook-works-page .book-subtitle,
+.chauchaubook-works-page .book-meta {
+  color: var(--cb-moss-dark);
+}
+
+@media (hover: hover) {
+  .chauchaubook-works-page .book-media--zoom:hover {
+    transform: translateY(-0.25rem);
+  }
+}
+
+/* ---------- Large view ---------- */
+
+.cb-viewer-open {
+  overflow: hidden;
+}
+
+.cb-viewer {
+  inline-size: min(100vw - 2rem, 58rem);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #1c2217;
+  color: #f0f3ea;
+  overflow: hidden;
+}
+
+.cb-viewer::backdrop {
+  background: rgb(18 22 14 / 80%);
+}
+
+.cb-viewer-inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+/* Flex (not grid) so the 100% limits resolve against the stage's fixed height. */
+.cb-viewer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: min(calc(100dvh - 10rem), 48rem);
+  overflow: hidden;
+  background: #12160e;
+}
+
+/* The photo whole, at its own shape. */
+.cb-viewer-image {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+.cb-viewer-close,
+.cb-viewer-nav {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 88%);
+  color: #20212a;
+  box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 30%);
+  cursor: pointer;
+}
+
+.cb-viewer-close svg,
+.cb-viewer-nav svg {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+}
+
+.cb-viewer-close:hover,
+.cb-viewer-nav:hover {
+  background: #fff;
+}
+
+.cb-viewer-close:focus-visible,
+.cb-viewer-nav:focus-visible,
+.cb-viewer-link:focus-visible {
+  outline: 3px solid var(--cb-moss);
+  outline-offset: 2px;
+}
+
+.cb-viewer-close {
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+}
+
+.cb-viewer-nav {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.cb-viewer-nav--prev {
+  inset-inline-start: 0.75rem;
+}
+
+.cb-viewer-nav--next {
+  inset-inline-end: 0.75rem;
+}
+
+.cb-viewer-nav[hidden] {
+  display: none;
+}
+
+.cb-viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem 1.15rem;
+}
+
+.cb-viewer-title {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cb-viewer-meta {
+  margin: 0.2rem 0 0;
+  color: #b9c79f;
+  font-size: 0.9rem;
+}
+
+.cb-viewer-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-viewer-counter:not(:empty)::before {
+  content: "·";
+  margin-inline: 0.5rem;
+}
+
+.cb-viewer-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  color: #d5dcc7;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.cb-viewer-link:hover {
+  color: #fff;
+}
+
+@media (max-width: 44rem) {
+  .cb-viewer {
+    inline-size: calc(100vw - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+  }
+
+  .cb-viewer-stage {
+    block-size: min(calc(100dvh - 11rem), 40rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chauchaubook-works-page .book-media--zoom:hover {
+    transform: none;
+  }
 }

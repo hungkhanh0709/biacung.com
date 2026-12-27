@@ -20,7 +20,8 @@
 - `/chauchaubook/works`: Chauchaubook works collection (`chauchaubook/works/index.html`)
 - `/award/`: awards page (`award/index.html`)
 - `/award/<year>/`: generated award archive for a specific year, such as `/award/2025/`
-- `/kim-dung/`: scroll story of the Kim Dung universe (`kim-dung/index.html`, ink wash art painted by a local image model in the shared repo `../paint.biacung.com`, see its README; cards from `script/kim-dung-data.js`)
+- `/story/`: "Ôn truyện", the list of story pages (`story/index.html`, from `data/stories.json`)
+- `/story/kim-dung/`: scroll story of the Kim Dung universe (`story/kim-dung/index.html`; the old `/kim-dung/` sends visitors here; ink wash art painted by a local image model in the shared repo `../paint.biacung.com`, see its README; cards from `script/kim-dung-data.js`)
 - `/vote/<poll>`: community poll page, such as `/vote/andersen-s500` or `/vote/chauchaubook` (votes go to the Cloudflare Worker in `worker/`, see `worker/README.md`)
 
 ## Project structure
@@ -98,14 +99,17 @@ Before publishing updates, run `npm run release:check` (`build` + audit). The au
 
 ## Deployment
 
-The live site is published on GitHub Pages.
+Since 2026-12-27 the live site is served by the Cloudflare Worker `biacung-site` (static assets from `dist/`, config in `wrangler.jsonc`, custom domain `biacung.com`). Deploy from the `main` branch with `npm run site:deploy`; a push alone does not publish yet. Details, preview links and rollback: `worker/README.md`.
 
-Cloudflare is used in front of GitHub Pages for:
+Cloudflare also provides:
 
 - DNS management
 - HTTPS enforcement
 - proxy and edge protection
 - Cloudflare Web Analytics
+- Image Transformations (widths 480 and 1200)
+
+GitHub Pages is still enabled for a short while as a fallback and still serves `www.biacung.com`, which redirects to `biacung.com`.
 
 Cloudflare Web Analytics is expected to use Cloudflare automatic setup.
 

@@ -43,3 +43,35 @@ async function main() {
 }
 
 main();
+
+// The beat being read: the card whose middle is nearest 45% of the screen (wireframe 11).
+function setupBeats() {
+  const beats = Array.from(document.querySelectorAll("[data-about-beat]"));
+  if (!beats.length) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.45;
+    let best = beats[0];
+    let bestDistance = Infinity;
+    beats.forEach((beat) => {
+      const box = beat.getBoundingClientRect();
+      const distance = Math.abs(box.top + box.height / 2 - line);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = beat;
+      }
+    });
+    beats.forEach((beat) => beat.classList.toggle("is-current", beat === best));
+  };
+  const request = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  update();
+}
+
+setupBeats();

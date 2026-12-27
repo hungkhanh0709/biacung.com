@@ -239,7 +239,7 @@ export async function handleRequest(request, { fetchImpl = fetch } = {}) {
     return fetchImpl(request);
   }
 
-  // A Worker's fetch to its own route goes to the origin (GitHub Pages), not back to the Worker.
+  // A Worker's fetch to its own route goes to the origin (the biacung-site Worker), not back to this Worker.
   const [page, data] = await Promise.all([
     fetchImpl(request),
     fetchData(url.origin, pageType.dataPath(id), fetchImpl).catch(() => null)

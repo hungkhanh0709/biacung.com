@@ -1,11 +1,11 @@
 ---
 name: story-scroll-page
-description: Dựng một trang kể chuyện bằng cuộn (scroll story) giới thiệu một bộ hay một vũ trụ tiểu thuyết cho người chưa đọc, theo quy trình đã chạy thật ở trang /kim-dung/ (khung chương, lời Việt tự nhiên không lộ truyện, chân dung thuỷ mạc theo diện mạo phổ biến, kiểm toàn trang trên điện thoại và máy tính rồi mới báo). Dùng khi làm trang mới cùng loại (Tam Quốc diễn nghĩa, Tây Du ký...), hoặc khi sửa, mở rộng, rà soát trang /kim-dung/.
+description: Dựng một trang kể chuyện bằng cuộn (scroll story) giới thiệu một bộ hay một vũ trụ tiểu thuyết cho người chưa đọc, theo quy trình đã chạy thật ở trang /story/kim-dung/ (khung chương, lời Việt tự nhiên không lộ truyện, chân dung thuỷ mạc theo diện mạo phổ biến, kiểm toàn trang trên điện thoại và máy tính rồi mới báo). Dùng khi làm trang mới cùng loại (Tam Quốc diễn nghĩa, Tây Du ký...), hoặc khi sửa, mở rộng, rà soát trang /story/kim-dung/.
 ---
 
 # Trang kể chuyện bằng cuộn
 
-Mẫu đang chạy: `/kim-dung/` (`kim-dung/index.html`, `assets/css/kim-dung.css`, `assets/js/kim-dung.js`). Kế hoạch và nhật ký của mẫu ở `docs/kim-dung/plan.md`. Tranh vẽ bằng skill `ink-wash-art` ở repo dùng chung `../paint.biacung.com` (đọc `SKILL.md` ở đó rồi chạy script từ repo đó; webp xuất về `assets/img/<slug>/` của repo này).
+Mẫu đang chạy: `/story/kim-dung/` (`story/kim-dung/index.html`, `assets/css/kim-dung.css`, `assets/js/kim-dung.js`). Kế hoạch và nhật ký của mẫu ở `docs/kim-dung/plan.md`. Tranh vẽ bằng skill `ink-wash-art` ở repo dùng chung `../paint.biacung.com` (đọc `SKILL.md` ở đó rồi chạy script từ repo đó; webp xuất về `assets/img/<slug>/` của repo này).
 
 Người đọc trang: người Việt **chưa từng đọc** bộ truyện, tới từ link chia sẻ trên Facebook, mở bằng **điện thoại**. Đọc xong họ phải muốn cầm một bộ lên đọc, và biết nên bắt đầu từ bộ, đoạn nào.
 

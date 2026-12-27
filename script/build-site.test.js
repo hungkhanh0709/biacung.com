@@ -11,7 +11,8 @@ const ROOT = path.resolve(__dirname, "..");
 test("build-site: chỉ chép trang, ảnh và dữ liệu công khai", () => {
   const files = new Set(listPublicFiles(ROOT));
   for (const file of ["index.html", "detail.html", "series.html", "search.html", "about.html", "chauchaubook.html",
-    "award/index.html", "award/2025/index.html", "kim-dung/index.html", "vote/chauchaubook/index.html",
+    "award/index.html", "award/2025/index.html", "story/index.html", "story/kim-dung/index.html", "kim-dung/index.html",
+    "vote/chauchaubook/index.html",
     "data/book.json", "assets/css/tokens.css", "sitemap.xml", "robots.txt", "site.webmanifest"]) {
     assert.ok(files.has(file), `thiếu ${file}`);
   }
@@ -29,7 +30,8 @@ test("build-site: trang 404 tạm dùng header của site, đường dẫn tuy�
   const html = buildFallbackNotFoundPage(ROOT);
   assert.match(html, /Không tìm thấy trang/);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
-  assert.match(html, /class="site-header"/);
+  assert.match(html, /data-site-header/);
+  assert.match(html, /class="bc-footer"/);
   assert.match(html, /href="\/search"/);
   assert.doesNotMatch(html, /(href|src)="(\.\/)?assets\//);
 });

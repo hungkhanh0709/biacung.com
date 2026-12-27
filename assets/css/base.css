@@ -1,0 +1,634 @@
+/* Legacy shared styles (book cards, grids, skeletons, loader). Depends on tokens.css; site.css layers the new look on top. */
+
+.publication-badge {
+  display: inline-block;
+  align-self: flex-start;
+  inline-size: fit-content;
+  padding: 0.125rem 0.5rem;
+  border: 1px dashed var(--ribbon);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ribbon);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.publication-badge[hidden] {
+  display: none;
+}
+
+/* In a book card the words are centred: so is the badge. */
+.book-card .publication-badge {
+  justify-self: center;
+}
+
+.publication-ribbon {
+  position: absolute;
+  z-index: 2;
+  top: 1.5rem;
+  left: -2.5rem;
+  inline-size: 10rem;
+  padding-block: 0.35rem;
+  transform: rotate(-45deg);
+  background: var(--ribbon);
+  color: var(--foil);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--violet);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-page-loading {
+  overflow: hidden;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-block-start: 0;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--violet-wash);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 3px;
+}
+
+.numeric,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  inline-size: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  align-content: center;
+  gap: 0.9rem;
+  background: var(--paper);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader[hidden] {
+  display: none;
+}
+
+.page-loader > * {
+  margin: 0;
+}
+
+.page-loader-media {
+  display: grid;
+  place-items: center;
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 3.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--cloth);
+  box-shadow: var(--shadow-book);
+}
+
+/* A ribbon slides down the closed book while the page loads. */
+.page-loader-media::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0.55rem;
+  inline-size: 0.4rem;
+  block-size: 1.6rem;
+  background: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  animation: loaderRibbon 1.4s var(--ease-out) infinite alternate;
+}
+
+@keyframes loaderRibbon {
+  from {
+    transform: translateY(-0.9rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.page-loader-image {
+  display: none;
+}
+
+.page-loader-text {
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.page-loader-hint {
+  max-inline-size: 15rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: var(--tap);
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-md);
+  padding-inline: 1.25rem;
+  color: var(--violet-deep);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.button:hover {
+  background: var(--violet-wash);
+  color: var(--violet-deep);
+}
+
+.section {
+  padding-block: var(--space-section) 0;
+}
+
+.section-heading {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-headline);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2.4rem, 5vw, 4.25rem) clamp(2rem, 5vw, 4.75rem);
+  align-items: start;
+}
+
+.book-card {
+  container-type: inline-size;
+  text-align: center;
+}
+
+.book-card a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+}
+
+.book-card-surface {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+}
+
+/* The cover's place in a card: one box shape for the grid; the cover inside keeps its own shape,
+   standing on the box's foot, shown exactly as its file (see "Book pictures" below). */
+.book-media {
+  position: relative;
+  inline-size: min(100%, clamp(12rem, 18vw, 14.5rem));
+  block-size: clamp(13.5rem, 20vw, 17rem);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: end center;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 180ms ease;
+}
+
+.book-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, rgb(250 247 240 / 0%) 0%, rgb(250 247 240 / 60%) 45%, rgb(250 247 240 / 0%) 100%),
+    linear-gradient(135deg, var(--paper-deep), var(--paper-deep));
+  background-size: 220% 100%, 100% 100%;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  animation: imageSkeletonShimmer 1.35s linear infinite;
+  pointer-events: none;
+}
+
+.book-media[data-image-state="loading"]::before {
+  opacity: 1;
+}
+
+.book-card a:hover .book-media {
+  transform: translateY(-0.25rem);
+}
+
+.cover {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.cover.is-loaded {
+  opacity: 1;
+}
+
+.book-card-content {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: min(100%, 17rem);
+}
+
+.book-card--skeleton .book-media {
+  transform: none;
+  box-shadow: none;
+}
+
+.book-card--skeleton .book-card-content {
+  align-content: start;
+}
+
+.skeleton-block,
+.skeleton-line {
+  display: block;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(110deg, rgb(250 247 240 / 0%) 0%, rgb(250 247 240 / 60%) 45%, rgb(250 247 240 / 0%) 100%),
+    linear-gradient(135deg, var(--paper-deep), var(--paper-deep));
+  background-size: 220% 100%, 100% 100%;
+  animation: imageSkeletonShimmer 1.35s linear infinite;
+}
+
+.skeleton-line {
+  inline-size: 100%;
+  block-size: 0.88rem;
+}
+
+.skeleton-line--title {
+  inline-size: 88%;
+  block-size: 1.2rem;
+}
+
+.skeleton-line--subtitle {
+  inline-size: 68%;
+}
+
+.skeleton-line--description {
+  inline-size: 94%;
+}
+
+.skeleton-line--meta {
+  inline-size: 42%;
+}
+
+.skeleton-inline {
+  display: inline-block;
+  min-inline-size: 3ch;
+  min-block-size: 1em;
+  vertical-align: middle;
+}
+
+.book-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 9cqi, 1.15rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.book-subtitle,
+.book-meta {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.book-description {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.section-actions {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+}
+
+.button-primary {
+  min-inline-size: 10rem;
+  border-color: var(--violet);
+  background: var(--violet);
+  color: var(--foil);
+}
+
+.button-primary:hover {
+  border-color: var(--violet-deep);
+  background: var(--violet-deep);
+  color: var(--foil);
+}
+
+@media (max-width: 62rem) {
+  .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .container {
+    inline-size: min(100% - 1.25rem, var(--container));
+  }
+
+  /* Phones: two covers a row, the words under each (wireframe 05). No plate behind a card:
+     the covers stand on the paper, as on a computer. */
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  .book-card a,
+  .book-card-surface {
+    gap: 0.75rem;
+  }
+
+  .book-media {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 6 / 7;
+  }
+
+  .publication-ribbon {
+    top: 1.1rem;
+    left: -2.6rem;
+    inline-size: 9rem;
+    padding-block: 0.25rem;
+    font-size: 0.57rem;
+  }
+
+  .book-card a:hover .book-media {
+    transform: none;
+  }
+
+  .book-card-content {
+    inline-size: 100%;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .book-title {
+    font-size: 1rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .book-subtitle,
+  .book-meta {
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .book-description {
+    margin-top: 0.1rem;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button,
+  .book-media {
+    transition: none;
+  }
+
+  .book-media::before {
+    animation: none;
+  }
+
+  .skeleton-block,
+  .skeleton-line {
+    animation: none;
+  }
+}
+
+@keyframes imageSkeletonShimmer {
+  from {
+    background-position: 200% 0, 0 0;
+  }
+
+  to {
+    background-position: -20% 0, 0 0;
+  }
+}
+
+/* ---------- Book pictures ----------
+   A cover is the work itself: it is shown exactly as its file, never blended, filtered, faded or cut.
+   Pictures come from publishers and shops on any ground (white, a coloured board, a photo), so the
+   page gives every one the same quiet setting instead: room around it, its own shape, and a hairline
+   edge (--picture-edge) so a white ground still ends cleanly on the paper. No plate, no glow. */
+
+/* A large picture (opening, stage, detail): centred in its frame at its own shape. */
+.art {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--art-pad, 8%);
+}
+
+.art > img {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 3px;
+  box-shadow: var(--picture-edge);
+}
+
+/* A picture in a row or grid: a box of one fixed shape, the picture standing on its foot at its own
+   shape, the hairline around the picture itself. */
+.pic-box {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: end center;
+  aspect-ratio: var(--pic-ratio, 6 / 7);
+  /* Without this a tall picture would stretch the box past its shape. */
+  min-block-size: 0;
+}
+
+.pic-box > img {
+  grid-area: 1 / 1;
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge);
+}
+
+/* ---------- A series as three covers fanned out (wireframe 03) ----------
+   Three prints laid over one another, each at its own shape; a soft shadow shows where one lies
+   over the next. Nothing is cut. */
+.fan {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+}
+
+.fan__card {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: 46%;
+}
+
+.fan__card:nth-child(1) { inset-inline-start: 0; }
+.fan__card:nth-child(2) { inset-inline-start: 27%; inset-block-end: 4%; }
+.fan__card:nth-child(3) { inset-inline-start: 54%; inset-block-end: 8%; }
+
+/* One or two covers only: centre what there is. */
+.fan__card:only-child { inset-inline-start: 27%; }
+.fan__card:first-child:nth-last-child(2) { inset-inline-start: 12%; }
+.fan__card:nth-child(2):last-child { inset-inline-start: 42%; }
+
+.fan__card img {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 72cqi;
+  border-radius: 2px;
+  box-shadow: var(--picture-edge), 0 10px 18px -12px rgb(28 27 25 / 45%);
+}
+
+/* Three covers with the middle one raised and on top (vote pages, wireframe 08 and 08b). */
+.fan--peak .fan__card {
+  inline-size: 50%;
+}
+
+.fan--peak .fan__card:nth-child(1) {
+  inset-inline-start: 0;
+  inset-block-end: 0;
+}
+
+.fan--peak .fan__card:nth-child(2) {
+  z-index: 2;
+  inset-inline-start: 25%;
+  inset-block-end: 7%;
+}
+
+.fan--peak .fan__card:nth-child(3) {
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+}
+
+.fan--peak .fan__card:nth-child(2) img {
+  margin-inline: auto;
+}
+
+.fan--peak .fan__card:nth-child(3) img {
+  margin-inline-start: auto;
+}

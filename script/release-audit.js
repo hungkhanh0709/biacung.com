@@ -6,6 +6,7 @@ const { buildYearPage, getPublishedYears, isCollectedAwardYear } = require("./ge
 const { resolveRequestPath } = require("./static-server");
 const { buildBookCatalog, serializeBookCatalog, CATALOG_PATH: BOOK_CATALOG_PATH } = require("./generate-book-catalog");
 const { buildSiteStats, serializeSiteStats, STATS_PATH: SITE_STATS_PATH } = require("./generate-site-stats");
+const { buildPictureShapes, serializePictureShapes, SHAPES_PATH: PICTURE_SHAPES_PATH } = require("./generate-picture-shapes");
 
 function normalizeText(value) {
   return value == null ? "" : String(value).trim();
@@ -52,8 +53,11 @@ function auditStaticPages(rootDir, errors) {
     "award/index.html",
     "chauchaubook.html",
     "chauchaubook/works/index.html",
+    "vote/index.html",
     "vote/andersen-s500/index.html",
     "vote/chauchaubook/index.html",
+    "story/index.html",
+    "404.html",
     ...awardYearPages
   ];
   const pageRules = [
@@ -130,7 +134,7 @@ function auditStaticPages(rootDir, errors) {
         'meta name="description"',
         'meta name="robots" content="index,follow,max-image-preview:large"',
         'id="series-structured-data"',
-        'src="assets/js/seo.js"'
+        'src="/assets/js/seo.js?v='
       ]
     },
     {
@@ -139,7 +143,7 @@ function auditStaticPages(rootDir, errors) {
         'meta name="description"',
         'meta name="robots" content="index,follow,max-image-preview:large"',
         'id="book-structured-data"',
-        'src="assets/js/seo.js"'
+        'src="/assets/js/seo.js?v='
       ]
     },
     {
@@ -193,21 +197,19 @@ function auditStaticPages(rootDir, errors) {
       content.includes('href="/award/"'),
       `${file} is missing award navigation link`
     );
-    pushIfMissing(
-      errors,
-      content.includes('href="/chauchaubook" aria-haspopup="true">Chauchaubook</a>'),
-      `${file} is missing Chauchaubook navigation link`
-    );
-    pushIfMissing(
-      errors,
-      content.includes('href="/chauchaubook/works">Tác phẩm</a>'),
-      `${file} is missing Chauchaubook works submenu link`
-    );
-    pushIfMissing(
-      errors,
-      content.includes('href="/chauchaubook">Câu chuyện &amp; Quy trình</a>'),
-      `${file} is missing Chauchaubook story and process submenu link`
-    );
+    // Shared header (partials/header.html, written by build-partials.js).
+    [
+      ['aria-controls="nav-houses"', "Nhà sách menu"],
+      ['href="/series">Sách bộ</a>', "series navigation link"],
+      ['href="/story/">Ôn truyện</a>', "Ôn truyện navigation link"],
+      ['href="/vote/">Bình chọn', "vote navigation link"],
+      ['aria-controls="nav-chauchaubook"', "Chauchaubook navigation menu"],
+      ['href="/chauchaubook/works/">Tác phẩm</a>', "Chauchaubook works submenu link"],
+      ['href="/chauchaubook">Câu chuyện &amp; Quy trình</a>', "Chauchaubook story and process submenu link"],
+      ['href="/about">Giới thiệu</a>', "about link"]
+    ].forEach(([snippet, label]) => {
+      pushIfMissing(errors, content.includes(snippet), `${file} is missing ${label}`);
+    });
     pushIfMissing(
       errors,
       !/(?:href|src)=["']\/[^"']*\.html(?:[?#][^"']*)?["']/.test(content),
@@ -215,54 +217,12 @@ function auditStaticPages(rootDir, errors) {
     );
   });
 
-  const cssVersionChecks = [
-    { file: "index.html", snippets: ['assets/css/tokens.css?v=', 'assets/css/home.css?v='] },
-    { file: "about.html", snippets: ['assets/css/tokens.css?v=', 'assets/css/home.css?v=', 'assets/css/about.css?v='] },
-    {
-      file: "chauchaubook.html",
-      snippets: [
-        'assets/css/tokens.css?v=',
-        'assets/css/home.css?v=',
-        'assets/css/chauchaubook-portfolio.css?v='
-      ]
-    },
-    {
-      file: "chauchaubook/works/index.html",
-      snippets: [
-        '/assets/css/tokens.css?v=',
-        '/assets/css/home.css?v=',
-        '/assets/css/search.css?v=',
-        '/assets/css/chauchaubook.css?v='
-      ]
-    },
-    { file: "search.html", snippets: ['assets/css/tokens.css?v=', 'assets/css/home.css?v=', 'assets/css/search.css?v='] },
-    { file: "series.html", snippets: ['assets/css/tokens.css?v=', 'assets/css/home.css?v=', 'assets/css/search.css?v='] },
-    { file: "detail.html", snippets: ['assets/css/tokens.css?v=', 'assets/css/home.css?v=', 'assets/css/detail.css?v='] },
-    { file: "award/index.html", snippets: ['/assets/css/tokens.css?v=', '/assets/css/home.css?v=', '/assets/css/award.css?v='] }
-  ];
-
-  cssVersionChecks.forEach((rule) => {
-    const content = readFileSafe(path.join(rootDir, rule.file));
-    rule.snippets.forEach((snippet) => {
-      pushIfMissing(errors, content.includes(snippet), `${rule.file} is missing CSS cache-busting version: ${snippet}`);
-    });
-  });
-
-  const jsVersionChecks = [
-    { file: "index.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/book-data.js?v=', 'assets/js/home.js?v='] },
-    { file: "about.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v='] },
-    { file: "chauchaubook.html", snippets: ['assets/js/nav.js?v='] },
-    { file: "chauchaubook/works/index.html", snippets: ['/assets/js/page-loader.js?v=', '/assets/js/nav.js?v=', '/assets/js/chauchaubook.js?v='] },
-    { file: "search.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/book-data.js?v=', 'assets/js/search.js?v='] },
-    { file: "series.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/series.js?v='] },
-    { file: "detail.html", snippets: ['assets/js/page-loader.js?v=', 'assets/js/nav.js?v=', 'assets/js/detail.js?v='] },
-    { file: "award/index.html", snippets: ['/assets/js/nav.js?v=', '/assets/js/award.js?v='] }
-  ];
-
-  jsVersionChecks.forEach((rule) => {
-    const content = readFileSafe(path.join(rootDir, rule.file));
-    rule.snippets.forEach((snippet) => {
-      pushIfMissing(errors, content.includes(snippet), `${rule.file} is missing JS cache-busting version: ${snippet}`);
+  // Every local CSS and JS file carries a content version (?v=), written by build-partials.js.
+  navPages.forEach((file) => {
+    const content = readFileSafe(path.join(rootDir, file));
+    const references = content.match(/(?:href|src)="\/?assets\/(?:css|js)\/[^"]+"/g) || [];
+    references.forEach((reference) => {
+      pushIfMissing(errors, /\?v=[0-9a-f]{8}"$/.test(reference), `${file} is missing cache-busting version: ${reference}`);
     });
   });
 
@@ -285,6 +245,13 @@ function auditStaticPages(rootDir, errors) {
     errors,
     siteStats === serializeSiteStats(buildSiteStats(rootDir)),
     `${SITE_STATS_PATH} is stale. Run npm run build.`
+  );
+
+  const pictureShapes = readFileSafe(path.join(rootDir, PICTURE_SHAPES_PATH));
+  pushIfMissing(
+    errors,
+    pictureShapes === serializePictureShapes(buildPictureShapes(rootDir)),
+    `${PICTURE_SHAPES_PATH} is stale. Run npm run build.`
   );
 }
 

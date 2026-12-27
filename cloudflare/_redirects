@@ -1,0 +1,8 @@
+# Redirects for the biacung-site Worker (Cloudflare static assets), copied to dist/ by
+# script/build-site.js. They run before any file is served. On GitHub Pages the same old
+# links are sent on by the small kim-dung/index.html page.
+
+# The Kim Dung story moved under /story/ (with the other story pages).
+/kim-dung /story/kim-dung/ 301
+/kim-dung/ /story/kim-dung/ 301
+/kim-dung/index.html /story/kim-dung/ 301

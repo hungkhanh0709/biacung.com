@@ -4,7 +4,8 @@ const HOME_DATA_URL = "data/home.json";
 const BOOK_INDEX_URL = "data/book.json";
 const BOOK_FALLBACK_COVER = "assets/img/core/book-cover.png.avif";
 const SERIES_DETAIL_DIR = "data/series";
-const SEARCH_PAGE_SIZE = 16;
+// 20 fills whole rows of 4 and of 5 covers.
+const SEARCH_PAGE_SIZE = 20;
 const MAX_QUERY_LENGTH = 120;
 const SAFE_BOOK_DETAIL_PATH = /^data\/book\/[a-z0-9-]+\.json$/;
 const SAFE_SERIES_DETAIL_PATH = /^data\/series\/[a-z0-9-]+\.json$/;
@@ -21,7 +22,8 @@ const params = new URLSearchParams(window.location.search);
 const keyword = sanitizeQueryParam(decodeSharedQuery(params.get("q")));
 
 const page = document.querySelector(".search-page");
-const headerInput = document.querySelector("#site-search");
+// The header search box is the only one on the page.
+const headerInput = document.querySelector("[data-quick-search-input]");
 const summaryNode = document.querySelector("[data-search-summary]");
 const emptyNode = document.querySelector("[data-search-empty]");
 const resultsNode = document.querySelector("[data-search-results]");
@@ -79,7 +81,7 @@ function maybeRedirectPresetPage(query) {
     return false;
   }
 
-  window.location.replace("/chauchaubook/works");
+  window.location.replace("/chauchaubook/works/");
   return true;
 }
 
@@ -126,7 +128,7 @@ function buildDetailUrl(type, slug, editionId = "") {
 
   if (type === "series") {
     if (value === "chauchaubook") {
-      return "/chauchaubook/works";
+      return "/chauchaubook/works/";
     }
     return `/series?id=${encodeURIComponent(value)}`;
   }
@@ -255,7 +257,8 @@ function setLoadMoreState() {
   loadMoreButton.textContent = "Xem thêm";
 }
 
-function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcoming }) {
+// index: the card's place in the list; the first covers on screen load first (they are the page's LCP).
+function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcoming }, index = Infinity) {
   const article = document.createElement("article");
   article.className = "book-card";
 
@@ -275,7 +278,9 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
     src: normalizeUrl(image),
     size: "card",
     alt: title ? `Bìa sách ${title}` : "Bìa sách",
-    fallbackSrc: BOOK_FALLBACK_COVER
+    fallbackSrc: BOOK_FALLBACK_COVER,
+    loading: index < 4 ? "eager" : "lazy",
+    fetchPriority: index < 2 ? "high" : ""
   });
   media.appendChild(img);
 
@@ -286,12 +291,6 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
   heading.className = "book-title";
   heading.textContent = title || "Không có tiêu đề";
   content.appendChild(heading);
-  if (isUpcoming) {
-    const badge = document.createElement("span");
-    badge.className = "publication-ribbon";
-    badge.textContent = "Sắp phát hành";
-    media.appendChild(badge);
-  }
 
   if (subtitle) {
     const subtitleNode = document.createElement("p");
@@ -305,6 +304,14 @@ function createCard({ title, subtitle, image, href, meta, is_upcoming: isUpcomin
     metaNode.className = "book-meta";
     metaNode.textContent = meta;
     content.appendChild(metaNode);
+  }
+
+  // Not out yet: a label under the words. Nothing is laid over the cover (wireframe 05).
+  if (isUpcoming) {
+    const badge = document.createElement("span");
+    badge.className = "publication-badge";
+    badge.textContent = "Sắp phát hành";
+    content.appendChild(badge);
   }
 
   link.append(media, content);
@@ -328,8 +335,8 @@ function appendVisibleResults() {
   const nextVisibleCount = Math.min(visibleCount + SEARCH_PAGE_SIZE, currentResults.length);
   const nextItems = currentResults.slice(visibleCount, nextVisibleCount);
 
-  nextItems.forEach((result) => {
-    resultsNode.appendChild(createCard(result));
+  nextItems.forEach((result, offset) => {
+    resultsNode.appendChild(createCard(result, visibleCount + offset));
   });
 
   visibleCount = nextVisibleCount;
@@ -497,8 +504,11 @@ async function renderResults() {
     }
 
     setResults(results);
-    // Without a keyword there is no search condition, and each result is a book instead of an edition.
-    updateSummary(hasKeyword ? `Tìm thấy ${results.length} phiên bản sách phù hợp điều kiện tìm kiếm` : "");
+    // Without a keyword there is no search condition, and each result is a book instead of an edition:
+    // the page's own hint stays above the grid (wireframe 05).
+    updateSummary(hasKeyword
+      ? `Tìm thấy ${results.length} phiên bản sách phù hợp “${keyword}”`
+      : "Nhập từ khóa vào ô tìm kiếm để xem những bìa sách, series và tác phẩm phù hợp trong kho dữ liệu.");
     setPageState("results");
   } catch (error) {
     resultsNode?.replaceChildren();

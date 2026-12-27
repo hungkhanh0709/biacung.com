@@ -7,7 +7,7 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - Chạy site + form nhập sách (cùng một server): `npm start`
 - Tạo lại dữ liệu sinh tự động (sort index, trang award, sitemap, catalog, thống kê about): `npm run build`
 - Trước khi phát hành: `npm run release:check` (= `build` + audit)
-- Site trên Cloudflare (Worker `biacung-site`, chưa gắn tên miền): `npm run build:site` dựng `dist/`, `npm run site:dev` chạy thử, `npm run site:check` kiểm URL; xem `worker/README.md`
+- Site chạy trên Cloudflare (Worker `biacung-site`, tên miền `biacung.com`, từ 27/12/2026; GitHub Pages không còn phục vụ tên miền): `npm run build:site` dựng `dist/`, `npm run site:dev` chạy thử, `npm run site:check` kiểm URL. Push lên `main` chưa tự lên site: deploy (chỉ khi được yêu cầu) bằng `npm run site:deploy` từ nhánh `main`. Xem `worker/README.md`
 - API bình chọn local (trang `/vote/<poll>`): `npm run vote:dev`; Worker + D1 và cách deploy ở `worker/README.md`
 - Ảnh xem trước khi chia sẻ link `/detail`, `/series?id=` (og:image theo sách/series): Worker `biacung-og` (`worker/src/og.js`), deploy `cd worker && npm run deploy:og`, xem `worker/README.md`
 
@@ -24,6 +24,13 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - Trả lời người dùng bằng tiếng Việt.
 - Không commit/push/deploy khi chưa được yêu cầu.
 - Khi được yêu cầu commit thì luôn push ngay lên remote (cùng nhánh hiện tại), không cần hỏi lại.
+- Trước khi báo xong, kiểm lại kết quả tổng thể trên trang thật, không chỉ chỗ vừa sửa:
+  - cuộn thật cả hai chiều;
+  - xem ở nhiều khổ: điện thoại dọc và ngang, máy tính bảng, ngay hai bên mỗi breakpoint, máy tính nhỏ và lớn;
+  - so với các phần cùng loại trên trang (ví dụ một tranh phải cùng cỡ với các bìa ở các mục khác);
+  - xem lại các trang khác dùng chung file vừa sửa;
+  - thử tắt JS.
+  Mở ảnh chụp ra xem bằng mắt, không chỉ đọc số đo. Thấy một lỗi thì tìm hết các lỗi cùng loại rồi mới báo.
 - Comment trong source code (`.js`, `.html`, `.css`, `.py`...) viết bằng tiếng Anh đơn giản, dễ hiểu. Chỉ áp dụng cho code mới hoặc đang sửa; không tự dịch comment cũ đã commit. Thông báo cho người dùng, tên test và tài liệu skill (`.md`) giữ tiếng Việt như hiện có.
 
 ## Nhập sách

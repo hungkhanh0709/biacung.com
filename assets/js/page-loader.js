@@ -12,22 +12,15 @@ function createPageLoader() {
   loader.setAttribute("role", "status");
   loader.setAttribute("aria-live", "polite");
 
+  // The book and ribbon are drawn in CSS (base.css); no GIF request on every page.
   const media = document.createElement("div");
   media.className = "page-loader-media";
-
-  const image = document.createElement("img");
-  image.className = "page-loader-image";
-  image.src = "assets/img/core/loader.gif";
-  image.alt = "Đang tải";
-  image.width = 96;
-  image.height = 96;
-  image.decoding = "async";
+  media.setAttribute("aria-hidden", "true");
 
   const text = document.createElement("p");
   text.className = "page-loader-text";
   text.textContent = "Đang tải dữ liệu...";
 
-  media.appendChild(image);
   loader.append(media, text);
   return loader;
 }

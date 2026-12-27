@@ -1,6 +1,6 @@
 # Bình chọn: Cloudflare Worker + D1
 
-Trang vẫn nằm trên GitHub Pages. Worker `biacung-vote` chỉ xử lý `biacung.com/api/vote*`.
+Trang chạy trên Worker `biacung-site` (mục cuối file). Worker `biacung-vote` chỉ xử lý `biacung.com/api/vote*`.
 Worker `biacung-og` (ảnh xem trước khi chia sẻ link sách/series) có mục riêng ở cuối file.
 
 ## Thông tin hệ thống
@@ -147,7 +147,7 @@ Workers: 100.000 request/ngày. D1: 100.000 dòng ghi và 5 triệu dòng đọc
 
 ## Ảnh xem trước link sách và series: Worker `biacung-og`
 
-Facebook, Zalo, Messenger không chạy JavaScript nên chỉ thấy meta chung trong `detail.html`/`series.html` (logo Bìa Cứng). Worker `biacung-og` lấy trang và JSON tương ứng từ GitHub Pages rồi thay `<title>`, `description`, `og:*`, `twitter:*`, `canonical`, `og:url`:
+Facebook, Zalo, Messenger không chạy JavaScript nên chỉ thấy meta chung trong `detail.html`/`series.html` (logo Bìa Cứng). Worker `biacung-og` lấy trang và JSON tương ứng từ Worker `biacung-site` (origin của tên miền) rồi thay `<title>`, `description`, `og:*`, `twitter:*`, `canonical`, `og:url`:
 
 - `/detail?id=<book>&edition=<edition>`: dữ liệu `data/book/<id>.json`, ảnh là `thumbnail` của edition.
 - `/series?id=<series>`: dữ liệu `data/series/<id>.json`, ảnh là `thumbnail` của series. Trang `/series` (danh sách) giữ meta tĩnh.
@@ -175,19 +175,29 @@ Gỡ: Cloudflare dashboard → Workers & Pages → `biacung-og` → xóa route (
 
 ## Site tĩnh trên Cloudflare: Worker `biacung-site`
 
-Thay GitHub Pages. Cấu hình ở `wrangler.jsonc` (gốc repo), file tĩnh lấy từ `dist/`.
+Phục vụ `biacung.com` từ 27/12/2026, thay GitHub Pages. Cấu hình ở `wrangler.jsonc` (gốc repo: Custom Domain `biacung.com`, `workers_dev: true`), file tĩnh lấy từ `dist/`.
 
-- **Build:** `npm run build && npm run build:site`. `script/build-site.js` chỉ chép file công khai vào `dist/`: các trang `.html` (trừ `book-input.html`), `assets/`, `award/`, `chauchaubook/`, `data/` (trừ `_raw`, `template`), `kim-dung/`, `on-truyen/`, `vote/`, `sitemap.xml`, `robots.txt`, `site.webmanifest`. Thêm thư mục trang mới thì thêm vào `PUBLIC_DIRS` trong script.
+- **Build:** `npm run build && npm run build:site`. `script/build-site.js` chỉ chép file công khai vào `dist/`: các trang `.html` (trừ `book-input.html`), `assets/`, `award/`, `chauchaubook/`, `data/` (trừ `_raw`, `template`), `kim-dung/` (chỉ còn trang chuyển hướng), `story/`, `vote/`, `sitemap.xml`, `robots.txt`, `site.webmanifest`. Thêm thư mục trang mới thì thêm vào `PUBLIC_DIRS` trong script.
 - **Header:** `cloudflare/_headers` (cache ảnh 7 ngày, CSS và JS 1 giờ, dữ liệu 5 phút; `nosniff`, `Referrer-Policy`).
-- **URL cũ:** `html_handling: "auto-trailing-slash"` đã chuyển `/about.html` về `/about`, `/detail.html?id=...` về `/detail?id=...` (giữ query), `/award/2025` về `/award/2025/`. Chưa cần `_redirects`; khi cần thì đặt ở `cloudflare/_redirects`, script tự chép.
+- **URL cũ:** `html_handling: "auto-trailing-slash"` đã chuyển `/about.html` về `/about`, `/detail.html?id=...` về `/detail?id=...` (giữ query), `/award/2025` về `/award/2025/`. `cloudflare/_redirects` (script tự chép) trả 301 từ `/kim-dung`, `/kim-dung/` sang `/story/kim-dung/`; trên GitHub Pages việc này do trang nhỏ `kim-dung/index.html` làm (meta refresh, giữ `?` và `#`).
 - **Trang 404:** chưa có `404.html` ở gốc repo thì script tạo trang tạm từ header, footer của `about.html`.
 - **Chạy thử local:** `npm run site:dev` (cần `cd worker && npm install` một lần), rồi `npm run site:check` để kiểm mọi URL trong sitemap, URL cũ, file nội bộ (phải 404) và header.
 
-### Deploy và chuyển tên miền (chỉ làm khi được yêu cầu)
+### Deploy (chỉ làm khi được yêu cầu)
 
-1. `npm run site:deploy`: build rồi deploy lên `biacung-site.<tài khoản>.workers.dev`. Chưa đụng tên miền.
-2. Kiểm trên link đó: `npm run site:check -- https://biacung-site.<tài khoản>.workers.dev`.
-3. Gắn tên miền: Workers & Pages → `biacung-site` → Settings → Domains & Routes → Add Custom Domain `biacung.com` (hoặc thêm `"routes": [{ "pattern": "biacung.com", "custom_domain": true }]` vào `wrangler.jsonc` rồi deploy lại). Bản ghi DNS đang trỏ về GitHub Pages phải gỡ trước, Cloudflare sẽ báo nếu còn.
-4. Kiểm lại trên tên miền thật: `npm run site:check -- https://biacung.com`; xem thêm `og:image` của `/detail`, `/series` và API bình chọn. Hai Worker `biacung-og`, `biacung-vote` giữ route, route được ưu tiên hơn Custom Domain nên không phải sửa.
-5. Đường lui: gỡ Custom Domain, trả bản ghi DNS về GitHub Pages (giữ GitHub Pages bật 1–2 tuần).
-6. Tự deploy khi push: nối repo ở Workers Builds, lệnh build `npm run build && npm run build:site`, lệnh deploy `npx wrangler deploy`.
+- **Lên `biacung.com`:** checkout `main`, `git pull`, rồi `npm run site:deploy` (build rồi `wrangler deploy`). Push `main` chưa tự lên site cho tới khi nối Workers Builds (bên dưới).
+- **Link xem trước một nhánh** (không đụng `biacung.com`): `npm run build && npm run build:site`, rồi `worker/node_modules/.bin/wrangler versions upload --config wrangler.jsonc --preview-alias <tên>`. Link có dạng `https://<tên>-biacung-site.biacung-com.workers.dev`. Ở link xem trước, API bình chọn trả 404 và ảnh không qua Image Transformations: hai thứ này chỉ chạy trên `biacung.com`.
+- **Kiểm sau mỗi lần deploy:** `npm run site:check -- https://biacung.com`; curl giả làm crawler Facebook (`-A facebookexternalhit/1.1`) xem `og:image` của `/detail`, `/series`; `/api/vote/<poll>` trả 200.
+- **Lùi bản:** `worker/node_modules/.bin/wrangler rollback --config wrangler.jsonc` về bản trước, mất vài giây.
+- Hai Worker `biacung-og`, `biacung-vote` giữ route; route được ưu tiên hơn Custom Domain, và `fetch()` từ Worker route đi tới `biacung-site` như tới origin.
+
+### Đã chuyển tên miền (27/12/2026)
+
+1. Deploy lên `biacung-site.biacung-com.workers.dev`, `site:check` qua.
+2. Xoá 8 bản ghi A/AAAA của `biacung.com` trỏ về GitHub Pages (trên dashboard: token của `wrangler login` không có quyền DNS), rồi `wrangler deploy` với Custom Domain trong `wrangler.jsonc`. Cloudflare từ chối gắn Custom Domain khi tên miền còn bản ghi khác.
+3. Kiểm lại trên tên miền thật: mọi URL, `og:image`, API bình chọn, Image Transformations, 404, `www`.
+4. **Đường lui (khi còn giữ GitHub Pages):** gỡ Custom Domain của `biacung-site`, tạo lại bản ghi A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` và AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` cho `biacung.com` (Proxied).
+5. **Còn lại:**
+   - `www.biacung.com` vẫn là CNAME về `hungkhanh0709.github.io`, GitHub chuyển 301 về `biacung.com`. Trước khi tắt GitHub Pages: tạo Redirect Rule (Rules → Overview → Create rule → Redirect Rule, mẫu "Redirect from WWW to root": Wildcard pattern `https://www.*` → `https://${1}`, 301, giữ query string). Bản ghi `www` phải còn và để Proxied.
+   - Tắt GitHub Pages sau 1–2 tuần chạy ổn; khi đó có thể chuyển repo sang private.
+6. Tự deploy khi push (Workers Builds): Workers & Pages → `biacung-site` → Settings → Builds → Connect, chọn repo này, nhánh production `main`, lệnh build `npm ci --prefix worker && npm run build && npm run build:site` (wrangler chỉ có trong `worker/package.json`), lệnh deploy `worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc`, lệnh xem trước cho nhánh khác `worker/node_modules/.bin/wrangler versions upload --config wrangler.jsonc`, root directory để trống. Tên Worker phải trùng `name` trong `wrangler.jsonc`. Gói Free: 3.000 phút build mỗi tháng, 1 build cùng lúc.

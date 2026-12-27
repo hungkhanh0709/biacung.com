@@ -6,7 +6,7 @@ Dưới đây `<slug>` là tên trang (ví dụ `kim-dung`, `tam-quoc`, `tay-du`
 
 | Đường dẫn | Nội dung | Sửa bằng |
 |---|---|---|
-| `<slug>/index.html` | Trang. `<main>` do builder dựng; phần còn lại sửa tay | builder + tay |
+| `story/<slug>/index.html` | Trang (URL `/story/<slug>/`, thêm một mục vào `data/stories.json` để hiện ở `/story/`). `<main>` do builder dựng; phần còn lại sửa tay | builder + tay |
 | `assets/css/<slug>.css`, `assets/js/<slug>.js` | Kiểu và chuyển động | tay |
 | `assets/img/<slug>/` | Tranh cảnh `<id>-{bg,mid,fg}-{l,p}.webp`, chân dung `portrait-<id>.webp`, binh khí `arm-<id>.webp` | skill `ink-wash-art` (repo `../paint.biacung.com`) |
 | `assets/font/<slug>/` | Font chữ Hán đã cắt (Yuji Boku) | lệnh tải ở mục Font |
@@ -17,7 +17,7 @@ Dưới đây `<slug>` là tên trang (ví dụ `kim-dung`, `tam-quoc`, `tay-du`
 | `script/<slug>-art/` | `build_page.py`, `qa_page.mjs`, `qa_motion.mjs`, `qa_sheet.py`. Script vẽ, ráp tranh (`ink/`) và `scenes.json` không ở đây mà ở repo `../paint.biacung.com` (`projects/<slug>/scenes.json`) | tay |
 | `../knowledge.biacung.com/<universe>/` | Thẻ tri thức (nhân vật, võ công, môn phái...). Đọc `README.md` của kho, tra qua script (`scripts/jy.mjs` cho Kim Dung) trước khi mở thẻ | repo kho tri thức, commit riêng |
 
-Trang mới: chép `script/kim-dung-art/` sang `script/<slug>-art/`, đổi đường dẫn trong `build_page.py` (`PAGE`, `SCRIPT`, `IMG`), `qa_page.mjs` và `qa_motion.mjs` (đường `/kim-dung/`, thư mục `.cache/kim-dung-qa`, id chương dùng để vuốt thử) và `qa_sheet.py` (`QA`, `IMG`). Chép CSS, JS của Kim Dung làm khung rồi sửa. Nếu làm từ trang thứ hai trở đi, cân nhắc đưa `<slug>` thành tham số dòng lệnh thay vì chép.
+Trang mới: chép `script/kim-dung-art/` sang `script/<slug>-art/`, đổi đường dẫn trong `build_page.py` (`PAGE`, `SCRIPT`, `IMG`), `qa_page.mjs` và `qa_motion.mjs` (đường `/story/kim-dung/`, thư mục `.cache/kim-dung-qa`, id chương dùng để vuốt thử) và `qa_sheet.py` (`QA`, `IMG`). Chép CSS, JS của Kim Dung làm khung rồi sửa. Nếu làm từ trang thứ hai trở đi, cân nhắc đưa `<slug>` thành tham số dòng lệnh thay vì chép.
 
 ## Loại màn
 
@@ -80,7 +80,7 @@ Mẫu một màn trong file lời:
 
 Font chỉ chứa những chữ trang dùng. Mỗi khi thêm chữ Hán (tên truyện, tên nhân vật, câu đối, builder, JS), cắt lại:
 
-1. Gom mọi chữ Hán trong `<slug>/index.html`, `assets/js/<slug>.js`, `docs/<slug>/script/*.md`, `build_page.py`.
+1. Gom mọi chữ Hán trong `story/<slug>/index.html`, `assets/js/<slug>.js`, `docs/<slug>/script/*.md`, `build_page.py`.
 2. Tải `https://fonts.googleapis.com/css2?family=Yuji+Boku&text=<các chữ, mã hoá URL>`, lấy file woff2 trong CSS trả về.
 3. Thay file trong `assets/font/<slug>/`, tăng `?v=` ở `@font-face`.
 4. Kiểm bằng canvas: mọi chữ Hán trên trang vẽ bằng Yuji, không rơi về font hệ thống. Kết quả phải là 0 chữ thiếu.
@@ -111,5 +111,5 @@ Sau mỗi lần sửa CSS, JS: tăng `?v=YYYYMMDD-N` ở cả hai thẻ trong `<
 1. Xem `git status -sb` để biết nhánh đang checkout (phiên khác có thể đã đổi nhánh), commit đúng file của mình theo đường dẫn, rồi push ngay đúng nhánh đó; không ghi cứng tên nhánh.
 2. Tạo PR vào `main`, hoặc dùng PR đã có. PR đang là draft thì `gh pr ready <số>` trước khi merge.
 3. Merge (`gh pr merge <số> --merge`), giữ lại nhánh.
-4. GitHub Pages build từ `main`: theo dõi lượt "pages build and deployment" tới khi thành công (`gh run list`, `gh run watch`).
+4. Deploy lên `biacung.com` (Worker `biacung-site`, xem `worker/README.md`): checkout `main`, `git pull`, rồi `npm run site:deploy`. Khi đã nối Workers Builds thì push `main` là tự lên: theo dõi lượt build trong Cloudflare tới khi thành công.
 5. Kiểm trang thật bằng `curl`: HTML có đúng `?v=` mới, có các id màn mới, một ảnh mới trả về 200. Cloudflare có thể giữ bản cũ vài phút.

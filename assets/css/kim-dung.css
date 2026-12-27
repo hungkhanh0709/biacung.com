@@ -44,6 +44,10 @@ h1:focus, h2:focus { outline: none; }
 html:not(.live) .bar, .done .bar { background: var(--paper); box-shadow: 0 1px 0 rgb(28 27 25 / 10%); }
 .bar { transition: background .3s, box-shadow .3s; }
 .home { font-weight: 800; font-size: 1.0625rem; letter-spacing: -.01em; text-decoration: none; min-height: 2.75rem; display: grid; place-items: center; }
+/* Way back: Bìa Cứng / Ôn truyện. */
+.crumbs { display: flex; align-items: center; gap: .5rem; }
+.crumb-sep { opacity: .45; font-weight: 500; }
+.home-sub { font-weight: 600; font-size: .9375rem; }
 .toc-open { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .9rem; margin-right: -.9rem; border: 0; background: none; font-weight: 700; font-size: .9375rem; }
 .toc { margin: 0 0 0 auto; width: min(26rem, 100%); height: 100dvh; max-height: none; max-width: none; border: 0; padding: 0; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .toc[open] { animation: toc-in .45s var(--out); }

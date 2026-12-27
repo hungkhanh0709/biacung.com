@@ -21,7 +21,12 @@ const OLD_URLS = [
   ["/award", "/award/"],
   ["/award/2025", "/award/2025/"],
   ["/award/index.html", "/award/"],
-  ["/kim-dung", "/kim-dung/"],
+  ["/story", "/story/"],
+  ["/story/kim-dung", "/story/kim-dung/"],
+  // Moved under /story/; links to the old place were shared widely (cloudflare/_redirects).
+  ["/kim-dung", "/story/kim-dung/"],
+  ["/kim-dung/", "/story/kim-dung/"],
+  ["/kim-dung/index.html", "/story/kim-dung/"],
   ["/vote/chauchaubook", "/vote/chauchaubook/"]
 ];
 

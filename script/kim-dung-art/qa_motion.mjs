@@ -1,4 +1,4 @@
-// Motion QA for /kim-dung/ on an emulated phone (390x844, CPU slowed 4x).
+// Motion QA for /story/kim-dung/ on an emulated phone (390x844, CPU slowed 4x).
 //   node script/kim-dung-art/qa_motion.mjs [baseUrl] [label] [--reduced]
 // Needs the site running (npm start). Output: .cache/kim-dung-qa/motion-<label>/
 //   report.json  numbers below
@@ -32,7 +32,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: REDUCED ? "reduce" : "no-preference" });
 const page = await ctx.newPage();
 const cdp = await ctx.newCDPSession(page);
-await page.goto(`${BASE}/kim-dung/?m=${Date.now()}`, { waitUntil: "networkidle" });
+await page.goto(`${BASE}/story/kim-dung/?m=${Date.now()}`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(1200);
 
