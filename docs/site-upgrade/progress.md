@@ -263,3 +263,16 @@ Phản hồi lúc 13:45 (ảnh trong `feedback/`):
   - Máy tính dùng bản dọc của cùng cảnh: màn đầu trang Kim Dung, ghép ba lớp `hero-{bg,mid,fg}-p` thành `assets/img/story/kim-dung-p-{600,900}.webp`, canh để thấy mặt trời, cây tùng, người. Điện thoại có khung gần ngang nên giữ tranh ngang.
   - Đổi tên cho khớp `/story/`: `assets/img/on-truyen/` → `assets/img/story/`, `data/on-truyen.json` → `data/stories.json`, `assets/css/on-truyen.css` → `assets/css/story-index.css` (`story.css` đã là file chung của cuộn kể chuyện), mốc `on-truyen-list` → `story-list`, mục trang chủ `#on-truyen` → `#story`.
   - Kiểm tra: `npm test` 147/147, `release:check` qua; chụp trang chủ ở 1218, 1440, 1024, 390 và `/story/` ở 1440, 390: thấy đủ người, mặt trời, núi; không tràn ngang; không lỗi ngoài API bình chọn chưa chạy.
+- 27/12 · Bạn thấy tranh dọc vẫn cao quá, và đoán đúng là mình chưa kiểm lại tổng thể sau khi đổi tranh.
+  - Lỗi: tranh lấp kín sân khấu (552×933 ở 1218×1093), cao gấp rưỡi bìa ở mục Bình Chọn (463×618). Máy tính bảng (700–899 px) lấp kín bề ngang nên mất mặt trời. Lần trước mình chỉ chụp vài khổ, không so với các mục khác.
+  - Sửa:
+    - bản dọc cắt về 3:4 (đỉnh núi, mặt trời tới ghềnh đá);
+    - tranh nằm trong cùng khung với bìa (lề 8%, giữa sân khấu, giữ hình của tranh) trên máy tính và màn hình nhỏ mà ngang; điện thoại dọc vẫn để tranh ngang lấp kín, vì hai hình khớp nhau;
+    - ghim ảnh vào ô lưới: thẻ `<source>` chiếm ô đầu nên ảnh từng rơi xuống hàng ngầm, tràn khỏi sân khấu.
+  - Cùng loại lỗi: điện thoại xoay ngang, lề 8% bề ngang ăn hết chiều cao sân khấu, mọi ảnh trên sân khấu chỉ còn khoảng 29 px (trang chủ, Chauchaubook). Đổi thành lề 0,75rem khi màn hình thấp → 140 px.
+  - Kiểm tra:
+    - mọi mục của sân khấu trang chủ ở 390, 412, 768, 844×390, 899, 900, 1024, 1218, 1440, 1920: tranh cùng cỡ bìa của mục Bình Chọn;
+    - cuộn xuống rồi lên đủ 9 cảnh, đổi đúng thứ tự;
+    - Chauchaubook, Series ở 390, 844×390, 1440;
+    - tắt JS; `npm test` 147/147; `release:check` qua.
+  - Dọn: xoá thư mục `feedback/` (ảnh phản hồi đã xử lý xong). Ghi quy tắc "kiểm tổng thể trước khi báo xong" vào CLAUDE.md.

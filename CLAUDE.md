@@ -24,6 +24,13 @@ Website tĩnh giới thiệu sách bìa cứng/limited. Dữ liệu sách ở `d
 - Trả lời người dùng bằng tiếng Việt.
 - Không commit/push/deploy khi chưa được yêu cầu.
 - Khi được yêu cầu commit thì luôn push ngay lên remote (cùng nhánh hiện tại), không cần hỏi lại.
+- Trước khi báo xong, kiểm lại kết quả tổng thể trên trang thật, không chỉ chỗ vừa sửa:
+  - cuộn thật cả hai chiều;
+  - xem ở nhiều khổ: điện thoại dọc và ngang, máy tính bảng, ngay hai bên mỗi breakpoint, máy tính nhỏ và lớn;
+  - so với các phần cùng loại trên trang (ví dụ một tranh phải cùng cỡ với các bìa ở các mục khác);
+  - xem lại các trang khác dùng chung file vừa sửa;
+  - thử tắt JS.
+  Mở ảnh chụp ra xem bằng mắt, không chỉ đọc số đo. Thấy một lỗi thì tìm hết các lỗi cùng loại rồi mới báo.
 - Comment trong source code (`.js`, `.html`, `.css`, `.py`...) viết bằng tiếng Anh đơn giản, dễ hiểu. Chỉ áp dụng cho code mới hoặc đang sửa; không tự dịch comment cũ đã commit. Thông báo cho người dùng, tên test và tài liệu skill (`.md`) giữ tiếng Việt như hiện có.
 
 ## Nhập sách

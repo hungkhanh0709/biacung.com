@@ -217,6 +217,14 @@
   }
 }
 
+/* Phone on its side: the stage is short and wide, and a frame padding in % of the width would
+   eat all of its height (pictures shrank to about 30px). Keep a small fixed padding instead. */
+@media (max-width: 56.24rem) and (max-height: 30rem) {
+  .js .story__stage {
+    --art-pad: 0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .story__scene,
   .story__scene.is-on {
