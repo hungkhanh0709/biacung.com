@@ -276,3 +276,10 @@ Phản hồi lúc 13:45 (ảnh trong `feedback/`):
     - Chauchaubook, Series ở 390, 844×390, 1440;
     - tắt JS; `npm test` 147/147; `release:check` qua.
   - Dọn: xoá thư mục `feedback/` (ảnh phản hồi đã xử lý xong). Ghi quy tắc "kiểm tổng thể trước khi báo xong" vào CLAUDE.md.
+- 27/12 tối · Chuyển `biacung.com` sang Cloudflare (bạn yêu cầu):
+  - commit `c1aeb1b8` vào PR #133; deploy `biacung-site` từ nhánh `feature/cloudflare-workers` lên `workers.dev`, `site:check` qua;
+  - merge PR #132 vào `main` (`ac5f5e69`); bạn xoá 8 bản ghi A/AAAA trỏ về GitHub Pages, mình gắn Custom Domain bằng `wrangler deploy` (`19f4166c`: `routes` + `workers_dev: true` trong `wrangler.jsonc`, thiếu dòng sau thì deploy có tên miền sẽ tắt link `workers.dev`);
+  - kiểm trên `biacung.com`: 575 URL sitemap, 11 URL cũ, 20 file nội bộ; `og:image` của `/detail`, `/series` (giả crawler Facebook); API bình chọn; Image Transformations; 404; `www` 301; 9 trang ở 390 và 1440, đã xem ảnh;
+  - merge `main` vào nhánh này (`935bfd26`); giao diện mới lên link xem trước `https://site-upgrade-biacung-site.biacung-com.workers.dev` (`wrangler versions upload`, chưa đụng `biacung.com`): 577 URL, 15 URL cũ, 20 file nội bộ; `/kim-dung*` 301 sang `/story/kim-dung/`; 15 trang ở 390, 844×390, 768, 1440, cuộn xuống rồi lên, không lỗi JS, không ảnh hỏng, không tràn ngang. API bình chọn 404 ở link xem trước là bình thường.
+  - Cập nhật tài liệu cho đúng hiện trạng (CLAUDE.md, README, PRODUCT.md, `worker/README.md`, skill `story-scroll-page`, chú thích `og.js`); plan mục 6.5 thêm phần gộp `biacung-og` (làm sau, cùng lượt gom trang năm), giữ riêng `biacung-vote`.
+

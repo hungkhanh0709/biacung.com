@@ -111,5 +111,5 @@ Sau mỗi lần sửa CSS, JS: tăng `?v=YYYYMMDD-N` ở cả hai thẻ trong `<
 1. Xem `git status -sb` để biết nhánh đang checkout (phiên khác có thể đã đổi nhánh), commit đúng file của mình theo đường dẫn, rồi push ngay đúng nhánh đó; không ghi cứng tên nhánh.
 2. Tạo PR vào `main`, hoặc dùng PR đã có. PR đang là draft thì `gh pr ready <số>` trước khi merge.
 3. Merge (`gh pr merge <số> --merge`), giữ lại nhánh.
-4. GitHub Pages build từ `main`: theo dõi lượt "pages build and deployment" tới khi thành công (`gh run list`, `gh run watch`).
+4. Deploy lên `biacung.com` (Worker `biacung-site`, xem `worker/README.md`): checkout `main`, `git pull`, rồi `npm run site:deploy`. Khi đã nối Workers Builds thì push `main` là tự lên: theo dõi lượt build trong Cloudflare tới khi thành công.
 5. Kiểm trang thật bằng `curl`: HTML có đúng `?v=` mới, có các id màn mới, một ảnh mới trả về 200. Cloudflare có thể giữ bản cũ vài phút.

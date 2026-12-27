@@ -99,14 +99,17 @@ Before publishing updates, run `npm run release:check` (`build` + audit). The au
 
 ## Deployment
 
-The live site is published on GitHub Pages.
+Since 2026-12-27 the live site is served by the Cloudflare Worker `biacung-site` (static assets from `dist/`, config in `wrangler.jsonc`, custom domain `biacung.com`). Deploy from the `main` branch with `npm run site:deploy`; a push alone does not publish yet. Details, preview links and rollback: `worker/README.md`.
 
-Cloudflare is used in front of GitHub Pages for:
+Cloudflare also provides:
 
 - DNS management
 - HTTPS enforcement
 - proxy and edge protection
 - Cloudflare Web Analytics
+- Image Transformations (widths 480 and 1200)
+
+GitHub Pages is still enabled for a short while as a fallback and still serves `www.biacung.com`, which redirects to `biacung.com`.
 
 Cloudflare Web Analytics is expected to use Cloudflare automatic setup.
 

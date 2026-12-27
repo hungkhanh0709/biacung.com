@@ -416,6 +416,8 @@ Build: push lên GitHub → Workers Builds → npm run build + build-site → de
 
 ### 6.3 Các bước
 
+> Trạng thái 27/12/2026: bước 1–4, 6, 7 đã xong; `biacung.com` chạy trên `biacung-site` (giao diện cũ, từ `main`). Còn bước 5 (Workers Builds), bước 8 (chuyển `www` sang Redirect Rule, tắt GitHub Pages sau 1–2 tuần). Chi tiết ở `worker/README.md`.
+
 1. **Build sạch** (`script/build-site.js`):
    - chép theo danh sách cho phép vào `dist/`: các file HTML của trang, `assets/`, `data/` (trừ `_raw` và `template`), `sitemap.xml`, `robots.txt`, `site.webmanifest`;
    - không chép `docs/`, `script/`, `worker/`, `.claude/`, các file `.md`, `book-input.html`;
@@ -446,7 +448,7 @@ Build: push lên GitHub → Workers Builds → npm run build + build-site → de
 | Web Analytics tự chèn, Image Transformations | Cùng zone nên vẫn chạy; vẫn kiểm sau khi đổi |
 | Workers Builds cần quyền đọc repo | Cài GitHub App của Cloudflare cho riêng repo này |
 
-### 6.5 Làm sau khi chuyển: 126 trang năm giải thưởng thành 1 khuôn
+### 6.5 Làm sau khi chuyển: 126 trang năm giải thưởng thành 1 khuôn, gộp Worker `biacung-og`
 
 Ghi ngày 27/12/2026, bạn đã đồng ý. Chỉ làm khi `biacung.com` đã chạy trên Worker `biacung-site`, vì GitHub Pages không chạy được code ở server; làm sớm thì trang năm trên GitHub Pages sẽ hỏng.
 
@@ -468,6 +470,15 @@ Ghi ngày 27/12/2026, bạn đã đồng ý. Chỉ làm khi `biacung.com` đã c
   - chụp vài năm ở 390 và 1440;
   - số lượt Worker dự kiến nằm trong gói miễn phí (100.000 lượt/ngày).
 - **Kết quả mong đợi:** repo bớt 125 file HTML. Mỗi lần sửa menu hay footer chỉ còn khoảng 40 file đổi.
+
+#### Cùng lượt: gộp Worker `biacung-og` vào `biacung-site`
+
+Ghi ngày 27/12/2026, bạn đã đồng ý, làm sau. Làm cùng lượt với việc gom trang năm ở trên, vì cả hai cần thêm `main` (code Worker) cho `biacung-site`, dựng một lần dùng chung; chỉ bắt đầu sau khi giao diện mới đã lên `biacung.com` và chạy ổn 1–2 tuần.
+
+- **Ba Worker hiện có:** `biacung-site` (trang và ảnh), `biacung-og` (thẻ `og:*` cho `/detail`, `/series` khi chia sẻ link), `biacung-vote` (API bình chọn, D1, khoá Turnstile).
+- **Gộp `biacung-og`:** `run_worker_first` thêm `/detail*`, `/series*`; đọc trang và JSON qua `env.ASSETS` thay vì `fetch()` tới origin; giữ nguyên cách thay thẻ trong `worker/src/og.js` (chuyển sang module dùng chung, giữ test). Xong thì gỡ route và xoá Worker `biacung-og`, bỏ `wrangler.og.toml`, `deploy:og`.
+- **Giữ riêng `biacung-vote`:** site deploy theo từng lần thêm sách, còn Worker bình chọn có database, khoá bí mật và hạn đóng đóng gói lúc deploy; để riêng thì deploy site không đụng tới phiếu bầu.
+- **Kiểm:** curl giả làm crawler Facebook với vài `/detail?id=&edition=`, `/series?id=`: `og:image`, `og:title`, `canonical` phải giống hệt bản `biacung-og` đang trả; `site:check`; số lượt Worker không đổi so với hiện nay (mỗi lượt `/detail`, `/series` vốn đã chạy `biacung-og`).
 
 ## 7. Lộ trình
 
