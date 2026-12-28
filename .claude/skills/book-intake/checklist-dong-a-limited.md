@@ -54,7 +54,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 9 | [Gatsby vĩ đại](../../../data/book/f-scott-fitzgerald-the-great-gatsby.json) | Bản Chữ A | 08/01/2023 | - | - |  |
 | 10 | [Một chiến dịch ở Bắc Kỳ](../../../data/book/charles-edouard-hocquard-mot-chien-dich-o-bac-ky.json) | Bản Chữ A | 08/01/2023 | - | - |  |
 | 11 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | Bản Chữ A | 08/01/2023 | - | - |  |
-| 12 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | Bản Chữ A | 08/01/2023 | - | - |  |
+| 12 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgakov-nghe-nhan-va-margarita.json) | Bản Chữ A | 08/01/2023 | - | - |  |
 | 13 | [Ông già và biển cả](../../../data/book/ernest-hemingway-the-old-man-and-the-sea.json) | Bản Chữ A | 08/01/2023 | - | - |  |
 | 14 | [Quo Vadis](../../../data/book/henryk-sienkiewicz-quo-vadis.json) | Bản Chữ A | 08/01/2023 | - | - |  |
 | 15 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | Bản Chữ A | 08/01/2023 | - | - |  |
@@ -90,7 +90,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 5 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | S100 | 09/08/2021 | - |  |  |
 | 6 | [Truyện cổ Grimm](../../../data/book/jacob-ludwig-karl-grimm-kinder-und-hausmarchen.json) | S100 | 27/12/2021 | - |  |  |
 | 7 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | S100 | 01/01/2022 | - |  |  |
-| 8 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | S100 | 28/01/2022 | - |  |  |
+| 8 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgakov-nghe-nhan-va-margarita.json) | S100 | 28/01/2022 | - |  |  |
 | 9 | [Tội ác và hình phạt](../../../data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json) | S100 | 07/04/2022 | - |  |  |
 | 10 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | S100 | 28/06/2022 | - |  |  |
 | 11 | [Bỉ vỏ](../../../data/book/nguyen-hong-bi-vo.json) | S100 | 09/09/2022 | - |  |  |
@@ -135,7 +135,7 @@ Xếp theo ngày phát hành sớm nhất, từ cũ đến mới, rồi đến `
 | 11 | [Cuốn theo chiều gió](../../../data/book/margaret-mitchell-gone-with-the-wind.json) | S365 | 26/07/2021 | 2tr |  |  |
 | 12 | [Napoléon Bonaparte](../../../data/book/adam-zamoyski-napoleon-a-life.json) | S500 | 15/09/2021 | 2tr100k |  |  |
 | 13 | [Tội ác và hình phạt](../../../data/book/fyodor-dostoevsky-toi-ac-va-trung-phat.json) | S500 | 01/12/2021 | 2tr500k |  |  |
-| 14 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json) | S1200 | 19/01/2022 | 1tr500k |  |  |
+| 14 | [Nghệ nhân và Margarita](../../../data/book/mikhail-bulgakov-nghe-nhan-va-margarita.json) | S1200 | 19/01/2022 | 1tr500k |  |  |
 | 15 | [Nghìn lẻ một đêm](../../../data/book/antoine-galland-nghin-le-mot-dem.json) | S895 | 02/04/2022 | 2tr500k |  |  |
 | 16 | [Thương nhớ mười hai](../../../data/book/vu-bang-thuong-nho-muoi-hai.json) | S895 (896 bản) | 29/04/2022 | 1tr500k |  |  |
 | 17 | [Mahabharata / Sử thi Ấn Độ](../../../data/book/dk-mahabharata-bang-hinh-thien-su-thi-vi-dai-nhat-cua-an-do.json) | S365 (370 bản) | 08/06/2022 | 3tr500k |  |  |

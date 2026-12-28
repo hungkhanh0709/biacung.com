@@ -1,0 +1,42 @@
+{
+  "id": "kevin-chen-ghost-town",
+  "title": "Vùng Đất Quỷ Tha Ma Bắt",
+  "title_original": "鬼地方",
+  "authors": [
+    "Kevin Chen"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "kevin-chen-ghost-town-2026-nha-nam-bia-cung",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": 2027,
+      "pub_date": "2027-01-01",
+      "publisher": "NXB Hà Nội",
+      "issuers": [
+        "Nhã Nam"
+      ],
+      "translators": [
+        "Nguyễn Vinh Chi"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": 414,
+      "copy_numbering": null,
+      "size_cm": "14 x 20,5",
+      "weight_g": 700,
+      "thumbnail": "/assets/img/books/kevin-chen-ghost-town/nha-nam-bia-cung-cover.webp",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản Nhã Nam Signed Edition (nhãn trên bìa)."
+    }
+  ]
+}

@@ -9,6 +9,34 @@
   "series": [],
   "editions": [
     {
+      "id": "knut-hamsun-sult-2027-bach-viet-148k",
+      "isbn": "978-632-00-7969-8",
+      "series_ids": [],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": 2027,
+      "pub_date": "2027-01-01",
+      "publisher": "NXB Dân Trí",
+      "issuers": [
+        "Bách Việt"
+      ],
+      "translators": [
+        "Tú Ân"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [],
+      "cover_price": "148k",
+      "print_run": null,
+      "page_count": 248,
+      "copy_numbering": null,
+      "size_cm": "14 x 20,5",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/knut-hamsun-sult/bach-viet-cong-bo-bia.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
+    {
       "id": "knut-hamsun-sult-2026-dong-tay-bia-cung-ao-om-135k",
       "isbn": null,
       "series_ids": [],

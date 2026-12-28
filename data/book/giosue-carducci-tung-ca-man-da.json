@@ -35,13 +35,17 @@
         "Bìa buckram"
       ],
       "cover_price": "900k",
-      "print_run": null,
+      "print_run": 581,
       "page_count": 236,
       "copy_numbering": null,
       "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-cover.jpg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/giosue-carducci-tung-ca-man-da/dong-a-bia-buckram-front-with-box.jpeg",
+        "/assets/img/books/grazia-deledda-canne-al-vento/dong-a-tram-nam-nobel-carducci-deledda-standing.jpeg",
+        "/assets/img/books/grazia-deledda-canne-al-vento/dong-a-tram-nam-nobel-carducci-deledda-flat.jpeg"
+      ],
       "detail": "- Lam Nguyện dịch và giới thiệu.\n- Bìa sách là bìa cứng với chất liệu bọc bìa là Heritage Library Buckram được nhập từ hãng Ratchford, Anh Quốc.\n- Ruột sách in 4 màu trên giấy GV76-BB 100 gsm bằng công nghệ mực vi sinh.\n- Sách được mạ cạnh bằng nhũ vàng và in dấu Limited Edition của Đông A.\n- Hộp sách bằng carton."
     }
   ]

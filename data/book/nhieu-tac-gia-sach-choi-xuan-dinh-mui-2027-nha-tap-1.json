@@ -14,8 +14,8 @@
       "series_ids": [],
       "caption": "Ấn Bản Giới Hạn",
       "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2027,
+      "pub_date": "2027-01-25",
       "publisher": "NXB Hà Nội",
       "issuers": [
         "Nhã Nam"
@@ -26,7 +26,7 @@
       "format": [
         "Bìa cứng"
       ],
-      "cover_price": "",
+      "cover_price": "750k",
       "print_run": 365,
       "page_count": null,
       "copy_numbering": null,
@@ -42,8 +42,8 @@
       "series_ids": [],
       "caption": "",
       "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2027,
+      "pub_date": "2027-01-25",
       "publisher": "NXB Hà Nội",
       "issuers": [
         "Nhã Nam"
@@ -54,14 +54,16 @@
       "format": [
         "Bìa mềm"
       ],
-      "cover_price": "",
+      "cover_price": "450k",
       "print_run": null,
       "page_count": null,
       "copy_numbering": null,
       "size_cm": "",
       "weight_g": null,
       "thumbnail": "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1/nha-nam-bia-mem-cover.jpg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1/nha-nam-bia-mem-ruot-sach.jpg"
+      ],
       "detail": "- Ấn bản phổ thông, bìa mềm, in màu toàn bộ.\n- Gần 400 trang.\n- Tặng kèm 01 bookmark in hai mặt."
     }
   ]

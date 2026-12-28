@@ -591,7 +591,8 @@
     "name": "Ocean Vuong",
     "work_ids": [
       "ocean-vuong-the-emperor-of-gladness",
-      "ocean-vuong-on-earth-were-briefly-gorgeous"
+      "ocean-vuong-on-earth-were-briefly-gorgeous",
+      "ocean-vuong-time-is-a-mother"
     ]
   },
   {
@@ -632,7 +633,9 @@
     "name": "Mikhail Bulgakov",
     "work_ids": [
       "mikhail-bulgakov-nhung-qua-trung-dinh-menh",
-      "mikhail-bulgakov-trai-tim-cho"
+      "mikhail-bulgakov-trai-tim-cho",
+      "mikhail-bulgakov-tuyen-tap-tac-pham",
+      "mikhail-bulgakov-nghe-nhan-va-margarita"
     ]
   },
   {
@@ -682,13 +685,6 @@
     "work_ids": [
       "franz-kafka-tuyen-tap-tac-pham-frank-kafka",
       "franz-kafka-briefe-an-milena"
-    ]
-  },
-  {
-    "id": "mikhail-bulgacov",
-    "name": "Mikhail Bulgacov",
-    "work_ids": [
-      "mikhail-bulgacov-nghe-nhan-va-margarita"
     ]
   },
   {
@@ -2078,6 +2074,13 @@
     "name": "Alfred Adler",
     "work_ids": [
       "alfred-adler-what-life-should-mean-to-you"
+    ]
+  },
+  {
+    "id": "kevin-chen",
+    "name": "Kevin Chen",
+    "work_ids": [
+      "kevin-chen-ghost-town"
     ]
   }
 ]

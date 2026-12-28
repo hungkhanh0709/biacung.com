@@ -1,0 +1,41 @@
+{
+  "id": "mikhail-bulgakov-tuyen-tap-tac-pham",
+  "title": "Mikhail Bulgakov – Tuyển tập tác phẩm",
+  "title_original": "",
+  "authors": [
+    "Mikhail Bulgakov"
+  ],
+  "awards": [],
+  "series": [],
+  "editions": [
+    {
+      "id": "mikhail-bulgakov-tuyen-tap-tac-pham-2026-dong-tay-bia-cung-568k",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "",
+      "pub_year": 2026,
+      "pub_date": "2026-12-28",
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [
+        "Đoàn Tử Huyến"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng"
+      ],
+      "cover_price": "568k",
+      "print_run": null,
+      "page_count": 752,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-cover.jpg",
+      "gellery_imgs": [],
+      "detail": "- Bìa cứng phổ thông.\n- Dịch từ nguyên bản tiếng Nga.\n- Gồm Những quả trứng định mệnh, Trái tim chó, Nghệ nhân và Margarita.\n- Bổ sung hai truyện ngắn Vương miện đỏ và Ngày hội với giang mai."
+    }
+  ]
+}
