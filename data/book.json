@@ -1,10 +1,27 @@
 [
   {
+    "detail": "data/book/kevin-chen-ghost-town.json",
+    "search_text": "kevin chen vung dat quy tha ma bat nxb ha noi nha nam nguyen vinh chi bia cung",
+    "last_pub_year": 2027,
+    "updated_at": "2026-12-28 10:13",
+    "is_upcoming": true,
+    "last_pub_date": "2027-01-01"
+  },
+  {
     "detail": "data/book/nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1.json",
     "search_text": "nhieu tac gia sach choi xuan dinh mui 2027 nha tap 1 nxb ha noi nha nam an ban gioi han bia cung bia mem",
     "is_upcoming": true,
-    "last_pub_year": "",
-    "updated_at": "2026-12-27 15:50"
+    "last_pub_year": 2027,
+    "updated_at": "2026-12-28 09:40",
+    "last_pub_date": "2027-01-25"
+  },
+  {
+    "detail": "data/book/knut-hamsun-sult.json",
+    "search_text": "knut hamsun sult doi nxb dan tri nxb ha noi bach viet dong tay tu an thai ba tan h365 bia cung ao om",
+    "last_pub_year": 2027,
+    "updated_at": "2026-12-28 09:40",
+    "is_upcoming": true,
+    "last_pub_date": "2027-01-01"
   },
   {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
@@ -70,10 +87,24 @@
     "is_upcoming": true
   },
   {
-    "detail": "data/book/r-f-kuang-katabasis.json",
-    "search_text": "r f kuang katabasis katabasis cuoc giai cuu linh hon nxb lao dong rainbow lam vu bia cung ao om",
+    "detail": "data/book/mikhail-bulgakov-tuyen-tap-tac-pham.json",
+    "search_text": "mikhail bulgakov mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen bia cung",
     "last_pub_year": 2026,
-    "updated_at": "2026-12-27 15:49",
+    "last_pub_date": "2026-12-28",
+    "updated_at": "2026-12-28 09:39"
+  },
+  {
+    "detail": "data/book/ocean-vuong-time-is-a-mother.json",
+    "search_text": "ocean vuong time is a mother thoi gian la mot nguoi me nxb ha noi nha nam linh vu bia mem",
+    "last_pub_year": 2026,
+    "last_pub_date": "2026-12-28",
+    "updated_at": "2026-12-28 09:39"
+  },
+  {
+    "detail": "data/book/r-f-kuang-katabasis.json",
+    "search_text": "r f kuang katabasis katabasis cuoc giai cuu linh hon nxb lao dong rainbow lam vu an ban gioi han bia cung ao om",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-28 09:39",
     "last_pub_date": "2026-12-27"
   },
   {
@@ -711,12 +742,6 @@
     "updated_at": "2026-12-01 17:39"
   },
   {
-    "detail": "data/book/knut-hamsun-sult.json",
-    "search_text": "doi sult knut hamsun nxb ha noi dong tay thai ba tan h365 bia cung ao om",
-    "last_pub_year": 2026,
-    "updated_at": "2026-08-24"
-  },
-  {
     "detail": "data/book/banana-yoshimoto-kitchen.json",
     "search_text": "banana yoshimoto kitchen nxb ha noi nha nam luong viet dung an ban gioi han bia cung",
     "last_pub_year": 2026,
@@ -783,8 +808,8 @@
     "last_pub_year": 2026
   },
   {
-    "detail": "data/book/mikhail-bulgacov-nghe-nhan-va-margarita.json",
-    "search_text": "mikhail bulgacov nghe nhan va margarita nxb lao dong nxb van hoc dong tay dong a doan tu huyen h365 ban chu a s100 s1200 bia cung ao om bia da de phap bia da bo y bia bonded leather",
+    "detail": "data/book/mikhail-bulgakov-nghe-nhan-va-margarita.json",
+    "search_text": "mikhail bulgakov nghe nhan va margarita nxb lao dong nxb van hoc dong tay dong a doan tu huyen h365 ban chu a s100 s1200 bia cung ao om bia da de phap bia da bo y bia bonded leather",
     "updated_at": "2026-11-14",
     "last_pub_year": 2026
   },
