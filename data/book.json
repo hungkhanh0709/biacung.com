@@ -3,7 +3,7 @@
     "detail": "data/book/kevin-chen-ghost-town.json",
     "search_text": "kevin chen vung dat quy tha ma bat nxb ha noi nha nam nguyen vinh chi bia cung",
     "last_pub_year": 2027,
-    "updated_at": "2026-12-28 10:13",
+    "updated_at": "2026-12-28 10:25",
     "is_upcoming": true,
     "last_pub_date": "2027-01-01"
   },
@@ -88,17 +88,17 @@
   },
   {
     "detail": "data/book/mikhail-bulgakov-tuyen-tap-tac-pham.json",
-    "search_text": "mikhail bulgakov mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen bia cung",
+    "search_text": "mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-28",
-    "updated_at": "2026-12-28 09:39"
+    "updated_at": "2026-12-28 10:26"
   },
   {
     "detail": "data/book/ocean-vuong-time-is-a-mother.json",
-    "search_text": "ocean vuong time is a mother thoi gian la mot nguoi me nxb ha noi nha nam linh vu bia mem",
+    "search_text": "ocean vuong time is a mother thoi gian la mot nguoi me nxb ha noi nha nam linh vu bia mem tay gap",
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-28",
-    "updated_at": "2026-12-28 09:39"
+    "updated_at": "2026-12-28 10:25"
   },
   {
     "detail": "data/book/r-f-kuang-katabasis.json",

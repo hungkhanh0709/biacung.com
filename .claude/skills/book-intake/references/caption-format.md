@@ -58,7 +58,8 @@ Thống kê từ `data/book/*.json` ngày 28/12/2026 ghi nhận **425 tựa / 71
 | Format | Editions | Memo |
 | --- | ---: | --- |
 | Bìa cứng | 156 | — |
-| Bìa mềm | 220 | — |
+| Bìa mềm | 219 | — |
+| Bìa mềm tay gấp | 1 | Dùng khi nguồn hoặc người dùng xác nhận bìa mềm có tay gấp. |
 | Bìa cứng áo ôm | 96 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 9 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |
