@@ -34,7 +34,13 @@
       "size_cm": "16 x 24",
       "weight_g": null,
       "thumbnail": "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-cover.jpg",
-      "gellery_imgs": [],
+      "gellery_imgs": [
+        "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-bia-truoc.jpeg",
+        "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-bia-sau.jpeg",
+        "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-gay-sach.jpeg",
+        "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-ruot-sach.jpeg",
+        "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-bia-cung-va-cac-tua-khac.jpeg"
+      ],
       "detail": "- Bìa cứng phổ thông.\n- Dịch từ nguyên bản tiếng Nga.\n- Gồm Những quả trứng định mệnh, Trái tim chó, Nghệ nhân và Margarita.\n- Bổ sung hai truyện ngắn Vương miện đỏ và Ngày hội với giang mai."
     }
   ]
