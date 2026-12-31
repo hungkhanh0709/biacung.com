@@ -1,5 +1,20 @@
 [
   {
+    "detail": "data/book/knut-hamsun-sult.json",
+    "search_text": "knut hamsun sult doi nxb dan tri nxb ha noi bach viet dong tay tu an thai ba tan h365 bia mem tay gap bia cung ao om",
+    "last_pub_year": 2027,
+    "updated_at": "2026-12-30 09:05",
+    "is_upcoming": true,
+    "last_pub_date": "2027-01-01"
+  },
+  {
+    "detail": "data/book/j-m-barrie-peter-and-wendy.json",
+    "search_text": "j m barrie peter and wendy peter pan peter pan va wendy nxb van hoc dong a nam huong minalima dong a classics bia vai bia vai bia cung",
+    "last_pub_year": "",
+    "updated_at": "2026-12-30 08:59",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/kevin-chen-ghost-town.json",
     "search_text": "kevin chen vung dat quy tha ma bat nxb ha noi nha nam nguyen vinh chi bia cung",
     "last_pub_year": 2027,
@@ -16,39 +31,10 @@
     "last_pub_date": "2027-01-25"
   },
   {
-    "detail": "data/book/knut-hamsun-sult.json",
-    "search_text": "knut hamsun sult doi nxb dan tri nxb ha noi bach viet dong tay tu an thai ba tan h365 bia cung ao om",
-    "last_pub_year": 2027,
-    "updated_at": "2026-12-28 09:40",
-    "is_upcoming": true,
-    "last_pub_date": "2027-01-01"
-  },
-  {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
     "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia cung bia mem ao om",
     "last_pub_year": "",
     "updated_at": "2026-12-27 15:36",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
-    "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
-    "last_pub_year": "",
-    "updated_at": "2026-12-26 12:43",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/grazia-deledda-canne-al-vento.json",
-    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
-    "last_pub_year": "",
-    "updated_at": "2026-12-26 12:43",
-    "is_upcoming": true
-  },
-  {
-    "detail": "data/book/dan-brown-angels-demons.json",
-    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
-    "last_pub_year": "",
-    "updated_at": "2026-12-19 08:35",
     "is_upcoming": true
   },
   {
@@ -87,11 +73,32 @@
     "is_upcoming": true
   },
   {
+    "detail": "data/book/dan-brown-angels-demons.json",
+    "search_text": "dan brown angels demons thien than va ac quy nxb lao dong bach viet nguyen quang huy an an an ban gioi han bia si bnbaladek masanti",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-31 03:16",
+    "last_pub_date": "2026-12-31"
+  },
+  {
+    "detail": "data/book/giosue-carducci-tung-ca-man-da.json",
+    "search_text": "giosue carducci tung ca man da nxb van hoc dong a lam nguyen tram nam nobel an ban gioi han bia buckram nobel van chuong",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-30 08:53",
+    "last_pub_date": "2026-12-29"
+  },
+  {
+    "detail": "data/book/grazia-deledda-canne-al-vento.json",
+    "search_text": "grazia deledda canne al vento canh say truoc gio nxb van hoc dong a dinh tran lien huong lan bao tram nam nobel an ban gioi han bia buckram nobel van chuong",
+    "last_pub_year": 2026,
+    "updated_at": "2026-12-30 08:53",
+    "last_pub_date": "2026-12-29"
+  },
+  {
     "detail": "data/book/mikhail-bulgakov-tuyen-tap-tac-pham.json",
     "search_text": "mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen bia cung",
     "last_pub_year": 2026,
     "last_pub_date": "2026-12-28",
-    "updated_at": "2026-12-28 10:26"
+    "updated_at": "2026-12-30 11:02"
   },
   {
     "detail": "data/book/ocean-vuong-time-is-a-mother.json",
@@ -1605,13 +1612,6 @@
     "updated_at": "2026-12-03 15:34",
     "last_pub_year": 2023,
     "last_pub_date": "2023-04-25"
-  },
-  {
-    "detail": "data/book/j-m-barrie-peter-and-wendy.json",
-    "search_text": "j m barrie peter and wendy peter pan nxb van hoc dong a nam huong minalima bia cung",
-    "last_pub_year": 2023,
-    "last_pub_date": "2023-02-28",
-    "updated_at": "2026-12-02 17:17"
   },
   {
     "detail": "data/book/henryk-sienkiewicz-quo-vadis.json",

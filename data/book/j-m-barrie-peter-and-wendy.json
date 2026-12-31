@@ -6,8 +6,43 @@
     "J. M. Barrie"
   ],
   "awards": [],
-  "series": [],
+  "series": [
+    "Đông A Classics (bìa vải)"
+  ],
   "editions": [
+    {
+      "id": "j-m-barrie-peter-and-wendy-dong-a-bia-vai",
+      "title": "Peter Pan và Wendy",
+      "isbn": null,
+      "series_ids": [
+        "dong-a-classics-bia-vai"
+      ],
+      "caption": "",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông A"
+      ],
+      "translators": [
+        "Nấm Hương"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa vải"
+      ],
+      "cover_price": "",
+      "print_run": null,
+      "page_count": null,
+      "copy_numbering": null,
+      "size_cm": "",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/j-m-barrie-peter-and-wendy/dong-a-bia-vai-cover.jpg",
+      "gellery_imgs": [],
+      "detail": ""
+    },
     {
       "id": "j-m-barrie-peter-and-wendy-2023-dong-a-bia-cung-450k",
       "isbn": "978-604-394-340-5",
