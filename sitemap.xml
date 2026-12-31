@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biacung.com/</loc>
-    <lastmod>2026-12-30T09:05:00Z</lastmod>
+    <lastmod>2026-12-31T03:16:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/about</loc>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://biacung.com/chauchaubook/works/</loc>
-    <lastmod>2026-12-30T09:05:00Z</lastmod>
+    <lastmod>2026-12-31T03:16:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/vote/</loc>
@@ -539,7 +539,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series</loc>
-    <lastmod>2026-12-30T09:05:00Z</lastmod>
+    <lastmod>2026-12-31T03:16:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=50-nam-fahasa</loc>
@@ -563,7 +563,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=moi-nha-van-mot-tac-pham</loc>
-    <lastmod>2026-12-30T09:05:00Z</lastmod>
+    <lastmod>2026-12-31T03:16:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=sach-tet-dong-a</loc>
@@ -642,10 +642,6 @@
     <lastmod>2026-12-27T15:36:00Z</lastmod>
   </url>
   <url>
-    <loc>https://biacung.com/detail?id=dan-brown-angels-demons</loc>
-    <lastmod>2026-12-19T08:35:00Z</lastmod>
-  </url>
-  <url>
     <loc>https://biacung.com/detail?id=james-clavell-shogun</loc>
     <lastmod>2026-12-15T14:29:00Z</lastmod>
   </url>
@@ -666,6 +662,10 @@
     <lastmod>2026-12-06T05:18:00Z</lastmod>
   </url>
   <url>
+    <loc>https://biacung.com/detail?id=dan-brown-angels-demons</loc>
+    <lastmod>2026-12-31T03:16:00Z</lastmod>
+  </url>
+  <url>
     <loc>https://biacung.com/detail?id=giosue-carducci-tung-ca-man-da</loc>
     <lastmod>2026-12-30T08:53:00Z</lastmod>
   </url>
@@ -675,7 +675,7 @@
   </url>
   <url>
     <loc>https://biacung.com/detail?id=mikhail-bulgakov-tuyen-tap-tac-pham</loc>
-    <lastmod>2026-12-28T10:26:00Z</lastmod>
+    <lastmod>2026-12-30T11:02:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=ocean-vuong-time-is-a-mother</loc>
