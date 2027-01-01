@@ -1,5 +1,13 @@
 [
   {
+    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
+    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia cung ao om bia mem ao om",
+    "last_pub_year": 2027,
+    "updated_at": "2027-01-01 02:40",
+    "is_upcoming": true,
+    "last_pub_date": "2027-01-12"
+  },
+  {
     "detail": "data/book/knut-hamsun-sult.json",
     "search_text": "knut hamsun sult doi nxb dan tri nxb ha noi bach viet dong tay tu an thai ba tan h365 bia mem tay gap bia cung ao om",
     "last_pub_year": 2027,
@@ -29,13 +37,6 @@
     "last_pub_year": 2027,
     "updated_at": "2026-12-28 09:40",
     "last_pub_date": "2027-01-25"
-  },
-  {
-    "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
-    "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia cung bia mem ao om",
-    "last_pub_year": "",
-    "updated_at": "2026-12-27 15:36",
-    "is_upcoming": true
   },
   {
     "detail": "data/book/james-clavell-shogun.json",

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://biacung.com/</loc>
-    <lastmod>2026-12-31T03:16:00Z</lastmod>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/about</loc>
@@ -520,7 +520,7 @@
   </url>
   <url>
     <loc>https://biacung.com/chauchaubook/works/</loc>
-    <lastmod>2026-12-31T03:16:00Z</lastmod>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/vote/</loc>
@@ -539,7 +539,7 @@
   </url>
   <url>
     <loc>https://biacung.com/series</loc>
-    <lastmod>2026-12-31T03:16:00Z</lastmod>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=50-nam-fahasa</loc>
@@ -563,11 +563,11 @@
   </url>
   <url>
     <loc>https://biacung.com/series?id=moi-nha-van-mot-tac-pham</loc>
-    <lastmod>2026-12-31T03:16:00Z</lastmod>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=sach-tet-dong-a</loc>
-    <lastmod>2026-12-27T15:36:00Z</lastmod>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/series?id=tram-nam-nobel</loc>
@@ -622,6 +622,10 @@
     <lastmod>2026-12-27T15:57:00Z</lastmod>
   </url>
   <url>
+    <loc>https://biacung.com/detail?id=ho-anh-thai-sach-tet-dinh-mui-2027</loc>
+    <lastmod>2027-01-01T02:40:00Z</lastmod>
+  </url>
+  <url>
     <loc>https://biacung.com/detail?id=knut-hamsun-sult</loc>
     <lastmod>2026-12-30T09:05:00Z</lastmod>
   </url>
@@ -636,10 +640,6 @@
   <url>
     <loc>https://biacung.com/detail?id=nhieu-tac-gia-sach-choi-xuan-dinh-mui-2027-nha-tap-1</loc>
     <lastmod>2026-12-28T09:40:00Z</lastmod>
-  </url>
-  <url>
-    <loc>https://biacung.com/detail?id=ho-anh-thai-sach-tet-dinh-mui-2027</loc>
-    <lastmod>2026-12-27T15:36:00Z</lastmod>
   </url>
   <url>
     <loc>https://biacung.com/detail?id=james-clavell-shogun</loc>
