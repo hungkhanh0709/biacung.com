@@ -9,6 +9,96 @@
   "series": [],
   "editions": [
     {
+      "id": "mikhail-bulgakov-tuyen-tap-tac-pham-dong-tay-bia-da-bo-y",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "H24",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [
+        "Đoàn Tử Huyến"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa da bò Ý"
+      ],
+      "cover_price": "",
+      "print_run": 24,
+      "page_count": 752,
+      "copy_numbering": "01-24",
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-h24-cover.jpeg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản kỷ niệm 76 năm ngày sinh dịch giả Đoàn Tử Huyến.\n- Dịch từ nguyên bản tiếng Nga.\n- Gồm Những quả trứng định mệnh, Trái tim chó, Nghệ nhân và Margarita.\n- Bổ sung hai truyện ngắn Vương miện đỏ và Ngày hội với giang mai.\n- Bìa da bò cao cấp nhập khẩu từ Ý, họa tiết ép kim và dập chìm, nhũ cao cấp nhập khẩu từ Ý.\n- Vào bìa thủ công.\n- Ruột in trên giấy Ford 100 gsm.\n- Mạ vàng ba cạnh.\n- Đóng triện, đánh số 01–24."
+    },
+    {
+      "id": "mikhail-bulgakov-tuyen-tap-tac-pham-dong-tay-bia-giay-my-thuat",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "H76",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [
+        "Đoàn Tử Huyến"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa giấy mỹ thuật"
+      ],
+      "cover_price": "",
+      "print_run": 76,
+      "page_count": 752,
+      "copy_numbering": "01-76",
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-h76-cover.jpeg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản kỷ niệm 76 năm ngày sinh dịch giả Đoàn Tử Huyến.\n- Dịch từ nguyên bản tiếng Nga.\n- Gồm Những quả trứng định mệnh, Trái tim chó, Nghệ nhân và Margarita.\n- Bổ sung hai truyện ngắn Vương miện đỏ và Ngày hội với giang mai.\n- Bìa cứng giấy mỹ thuật, ép kim hai màu nhũ nhập khẩu từ Ý.\n- Ruột in trên giấy Ford 100 gsm.\n- Đóng triện, đánh số 01–76."
+    },
+    {
+      "id": "mikhail-bulgakov-tuyen-tap-tac-pham-dong-tay-bia-cung-ao-om",
+      "isbn": null,
+      "series_ids": [],
+      "caption": "H100",
+      "is_upcoming": true,
+      "pub_year": null,
+      "pub_date": null,
+      "publisher": "NXB Văn Học",
+      "issuers": [
+        "Đông Tây"
+      ],
+      "translators": [
+        "Đoàn Tử Huyến"
+      ],
+      "illustrators": [],
+      "proofreaders": [],
+      "format": [
+        "Bìa cứng áo ôm"
+      ],
+      "cover_price": "",
+      "print_run": 100,
+      "page_count": 752,
+      "copy_numbering": null,
+      "size_cm": "16 x 24",
+      "weight_g": null,
+      "thumbnail": "/assets/img/books/mikhail-bulgakov-tuyen-tap-tac-pham/dong-tay-h100-cover.jpeg",
+      "gellery_imgs": [],
+      "detail": "- Ấn bản kỷ niệm 76 năm ngày sinh dịch giả Đoàn Tử Huyến.\n- Dịch từ nguyên bản tiếng Nga.\n- Gồm Những quả trứng định mệnh, Trái tim chó, Nghệ nhân và Margarita.\n- Bổ sung hai truyện ngắn Vương miện đỏ và Ngày hội với giang mai.\n- Bìa cứng, có áo bọc."
+    },
+    {
       "id": "mikhail-bulgakov-tuyen-tap-tac-pham-2026-dong-tay-bia-cung-568k",
       "isbn": null,
       "series_ids": [],
