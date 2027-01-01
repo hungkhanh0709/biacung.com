@@ -1,9 +1,14 @@
 const { test } = require('node:test');
 const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
 const path = require('node:path');
 
+// Pillow lives in the project .venv (README); use system python3 only when there is no .venv.
+const VENV_PYTHON = path.join(__dirname, '../.venv/bin/python3');
+const PYTHON = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : 'python3';
+
 test('image preview/apply supports new editions without writing official metadata', () => {
-    execFileSync('python3', ['-c', `
+    execFileSync(PYTHON, ['-c', `
 import importlib.util
 import json
 import tempfile
@@ -48,7 +53,7 @@ for existing in (False, True):
 });
 
 test('optimize thu nhỏ ảnh đã có tại cùng đường dẫn, dry-run không ghi', () => {
-    execFileSync('python3', ['-c', `
+    execFileSync(PYTHON, ['-c', `
 import importlib.util
 import tempfile
 from pathlib import Path

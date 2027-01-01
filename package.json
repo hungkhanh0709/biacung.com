@@ -10,7 +10,7 @@
     "build:site": "node script/build-site.js",
     "site:dev": "npm run build:site && worker/node_modules/.bin/wrangler dev --config wrangler.jsonc --port 8787",
     "site:check": "node script/check-site-urls.js",
-    "site:deploy": "npm run build && npm run build:site && worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc",
+    "site:deploy": "npm run release:check && npm test && npm run build:site && worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc",
     "vote:dev": "node worker/dev/server.js"
   },
   "devDependencies": {

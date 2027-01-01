@@ -81,7 +81,7 @@ Reset: xóa `worker/dev/local-votes.sqlite` rồi chạy lại `vote:dev`, và x
 
 ## Đóng hoặc đổi poll
 
-Sửa `closes_at` (hoặc `"status": "closed"`) trong `data/vote/<poll>.json`, push site **và** chạy `npx wrangler deploy`, vì Worker đóng gói JSON lúc deploy. Nếu `closes_at` đã deploy sẵn thì đến hạn poll tự đóng.
+Sửa `closes_at` (hoặc `"status": "closed"`) trong `data/vote/<poll>.json`, push site **và** chạy `npm run deploy`, vì Worker đóng gói JSON lúc deploy. Nếu `closes_at` đã deploy sẵn thì đến hạn poll tự đóng.
 
 Các poll hiện có:
 
@@ -101,7 +101,7 @@ Không cần database hay bảng mới: các poll phân biệt bằng `poll_id`.
 3. Tạo `vote/<poll>/index.html`, sửa `data-vote-poll`, nội dung, meta và ảnh. Màu mặc định trong `assets/css/vote.css` theo bản Andersen; poll khác thêm class theme trên `<body>` (ví dụ `vote-page--chauchaubook` đổi lại các biến `--vote-*`).
 4. Trang chủ: thêm một thẻ `data-home-vote="<poll>"` vào `.home-vote-list`.
 5. Thêm trang vào `script/release-audit.js`. Sitemap tự nhận khi chạy `npm run build`.
-6. `npm test`, `npm run release:check`, rồi `cd worker && npx wrangler deploy` **trước** khi push site.
+6. `npm run release:check`, rồi `cd worker && npm run deploy` **trước** khi push site.
 
 ### Trường tùy chọn trong `data/vote/<poll>.json`
 
@@ -130,7 +130,7 @@ npm install
 npx wrangler login
 npx wrangler d1 create biacung               # chép database_id vào wrangler.toml
 npx wrangler d1 migrations apply biacung --remote
-npx wrangler deploy
+npm run deploy
 openssl rand -hex 32 | npx wrangler secret put IP_SALT
 curl https://biacung.com/api/vote/andersen-s500
 ```
@@ -139,7 +139,7 @@ curl https://biacung.com/api/vote/andersen-s500
 
 1. Cloudflare dashboard → Turnstile → Add widget, hostname `biacung.com`, mode Managed.
 2. Điền site key vào `TURNSTILE_SITE_KEY` trong `wrangler.toml`.
-3. `npx wrangler secret put TURNSTILE_SECRET`, rồi `npx wrangler deploy`.
+3. `npx wrangler secret put TURNSTILE_SECRET`, rồi `npm run deploy`.
 
 ## Hạn mức gói Free
 
@@ -185,7 +185,7 @@ Phục vụ `biacung.com` từ 27/12/2026, thay GitHub Pages. Cấu hình ở `w
 
 ### Deploy (chỉ làm khi được yêu cầu)
 
-- **Lên `biacung.com`:** checkout `main`, `git pull`, rồi `npm run site:deploy` (build rồi `wrangler deploy`). Push `main` chưa tự lên site cho tới khi nối Workers Builds (bên dưới).
+- **Lên `biacung.com`:** checkout `main`, `git pull`, rồi `npm run site:deploy` (build, audit, `npm test`, dựng `dist/`, rồi mới `wrangler deploy`; bước nào lỗi thì dừng, không lên site). `npm run deploy` và `npm run deploy:og` trong `worker/` cũng chạy `npm test` trước. Đừng gọi thẳng `wrangler deploy`: lệnh đó bỏ qua bước chặn. Push `main` chưa tự lên site cho tới khi nối Workers Builds (bên dưới).
 - **Link xem trước một nhánh** (không đụng `biacung.com`): `npm run build && npm run build:site`, rồi `worker/node_modules/.bin/wrangler versions upload --config wrangler.jsonc --preview-alias <tên>`. Link có dạng `https://<tên>-biacung-site.biacung-com.workers.dev`. Ở link xem trước, API bình chọn trả 404 và ảnh không qua Image Transformations: hai thứ này chỉ chạy trên `biacung.com`.
 - **Kiểm sau mỗi lần deploy:** `npm run site:check -- https://biacung.com`; curl giả làm crawler Facebook (`-A facebookexternalhit/1.1`) xem `og:image` của `/detail`, `/series`; `/api/vote/<poll>` trả 200.
 - **Lùi bản:** `worker/node_modules/.bin/wrangler rollback --config wrangler.jsonc` về bản trước, mất vài giây.
@@ -200,4 +200,4 @@ Phục vụ `biacung.com` từ 27/12/2026, thay GitHub Pages. Cấu hình ở `w
 5. **Còn lại:**
    - `www.biacung.com` vẫn là CNAME về `hungkhanh0709.github.io`, GitHub chuyển 301 về `biacung.com`. Trước khi tắt GitHub Pages: tạo Redirect Rule (Rules → Overview → Create rule → Redirect Rule, mẫu "Redirect from WWW to root": Wildcard pattern `https://www.*` → `https://${1}`, 301, giữ query string). Bản ghi `www` phải còn và để Proxied.
    - Tắt GitHub Pages sau 1–2 tuần chạy ổn; khi đó có thể chuyển repo sang private.
-6. Tự deploy khi push (Workers Builds): Workers & Pages → `biacung-site` → Settings → Builds → Connect, chọn repo này, nhánh production `main`, lệnh build `npm ci --prefix worker && npm run build && npm run build:site` (wrangler chỉ có trong `worker/package.json`), lệnh deploy `worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc`, lệnh xem trước cho nhánh khác `worker/node_modules/.bin/wrangler versions upload --config wrangler.jsonc`, root directory để trống. Tên Worker phải trùng `name` trong `wrangler.jsonc`. Gói Free: 3.000 phút build mỗi tháng, 1 build cùng lúc.
+6. Tự deploy khi push (Workers Builds): Workers & Pages → `biacung-site` → Settings → Builds → Connect, chọn repo này, nhánh production `main`, lệnh build `npm ci --prefix worker && npm run build && npm run build:site` (wrangler chỉ có trong `worker/package.json`), lệnh deploy `worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc`, lệnh xem trước cho nhánh khác `worker/node_modules/.bin/wrangler versions upload --config wrangler.jsonc`, root directory để trống. Tên Worker phải trùng `name` trong `wrangler.jsonc`. Gói Free: 3.000 phút build mỗi tháng, 1 build cùng lúc. Lệnh build này chưa có bước chặn: lúc nối thì thêm `npm run release:check && npm test` (máy build cần Python có Pillow, xem `requirements.txt`).

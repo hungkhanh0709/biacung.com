@@ -99,7 +99,7 @@ Before publishing updates, run `npm run release:check` (`build` + audit). The au
 
 ## Deployment
 
-Since 2026-12-27 the live site is served by the Cloudflare Worker `biacung-site` (static assets from `dist/`, config in `wrangler.jsonc`, custom domain `biacung.com`). Deploy from the `main` branch with `npm run site:deploy`; a push alone does not publish yet. Details, preview links and rollback: `worker/README.md`.
+Since 2026-12-27 the live site is served by the Cloudflare Worker `biacung-site` (static assets from `dist/`, config in `wrangler.jsonc`, custom domain `biacung.com`). Deploy from the `main` branch with `npm run site:deploy` (it stops before publishing when the audit or any test fails); a push alone does not publish yet. Details, preview links and rollback: `worker/README.md`.
 
 Cloudflare also provides:
 
