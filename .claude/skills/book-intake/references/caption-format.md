@@ -11,7 +11,7 @@
 - Không dùng `vocab` để chọn keyword; không thêm whitelist vào form/API.
 - **Luôn cập nhật file này cho đúng hiện trạng:** mỗi lượt nhập/sửa làm đổi Caption hoặc Format (thêm edition, đổi nhãn, thêm keyword mới), tính lại cột `Editions` của mọi dòng, dòng thống kê (ngày, số tựa/phiên bản, số Caption trống) và các Memo có nêu số lượng từ `data/book/*.json`, rồi sửa file này trong cùng lượt. Không để số liệu cũ.
 
-Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 713 phiên bản**, 388 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
+Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 716 phiên bản**, 388 Caption trống và 3 Format trống (edition sắp phát hành chưa có thông tin). `Editions` là số phiên bản đang lưu từng nhãn.
 
 ## Caption
 
@@ -31,7 +31,9 @@ Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 71
 | S555 | 1 | — |
 | S1000 | 1 | — |
 | N333 | 2 | Thường dùng cho Nhã Nam |
-| H100 | 0 | Thường dùng cho Đông Tây |
+| H24 | 1 | Bản giới hạn 24 bản của Đông Tây. |
+| H76 | 1 | Bản giới hạn 76 bản của Đông Tây. |
+| H100 | 1 | Thường dùng cho Đông Tây |
 | H200 | 0 | Thường dùng cho Đông Tây |
 | H365 | 7 | Thường dùng cho Đông Tây |
 | H666 | 4 | Thường dùng cho Đông Tây |
@@ -60,7 +62,7 @@ Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 71
 | Bìa cứng | 155 | — |
 | Bìa mềm | 219 | — |
 | Bìa mềm tay gấp | 2 | Dùng khi nguồn hoặc người dùng xác nhận bìa mềm có tay gấp. |
-| Bìa cứng áo ôm | 97 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
+| Bìa cứng áo ôm | 98 | Nguồn ghi "Bìa cứng, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Bìa mềm áo ôm | 9 | Nguồn ghi "Bìa mềm, có áo" / "có bìa áo" cũng dùng nhãn này. |
 | Boxset | 2 | — |
 | Boxset, bìa cứng | 12 | — |
@@ -70,7 +72,7 @@ Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 71
 | Chauchaubook | 16 | — |
 | Bìa da thật | 1 | Dùng khi chưa rõ loại da. |
 | Bìa da bò | 24 | Chưa rõ xuất xứ hoặc dòng da. |
-| Bìa da bò Ý | 26 | — |
+| Bìa da bò Ý | 27 | — |
 | Bìa da bò Mỹ | 1 | — |
 | Bìa da bò Vachetta | 1 | — |
 | Bìa da dê | 2 | Chưa rõ xuất xứ. |
@@ -82,7 +84,7 @@ Thống kê từ `data/book/*.json` ngày 01/01/2027 ghi nhận **425 tựa / 71
 | Bìa da microfiber | 22 | Gồm 22 edition Đông A |
 | Bìa bonded leather | 18 | — |
 | Bìa Si BN-Baladek Masanti | 2 | — |
-| Bìa giấy mỹ thuật | 1 | — |
+| Bìa giấy mỹ thuật | 2 | — |
 | Bìa giấy Kraft | 0 | — |
 | Bìa giấy thủy ấn | 2 | Kết hợp với da ở bìa nửa da. |
 | Bìa giấy phủ vân da | 7 | Vinyl faux leather paper. |

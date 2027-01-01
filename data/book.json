@@ -1,5 +1,12 @@
 [
   {
+    "detail": "data/book/mikhail-bulgakov-tuyen-tap-tac-pham.json",
+    "search_text": "mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen h24 h76 h100 bia da bo y bia giay my thuat bia cung ao om bia cung",
+    "last_pub_year": "",
+    "updated_at": "2027-01-01 13:17",
+    "is_upcoming": true
+  },
+  {
     "detail": "data/book/ho-anh-thai-sach-tet-dinh-mui-2027.json",
     "search_text": "ho anh thai tuyen chon sach tet dinh mui 2027 nxb dan tri dong a sach tet dong a an ban gioi han bia cung ao om bia mem ao om",
     "last_pub_year": 2027,
@@ -93,13 +100,6 @@
     "last_pub_year": 2026,
     "updated_at": "2026-12-30 08:53",
     "last_pub_date": "2026-12-29"
-  },
-  {
-    "detail": "data/book/mikhail-bulgakov-tuyen-tap-tac-pham.json",
-    "search_text": "mikhail bulgakov tuyen tap tac pham nxb van hoc dong tay doan tu huyen bia cung",
-    "last_pub_year": 2026,
-    "last_pub_date": "2026-12-28",
-    "updated_at": "2026-12-30 11:02"
   },
   {
     "detail": "data/book/ocean-vuong-time-is-a-mother.json",
