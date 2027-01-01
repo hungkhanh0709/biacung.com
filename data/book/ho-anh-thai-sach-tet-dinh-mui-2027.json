@@ -18,8 +18,8 @@
       ],
       "caption": "Ấn Bản Giới Hạn",
       "is_upcoming": true,
-      "pub_year": null,
-      "pub_date": null,
+      "pub_year": 2027,
+      "pub_date": "2027-01-12",
       "publisher": "NXB Dân Trí",
       "issuers": [
         "Đông A"
@@ -28,24 +28,24 @@
       "illustrators": [],
       "proofreaders": [],
       "format": [
-        "Bìa cứng"
+        "Bìa cứng áo ôm"
       ],
-      "cover_price": "",
+      "cover_price": "1tr500k",
       "print_run": null,
-      "page_count": null,
+      "page_count": 296,
       "copy_numbering": null,
-      "size_cm": "",
-      "weight_g": null,
-      "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-hop-son-mai.jpg",
+      "size_cm": "16,5 x 24",
+      "weight_g": 1500,
+      "thumbnail": "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-hop-mo.jpeg",
       "gellery_imgs": [
-        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-sach-trong-hop.jpg",
-        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-nap-hop.jpg",
+        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-bia-trong-hop.jpeg",
+        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-hop-dong.jpeg",
         "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-trang-ten-sach.jpg",
         "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-trang-xuan-dinh-mui.jpg",
         "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-trang-minh-hoa.jpg",
-        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-tranh-son-mai.jpg"
+        "/assets/img/books/ho-anh-thai-sach-tet-dinh-mui-2027/dong-a-bia-cung-tranh-son-mai-dung.jpeg"
       ],
-      "detail": "- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bản giới hạn bìa cứng, đánh số nhảy; mỗi bản phát hành là duy nhất.\n- Kèm hộp sơn mài.\n- Tặng kèm tranh sơn mài."
+      "detail": "- Hợp tuyển văn thơ nhạc họa chủ đề mùa xuân và ngày Tết.\n- Bìa cứng, có bìa áo.\n- In màu toàn bộ.\n- Bản giới hạn đánh số nhảy; mỗi bản phát hành là duy nhất.\n- Kèm hộp sơn mài.\n- Tặng kèm tranh sơn mài.\n- Giao số ngẫu nhiên."
     },
     {
       "id": "ho-anh-thai-sach-tet-dinh-mui-2027-dong-a-bia-mem-439k",
